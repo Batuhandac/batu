@@ -188,7 +188,10 @@ def phonemes(syl):
         for ln in out.splitlines():
             parts = ln.split()
             if not parts or parts[0] in ("_", "G"): continue
-            ph.append(({"&": "e"}.get(parts[0], parts[0].rstrip("/")), int(parts[1])))
+            # tr1 sesinde "l" kalın (F2 ~1050 Hz), "L" ince (F2 ~1590 Hz); espeak tam tersini
+            # bekliyor. Çevirmezsek "ağlaya"daki kalın L yumuşak çıkıyor.
+            p0 = parts[0].rstrip("/")
+            ph.append(({"&": "e", "l": "L", "L": "l"}.get(p0, p0), int(parts[1])))
         _cache[syl] = ph
     return _cache[syl]
 
