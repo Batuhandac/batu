@@ -50,20 +50,30 @@ Spotify Türkiye günlük listesinin ilk 60 şarkısının sözlerine baktım (1
 
 ## Demodaki üç kanca
 
-Hepsi aynı altyapının ilk nakaratı ve nakarat sonrası, toplam 12 ölçü (Gm F Eb D7 ×2, sonra Ebmaj7 Dm7 Ebmaj7 D7). Melodiler `kancalar_v6.json` dosyasında. Biçim `sarki01.py` ile aynı: notalar yazılan oktavda, rehber ses bir oktav aşağıdan söylüyor. Söylenen hâl köşeli parantezde.
+Hepsi aynı altyapının ilk nakaratı ve nakarat sonrası, toplam 12 ölçü (Gm F Eb D7 ×2, sonra Ebmaj7 Dm7 Ebmaj7 D7). Melodiler `kancalar_v6.json` ve `utanmasam_v2.json` dosyalarında. Biçim `sarki01.py` ile aynı: notalar yazılan oktavda, rehber ses bir oktav aşağıdan söylüyor. Söylenen hâl köşeli parantezde.
 
-**1. Utanmasam** (önerim). Başlık boşta; panelde en az yapay duran söz bu; A&R "genç erkek sanatçıya biçilmiş" dedi.
+**1. Utanmasam** (önerim; v2). Başlık boşta; panelde en az yapay duran söz buydu; A&R "genç erkek sanatçıya biçilmiş" dedi.
+
+İlk hâlinin nakarat sonrası "Ama utanıyorum işte / Sen de biraz utan be" idi. Senin eleştirin: çok basit, yapay. Haklısın: o iki satır espriyi açıklıyordu. v2'de dördüncü satır utanmayı karşı tarafa çeviriyor, nakarat sonrası sadece kancanın kendisi. Panel puanı ilk hâline ait; v2 puanlanmadı.
 
 | Satır | Söylenen hâl |
 |---|---|
 | Utanmasam "dön" diyeceğim | [diycem] |
 | Gururum var, bir de sen varsın | [bi' de] |
-| Utanmasam, utanmasam | |
 | Utanmasam ağlayacağım | [ağlıycam] |
-| *Ama utanıyorum işte* | [utanıyom] |
-| *Sen de biraz utan be* | |
+| Sen giderken utanmadın | |
+| *Utanmasam, utanmasam* | |
+| *Ah, bir utanmasam* | [bi'] |
 
-Son satırda kırılgan ses tavra dönüyor. TikTok'ta ikinci bir kanca olarak kullanılabilir.
+**Ton.** İlk demo tiz bir erkek sesine göreydi (en tiz nota Fa4). v2 üç tonda var; en tiz yer "dön" kelimesi:
+
+| Dosya | Ton | En tiz nota | Gitar |
+|---|---|---|---|
+| `demo/utanmasam_v2.mp3` | Sol minör | Fa4 | kapo 3, Em şekilleri |
+| `demo/utanmasam_v2_ton-3.mp3` | Mi minör | Re4 | kaposuz, aynı şekiller (Em D C B7) |
+| `demo/utanmasam_v2_ton-5.mp3` | Re minör | Do4 | Dm C B♭ A7, ya da teller bir ton düşük + Em şekilleri |
+
+"Dön"ü bağırmadan, boğazını sıkmadan çıkarabildiğin en tiz ton senin tonun. Öbür kancalar ilk tonda duruyor.
 
 **2. Kolay Gelsin.** Panelde birinci, hazır bir TikTok biçimi var. Riski: aynı adda iki şarkı var, "fazla hesaplı" bulan okuyucu da oldu.
 
@@ -91,7 +101,7 @@ Son satırda kırılgan ses tavra dönüyor. TikTok'ta ikinci bir kanca olarak k
 
 `araclar/sarkici.py` (Piper Türkçe erkek sesi + WORLD vokoder) MBROLA'nın yerine geçiyor. Ölçümler:
 
-- **Perde.** Demodaki 146 notanın 145'i ±50 cent içinde, biri sessiz kalan kısa bir hece. Tam şarkıda 302 notanın 297'si içinde; kalan 5'i ünsüzler arasındaki kısa "ı"lar.
+- **Perde.** İlk demolardaki 146 notanın 145'i ±50 cent içinde. Utanmasam v2'de üç tonun her birinde 47 notanın en az 46'sı içinde. Tam şarkıda 302 notanın 297'si içinde; kalan 5'i ünsüzler arasındaki kısa "ı"lar.
 - **Anlaşılırlık.** Konuşma tanımayla (Whisper small) satır satır ölçtüm. Uzun notalarda "nınını" titremesi ve "gel"in g'sinin kaybolması bulundu ve düzeltildi. Ama bu ölçü şarkıda gürültülü: insan kulağı daha iyi anlıyor, makine bazı satırları hâlâ karıştırıyor.
 - **Lisans.** Ses modeli ticari olmayan kullanım için (CC BY-NC-SA 4.0), yani sadece prova. Son vokal senin sesin olacak. Ayrıntı: `../LISANSLAR.md`.
 
@@ -100,8 +110,14 @@ Demoları yeniden üretmek için:
 ```
 python3 araclar/uretim.py sarki-01-varinca-yaz /tmp/gecici <ornekler>      # altyapı (bir kez)
 python3 araclar/kanca_demo.py kancalar/kancalar_v6.json /tmp/gecici kancalar/demo
+python3 araclar/uretim.py sarki-01-varinca-yaz /tmp/gecici <ornekler> -3    # kalın ton için altyapı
+TON=-3 python3 araclar/kanca_demo.py kancalar/utanmasam_v2.json /tmp/gecici kancalar/demo
 ```
 
 ## Sıradaki
 
-Sen bir kanca seçince kıtaları yazacağım. Hikâye anlatmayacaklar; aynı cümlenin etrafında dönen, şimdiki zamanda anlar olacaklar. Sonra tam şarkı, akorlar, TikTok anları ve kendi sesinle kayıt gelecek. Hiçbiri sarmazsa listede 14 aday daha var.
+1. Sen tonunu seç.
+2. Şu soruya düzeltmeden üç cevap yaz: **utanmasan ne yapardın?** Kıtalar senin cevaplarından kurulacak; ölçü ve melodi benim işim. Şimdiye kadarki "yapay" eleştirilerinin ortak nedeni, satırların hepsinin benden çıkması.
+3. Kıtalar hikâye anlatmayacak; aynı cümlenin etrafında dönen, şimdiki zamanda anlar olacak. Sonra tam şarkı, akorlar, TikTok anları ve kendi sesinle kayıt.
+
+Hiçbir kanca sarmazsa listede 14 aday daha var.

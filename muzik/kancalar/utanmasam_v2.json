@@ -1,0 +1,32 @@
+[
+ {
+  "ad": "utanmasam_v2",
+  "baslik": "Utanmasam",
+  "satirlar": {
+   "C1": [
+    "Utanmasam \"dön\" diyeceğim",
+    "u Bb4 .5 1|tan D5 1 1.75|ma C5 1.75 2|sam Bb4 2 3|dön F5 3.5 4.75|diy[diye] D5 5 5.5|cem[ceğim] C5 5.5 7"
+   ],
+   "C2": [
+    "Gururum var, bir de sen varsın",
+    "gu Bb4 .5 .75|ru C5 .75 1|rum D5 1 1.5|var Eb5 1.5 2.75|bi[bir] C5 3 3.25|de D5 3.25 3.5|sen Eb5 3.5 4|~ D5 4 4.5|var C5 4.5 5|sın A4 5 6.5"
+   ],
+   "C3": [
+    "Utanmasam ağlayacağım",
+    "u D5 .5 1|tan F5 1 1.75|ma Eb5 1.75 2|sam D5 2 3|ağ F5 3.5 4.5|lıy[laya] Eb5 4.5 5|cam[cağım] C5 5 7"
+   ],
+   "C4": [
+    "Sen giderken utanmadın",
+    "sen Bb4 0 1|gi C5 1 1.5|der D5 1.5 2.5|ken Bb4 2.5 3.25|u A4 3.5 4|tan C5 4 4.75|ma Bb4 4.75 5.25|dın A4 5.25 6.25|~ F#4 6.25 7.25"
+   ],
+   "PCa": [
+    "Utanmasam, utanmasam",
+    "u Bb4 .5 1|tan D5 1 1.75|ma C5 1.75 2|sam Bb4 2 3.25|u A4 4.5 5|tan C5 5 5.75|ma Bb4 5.75 6|sam A4 6 7.5"
+   ],
+   "PCb": [
+    "Ah, bir utanmasam",
+    "ah D5 0 1|bi[bir] Bb4 1 1.25|u Bb4 1.25 1.5|tan D5 1.5 2.25|ma C5 2.25 2.5|sam Bb4 2.5 3.75"
+   ]
+  }
+ }
+]

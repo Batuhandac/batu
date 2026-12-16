@@ -117,7 +117,7 @@ def hecele(fon, n):
 
 def hz(m): return 440.0 * 2 ** ((m - 69) / 12)
 
-def satir_soyle(voice, line, oktav=-1):
+def satir_soyle(voice, line, oktav=-1, ton=0):
     metin = soylenen_satir(line)
     fon, ses = fonemler(voice, metin)
     syl = line["syl"]
@@ -182,7 +182,7 @@ def satir_soyle(voice, line, oktav=-1):
     imlec = -sum(min(max((e - s) / FS, 0.035), 0.11) for s, e in hec[0][0])   # ilk ünsüzler notadan önce
     t_cikis = t_bas + imlec
     for k, sy in enumerate(syl):
-        notes = [(m + 12 * oktav, a - t_bas, z - t_bas) for m, a, z in sy["n"]]
+        notes = [(m + 12 * oktav + ton, a - t_bas, z - t_bas) for m, a, z in sy["n"]]
         on, (vs, ve), co = hec[k]
         durak = lambda s: etiket.get(s, "") in DURAK_SESSIZ | DURAK_SESLI
         on_d = [min(max((e - s) / FS, 0.06 if durak(s) else 0.035), 0.11) for s, e in on]
