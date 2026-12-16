@@ -1,0 +1,1773 @@
+{
+ "meta": {
+  "tarih": "2026-12-16",
+  "amac": "Genç erkek sanatçının akustik gitarla çalınabilir ilk single'ı için söz yazarlığı zanaatı (içerik değil teknik)",
+  "alinti_kurali": "Şarkı başına en fazla tek satır örnek",
+  "notlar": {
+   "uyari_ilk_single": "aklına ben gelicem nakaratında kendine zarar verme satırı var; ilk single için (radyo/platform/kitle) bu tür satırdan uzak durulmalı.",
+   "olcum_yontemi": "Sözler lrclib.net plainLyrics (Kor için yereldeki korpus.json stüdyo versiyonu). Hece = satırdaki ünlü sayısı (yaklaşık). Kafiyeli satır = son ünlüden itibaren son eki ±3 satır içinde başka satırla eşleşen satır (otomatik, yaklaşık). Redif = aynı son kelime ±3 satır. Tekrarlanan kıtalar bir kez sayıldı (benzersiz kıta). 'sen/ben zamiri' yalnız açık zamirleri sayar (Türkçe zamir düşürdüğü için düşük çıkar). Hadise ve cakal–Gözler lrclib'de boş satırsız geldiği için kıta sayıları tek blok görünür. Kanca tanımı (hangi ifade) el ile belirlendi.",
+   "tr_spotify": "Sıralama/dinlenme: yerel kworb TR toplamları (/tmp/claude-0/s/914066505133/scratchpad/ilkhit/tr_totals.json) tüm zamanlar toplamına göre."
+  }
+ },
+ "bolum1_kim_yaziyor": {
+  "hit_kredileri": [
+   {
+    "sanatci": "BLOK3",
+    "sarki": "SEVMEYİ DENEMEDİN",
+    "yil": "2024",
+    "tr_spotify_tum_zamanlar": "#2 (250M)",
+    "kredi": "Söz: Hakan Aydın; müzik: H. Aydın, Turn, Soylu, Narco, Rodin",
+    "guven": "orta",
+    "kaynak": "https://lyricsraag.com/sevmeyi-denemedin-obsesif-translation/"
+   },
+   {
+    "sanatci": "BLOK3",
+    "sarki": "aklına ben gelicem",
+    "yil": "2023",
+    "tr_spotify_tum_zamanlar": "#4 (210M)",
+    "kredi": "Hakan Aydın (varsayım; şarkı bazında doğrulanmadı)",
+    "guven": "düşük",
+    "kaynak": "—"
+   },
+   {
+    "sanatci": "Simge",
+    "sarki": "Aşkın Olayım",
+    "yil": "2018/2019",
+    "tr_spotify_tum_zamanlar": "#12 (189M)",
+    "kredi": "Söz-müzik: Onurr",
+    "guven": "yüksek",
+    "kaynak": "https://www.milliyet.com.tr/molatik/muzik/simge-sagindan-aradigimiz-oyuncak-sonunda-harcandikcada-6927338"
+   },
+   {
+    "sanatci": "Semicenk",
+    "sarki": "Sen Kaldın",
+    "yil": "2024",
+    "tr_spotify_tum_zamanlar": "#13 (187M)",
+    "kredi": "Söz: Cenk Baş (Semicenk); müzik: Berk Arda Büken",
+    "guven": "orta",
+    "kaynak": "https://lyricsraag.com/sen-kaldin-geciyor-zaman-translation/"
+   },
+   {
+    "sanatci": "KÖFN",
+    "sarki": "Bi' Tek Ben Anlarım",
+    "yil": "2022",
+    "tr_spotify_tum_zamanlar": "#8 (196M)",
+    "kredi": "Söz: 'Salman Çetinkaya' (Salman Tin olduğu varsayılıyor, doğrulanmadı); müzik: Bilge Kağan Etil & Akın Erdem Kadız",
+    "guven": "düşük",
+    "kaynak": "https://lyricsraag.com/bi-tek-ben-anlarim-bke-kofn-translation/"
+   },
+   {
+    "sanatci": "BLOK3",
+    "sarki": "KUSURA BAKMA",
+    "yil": "2025",
+    "tr_spotify_tum_zamanlar": "#18 (169M)",
+    "kredi": "Söz: Hakan Aydın; müzik: H. Aydın, Narco, 3Min",
+    "guven": "orta",
+    "kaynak": "https://lyricsraag.com/kusura-bakma-blok3-translation/"
+   },
+   {
+    "sanatci": "Semicenk",
+    "sarki": "Canın Sağ Olsun",
+    "yil": "2023",
+    "tr_spotify_tum_zamanlar": "#27 (152M)",
+    "kredi": "Söz: Cenk Baş & Orçun Doğucan Kaya (Rast); müzik: Utku Ünsal & Berk Arda Büken",
+    "guven": "düşük-orta",
+    "kaynak": "https://lyricsraag.com/canin-sag-olsun-rast-semicenk-translation/"
+   },
+   {
+    "sanatci": "Dedublüman",
+    "sarki": "Sen Bilmezsin",
+    "yil": "2024",
+    "tr_spotify_tum_zamanlar": "#32 (142M)",
+    "kredi": "Söz-müzik: Mustafa Yavuz (grubun vokali)",
+    "guven": "düşük-orta",
+    "kaynak": "https://lyricsraag.com/sen-bilmezsin-dedubluman-translation/"
+   },
+   {
+    "sanatci": "Mert Demir",
+    "sarki": "Antidepresan",
+    "yil": "2022",
+    "tr_spotify_tum_zamanlar": "#38 (138M)",
+    "kredi": "Söz-müzik: Mabel Matiz & Mert Demir",
+    "guven": "orta",
+    "kaynak": "https://lyricsraag.com/antidepresan-mabel-matiz-mert-demir-translation/"
+   },
+   {
+    "sanatci": "Simge",
+    "sarki": "Önümüz Yaz",
+    "yil": "2024",
+    "tr_spotify_tum_zamanlar": "#46 (129M)",
+    "kredi": "Söz: Salman Tin (KÖFN); müzik: Simge (Posta/Deezer) — lyricsraag farklı: Ozan Bayraşa & Utku Ünsal",
+    "guven": "orta (söz) / çelişkili (müzik)",
+    "kaynak": "https://www.posta.com.tr/magazin/dans-ettirecek-2726961"
+   },
+   {
+    "sanatci": "Emir Can İğrek",
+    "sarki": "Kor",
+    "yil": "2021",
+    "tr_spotify_tum_zamanlar": "#51 (125M)",
+    "kredi": "Emir Can İğrek (IMDb besteci)",
+    "guven": "orta",
+    "kaynak": "https://m.imdb.com/de/name/nm11119305"
+   },
+   {
+    "sanatci": "Semicenk",
+    "sarki": "Pişman Değilim",
+    "yil": "2023",
+    "tr_spotify_tum_zamanlar": "#53 (124M)",
+    "kredi": "Söz: Doğu Swag & Semicenk; müzik: Utku Ünsal & Berk Arda Büken",
+    "guven": "düşük-orta",
+    "kaynak": "https://lyricsraag.com/pisman-degilim-dogu-swag-semicenk-translation/"
+   },
+   {
+    "sanatci": "Zeynep Bastık",
+    "sarki": "Lan",
+    "yil": "2024",
+    "tr_spotify_tum_zamanlar": "#70 (111M)",
+    "kredi": "Söz-müzik: Mabel Matiz",
+    "guven": "yüksek",
+    "kaynak": "https://www.gazetebirlik.com/zeynep-bastik-ve-mabel-matizden-lan-klibi"
+   },
+   {
+    "sanatci": "cakal",
+    "sarki": "Diyardan Diyara",
+    "yil": "2022?",
+    "tr_spotify_tum_zamanlar": "#86 (103M)",
+    "kredi": "Sanatçı kredisi: cakal & Arem Özgüç & Arman Aydın; söz yazarı doğrulanmadı",
+    "guven": "düşük",
+    "kaynak": "https://viberate.com/artist/arem-ozguc"
+   },
+   {
+    "sanatci": "Mert Demir",
+    "sarki": "Ateşe Düştüm",
+    "yil": "2023",
+    "tr_spotify_tum_zamanlar": "#125 (87M)",
+    "kredi": "Söz: Mela Bedel & Mert Demir; müzik: Mert Demir & Emre Malikler",
+    "guven": "düşük (tek kaynak)",
+    "kaynak": "https://lyricsraag.com/atese-dustum-mert-demir-translation/"
+   },
+   {
+    "sanatci": "Emir Can İğrek",
+    "sarki": "Nalan",
+    "yil": "2019",
+    "tr_spotify_tum_zamanlar": "#228 (61M)",
+    "kredi": "Söz-müzik: Emir Can İğrek",
+    "guven": "orta-yüksek",
+    "kaynak": "https://yandex.com.tr/yacevap/t/emircanigrek"
+   },
+   {
+    "sanatci": "Zeynep Bastık",
+    "sarki": "Uslanmıyor Bu",
+    "yil": "2019 sonu",
+    "tr_spotify_tum_zamanlar": "#500 (35M)",
+    "kredi": "Sezen Aksu imzalı",
+    "guven": "orta-yüksek",
+    "kaynak": "https://www.milliyet.com.tr/yazarlar/can-sisman/eyvah-demeye-gerek-yok-zeynep-bastikin-eksisi-de-artisi-da-bol-olsun-6962567"
+   },
+   {
+    "sanatci": "Zeynep Bastık",
+    "sarki": "Her Mevsim Yazım",
+    "yil": "2020",
+    "tr_spotify_tum_zamanlar": "#867 (19M)",
+    "kredi": "BULUNAMADI",
+    "guven": "—",
+    "kaynak": "https://www.allmusic.com/album/her-mevsim-yaz%B1m-mw0004075262/corrections"
+   },
+   {
+    "sanatci": "cakal",
+    "sarki": "Mahvettim",
+    "yil": "2021",
+    "tr_spotify_tum_zamanlar": "#405 (42M)",
+    "kredi": "Dolaylı: Çakal (Emirhan) kendisi — köşe yazısı süreci onun hayatına bağlıyor; resmi kredi bulunamadı",
+    "guven": "düşük",
+    "kaynak": "https://www.sabah.com.tr/yazarlar/gunaydin/hakan-uc/2021/11/10/cakal-mahvettimle-zirvede"
+   },
+   {
+    "sanatci": "Murat Boz",
+    "sarki": "Gün Ağardı",
+    "yil": "2016 (tarz/dönem dışı; korpusta)",
+    "tr_spotify_tum_zamanlar": "#672 (26M)",
+    "kredi": "Leyla Özoksuz (tek lyrics sitesi)",
+    "guven": "düşük",
+    "kaynak": "https://lyricsraag.com/gun-agardi-janti-translation/"
+   }
+  ],
+  "elenen_veya_duzeltilen": [
+   {
+    "isim": "Sinan Akçıl",
+    "bulgu": "Gerçek hit yazarı ama büyük işleri 2009–2015 (Hadise 'Düm Tek Tek', Hande Yener albümleri, Funda Arar); 2019–2026 tarzımızda başkasına yazılmış büyük hit kredisi bulunamadı; bazı kredileri tartışmalı (Zülfi Badalov iddiası).",
+    "karar": "elendi",
+    "kaynak": [
+     "https://www.wikipedia.org/wiki/Sinan_Ak%C3%A7%C4%B1l",
+     "https://www.haberturk.com/azerbaycanli-soz-yazari-zulfi-badalov-bu-kabul-edilemez-bir-durum-magazin-haberleri-2497184-magazin"
+    ]
+   },
+   {
+    "isim": "Alper Narman",
+    "bulgu": "Doğru: Hande Yener, Hadise, Simge, Edis, İzel, Işın Karaca için yazmış; Onurr'un yakın ortağı. Tarz dans-pop, büyük işleri 2000'ler–2018.",
+    "karar": "elendi (Onurr üzerinden temsil ediliyor)",
+    "kaynak": [
+     "https://en.wikipedia.org/wiki/Alper_Narman"
+    ]
+   },
+   {
+    "isim": "Ersay Üner",
+    "bulgu": "Doğru: Demet Akalın'a 20–45 şarkı (kaynaklar farklı), Sibel Can, Ebru Gündeş, Seda Sayan, Kutsi. 2000'ler arabesk-pop; tarz ve dönem dışı.",
+    "karar": "elendi",
+    "kaynak": [
+     "https://en.wikipedia.org/wiki/Ersay_%C3%9Cner",
+     "https://eksisozluk.com/entry/126783005"
+    ]
+   },
+   {
+    "isim": "Gökhan Türkmen",
+    "bulgu": "Başkalarına yazdığı belgeli bir hit bulunamadı (yalnız yıllar önce Sinem'e yazdığı bir şarkı ve kızıyla 'Mavi').",
+    "karar": "elendi (yanlış/zayıf iddia)",
+    "kaynak": [
+     "https://www.milliyet.com.tr/cadde/gokhan-turkmen-o-sarkiyi-yillar-once-sineme-yazdim-6439661"
+    ]
+   },
+   {
+    "isim": "Arem Özgüç & Arman Aydın",
+    "bulgu": "Prodüktör/besteci ikili (Imagine; Çakal ile 'Diyardan Diyara' sanatçı kredisi; Buray ile işbirliği). 'Bir Derdim Var' yorumunda söz Burak Güven & Kerem Kabadayı'ya ait, onlar besteci. Söz yazarı olarak kanıt yok.",
+    "karar": "elendi (söz yazarı değil, müzik/prodüksiyon)",
+    "kaynak": [
+     "https://lyricsraag.com/bir-derdim-var-arem-ozguc-arman-aydin-translation/",
+     "https://viberate.com/artist/arem-ozguc"
+    ]
+   },
+   {
+    "isim": "Sezen Aksu — 'Gülümse' (1991)",
+    "bulgu": "Sezen Aksu'nun sanılır ama şiir Kemal Burkay, müzik Arto Tunçboyacıyan. Analizden çıkarıldı.",
+    "karar": "şarkı çıkarıldı",
+    "kaynak": [
+     "https://en.wikipedia.org/wiki/G%C3%BCl%C3%BCmse"
+    ]
+   },
+   {
+    "isim": "Sezen Aksu — 'Hepsi Senin mi?' (Tarkan 1994)",
+    "bulgu": "Kredi çelişkili: albüm listesi Sezen Aksu, Tarkan maddesi Tarkan diyor.",
+    "karar": "analize alınmadı",
+    "kaynak": [
+     "https://en.wikipedia.org/wiki/Aacayipsin"
+    ]
+   }
+  ],
+  "aday_ama_secilmeyen": [
+   {
+    "isim": "Salman Tin (KÖFN)",
+    "not": "Güçlü aday: KÖFN 'Bi' Tek Ben Anlarım' TR #8 (196M) ve Simge 'Önümüz Yaz' (söz) #46. Gitarlı erkek pop, tam bizim dönem. Kredileri yalnız kısmen doğrulandığı için 6'ya alınmadı; ek ölçümler aşağıda."
+   },
+   {
+    "isim": "Çakal (Emirhan Çakal)",
+    "not": "Tarzımızda; kendi yazıyor gibi görünüyor ama resmi söz kredisi ve yöntem röportajı bulunamadı. Ek ölçüm yapıldı."
+   },
+   {
+    "isim": "Mert Demir",
+    "not": "Antidepresan (Mabel ile) ve Ateşe Düştüm (Mela Bedel ile ortak söz) — kendi başına yazar profili belirsiz."
+   },
+   {
+    "isim": "Dedublüman / Mustafa Yavuz",
+    "not": "Sen Bilmezsin vb. büyük dinlenme; kredi tek kaynaktan."
+   },
+   {
+    "isim": "Kalben",
+    "not": "'Yara' TR #7 (197M), kendi yazıyor — bu çalışmada incelenmedi."
+   }
+  ]
+ },
+ "secilen_6_yazar": [
+  {
+   "ad": "Sezen Aksu",
+   "tur": "başkalarına yazan + kendi söyleyen (usta kalem)",
+   "tarzimizda_aktif": "kısmen — 'Uslanmıyor Bu' (Zeynep Bastık, akustik pop, 2019 sonu/2020)",
+   "neden": "Türk popunun en çok övülen söz yazarı; 400+ eser (Bianet). Bizim tarzdaki Zeynep Bastık'ın radyo kırılmasını sağlayan şarkının sahibi.",
+   "yontem_kaynakli": [
+    {
+     "ozet": "Yaşanmışlık: sözler boş laf değil, yaşanmış şeylerin üstüne kurulu (akademik değerlendirme).",
+     "kaynak": "https://dergipark.org.tr/tr/download/article-file/939637"
+    },
+    {
+     "ozet": "Kendi tanımı (resmî sayfasından aktarım): 'İçimizden biri gibi yaşayıp, Herkes gibi olmadan, herkes için şarkılar yazdı.'",
+     "kaynak": "https://bianet.org/haber/sezen-aksu-herkes-gibi-olmadan-herkes-icin-sarkilar-yazdi-yaziyor-256492"
+    },
+    {
+     "ozet": "'Ben de Yoluma Giderim'i notası ve armonileriyle gençlerin çalıp söylemesi için yayımladı: 'cover yerine, sıfır şarkı!' — şarkıyı akustik çalınabilir iskelet olarak düşünme.",
+     "kaynak": "https://www.ntv.com.tr/sanat/sezen-aksudan-yeni-sarki-ben-de-yoluma-giderim,N_6dIfMjOk-vXhrR98Nhbw"
+    }
+   ],
+   "sarkilar": [
+    {
+     "sarki": "Uslanmıyor Bu",
+     "seslendiren": "Zeynep Bastık",
+     "yil": "2019 (Aralık) / 2020",
+     "kredi": "Sezen Aksu imzalı (söz-müzik olarak aktarılıyor)",
+     "kredi_guveni": "orta-yüksek",
+     "kredi_kaynaklari": [
+      "https://www.milliyet.com.tr/yazarlar/can-sisman/eyvah-demeye-gerek-yok-zeynep-bastikin-eksisi-de-artisi-da-bol-olsun-6962567",
+      "https://www.milliyet.com.tr/zeynep-bastik-bir-daha-ile-neyi-kanitladi--molatik-16349/",
+      "https://en.wikipedia.org/wiki/Zeynep_Bast%C4%B1k (NTV 27.12.2019 'Sezen Aksu imzalı yeni şarkı' referansı)"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 500,
+     "tr_spotify_toplam_milyon": 35,
+     "lrclib_id": 8238775,
+     "lrclib_url": "https://lrclib.net/api/get/8238775",
+     "olcumler": {
+      "toplam_satir": 46,
+      "benzersiz_satir": 15,
+      "tekrar_orani": 3.07,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       3,
+       4,
+       4
+      ],
+      "hece_ort": 6.1,
+      "hece_min_max": [
+       2,
+       10
+      ],
+      "kelime_ort": 3.4,
+      "kafiyeli_satir_yuzde": 47,
+      "redifli_satir_yuzde": 0,
+      "kanca": "uslanmıyor bu",
+      "kanca_kelime": 2,
+      "kanca_tekrar": 6,
+      "sen_zamiri": 6,
+      "ben_zamiri": 0,
+      "kanca_ilk_satir_no": 15,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 2,
+      "kalp_gonul_yurek": 6,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Başlık nakaratın SON satırı (kapanış yumruğu); 2 kelime; 6 kez. Nakarat 4 satır, şarkı 15 benzersiz satırdan ibaret (tekrar oranı 3.07).",
+      "dil": "Çok gündelik/ünlemli: 'Ay ay ay', 'Eyvah', 'Bi' şey yap', 'Heyhat'; deyim ('Allah'tan korkmaz, kuldan utanmaz', 'darbe üstüne darbe'). Mecaz: kalp, söz dinlemeyen bir asker/çocuk gibi kişileştirilmiş. Somut: mum, yağmur, ateş (3).",
+      "bakis_zaman": "'Sen'e sitem ama konu kendi kalbi; şimdiki zaman; hikâye yok, tek duygu (kontrolsüz aşk).",
+      "yapi": "4/3/4/4 satırlık kıtalar; ~6 hece/satır (çok kısa); iç kafiye zinciri kalbe/harbe/darbe.",
+      "ters_kose": {
+       "tur": "deyimi aşka taşıma + kendi kalbini ele verme",
+       "ornek_satir": "Ama sen onu gel anlat kalbe"
+      }
+     }
+    },
+    {
+     "sarki": "Şımarık",
+     "seslendiren": "Tarkan",
+     "yil": "1997",
+     "kredi": "Söz: Sezen Aksu (müzik kredisi Tarkan'da görünse de Tarkan 2006'da hak sahibinin Aksu olduğunu söylemiş)",
+     "kredi_guveni": "yüksek (söz)",
+     "kredi_kaynaklari": [
+      "https://en.wikipedia.org/wiki/%C5%9E%C4%B1mar%C4%B1k"
+     ],
+     "lrclib_id": 7998040,
+     "lrclib_url": "https://lrclib.net/api/get/7998040",
+     "olcumler": {
+      "toplam_satir": 72,
+      "benzersiz_satir": 24,
+      "tekrar_orani": 3.0,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "hece_ort": 8.9,
+      "hece_min_max": [
+       3,
+       13
+      ],
+      "kelime_ort": 3.6,
+      "kafiyeli_satir_yuzde": 62,
+      "redifli_satir_yuzde": 12,
+      "kanca": "seni gidi fındıkkıran",
+      "kanca_kelime": 3,
+      "kanca_tekrar": 8,
+      "sen_zamiri": 9,
+      "ben_zamiri": 2,
+      "kanca_ilk_satir_no": 17,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Başlık kancada DEĞİL (yalnız bir kıtada 1 kez). Kancalar: 'Seni gidi fındıkkıran' (3 kelime, 8 kez) + 'Ocağına / Kucağına / Sıcağına düştüm yavru' üçlü listesi + öpücük sesi.",
+      "dil": "Halk ağzı/deyim yoğun: 'elin adamı', 'yılanı deliğinden çıkaran', 'ele güne rezil olduk', 'el aman'. Somut sahne: kol kola başka adam, sakız şişirme, sürme, dudak.",
+      "bakis_zaman": "Anlatı (3. tekil sahne betimi) + 'sen'e hitap karışık; şimdiki zaman; mini hikâye (kıskançlık sahnesi + kuşak farkı).",
+      "yapi": "Hep 4'lük kıta; ~9 hece; kafiye %62 (çatlatıyor/patlatıyor, ocağına/kucağına/sıcağına).",
+      "ters_kose": {
+       "tur": "maço anlatıcının kendini ele vermesi (eleştirirken vurulmuş)",
+       "ornek_satir": "Sığar mı erkekliğe seni şımarık"
+      }
+     }
+    },
+    {
+     "sarki": "Ben de Yoluma Giderim",
+     "seslendiren": "Sezen Aksu",
+     "yil": "2020",
+     "kredi": "Müzik: Erman Arda (NTV, Posta). SÖZ KREDİSİ DOĞRULANAMADI (Sezen Aksu olması muhtemel ama kaynakta yok).",
+     "kredi_guveni": "düşük (söz)",
+     "kredi_kaynaklari": [
+      "https://www.ntv.com.tr/sanat/sezen-aksudan-yeni-sarki-ben-de-yoluma-giderim,N_6dIfMjOk-vXhrR98Nhbw",
+      "https://www.posta.com.tr/kultur-sanat/sezen-aksu-yeni-sarkisini-sundu-ben-de-yoluma-giderim-2240371"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 560,
+     "tr_spotify_toplam_milyon": 31,
+     "lrclib_id": 31468108,
+     "lrclib_url": "https://lrclib.net/api/get/31468108",
+     "olcumler": {
+      "toplam_satir": 32,
+      "benzersiz_satir": 17,
+      "tekrar_orani": 1.88,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       8,
+       4,
+       8
+      ],
+      "hece_ort": 9.1,
+      "hece_min_max": [
+       6,
+       15
+      ],
+      "kelime_ort": 3.8,
+      "kafiyeli_satir_yuzde": 43,
+      "redifli_satir_yuzde": 0,
+      "kanca": "ben de yoluma giderim",
+      "kanca_kelime": 4,
+      "kanca_tekrar": 4,
+      "sen_zamiri": 0,
+      "ben_zamiri": 6,
+      "kanca_ilk_satir_no": 9,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 5,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Başlık nakaratın İLK satırı; 4 kelime; 4 kez.",
+      "dil": "Konuşma ağzı: 'Peki, nasıl istersen öyle olsun', 'iyi mi?', 'bi' de kıyamam'. Tek somut benzetme: satın alınan sevgiye alıştırılmış çocuğun oyuncağa doyması.",
+      "bakis_zaman": "'Sen'e (fiil ekleriyle) hitap; şimdiki/geniş zaman; tek duygu (onurlu ama kırgın ayrılık).",
+      "yapi": "4/4/8 satırlık kıtalar; ~9 hece; ezdirmem/gezdirmem iç kafiyesi.",
+      "ters_kose": {
+       "tur": "dürüst küçüklük — giden sevgilinin biraz acı çekmesini istemek",
+       "ornek_satir": "Üzül, üzül bi' süre"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Mabel Matiz",
+   "gercek_ad": "Fatih Karaca",
+   "tur": "kendi yazan + başkalarına yazan",
+   "tarzimizda_aktif": "evet — 'Lan' (Zeynep Bastık 2024; Spotify Global 50'ye giren ilk Türkçe şarkı), 'Antidepresan' (Mert Demir ile 2022)",
+   "neden": "Son 5 yılda başkasına yazdığı şarkıyla en büyük çıkışı yapan kalem (Lan: TR tüm zamanlar #70, 111M). Söz yazarlığıyla övülüyor (Onedio listeleri, YKS 2020 sorusu).",
+   "yontem_kaynakli": [
+    {
+     "ozet": "Malzeme kendi hayatı: 'Ailevi, ikili ilişkilerim ve dertlerimin bende biriktirdiklerini kâğıda döktüğüm bir albüm oldu.' (Maya)",
+     "kaynak": "https://www.haberturk.com/magazin/roportajlar/haber/1617804-mabel-matiz-renkli-ve-cilgin-bir-cografyada-yasiyoruz"
+    },
+    {
+     "ozet": "'Lan'ı yazdıktan ~1.5 yıl sonra yayımlandı; şarkıyı Zeynep Bastık'a mesajla gönderdi — şarkıyı bekletip doğru sese verme. Bastık: ''Lan'ı hiç argo bulmadım.'",
+     "kaynak": "https://www.posta.com.tr/magazin/argo-degil-lan-2707408"
+    },
+    {
+     "ozet": "Gençlikteki kekemeliği yazı ve müzikle aştığı aktarılıyor.",
+     "kaynak": "https://en.wikipedia.org/wiki/Mabel_Matiz"
+    }
+   ],
+   "baskalarina_yazdiklari": [
+    {
+     "sarki": "Lan",
+     "sanatci": "Zeynep Bastık",
+     "yil": 2024
+    },
+    {
+     "sarki": "Muhbir",
+     "sanatci": "Sıla",
+     "kaynak": "https://onedio.com/haber/adeta-bir-marka-soz-ve-muziginin-mabel-matiz-e-ait-oldugunu-bilmediginiz-o-efsane-sarkilar-1188289"
+    }
+   ],
+   "sarkilar": [
+    {
+     "sarki": "Lan",
+     "seslendiren": "Zeynep Bastık",
+     "yil": "2024 (8 Mart)",
+     "kredi": "Söz-müzik: Mabel Matiz (lyricsraag'da gerçek adı Fatih Karaca olarak geçiyor)",
+     "kredi_guveni": "yüksek",
+     "kredi_kaynaklari": [
+      "https://www.gazetebirlik.com/zeynep-bastik-ve-mabel-matizden-lan-klibi",
+      "https://onedio.com/haber/lan-ile-kac-gundur-dilimizden-dusmeyen-zeynep-bastik-spotify-da-tarih-yazdi-1211725",
+      "https://tr.al-ain.com/article/spotify-global-50ye-giren-ilk-turkce-sarki-belli-oldu",
+      "https://lyricsraag.com/lan-zeynep-bastik-translation/"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 70,
+     "tr_spotify_toplam_milyon": 111,
+     "lrclib_id": 15610187,
+     "lrclib_url": "https://lrclib.net/api/get/15610187",
+     "olcumler": {
+      "toplam_satir": 28,
+      "benzersiz_satir": 18,
+      "tekrar_orani": 1.56,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "hece_ort": 10,
+      "hece_min_max": [
+       9,
+       12
+      ],
+      "kelime_ort": 5.1,
+      "kafiyeli_satir_yuzde": 70,
+      "redifli_satir_yuzde": 0,
+      "kanca": "ezelden geldim, lan",
+      "kanca_kelime": 3,
+      "kanca_tekrar": 3,
+      "sen_zamiri": 6,
+      "ben_zamiri": 11,
+      "kanca_ilk_satir_no": 5,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 5,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Başlık TEK kelime ve nakaratın ilk satırının SONUNDA ünlem olarak: eski/şiirsel bir cümleye sokak kelimesi çakılmış. Nakarat 4 kez.",
+      "dil": "Register çarpışması: ezel, feda, kurban, kara göz-kaş, alın yazısı, mecal-derman + 'or'dan bur'dan', 'bi' çağır hele', 'tamam', 'lan'. Somut: bahçe, gül, orman, göz, kaş, defter, sayfa.",
+      "bakis_zaman": "'Sen'e hitap (küslüğü bitirme çağrısı); şimdiki zaman; tek duygu.",
+      "yapi": "Hep 4'lük kıta; hece 9–12 (en düzenli şarkılardan); kafiye %70 — neredeyse tüm satırlar -an/-am ses ailesinde (tek uyak).",
+      "ters_kose": {
+       "tur": "kendini ele verme (söylemiyorum derken söylemek)",
+       "ornek_satir": "Söylemiyorum, çok özledim ama"
+      }
+     }
+    },
+    {
+     "sarki": "Antidepresan",
+     "seslendiren": "Mert Demir & Mabel Matiz",
+     "yil": "2022 (4 Kasım)",
+     "kredi": "Söz-müzik: Mabel Matiz & Mert Demir (lyricsraag; Mert Demir mahkeme dilekçesinde 'birlikte besteledik'); bir köşe yazısı yalnız Mabel diyor",
+     "kredi_guveni": "orta",
+     "kredi_kaynaklari": [
+      "https://lyricsraag.com/antidepresan-mabel-matiz-mert-demir-translation/",
+      "https://www.gazetevatan.com/galeri/antidepresana-calinti-davasi-mert-demir-davanin-reddini-istedi-2152768",
+      "https://www.milliyet.com.tr/yazarlar/can-sisman/mabel-matizin-uckunu-aslinda-biziz-burnumuz-bati-yuregimiz-dogu-6953760",
+      "https://www.ntv.com.tr/n-life/kultur-ve-sanat/antidepresan-sarkisinin,ssc3icn54kmg90Y5W7OZXA (çalıntı davası, sonuç bilinmiyor)"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 38,
+     "tr_spotify_toplam_milyon": 138,
+     "lrclib_id": 7929722,
+     "lrclib_url": "https://lrclib.net/api/get/7929722",
+     "olcumler": {
+      "toplam_satir": 36,
+      "benzersiz_satir": 19,
+      "tekrar_orani": 1.89,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       5,
+       5,
+       4,
+       5
+      ],
+      "hece_ort": 8.9,
+      "hece_min_max": [
+       4,
+       14
+      ],
+      "kelime_ort": 3.8,
+      "kafiyeli_satir_yuzde": 59,
+      "redifli_satir_yuzde": 7,
+      "kanca": "gitme bur'dan",
+      "kanca_kelime": 2,
+      "kanca_tekrar": 4,
+      "sen_zamiri": 6,
+      "ben_zamiri": 6,
+      "kanca_ilk_satir_no": 9,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Nakarat 'Gitme bur'dan' (2 kelime) ile açılıyor; başlık nakaratın 3. satırında kafiye kelimesi (antidepresan/enteresan).",
+      "dil": "Çok gündelik: 'valla'', 'kesmiyo'', 'çok enteresan', 'kafayı yiyorum', 'd'i' mi'. Somut: yorgan, şişenin dibi, ilaç.",
+      "bakis_zaman": "'Sen'e yalvarış + kendi hâlini anlatma; şimdiki zaman; tek duygu.",
+      "yapi": "4–5 satırlık kıtalar; ~9 hece; kafiye %59; beklenmedik yabancı kelime kafiyesi.",
+      "ters_kose": {
+       "tur": "benzetmeyi sevgiliye çevirme",
+       "ornek_satir": "Onun da bi' sonu var, tıpkı senin gibi"
+      }
+     }
+    },
+    {
+     "sarki": "Fırtınadayım",
+     "seslendiren": "Mabel Matiz",
+     "yil": "2018 (Maya albümü)",
+     "kredi": "Söz-müzik: Mabel Matiz",
+     "kredi_guveni": "yüksek",
+     "kredi_kaynaklari": [
+      "https://www.cumhuriyet.com.tr/haber/mabel-matizden-annesine-maya-1003490",
+      "https://www.ntv.com.tr/egitim/yks-2020-tytde-mabel-matiz-sorusu-maya-albumunden-firtinadayim-sarkisinin-sozleri,ZaQW1YDUm0WC-0l7Mb6rhw"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 143,
+     "tr_spotify_toplam_milyon": 81,
+     "lrclib_id": 6930196,
+     "lrclib_url": "https://lrclib.net/api/get/6930196",
+     "olcumler": {
+      "toplam_satir": 40,
+      "benzersiz_satir": 28,
+      "tekrar_orani": 1.43,
+      "benzersiz_kita_satir_sayilari": [
+       3,
+       3,
+       4,
+       3,
+       3,
+       4,
+       4,
+       4,
+       4
+      ],
+      "hece_ort": 5.8,
+      "hece_min_max": [
+       3,
+       11
+      ],
+      "kelime_ort": 2.7,
+      "kafiyeli_satir_yuzde": 47,
+      "redifli_satir_yuzde": 22,
+      "kanca": "fırtınadayım",
+      "kanca_kelime": 1,
+      "kanca_tekrar": 4,
+      "sen_zamiri": 3,
+      "ben_zamiri": 2,
+      "kanca_ilk_satir_no": 7,
+      "seni_seviyorum": 0,
+      "ask_kelimesi": 0
+     },
+     "nitel": {
+      "kanca": "Başlık tek kelime, nakaratın ilk iki satırında ikilenerek ('…/ Bi' …'); 4 kez.",
+      "dil": "Mecaz yoğun, toplumsal (savaş/genç oğlanlar); gündelik parçalar: 'Utanma', 'Al bi' de bunu', 'Bak bana'. Somut az (kan, göz, göğüs).",
+      "bakis_zaman": "'Sen'e hitap ('Vurma sen onları'); şimdiki zaman; tek duygu/çağrı.",
+      "yapi": "Çok kısa satırlar (~6 hece); 3'lük kıtalar + 4'lük tam kafiyeli dörtlükler; final redif listesi (… tükenmeli ×4).",
+      "ters_kose": {
+       "tur": "iç çelişki (göz ile göğüs farklı şey biliyor)",
+       "ornek_satir": "Göğsümün bildiği ile bir değil"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Onurr",
+   "gercek_ad": "Onur Özdemir",
+   "tur": "başkalarına yazan profesyonel pop kalemi (Alper Narman ile sık ortak)",
+   "tarzimizda_aktif": "kısmen (pop/dans-pop); 'Aşkın Olayım' TR tüm zamanlar #12 (189M)",
+   "neden": "Bianet'e göre 'Türkiye popunun en görünür söz yazarı ve bestecilerinden biri'; Simge, Edis, Hadise, İrem Derici, Murat Boz ve Sezen Aksu'ya şarkı verdi.",
+   "yontem_kaynakli": [
+    {
+     "ozet": "'Aşkın Olayım'ı Simge'nin evine gelip gitarla çalarak sundu; Simge şarkıyı albüme son anda soktu — akustik gitar demosu satış aracı.",
+     "kaynak": "https://www.gazetevatan.com/magazin/yillar-once-aldatildim-en-yakin-kiz-arkadasim-kapti-elimden-2090818"
+    },
+    {
+     "ozet": "Başkalarına yazdığı şarkıların kendi demolarını her cuma yayımlıyor (Herkül'ün Marifetleri); kuşaklar ve tarzlar arası yazıyor.",
+     "kaynak": "https://bianet.org/yazi/herkulun-marifetleri-ya-da-onurrun-bizimle-kurdugu-bag-320568"
+    },
+    {
+     "ozet": "Sezen Aksu'nun şarkısını okumaya karar verdiği anı anlatıyor (yöntem ayrıntısı yok).",
+     "kaynak": "https://www.goodreads.com/author_blog_posts/15559047-onurr-r-portaj"
+    }
+   ],
+   "sarkilar": [
+    {
+     "sarki": "Aşkın Olayım",
+     "seslendiren": "Simge",
+     "yil": "2018 (Ben Bazen) / 2019 Onurr versiyonu",
+     "kredi": "Söz-müzik: Onurr (Milliyet 'Söz-müzik: Onurr', Deezer, Bianet). Deezer'da bir versiyon için besteci Erdem Kınay görünüyor (çelişki).",
+     "kredi_guveni": "yüksek",
+     "kredi_kaynaklari": [
+      "https://www.milliyet.com.tr/molatik/muzik/simge-sagindan-aradigimiz-oyuncak-sonunda-harcandikcada-6927338",
+      "https://www.deezer.com/artist/1385987",
+      "https://bianet.org/yazi/herkulun-marifetleri-ya-da-onurrun-bizimle-kurdugu-bag-320568"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 12,
+     "tr_spotify_toplam_milyon": 189,
+     "lrclib_id": 7501198,
+     "lrclib_url": "https://lrclib.net/api/get/7501198",
+     "olcumler": {
+      "toplam_satir": 40,
+      "benzersiz_satir": 17,
+      "tekrar_orani": 2.35,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "hece_ort": 9.6,
+      "hece_min_max": [
+       5,
+       14
+      ],
+      "kelime_ort": 4.4,
+      "kafiyeli_satir_yuzde": 30,
+      "redifli_satir_yuzde": 0,
+      "kanca": "aşkın olayım",
+      "kanca_kelime": 2,
+      "kanca_tekrar": 3,
+      "sen_zamiri": 8,
+      "ben_zamiri": 3,
+      "kanca_ilk_satir_no": 16,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 3,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Başlık nakaratın SON satırı; 2 kelime; 'sarayım / olayım' iç kafiyesiyle kilitleniyor.",
+      "dil": "Konuşma girişi ('n'aber?'), atasözü bükme, 'yok şikâyet', 'Söylerim günde bin kere'. Somut az (güneş, gül, el).",
+      "bakis_zaman": "'Sen'e hitap; şimdiki/geniş zaman; tek duygu (mutlu aşk).",
+      "yapi": "Hep 4'lük kıta; ~10 hece; nakarat kısa satırlı (4–5 hece) — kıta uzun, nakarat kısa kontrastı.",
+      "ters_kose": {
+       "tur": "atasözünü ters çevirme + gündelik kuyruk",
+       "ornek_satir": "İnsan yalnız doğar da yalnız ölmezmiş, n'aber?"
+      }
+     }
+    },
+    {
+     "sarki": "Çok Çok",
+     "seslendiren": "Edis",
+     "yil": "2017",
+     "kredi": "Onurr (Bianet ve Posta köşe yazısı aktarımı)",
+     "kredi_guveni": "orta",
+     "kredi_kaynaklari": [
+      "https://bianet.org/yazi/herkulun-marifetleri-ya-da-onurrun-bizimle-kurdugu-bag-320568",
+      "https://www.posta.com.tr/yazarlar/ugur-alkapar/onurr-olmasa-2627247"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 1220,
+     "tr_spotify_toplam_milyon": 11,
+     "lrclib_id": 32259956,
+     "lrclib_url": "https://lrclib.net/api/get/32259956",
+     "olcumler": {
+      "toplam_satir": 58,
+      "benzersiz_satir": 15,
+      "tekrar_orani": 3.87,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       4,
+       4,
+       3,
+       4,
+       2,
+       2
+      ],
+      "hece_ort": 8.5,
+      "hece_min_max": [
+       2,
+       13
+      ],
+      "kelime_ort": 3.9,
+      "kafiyeli_satir_yuzde": 78,
+      "redifli_satir_yuzde": 70,
+      "kanca": "yakışırız ama çok, çok",
+      "kanca_kelime": 4,
+      "kanca_tekrar": 12,
+      "sen_zamiri": 2,
+      "ben_zamiri": 16,
+      "kanca_ilk_satir_no": 14,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Başlık nakarat satırının sonunda + nakarat sonrası tekrar ('çok, çok'); 12 kez. Anafora: 'Yanına, yanına, al beni yanına'.",
+      "dil": "Gündelik ('Olsun, kapris yok', 'bam bam bam') + tek mecaz alanı: güreş (minder, tuş, alay).",
+      "bakis_zaman": "'Sen'e flört; şimdiki zaman; tek duygu.",
+      "yapi": "4'lük kıtalar; kafiye %78, redif %70 (en yüksek); tekrar oranı 3.87.",
+      "ters_kose": {
+       "tur": "gönüllü yenilgi (savaşıp kaybetmeyi istemek)",
+       "ornek_satir": "Savaşır, tuş olurum"
+      }
+     }
+    },
+    {
+     "sarki": "Nerdesin Aşkım",
+     "seslendiren": "Hadise",
+     "yil": "2017",
+     "kredi": "Onurr (Bianet, Posta)",
+     "kredi_guveni": "orta",
+     "kredi_kaynaklari": [
+      "https://bianet.org/yazi/herkulun-marifetleri-ya-da-onurrun-bizimle-kurdugu-bag-320568",
+      "https://www.posta.com.tr/yazarlar/ugur-alkapar/onurr-olmasa-2627247"
+     ],
+     "lrclib_id": 11008989,
+     "lrclib_url": "https://lrclib.net/api/get/11008989",
+     "olcumler": {
+      "toplam_satir": 50,
+      "benzersiz_satir": 15,
+      "tekrar_orani": 3.33,
+      "benzersiz_kita_satir_sayilari": [
+       50
+      ],
+      "hece_ort": 11.1,
+      "hece_min_max": [
+       7,
+       18
+      ],
+      "kelime_ort": 4.4,
+      "kafiyeli_satir_yuzde": 72,
+      "redifli_satir_yuzde": 28,
+      "kanca": "nerdesin aşkım",
+      "kanca_kelime": 2,
+      "kanca_tekrar": 12,
+      "sen_zamiri": 0,
+      "ben_zamiri": 6,
+      "kanca_ilk_satir_no": 13,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 37,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Soru-cevap kancası ('Nerdesin aşkım? / burdayım aşkım'); 2 kelime; 12 kez; nakaratın ilk satırı.",
+      "dil": "-yosun ağzı, çocuk oyunları (körebe, dolaba saklanmak, zil çalıp kaçmak), doktor, çikolata — yüksek somutluk.",
+      "bakis_zaman": "'Sen'e takılma; şimdiki zaman; tek duygu.",
+      "yapi": "Uzun satırlar (~11 hece); '-yosun' redif zinciri.",
+      "ters_kose": {
+       "tur": "gündelik espri/çift anlam (miyop = beni göremiyorsun)",
+       "ornek_satir": "Gözlerini doktora götürüyosun"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Emir Can İğrek",
+   "tur": "kendi yazan (söz-müzik kendisi)",
+   "tarzimizda_aktif": "evet — akustik gitar, genç erkek, folk/türkü-pop",
+   "neden": "Akustik gitarla çalınan erkek pop'un 2019 sonrası en özgün kalemi; Kor TR tüm zamanlar #51 (125M); Nalan çıkış şarkısı.",
+   "yontem_kaynakli": [
+    {
+     "ozet": "Yaşadığı ve gördüğü her şeyi şarkıya çevirmek istiyor ('Hayatta ne gördüysem'); aşk, ayrılık ve itiraz temaları.",
+     "kaynak": "https://www.milliyet.com.tr/cadde/emir-can-igrek-sarki-aciyorum-deli-deli-hareketler-yapiyorum-6481457"
+    },
+    {
+     "ozet": "Her şarkısında eksik görüyor; eksik görmeyi gelişme alanı sayıyor. Tarz dışı söz gerektiğinde başkasından söz istemiş (Darbe için Patron).",
+     "kaynak": "https://www.milliyet.com.tr/cadde/emir-can-igrek-sarki-aciyorum-deli-deli-hareketler-yapiyorum-6481457"
+    },
+    {
+     "ozet": "Ali Cabbar benzerlik tartışmasında: 'Rumeli türküsü yazmaya çalışıyorsanız benzerlikler olabilir.' — bilinçli olarak türkü kalıbından yazıyor.",
+     "kaynak": "https://www.cnnturk.com/magazin/emir-can-igrek-ali-cabbar-parcasi-hakkinda-konustu-2045769"
+    }
+   ],
+   "sarkilar": [
+    {
+     "sarki": "Nalan",
+     "seslendiren": "Emir Can İğrek",
+     "yil": "2019",
+     "kredi": "Söz-müzik: Emir Can İğrek",
+     "kredi_guveni": "orta-yüksek",
+     "kredi_kaynaklari": [
+      "https://yandex.com.tr/yacevap/t/emircanigrek",
+      "https://en.wikipedia.org/wiki/Emir_Can_%C4%B0%C4%9Frek"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 228,
+     "tr_spotify_toplam_milyon": 61,
+     "lrclib_id": 35304968,
+     "lrclib_url": "https://lrclib.net/api/get/35304968",
+     "olcumler": {
+      "toplam_satir": 40,
+      "benzersiz_satir": 23,
+      "tekrar_orani": 1.74,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       6,
+       4,
+       4,
+       6,
+       4
+      ],
+      "hece_ort": 7.8,
+      "hece_min_max": [
+       2,
+       14
+      ],
+      "kelime_ort": 3.6,
+      "kafiyeli_satir_yuzde": 57,
+      "redifli_satir_yuzde": 29,
+      "kanca": "nalan",
+      "kanca_kelime": 1,
+      "kanca_tekrar": 14,
+      "sen_zamiri": 3,
+      "ben_zamiri": 16,
+      "kanca_ilk_satir_no": 2,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 6,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Kanca bir isim (Nalan); 1 kelime; 14 kez; 2. satırda geliyor. Kısa kıtalar değişen olumsuz emirle bitiyor: Yapma / Olmaz / Yakma / Olma + Nalan.",
+      "dil": "Gündelik: 'Hay aksi!', 'n'olur', 'Ayıp olur', 'Dizinin dibi'. Somut yüksek: bahçe, kasırga, çiçek, taksi, soba, kış, ayak.",
+      "bakis_zaman": "İsimle 'sen'e hitap; şimdiki/geniş zaman; tek durum: 'beni sevme, sana zarar veririm' (ters aşk şarkısı).",
+      "yapi": "4/6'lık kıtalar; ~8 hece; kafiye %57, redif %29; 'Sen X'sin, ben Y' zıtlık çiftleri (bahçe/kasırga, kış/boş soba).",
+      "ters_kose": {
+       "tur": "ünlemi isimleştirip ek vermek + kendini kötüleme",
+       "ornek_satir": "Ömrünün 'Hay aksi!'siyim"
+      }
+     }
+    },
+    {
+     "sarki": "Kor",
+     "seslendiren": "Emir Can İğrek",
+     "yil": "2021",
+     "kredi": "Söz-müzik: Emir Can İğrek (IMDb besteci; söz için ayrı kaynak bulunamadı)",
+     "kredi_guveni": "orta",
+     "kredi_kaynaklari": [
+      "https://m.imdb.com/de/name/nm11119305",
+      "https://en.wikipedia.org/wiki/Emir_Can_%C4%B0%C4%9Frek"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 51,
+     "tr_spotify_toplam_milyon": 125,
+     "lrclib_id": 39104727,
+     "lrclib_url": "https://lrclib.net/api/get/39104727",
+     "olcumler": {
+      "toplam_satir": 48,
+      "benzersiz_satir": 19,
+      "tekrar_orani": 2.53,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "hece_ort": 6.2,
+      "hece_min_max": [
+       6,
+       7
+      ],
+      "kelime_ort": 2.7,
+      "kafiyeli_satir_yuzde": 33,
+      "redifli_satir_yuzde": 0,
+      "kanca": "vazgeçmişsin benden",
+      "kanca_kelime": 2,
+      "kanca_tekrar": 12,
+      "sen_zamiri": 4,
+      "ben_zamiri": 13,
+      "kanca_ilk_satir_no": 4,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 4,
+      "kalp_gonul_yurek": 9,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "'Vazgeçmişsin benden' her dörtlüğün son satırı (türkü nakaratı gibi; 12 kez); başlık nakarat 1. satırda ikilemeyle ('kor, kor').",
+      "dil": "Türkü sözlüğü (zülüf, kara yolları, kanat, mektup) + bugünün somut detayı (belediye hoparlörü, Müzeyyen). Deyim: 'Sana da aşk olsun', 'eşim dostum', 'sağdan soldan'.",
+      "bakis_zaman": "'Sen'e sitem; -mış'lı geçmiş (başkasından DUYULAN haber) — haberi elden duymanın acısı; tek duygu.",
+      "yapi": "Hep 4'lük kıta; 6–7 hece (en düzenli; türkü ölçüsü); kafiye %33 — yükü redif taşıyor.",
+      "ters_kose": {
+       "tur": "özel acıyı kamusal/komik ölçeğe büyütme",
+       "ornek_satir": "Belediyenin tüm hoparlörlerinden"
+      }
+     }
+    },
+    {
+     "sarki": "Can Dostum",
+     "seslendiren": "Emir Can İğrek",
+     "yil": "2020 civarı",
+     "kredi": "Emir Can İğrek (şarkı bazında kaynak bulunamadı; genel olarak söz-müziklerinin kendisine ait olduğu biliniyor)",
+     "kredi_guveni": "düşük-orta",
+     "kredi_kaynaklari": [
+      "https://en.wikipedia.org/wiki/Emir_Can_%C4%B0%C4%9Frek"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 185,
+     "tr_spotify_toplam_milyon": 72,
+     "lrclib_id": 8998637,
+     "lrclib_url": "https://lrclib.net/api/get/8998637",
+     "olcumler": {
+      "toplam_satir": 35,
+      "benzersiz_satir": 22,
+      "tekrar_orani": 1.59,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "hece_ort": 6.6,
+      "hece_min_max": [
+       4,
+       10
+      ],
+      "kelime_ort": 3.0,
+      "kafiyeli_satir_yuzde": 52,
+      "redifli_satir_yuzde": 9,
+      "kanca": "valla' yoksun",
+      "kanca_kelime": 2,
+      "kanca_tekrar": 3,
+      "sen_zamiri": 3,
+      "ben_zamiri": 0,
+      "kanca_ilk_satir_no": 12,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "'Valla' yoksun / Billa' yoksun / Öyle olsun, Can' — yemin kalıbı ikiye bölünmüş + isim (Can = hem ad hem 'can dost').",
+      "dil": "Çok gündelik: 'Bir işin çıktı kesin', 'Özlüyor ya insan tabii', 'ya öyle ya böyle'. Somut: aynı yer, aynı masa, yel.",
+      "bakis_zaman": "Kayıp dosta 'sen' diye hitap; anlatı + şimdiki; HİKÂYELİ (buluşma yerinde bekleyiş → gelmeyen dost → ölüm sezdirilir, söylenmez).",
+      "yapi": "4'lük ve 3'lük kısa kıtalar; ~7 hece; ikilemeler (Genceciktin / İnceciktin).",
+      "ters_kose": {
+       "tur": "masum bahane ile büyük gerçeği saklama (sonradan anlaşılır)",
+       "ornek_satir": "Bir işin çıktı kesin"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ad": "BLOK3",
+   "gercek_ad": "Hakan Aydın",
+   "tur": "kendi yazan (söz Hakan Aydın; müzik Hakan Aydın + Narco/3Min/Turn/Soylu/Rodin gibi prodüktör ekibi)",
+   "tarzimizda_aktif": "evet — rap-pop, genç erkek",
+   "neden": "TR Spotify tüm zamanlar listesinde en güçlü kalem: #2 Sevmeyi Denemedin (250M), #4 aklına ben gelicem (210M), #18 Kusura Bakma (169M); ilk 200'de 20 parça, toplam ~2.9 milyar dinlenme.",
+   "yontem_kaynakli": [
+    {
+     "ozet": "Söz yazma yöntemini anlattığı bir röportaj BULUNAMADI. Krediler: söz Hakan Aydın, müzik ortak (prodüktörlerle).",
+     "kaynak": "https://lyricsraag.com/sevmeyi-denemedin-obsesif-translation/ ; https://www.shazam.com/song/1826044054/git"
+    }
+   ],
+   "sarkilar": [
+    {
+     "sarki": "SEVMEYİ DENEMEDİN",
+     "seslendiren": "BLOK3",
+     "yil": "2024 (13 Eylül, OBSESİF)",
+     "kredi": "Söz: Hakan Aydın; müzik: Hakan Aydın, Turn, Soylu, Narco, Rodin",
+     "kredi_guveni": "orta (tek ayrıntılı kaynak + Shazam kalıbı)",
+     "kredi_kaynaklari": [
+      "https://lyricsraag.com/sevmeyi-denemedin-obsesif-translation/",
+      "https://www.last.fm/ru/music/BLOK3/_/SEVMEY%C4%B0+DENEMED%C4%B0N"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 2,
+     "tr_spotify_toplam_milyon": 250,
+     "lrclib_id": 42285122,
+     "lrclib_url": "https://lrclib.net/api/get/42285122",
+     "olcumler": {
+      "toplam_satir": 28,
+      "benzersiz_satir": 14,
+      "tekrar_orani": 2.0,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       4,
+       4
+      ],
+      "hece_ort": 11.4,
+      "hece_min_max": [
+       7,
+       15
+      ],
+      "kelime_ort": 5.1,
+      "kafiyeli_satir_yuzde": 50,
+      "redifli_satir_yuzde": 38,
+      "kanca": "sevmeyi hiç denemedin",
+      "kanca_kelime": 3,
+      "kanca_tekrar": 5,
+      "sen_zamiri": 10,
+      "ben_zamiri": 12,
+      "kanca_ilk_satir_no": 2,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 5,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Başlık nakaratın 2. satırında + 'yalan değil' kuyruğu; şarkı 1. satırdan nakaratla başlıyor (giriş yok); 5 kez.",
+      "dil": "Gündelik: 'yalan değil', 'Lanet olsun kalbime', 'bi' türlü', 'of'. Somut çok az (yıldız, ses).",
+      "bakis_zaman": "'Sen'e hitap; di'li geçmiş (bitmiş ilişkiye bakış); tek duygu.",
+      "yapi": "Hep 4'lük; uzun satır (~11 hece, rap-pop akışı); 'değil' redifi (%38); 'uyardım/duyardım' tam kafiye.",
+      "ters_kose": {
+       "tur": "nakaratın son satırında çevirme",
+       "ornek_satir": "Hayaline âşık oldum ben, sana değil"
+      }
+     }
+    },
+    {
+     "sarki": "aklına ben gelicem",
+     "seslendiren": "BLOK3",
+     "yil": "2023",
+     "kredi": "Söz: Hakan Aydın (şarkı bazında DOĞRULANMADI; BLOK3 kredi kalıbına dayanıyor)",
+     "kredi_guveni": "düşük-orta",
+     "kredi_kaynaklari": [
+      "https://lyricsraag.com/sevmeyi-denemedin-obsesif-translation/ (kalıp)"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 4,
+     "tr_spotify_toplam_milyon": 210,
+     "lrclib_id": 14930541,
+     "lrclib_url": "https://lrclib.net/api/get/14930541",
+     "olcumler": {
+      "toplam_satir": 49,
+      "benzersiz_satir": 35,
+      "tekrar_orani": 1.4,
+      "benzersiz_kita_satir_sayilari": [
+       1,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "hece_ort": 9.6,
+      "hece_min_max": [
+       2,
+       15
+      ],
+      "kelime_ort": 4.1,
+      "kafiyeli_satir_yuzde": 64,
+      "redifli_satir_yuzde": 36,
+      "kanca": "aklına ben gelice'm",
+      "kanca_kelime": 3,
+      "kanca_tekrar": 17,
+      "sen_zamiri": 4,
+      "ben_zamiri": 23,
+      "kanca_ilk_satir_no": 14,
+      "seviyorum_sayisi": 1,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "'Aklına ben gelice'm' 17 kez; nakarat 3 somut senaryo listesi + aynı bitiş: birini bulunca / elini tutunca / o şarkı çalınca.",
+      "dil": "Gündelik: 'evet', 'güzelim', 'zoruma gidiyo'', 'saçma sapan'; içte diyalog alıntısı ('En sevdiğin renk ne?'). Somut: sigara, el, şarkı, renk.",
+      "bakis_zaman": "'Sen'e hitap; kıtalar geçmiş zamanda HİKÂYE (tanışma→sevgili→kopuş), nakarat gelecek zamanda kehanet.",
+      "yapi": "4'lük kıtalar; ~10 hece; kafiye %64, redif %36. DİKKAT: nakaratta kendine zarar verme satırı var — ilk single için önerilmez.",
+      "ters_kose": {
+       "tur": "ölüm imgesini mecaza çevirme",
+       "ornek_satir": "Ama benim sevdiğim o hâli öldü"
+      }
+     }
+    },
+    {
+     "sarki": "KUSURA BAKMA",
+     "seslendiren": "BLOK3",
+     "yil": "2025 (28 Kasım)",
+     "kredi": "Söz: Hakan Aydın; müzik: Hakan Aydın, Narco, 3Min",
+     "kredi_guveni": "orta",
+     "kredi_kaynaklari": [
+      "https://lyricsraag.com/kusura-bakma-blok3-translation/"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 18,
+     "tr_spotify_toplam_milyon": 169,
+     "lrclib_id": 30349008,
+     "lrclib_url": "https://lrclib.net/api/get/30349008",
+     "olcumler": {
+      "toplam_satir": 24,
+      "benzersiz_satir": 12,
+      "tekrar_orani": 2.0,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       4
+      ],
+      "hece_ort": 12.2,
+      "hece_min_max": [
+       8,
+       16
+      ],
+      "kelime_ort": 5.2,
+      "kafiyeli_satir_yuzde": 58,
+      "redifli_satir_yuzde": 0,
+      "kanca": "kusura bakma",
+      "kanca_kelime": 2,
+      "kanca_tekrar": 4,
+      "sen_zamiri": 7,
+      "ben_zamiri": 7,
+      "kanca_ilk_satir_no": 2,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Başlık = gündelik özür kalıbı, nakaratın 2. satırının başında; şarkı nakaratla açılıyor; yalnız 12 benzersiz satır, 3 kıta.",
+      "dil": "Çok gündelik: 'Kusura bakma', 'Allah var', 'Galiba bilememişim', 'Ne arayan var ne soran'. Tek ama etkili modern detay: uyku düzeni.",
+      "bakis_zaman": "'Sen'e hitap; şimdiki zaman ('hâlâ'); tek duygu (özlem + itiraf).",
+      "yapi": "Hep 4'lük; en uzun satırlar (~12 hece); kafiye %58; yapı: nakarat ×2 – kıta – köprü – nakarat ×2.",
+      "ters_kose": {
+       "tur": "özür kalıbını itiraf için kullanmak + söyleyemiyorum derken söylemek",
+       "ornek_satir": "Kusura bakma, özledim ama söyleyemiyorum"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ad": "Semicenk",
+   "gercek_ad": "Cenk Baş",
+   "tur": "kendi söz yazan (ortak söz: Rast/Orçun Doğucan Kaya, Doğu Swag; besteler çoğunlukla Berk Arda Büken & Utku Ünsal)",
+   "tarzimizda_aktif": "evet — arabesk-rap-pop, genç erkek",
+   "neden": "TR Spotify ilk 200'de 20 parça (~2.5 milyar): #13 Sen Kaldın (187M), #27 Canın Sağ Olsun (152M), #53 Pişman Değilim (124M).",
+   "yontem_kaynakli": [
+    {
+     "ozet": "14 yaşından beri yazıyor; sözlerinin etkisini Feridun Düzağaç, Erkin Koray, Cem Karaca, Kıraç dinleyerek büyümesine bağlıyor.",
+     "kaynak": "https://www.sabah.com.tr/magazin/sarkilarimi-unlu-olmak-icin-yapmiyorum-7455257"
+    },
+    {
+     "ozet": "Ortak yazım: 'Sabrettim'i Sefo'ya gönderip onun tarzına uygun söz yazdırmış; ayrı çalışıp birleştirmişler. Depresif-dramatik yazdığını ama melankolik biri olmadığını söylüyor.",
+     "kaynak": "https://www.sabah.com.tr/magazin/sarkilarimi-unlu-olmak-icin-yapmiyorum-7455257"
+    }
+   ],
+   "sarkilar": [
+    {
+     "sarki": "Sen Kaldın",
+     "seslendiren": "Semicenk",
+     "yil": "2024 (9 Ağustos)",
+     "kredi": "Söz: Cenk Baş (Semicenk); müzik: Berk Arda Büken",
+     "kredi_guveni": "orta (3 ikincil kaynak tutarlı)",
+     "kredi_kaynaklari": [
+      "https://lyricsraag.com/sen-kaldin-geciyor-zaman-translation/",
+      "https://www.last.fm/zh/music/Semicenk/_/Sen+Kald%C4%B1n/+lyrics",
+      "https://yandex.com.tr/yacevap/t/semicenk"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 13,
+     "tr_spotify_toplam_milyon": 187,
+     "lrclib_id": 30062983,
+     "lrclib_url": "https://lrclib.net/api/get/30062983",
+     "olcumler": {
+      "toplam_satir": 23,
+      "benzersiz_satir": 17,
+      "tekrar_orani": 1.35,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       4,
+       4,
+       3
+      ],
+      "hece_ort": 11.1,
+      "hece_min_max": [
+       6,
+       16
+      ],
+      "kelime_ort": 5.1,
+      "kafiyeli_satir_yuzde": 47,
+      "redifli_satir_yuzde": 21,
+      "kanca": "sen kaldın",
+      "kanca_kelime": 2,
+      "kanca_tekrar": 8,
+      "sen_zamiri": 9,
+      "ben_zamiri": 5,
+      "kanca_ilk_satir_no": 9,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "'Sen kaldın, içimde…' nakaratın her satırının başı (anafora); 2 kelime; 8 kez.",
+      "dil": "Orta; kuyruk kelimeler ('tabii', 'bi' yerde'); mecaz yoğun, somut az (omuz, gece, dağ, dal). Bazı satırlar sözdizimi olarak zorlanmış.",
+      "bakis_zaman": "İç ses + 'sen'; şimdiki/geniş zaman; tek duygu.",
+      "yapi": "4'lük kıtalar; ~11 hece; kafiye %47.",
+      "ters_kose": {
+       "tur": "doğa imgesini tersine çevirme",
+       "ornek_satir": "Güvenli dağlar hep tutundu dallara"
+      }
+     }
+    },
+    {
+     "sarki": "Canın Sağ Olsun",
+     "seslendiren": "Semicenk & Rast",
+     "yil": "2023 (21 Nisan)",
+     "kredi": "Söz: Cenk Baş & Orçun Doğucan Kaya (Rast); müzik: Utku Ünsal & Berk Arda Büken",
+     "kredi_guveni": "düşük-orta (tek ikincil kaynak)",
+     "kredi_kaynaklari": [
+      "https://lyricsraag.com/canin-sag-olsun-rast-semicenk-translation/"
+     ],
+     "lrclib_id": 8093758,
+     "lrclib_url": "https://lrclib.net/api/get/8093758",
+     "olcumler": {
+      "toplam_satir": 40,
+      "benzersiz_satir": 24,
+      "tekrar_orani": 1.67,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "hece_ort": 9.0,
+      "hece_min_max": [
+       2,
+       12
+      ],
+      "kelime_ort": 4.3,
+      "kafiyeli_satir_yuzde": 58,
+      "redifli_satir_yuzde": 25,
+      "kanca": "canın sağ olsun",
+      "kanca_kelime": 3,
+      "kanca_tekrar": 10,
+      "sen_zamiri": 5,
+      "ben_zamiri": 13,
+      "kanca_ilk_satir_no": 1,
+      "seviyorum_sayisi": 2,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 1,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "Başlık = teselli deyimi ('canın sağ olsun') ironik kullanılmış; şarkının ilk satırı; 10 kez; paralel bükme 'Kader sağ olsun'.",
+      "dil": "Deyim + gündelik: 'Oldu mu böyle', 'tadı tuzu yok', '…de varmış'. Somut az.",
+      "bakis_zaman": "'Sen'e hitap; geçmiş + şimdiki; tek duygu (kırgın teslimiyet).",
+      "yapi": "Hep 4'lük; ~9 hece; kafiye %58; 'Yalan / Tamam' tek kelimelik köprü satırları.",
+      "ters_kose": {
+       "tur": "çelişki (canımı al ama…)",
+       "ornek_satir": "Canımı al ama bana bakma öyle"
+      }
+     },
+     "tr_spotify_tum_zamanlar_sira": 27,
+     "tr_spotify_toplam_milyon": 152
+    },
+    {
+     "sarki": "Pişman Değilim",
+     "seslendiren": "Semicenk & Doğu Swag",
+     "yil": "2023 (2 Haziran)",
+     "kredi": "Söz: Doğu Swag & Semicenk; müzik: Utku Ünsal & Berk Arda Büken",
+     "kredi_guveni": "düşük-orta (tek ikincil kaynak)",
+     "kredi_kaynaklari": [
+      "https://lyricsraag.com/pisman-degilim-dogu-swag-semicenk-translation/"
+     ],
+     "tr_spotify_tum_zamanlar_sira": 53,
+     "tr_spotify_toplam_milyon": 124,
+     "lrclib_id": 8808696,
+     "lrclib_url": "https://lrclib.net/api/get/8808696",
+     "olcumler": {
+      "toplam_satir": 28,
+      "benzersiz_satir": 16,
+      "tekrar_orani": 1.75,
+      "benzersiz_kita_satir_sayilari": [
+       4,
+       4,
+       4,
+       4
+      ],
+      "hece_ort": 11.1,
+      "hece_min_max": [
+       7,
+       17
+      ],
+      "kelime_ort": 5.1,
+      "kafiyeli_satir_yuzde": 50,
+      "redifli_satir_yuzde": 12,
+      "kanca": "pişman değilim",
+      "kanca_kelime": 2,
+      "kanca_tekrar": 8,
+      "sen_zamiri": 6,
+      "ben_zamiri": 6,
+      "kanca_ilk_satir_no": 1,
+      "seviyorum_sayisi": 0,
+      "ask_kelimesi": 0,
+      "kalp_gonul_yurek": 0,
+      "seni_seviyorum": 0
+     },
+     "nitel": {
+      "kanca": "'Hiç pişman değilim …' nakaratın ilk iki satırı (anafora) + '-maktan' redifi; şarkının ilk satırı; 8 kez; parantez içi cevap vokalleri.",
+      "dil": "Orta; dini sözlük (tövbe, günahkâr, mahkûm) + klişe imgeler (mum misali, kuş, kanat).",
+      "bakis_zaman": "'Sen'e hitap; geçmiş + şimdiki; tek duygu.",
+      "yapi": "Hep 4'lük; ~11 hece; kafiye %50; nakarat tamamen ek-kafiye (olmaktan/kırmandan/savaşmaktan/sanmaktan).",
+      "ters_kose": {
+       "tur": "paradoks (incitilmekten pişman olmamak)",
+       "ornek_satir": "Hiç pişman değilim beni kırmandan"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "ozet_istatistik_18_sarki": {
+  "benzersiz_satir": {
+   "medyan": 17.5,
+   "min": 12,
+   "max": 35
+  },
+  "tekrar_orani": {
+   "medyan": 1.88,
+   "min": 1.35,
+   "max": 3.87
+  },
+  "hece_ort": {
+   "medyan": 9.05,
+   "min": 5.8,
+   "max": 12.2
+  },
+  "kafiyeli_satir_yuzde": {
+   "medyan": 54.5,
+   "min": 30,
+   "max": 78
+  },
+  "redifli_satir_yuzde": {
+   "medyan": 12.0,
+   "min": 0,
+   "max": 70
+  },
+  "kanca_kelime": {
+   "medyan": 2.0,
+   "min": 1,
+   "max": 4
+  },
+  "kanca_tekrar": {
+   "medyan": 7.0,
+   "min": 3,
+   "max": 17
+  },
+  "kanca_ilk_satir_no": {
+   "medyan": 9.0,
+   "min": 1,
+   "max": 17
+  },
+  "4_satirlik_kita_orani": "79/102 benzersiz kıta (%77)",
+  "ask_kelimesi_hic_gecmeyen": "13/18",
+  "seni_seviyorum_gecen": "0/18",
+  "baslik_kancada": "17/18 (Şımarık hariç)"
+ },
+ "ek_sarkilar_olcum": [
+  {
+   "sarki": "Öyle Kolaysa (Mabel Matiz, 2018, kendi)",
+   "lrclib_id": 29956422,
+   "olcumler": {
+    "toplam_satir": 38,
+    "benzersiz_satir": 21,
+    "tekrar_orani": 1.81,
+    "benzersiz_kita_satir_sayilari": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     4
+    ],
+    "hece_ort": 7.1,
+    "hece_min_max": [
+     6,
+     10
+    ],
+    "kelime_ort": 3.4,
+    "kafiyeli_satir_yuzde": 28,
+    "redifli_satir_yuzde": 8,
+    "kanca": "öyle kolaysa gel başımdan",
+    "kanca_kelime": 4,
+    "kanca_tekrar": 4,
+    "sen_zamiri": 0,
+    "ben_zamiri": 1,
+    "kanca_ilk_satir_no": 13,
+    "seni_seviyorum": 0,
+    "ask_kelimesi": 0
+   },
+   "gozlem": "çift anlam: saz çalmak / çalmak (hırsızlık); nakarat 2. turda 'saz bu' → 'sazdım'",
+   "ornek_satir": "Dertli saz bu, boşa çalınmaz"
+  },
+  {
+   "sarki": "Mahvettim (cakal, 2021)",
+   "lrclib_id": 33331838,
+   "olcumler": {
+    "toplam_satir": 56,
+    "benzersiz_satir": 38,
+    "tekrar_orani": 1.47,
+    "benzersiz_kita_satir_sayilari": [
+     6,
+     7,
+     6,
+     8,
+     5,
+     6
+    ],
+    "hece_ort": 8.2,
+    "hece_min_max": [
+     5,
+     17
+    ],
+    "kelime_ort": 3.4,
+    "kafiyeli_satir_yuzde": 39,
+    "redifli_satir_yuzde": 32,
+    "kanca": "her yanı mahvettim",
+    "kanca_kelime": 3,
+    "kanca_tekrar": 4,
+    "sen_zamiri": 2,
+    "ben_zamiri": 3,
+    "kanca_ilk_satir_no": 14,
+    "seviyorum_sayisi": 0,
+    "ask_kelimesi": 1,
+    "kalp_gonul_yurek": 0,
+    "seni_seviyorum": 0
+   },
+   "gozlem": "gündelik somut sahne (vesikalık fotoğrafçı) ile depresyonu göstermek; '-ttim/-tti' redif zinciri; kendinden 3. kişi olarak söz ('Bu çocuk')",
+   "ornek_satir": "\"Gülümseyemem\" dedim"
+  },
+  {
+   "sarki": "Gözler (cakal)",
+   "lrclib_id": 17438583,
+   "olcumler": {
+    "toplam_satir": 61,
+    "benzersiz_satir": 37,
+    "tekrar_orani": 1.65,
+    "benzersiz_kita_satir_sayilari": [
+     61
+    ],
+    "hece_ort": 9.3,
+    "hece_min_max": [
+     7,
+     14
+    ],
+    "kelime_ort": 4.2,
+    "kafiyeli_satir_yuzde": 69,
+    "redifli_satir_yuzde": 30,
+    "kanca": "gerçekten üzgün bu gözler",
+    "kanca_kelime": 4,
+    "kanca_tekrar": 15,
+    "sen_zamiri": 1,
+    "ben_zamiri": 7,
+    "kanca_ilk_satir_no": 1,
+    "seviyorum_sayisi": 0,
+    "ask_kelimesi": 0,
+    "kalp_gonul_yurek": 0,
+    "seni_seviyorum": 0
+   },
+   "gozlem": "kişileştirme (aynalar özler); 4 kelimelik kanca 15 kez",
+   "ornek_satir": "Aynalar gülmeyi özler"
+  },
+  {
+   "sarki": "Bi' Tek Ben Anlarım (KÖFN, 2022; söz Salman Tin? — doğrulanmadı)",
+   "lrclib_id": 7390093,
+   "olcumler": {
+    "toplam_satir": 32,
+    "benzersiz_satir": 12,
+    "tekrar_orani": 2.67,
+    "benzersiz_kita_satir_sayilari": [
+     4,
+     4,
+     4
+    ],
+    "hece_ort": 10.1,
+    "hece_min_max": [
+     6,
+     13
+    ],
+    "kelime_ort": 4.5,
+    "kafiyeli_satir_yuzde": 33,
+    "redifli_satir_yuzde": 17,
+    "kanca": "bi' tek ben anlarım",
+    "kanca_kelime": 4,
+    "kanca_tekrar": 4,
+    "sen_zamiri": 20,
+    "ben_zamiri": 12,
+    "kanca_ilk_satir_no": 12,
+    "seni_seviyorum": 0,
+    "ask_kelimesi": 0
+   },
+   "gozlem": "anafora ('Seni bilmek' ×3) + çarpıcı somut mecaz; başlık nakaratın son satırında",
+   "ornek_satir": "Seni bilmek beynimde bi' kurşun"
+  },
+  {
+   "sarki": "Önümüz Yaz (Simge, 2024; söz Salman Tin)",
+   "lrclib_id": 15333121,
+   "olcumler": {
+    "toplam_satir": 30,
+    "benzersiz_satir": 14,
+    "tekrar_orani": 2.14,
+    "benzersiz_kita_satir_sayilari": [
+     1,
+     4,
+     4,
+     4,
+     4
+    ],
+    "hece_ort": 11.6,
+    "hece_min_max": [
+     5,
+     15
+    ],
+    "kelime_ort": 5.1,
+    "kafiyeli_satir_yuzde": 29,
+    "redifli_satir_yuzde": 12,
+    "kanca": "önümüz yaz",
+    "kanca_kelime": 2,
+    "kanca_tekrar": 5,
+    "sen_zamiri": 0,
+    "ben_zamiri": 16,
+    "kanca_ilk_satir_no": 1,
+    "seni_seviyorum": 0,
+    "ask_kelimesi": 0
+   },
+   "gozlem": "gündelik kalıp ('ne zaman … şimdi değilse'), başlık şarkının ilk ve son sözü",
+   "ornek_satir": "Ne zaman o zaman, yavrum, şimdi değilse?"
+  },
+  {
+   "sarki": "Yakışıklı (KÖFN; kredi araştırılmadı)",
+   "lrclib_id": 9828452,
+   "olcumler": {
+    "toplam_satir": 24,
+    "benzersiz_satir": 12,
+    "tekrar_orani": 2.0,
+    "benzersiz_kita_satir_sayilari": [
+     4,
+     4,
+     4
+    ],
+    "hece_ort": 12.2,
+    "hece_min_max": [
+     3,
+     21
+    ],
+    "kelime_ort": 5.6,
+    "kafiyeli_satir_yuzde": 17,
+    "redifli_satir_yuzde": 0,
+    "kanca": "yakışıklı",
+    "kanca_kelime": 1,
+    "kanca_tekrar": 4,
+    "sen_zamiri": 6,
+    "ben_zamiri": 8,
+    "kanca_ilk_satir_no": 9,
+    "seni_seviyorum": 0,
+    "ask_kelimesi": 0
+   },
+   "gozlem": "umursamaz gündelik kuyruk ('bana ne, kime ne')",
+   "ornek_satir": "Ama bana ne, kime ne, ben saracağım seni yine de"
+  }
+ ],
+ "bolum3_ortak_teknikler": [
+  {
+   "no": 1,
+   "teknik": "Kanca = gerçek hayatta birine söylenebilecek gündelik cümle (özür, sitem, rica, yemin, teselli kalıbı)",
+   "goruldugu": "16/18 (Sen Kaldın ve Fırtınadayım hariç)",
+   "ornek": "Canın sağ olsun, ben çekerim",
+   "kaynak_sarki": "Canın Sağ Olsun (Semicenk)",
+   "bizim_icin": "Kancayı, sevgiliye WhatsApp'tan atılabilecek 2–4 kelimelik bir cümleden seç (scratchpad'deki 'kolay gelsin', 'ilk ben yazmam', 'utanmasam' adayları tam bu sınıfta)."
+  },
+  {
+   "no": 2,
+   "teknik": "Kısa kanca, başlıkla aynı, erken ve sık: 1–4 kelime (medyan 2), başlık nakaratta, ilk kez medyan 9. satırda, şarkıda medyan 7 kez",
+   "goruldugu": "kanca 1–4 kelime 18/18; başlık nakaratta 17/18 (Şımarık hariç); kanca hepsinde ≤17. satırda; 3'ünde 1–2. satırda (şarkı nakaratla açılıyor)",
+   "ornek": "Uslanmıyor bu",
+   "kaynak_sarki": "Uslanmıyor Bu (Sezen Aksu → Zeynep Bastık) — nakaratın kapanış satırı",
+   "bizim_icin": "Başlık = kanca = 2 kelime; ilk 30 saniyede (ilk kıta + nakarat) gelsin, nakaratın ilk ya da son satırına otursun, şarkıda 6–8 kez dönsün."
+  },
+  {
+   "no": 3,
+   "teknik": "Kendini ele veren / çelişkiyi itiraf eden satır ('söylemiyorum ama…', 'kırdın ama pişman değilim')",
+   "goruldugu": "11/18 (Uslanmıyor Bu, Şımarık, Ben de Yoluma Giderim, Lan, Fırtınadayım, Çok Çok, Nalan, Sevmeyi Denemedin, Kusura Bakma, Canın Sağ Olsun, Pişman Değilim)",
+   "ornek": "Kusura bakma, özledim ama söyleyemiyorum",
+   "kaynak_sarki": "KUSURA BAKMA (BLOK3)",
+   "bizim_icin": "Nakaratta anlatıcı bir şeyi 'yapmayacağını/söylemeyeceğini' söylerken aynı cümlede yaptığını ele versin ('ilk ben yazmam' → ama yazdığını belli eden ikinci yarım satır)."
+  },
+  {
+   "no": 4,
+   "teknik": "Kalıp bükme / çift anlam: bilinen deyim, atasözü, ünlem ya da jargonun bir parçasını değiştirip aşka taşımak",
+   "goruldugu": "10/18 (Uslanmıyor Bu, Şımarık, Antidepresan, Aşkın Olayım, Çok Çok, Nerdesin Aşkım, Nalan, Can Dostum, aklına ben gelicem, Canın Sağ Olsun)",
+   "ornek": "İnsan yalnız doğar da yalnız ölmezmiş, n'aber?",
+   "kaynak_sarki": "Aşkın Olayım (Onurr → Simge)",
+   "bizim_icin": "Kancadaki gündelik kalıbın ikinci anlamını ara (ör. 'kolay gelsin' hem iş selamı hem ayrılığa iğne) ve nakaratın son satırında o ikinci anlamı patlat."
+  },
+  {
+   "no": 5,
+   "teknik": "Somut nesne/sahne (kıta başına en az bir eşya, yer ya da gündelik eylem; modern detay)",
+   "goruldugu": "8/18 güçlü (Şımarık, Lan, Çok Çok, Nerdesin Aşkım, Nalan, Kor, Can Dostum, aklına ben gelicem), 3 sınırda; BLOK3/Semicenk'te en zayıf (Kusura Bakma'da tek ama etkili detay: uyku düzeni)",
+   "ornek": "Ben karşının taksisiyim",
+   "kaynak_sarki": "Nalan (Emir Can İğrek)",
+   "bizim_icin": "Her kıtaya tek bir somut, bugünün eşyası koy (kontrol tiki, son görülme, otobüs, çay bardağı); rap-pop rakiplerin zayıf olduğu yer burası, fark buradan çıkar."
+  },
+  {
+   "no": 6,
+   "teknik": "Tek bir 'sen'e doğrudan hitap + tek duygu + çoğunlukla şimdiki zaman",
+   "goruldugu": "hitap 18/18; tek duygu 15/18 (hikâyeli: Şımarık, Can Dostum, aklına ben gelicem); şimdiki/geniş zaman baskın ≈13/18",
+   "ornek": "Gitme bur'dan",
+   "kaynak_sarki": "Antidepresan (Mabel Matiz & Mert Demir)",
+   "bizim_icin": "Şarkı tek kişiye, bugün söylenen tek bir cümlenin etrafında dönsün; hikâye varsa tek sahneye (aynı masa, aynı ekran) sıkıştır."
+  },
+  {
+   "no": 7,
+   "teknik": "Paralel liste / anafora: aynı kalıbı 2–4 kez küçük değişiklikle tekrar",
+   "goruldugu": "14/18",
+   "ornek": "Birini bulunca aklına ben gelice'm",
+   "kaynak_sarki": "aklına ben gelicem (BLOK3)",
+   "bizim_icin": "Nakaratta 3 somut durumu aynı kalıpla sırala ve hepsini kancayla bitir (… -ınca / … -ınca / … -ınca + kanca)."
+  },
+  {
+   "no": 8,
+   "teknik": "Redif / ek-kafiyesi zinciri (aynı ek ya da kelimeyle biten satırlar) ve tek ses ailesi",
+   "goruldugu": "redif zinciri 9/18 (Fırtınadayım, Çok Çok, Nerdesin Aşkım, Nalan, Kor, Sevmeyi Denemedin, aklına ben gelicem, Canın Sağ Olsun, Pişman Değilim); kafiyeli satır ≥%45 olan 15/18 (medyan %55)",
+   "ornek": "Hiç pişman değilim senin olmaktan",
+   "kaynak_sarki": "Pişman Değilim (Semicenk & Doğu Swag)",
+   "bizim_icin": "Nakarat satırlarını aynı ekle bitir (-mam / -sın / -dım); Türkçede ek kafiyesi gitar üstünde en kolay akan ve en kolay ezberlenen ses."
+  },
+  {
+   "no": 9,
+   "teknik": "Az söz, çok tekrar, 4'lük bloklar",
+   "goruldugu": "benzersiz satır ≤24 olan 16/18 (medyan 17.5); benzersiz kıtaların %77'si 4 satır; tekrar oranı medyan 1.9 (en yüksek 3.9)",
+   "ornek": "Darbe üstüne darbe",
+   "kaynak_sarki": "Uslanmıyor Bu — 46 satırın yalnız 15'i benzersiz",
+   "bizim_icin": "İskelet: 2 kıta × 4 satır + 4 satırlık nakarat (+ ops. 2–4 satır köprü) ≈ 16 benzersiz satır; satır başına 8–11 hece."
+  },
+  {
+   "no": 10,
+   "teknik": "Register karışımı: eski/şiirsel kelimeyi aynı satırda sokak diliyle kırmak",
+   "goruldugu": "7/18 (Lan, Kor, Şımarık, Uslanmıyor Bu, Nalan, Antidepresan, Canın Sağ Olsun)",
+   "ornek": "Sana ben ezelden geldim, lan",
+   "kaynak_sarki": "Lan (Mabel Matiz → Zeynep Bastık)",
+   "bizim_icin": "Bir 'büyük' kelime (kader, ezel, yemin) kullanacaksan yanına hemen bir gündelik kelime koy ('kader mi, kontrol mü'), ağdalı satırı tek başına bırakma."
+  }
+ ],
+ "bolum3_kacinilanlar": [
+  {
+   "kacinilan": "Duyguyu adıyla söyleyen düz cümle",
+   "kanit": "'seni seviyorum' 0/18 şarkıda; 'aşk' kelimesi 18 şarkının 13'ünde hiç geçmiyor",
+   "bizim_icin": "Duyguyu adlandırma; bir eylem ya da durumla göster (yazıp silmek, kontrolü beklemek)."
+  },
+  {
+   "kacinilan": "Soyut isim tamlaması kanca ('kalbimin yarası', 'aşkın gölgesi' türü)",
+   "kanit": "0/18 kanca bu biçimde; kancaların hepsi konuşma eylemi, fiil cümlesi ya da bir isim (Nalan, Lan)",
+   "bizim_icin": "Kanca fiilli ya da hitaplı olsun."
+  },
+  {
+   "kacinilan": "Uzun, kronolojik, bilgi yüklü anlatı",
+   "kanit": "16/18 şarkı ≤24 benzersiz satır; hikâyeli 3 şarkı bile tek sahneye sıkışıyor (Can Dostum: aynı masa; Şımarık: kol kola sahne)",
+   "bizim_icin": "Başı-ortası-sonu olan hikâye yerine tek an + tek detay."
+  },
+  {
+   "kacinilan": "Haklı/kahraman anlatıcı ve dinleyiciye öğüt",
+   "kanit": "Anlatıcı çoğunlukla kaybeden ya da kusurlu (Nalan: 'kara melek'; Kusura Bakma: 'çok içtim'; Antidepresan: 'kafayı yiyorum'); genel öğüt veren satır neredeyse yok (tek istisna Sen Kaldın'daki genelleme)",
+   "bizim_icin": "Anlatıcı küçük bir zaafını itiraf etsin; 'herkes böyledir' diye ders vermesin."
+  },
+  {
+   "kacinilan": "Baştan sona ağdalı/kitabi ('yapay şiirsel') dil",
+   "kanit": "Eski kelime kullanan şarkılar (Lan, Kor, Öyle Kolaysa) her seferinde gündelik bir kelimeyle kırıyor; zorlama devrik cümleler en zayıf halka (Sen Kaldın, Pişman Değilim'deki bazı satırlar)",
+   "bizim_icin": "Her satırı yüksek sesle oku: konuşmada böyle denmiyorsa yeniden yaz."
+  }
+ ]
+}
