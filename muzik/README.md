@@ -9,7 +9,7 @@
 | Klasör / dosya | İçerik |
 |---|---|
 | [`kurulum.md`](kurulum.md) | Bilgisayara ne kurulacak: ücretsizler önce |
-| [`sarki-01-aglaya-aglaya-dans/`](sarki-01-aglaya-aglaya-dans/) | İlk single: sözler, prodüksiyon planı, AI demo rehberi, MIDI ve önizlemeler |
+| [`sarki-01-herkesin-bir-gideni-var/`](sarki-01-herkesin-bir-gideni-var/) | İlk single "HERKESİN BİR GİDENİ VAR": sözler, özgünlük kontrolü, prodüksiyon planı, AI demo rehberi, MIDI, rehber vokal ve önizlemeler |
 | [`araclar/`](araclar/) | Taslak müziği üreten betik |
 | [`yazarlik/`](yazarlik/) | Tarihli söz taslakları, ses notları, prompt'lar. "AI mı?" sorusuna kanıt ve MESAM kaydı için |
 
@@ -28,7 +28,7 @@
 
 ## Bu hafta (16–21 Aralık)
 
-- [ ] `onizleme/` klasöründeki üç dosyayı dinle.
+- [ ] `onizleme/orijinal_rehber_vokal.mp3`'ü dinle, ritmi ondan öğren (karaoke sayfası da var).
 - [ ] `orijinal_altyapi.mp3` çalarken nakaratı telefona söyle. Bu senin ses testin. Kaydı buraya yüklersen perde doğruluğunu ve ses aralığını ölçerim.
 - [ ] `sozler.md`'deki dört açık soruyu cevapla. Hayatından bir detay ekle.
 - [ ] `kurulum.md`'nin 1. bölümünü kur.

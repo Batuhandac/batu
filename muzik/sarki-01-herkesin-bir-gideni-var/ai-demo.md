@@ -38,7 +38,7 @@ Stil alanına sanatçı adı yazma. Suno bunu engelliyor, üstelik taklit riski 
 
 Bu yolda melodi ve söz tamamen bizden gelir, AI yalnızca ses rengini değiştirir.
 
-1. `onizleme/orijinal_tum.mp3`'teki obua melodisini dinle.
+1. `onizleme/orijinal_rehber_vokal.mp3`'ü dinle. Rehber vokal hangi hecenin hangi notaya ve vuruşa düştüğünü gösteriyor.
 2. `orijinal_altyapi.mp3`'ü kulaklıktan çalarken sözleri kendi sesinle kaydet. Mükemmel olması gerekmiyor, doğru melodi ve doğru telaffuz yeter.
 3. Kaydı **ticari kullanım lisansı olan** bir ses dönüştürme servisinde, servisin kendi lisanslı ses kütüphanesinden bir sesle dönüştür. Kits.ai bu tür servislere bir örnek.
 4. Sonuç: Melodi ve Türkçe telaffuz tamamen senin, ses rengi farklı. Demo için ideal.

@@ -1,4 +1,4 @@
-# AĞLAYA AĞLAYA DANS — prodüksiyon planı
+# HERKESİN BİR GİDENİ VAR — prodüksiyon planı
 
 ## Temel kararlar
 
@@ -63,9 +63,10 @@ Vokal **bir kez kaydedilir** ve iki versiyona da hiç zaman esnetmeden oturur. B
 ## Dosyalar
 
 - **Rehber MP3'ler (`onizleme/`):** Sadece fikir vermek için, hazır şarkı değil. Basit General MIDI sesleriyle üretildi.
-  - `orijinal_tum.mp3`: Rehber melodi obua sesiyle çalıyor. Vokal yerine onu dinle.
+  - `orijinal_rehber_vokal.mp3`: Sözler rehber vokalle söyleniyor, arkada melodi hafifçe obuayla da çalıyor. **Ritmi ve hangi hecenin hangi vuruşa düştüğünü buradan öğren.** Vokal robotik, çünkü konuşma sentezinden ses ses üretildi. Perdesi ve zamanlaması ise ölçüldü: 403 notanın hepsi doğru perdede, ±50 cent içinde. Rehber vokal rahat bir erkek aralığında, yazılan melodinin bir oktav altında.
   - `orijinal_altyapi.mp3`: Melodisiz altyapı. **Bunun üstüne telefona söyle**, sesini test et.
-  - `kulup_tum.mp3`: Kulüp versiyonu, 16 ölçülük DJ girişi ve çıkışıyla.
+  - `kulup_rehber_vokal.mp3`: Kulüp versiyonu aynı vokalle, 16 ölçülük DJ girişi ve çıkışı dahil.
+- **`zamanlama_orijinal.json` / `zamanlama_kulup.json`:** Her hecenin saniye cinsinden başlangıcı, bitişi ve notası. Karaoke sayfası ve vokal sentezi bu dosyaları kullanıyor.
 - **MIDI dosyaları (`midi/`):** DAW'a sürükle, her parçaya kendi sesini ata. `*_melodi`, `*_akor`, `*_bas`, `*_davul`, `*_riff` ayrı ayrı. `*_tum` hepsi bir arada, `*_altyapi` melodisiz.
   - Davul kanalı GM düzeninde. 36 kick, 38 trampet, 39 el çırpma, 42 kapalı hi-hat, 62–64 conga/darbuka, 70 shaker.
-- **Üretici:** Taslağı yeniden üretmek ya da değiştirmek için `../araclar/uret_taslak.py`.
+- **Üretici:** Taslağı yeniden üretmek ya da değiştirmek için `../araclar/sarki01.py`. Sözler, melodi ve hece eşlemesi bu dosyanın içinde.

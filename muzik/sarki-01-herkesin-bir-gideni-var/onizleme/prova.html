@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herkesin bir gideni var prova</title>
+<meta name="claude:search" content="Bir şarkının prova sayfası: rehber vokalli ya da vokalsiz altyapı çalarken sözlerin heceleri vuruşla birlikte kırmızıya boyanıyor. Bölüm atlama, bölüm tekrarı, yavaşlatma ve vuruş göstergesi var. Karaoke, şarkı provası, söz takip ekranı.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0e;--pan:#16171b;--line:#2a2b31;--ink:#f3f3f5;--mute:#8d8f97;--red:#ff3434}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(16px,3vw,32px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0}
+.sub{color:var(--mute);margin:6px 0 0}
+.stage{background:radial-gradient(120% 120% at 50% 0%,#24090b 0%,var(--pan) 55%);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,36px);margin-top:18px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#sec{font-weight:600;color:var(--red);font-size:15px}
+.beats{display:flex;gap:8px;align-items:center}
+.beats i{width:14px;height:14px;border-radius:50%;background:#33343a;display:block}
+.beats i.on{background:var(--red)}
+.beats i.one.on{box-shadow:0 0 0 3px rgba(255,52,52,.35)}
+#bar{color:var(--mute);font-size:14px;margin-left:6px;min-width:5.5em}
+#cur{font-weight:800;font-size:clamp(28px,6vw,46px);line-height:1.2;min-height:2.5em}
+#cur span{--p:0%;background:linear-gradient(90deg,var(--red) var(--p),#55575f var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:pre-wrap}
+#cur .gap{color:var(--mute);font-weight:600;font-size:.6em;background:none}
+#nxt{color:var(--mute);font-size:clamp(17px,2.6vw,21px);min-height:1.6em}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.times{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--pan);border:1px solid #3c3e45;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#0c0c0e;font-weight:600}
+#play{min-width:120px;font-weight:800;font-size:17px;background:var(--ink);color:#0c0c0e;border-color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin-top:10px}
+.chips button{flex:none;font-size:14px;padding:8px 12px}
+.tip{color:var(--mute);font-size:15px;margin-top:14px;max-width:68ch}
+.lyr{margin-top:8px}
+.lyr h3{font-size:14px;font-weight:600;color:var(--red);margin:18px 0 4px}
+.lyr p{margin:0;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:17px;color:#c9cad0}
+.lyr p:hover{background:var(--pan)}
+.lyr p.on{background:var(--pan);color:var(--ink);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Herkesin bir gideni var: prova</h1>
+<p class="sub">122 BPM · Re minör, nakaratta Hicaz · rehber vokal bir oktav aşağıda, rahat erkek aralığında</p>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="stage" aria-live="off">
+ <div class="top"><span id="sec">Başa dön ve oynat</span><div class="beats" aria-hidden="true"><i class="one"></i><i></i><i></i><i></i><span id="bar"></span></div></div>
+ <div id="cur"><span class="gap">Oynat'a bas; heceler vuruşla birlikte kırmızıya boyanacak.</span></div>
+ <div id="nxt"></div>
+ <div><input type="range" id="seek" min="0" max="177" step="0.1" value="0" aria-label="Şarkı konumu"><div class="times"><span id="tnow">0:00</span><span id="tend">2:57</span></div></div>
+</section>
+<div class="ctl">
+ <button id="play" type="button">Oynat</button>
+ <button id="voc" type="button" aria-pressed="true">Rehber vokal açık</button>
+ <button id="slow" type="button" aria-pressed="false">Yavaş (0,8×)</button>
+ <button id="loop" type="button" aria-pressed="false">Bu bölümü tekrarla</button>
+</div>
+<div class="chips" id="chips"></div>
+<p class="tip">Önce rehber vokalle iki üç kez dinle ve hecelerin hangi vuruşa düştüğünü izle. Sonra rehberi kapat, telefonun kaydı açıkken altyapının üstüne söyle. Zorlandığın bölümü seç, "Bu bölümü tekrarla"ya bas ve gerekirse yavaşlat. Rehber vokal robotik çünkü sentezle üretildi, ama perdesi ve zamanlaması ölçülerek doğrulandı.</p>
+<div class="lyr" id="lyr"></div>
+</div></main>
+<audio id="au" preload="auto" src="orijinal_rehber_vokal.mp3"></audio>
+<script>
+{
+const D={"bpm":122,"lines":[{"sec":"Giriş","p":[["Ağ",0.0,0.231],["la",0.246,0.477],["ya ",0.492,0.969],["ağ",0.984,1.215],["la",1.23,1.461],["ya ",1.475,1.952],["dans ",1.967,2.69],["e",2.705,2.936],["di",2.951,3.182],["yo",3.197,3.428],["rum ",3.443,3.797]]},{"sec":"Giriş","p":[["Gö",3.934,4.166],["züm",4.18,4.411],["de ",4.426,4.657],["yaş, ",4.672,5.395],["e",5.41,5.641],["lim",5.656,5.887],["de ",5.902,6.133],["te",6.148,6.379],["le",6.393,6.625],["fon ",6.639,7.116],["var ",7.131,7.731]]},{"sec":"Kıta 1","p":[["Son ",8.115,8.346],["gö",8.361,8.592],["rül",8.607,8.838],["men ",8.852,9.33],["ge",9.344,9.575],["ce ",9.59,9.821],["üç ",9.836,10.067],["kırk ",10.082,10.313],["i",10.328,10.559],["ki ",10.574,11.297]]},{"sec":"Kıta 1","p":[["U",12.049,12.28],["yu",12.295,12.526],["ya",12.541,12.772],["ma",12.787,13.018],["dım, ",13.033,13.51],["sen ",13.525,13.756],["u",13.77,14.002],["yu",14.016,14.248],["dun ",14.262,14.493],["bel",14.508,14.739],["ki ",14.754,15.477]]},{"sec":"Kıta 1","p":[["Nu",15.984,16.215],["ma",16.23,16.461],["ra",16.475,16.707],["nı ",16.721,16.952],["sil",16.967,17.198],["dim, ",17.213,17.69],["ez",17.705,17.936],["be",17.951,18.182],["rim",18.197,18.428],["de ",18.443,18.674],["hâ",18.689,18.92],["lâ ",18.934,19.411]]},{"sec":"Kıta 1","p":[["Par",19.918,20.149],["mak",20.164,20.395],["la",20.41,20.641],["rım ",20.656,21.133],["u",21.148,21.379],["nut",21.393,21.625],["maz ",21.639,22.116],["ki ",22.131,23.346]]},{"sec":"Nakarat öncesi","p":[["Her",23.852,24.084],["kes ",24.098,24.33],["\"ge",24.344,24.575],["çer\" ",24.59,24.821],["di",24.836,25.067],["yor, ",25.082,25.559],["geç",25.82,26.051],["mi",26.066,26.297],["yor ",26.311,27.034]]},{"sec":"Nakarat öncesi","p":[["I",27.787,28.018],["şık",28.033,28.264],["lar ",28.279,28.51],["sön",28.525,28.756],["se ",28.77,29.002],["de ",29.016,29.493],["bit",29.754,29.985],["mi",30.0,30.231],["yor ",30.246,30.969]]},{"sec":"Nakarat öncesi","p":[["DJ",31.721,31.83],[", ",31.844,31.952],["bir ",31.967,32.198],["şar",32.213,32.444],["kı ",32.459,32.69],["çal ",32.705,33.182],["a",33.443,33.674],["ma ",33.689,33.92],["biz",33.934,34.166],["den ",34.18,34.411],["ol",34.426,34.657],["ma",34.672,34.903],["sın ",34.918,35.272]]},{"sec":"Nakarat öncesi","p":[["Kal",35.656,35.887],["bim ",35.902,36.133],["bu ",36.148,36.379],["ge",36.393,36.625],["ce ",36.639,37.116],["kim",37.131,37.362],["se",37.377,37.608],["yi ",37.623,37.854],["duy",37.869,38.1],["ma",38.115,38.346],["sın ",38.361,38.838]]},{"sec":"Nakarat","p":[["Ağ",39.344,39.575],["la",39.59,39.821],["ya ",39.836,40.313],["ağ",40.328,40.559],["la",40.574,40.805],["ya ",40.82,41.297],["dans ",41.311,42.034],["e",42.049,42.28],["di",42.295,42.526],["yo",42.541,42.772],["rum ",42.787,43.141]]},{"sec":"Nakarat","p":[["Gö",43.279,43.51],["züm",43.525,43.756],["de ",43.77,44.002],["yaş, ",44.016,44.739],["e",44.754,44.985],["lim",45.0,45.231],["de ",45.246,45.477],["te",45.492,45.723],["le",45.738,45.969],["fon ",45.984,46.461],["var ",46.475,47.075]]},{"sec":"Nakarat","p":[["Ağ",47.213,47.444],["la",47.459,47.69],["ya ",47.705,48.182],["ağ",48.197,48.428],["la",48.443,48.674],["ya ",48.689,49.166],["dans ",49.18,49.903],["e",49.918,50.149],["di",50.164,50.395],["yo",50.41,50.641],["rum ",50.656,51.01]]},{"sec":"Nakarat","p":[["Bu ",51.148,51.379],["pist",51.393,51.625],["te ",51.639,51.87],["her",51.885,52.116],["ke",52.131,52.362],["sin ",52.377,52.854],["bir ",52.869,53.1],["gi",53.115,53.346],["de",53.361,53.592],["ni ",53.607,53.838],["var ",53.852,54.944]]},{"sec":"Kıta 2","p":[["An",71.066,71.297],["nem ",71.311,71.543],["\"u",71.557,71.789],["nut\" ",71.803,72.28],["di",72.295,72.526],["yor, ",72.541,72.772],["ko",72.787,73.018],["lay ",73.033,73.51],["mı? ",73.525,74.248]]},{"sec":"Kıta 2","p":[["Bir ",75.0,75.231],["ö",75.246,75.477],["mür ",75.492,75.723],["ver",75.738,75.969],["dim ",75.984,76.461],["sa",76.475,76.707],["na, ",76.721,76.952],["az ",76.967,77.444],["mı? ",77.459,78.182]]},{"sec":"Kıta 2","p":[["Fo",78.934,79.166],["toğ",79.18,79.411],["raf",79.426,79.657],["lar",79.672,79.903],["da ",79.918,80.149],["hâ",80.164,80.395],["lâ ",80.41,80.641],["gü",80.656,80.887],["lü",80.902,81.133],["yo",81.148,81.379],["ruz ",81.393,82.116]]},{"sec":"Kıta 2","p":[["Bu ",82.869,83.1],["ka",83.115,83.346],["der ",83.361,83.838],["ba",83.852,84.084],["na ",84.098,84.33],["bi",84.344,84.575],["raz ",84.59,84.821],["faz",84.836,85.067],["la ",85.082,85.313],["mı? ",85.328,86.297]]},{"sec":"Nakarat öncesi","p":[["Her",86.803,87.034],["kes ",87.049,87.28],["\"ge",87.295,87.526],["çer\" ",87.541,87.772],["di",87.787,88.018],["yor, ",88.033,88.51],["geç",88.77,89.002],["mi",89.016,89.248],["yor ",89.262,89.985]]},{"sec":"Nakarat öncesi","p":[["I",90.738,90.969],["şık",90.984,91.215],["lar ",91.23,91.461],["sön",91.475,91.707],["se ",91.721,91.952],["de ",91.967,92.444],["bit",92.705,92.936],["mi",92.951,93.182],["yor ",93.197,93.92]]},{"sec":"Nakarat öncesi","p":[["DJ",94.672,94.78],[", ",94.795,94.903],["bir ",94.918,95.149],["şar",95.164,95.395],["kı ",95.41,95.641],["çal ",95.656,96.133],["a",96.393,96.625],["ma ",96.639,96.87],["biz",96.885,97.116],["den ",97.131,97.362],["ol",97.377,97.608],["ma",97.623,97.854],["sın ",97.869,98.223]]},{"sec":"Nakarat öncesi","p":[["Kal",98.607,98.838],["bim ",98.852,99.084],["bu ",99.098,99.33],["ge",99.344,99.575],["ce ",99.59,100.067],["kim",100.082,100.313],["se",100.328,100.559],["yi ",100.574,100.805],["duy",100.82,101.051],["ma",101.066,101.297],["sın ",101.311,101.789]]},{"sec":"Nakarat","p":[["Ağ",102.295,102.526],["la",102.541,102.772],["ya ",102.787,103.264],["ağ",103.279,103.51],["la",103.525,103.756],["ya ",103.77,104.248],["dans ",104.262,104.985],["e",105.0,105.231],["di",105.246,105.477],["yo",105.492,105.723],["rum ",105.738,106.092]]},{"sec":"Nakarat","p":[["Gö",106.23,106.461],["züm",106.475,106.707],["de ",106.721,106.952],["yaş, ",106.967,107.69],["e",107.705,107.936],["lim",107.951,108.182],["de ",108.197,108.428],["te",108.443,108.674],["le",108.689,108.92],["fon ",108.934,109.411],["var ",109.426,110.026]]},{"sec":"Nakarat","p":[["Ağ",110.164,110.395],["la",110.41,110.641],["ya ",110.656,111.133],["ağ",111.148,111.379],["la",111.393,111.625],["ya ",111.639,112.116],["dans ",112.131,112.854],["e",112.869,113.1],["di",113.115,113.346],["yo",113.361,113.592],["rum ",113.607,113.961]]},{"sec":"Nakarat","p":[["Bu ",114.098,114.33],["pist",114.344,114.575],["te ",114.59,114.821],["her",114.836,115.067],["ke",115.082,115.313],["sin ",115.328,115.805],["bir ",115.82,116.051],["gi",116.066,116.297],["de",116.311,116.543],["ni ",116.557,116.789],["var ",116.803,117.895]]},{"sec":"Köprü","p":[["Git",118.279,118.51],["me ",118.525,118.756],["de",118.77,119.002],["me",119.016,119.248],["dim, ",119.262,119.985],["di",120.246,120.477],["ye",120.492,120.723],["me",120.738,120.969],["dim ",120.984,121.707]]},{"sec":"Köprü","p":[["Gu",122.213,122.444],["rur",122.459,122.69],["dan ",122.705,122.936],["ö",122.951,123.182],["te ",123.197,123.428],["bir ",123.443,123.674],["şey ",123.689,124.166],["bi",124.18,124.411],["le",124.426,124.657],["me",124.672,124.903],["dim ",124.918,125.641]]},{"sec":"Köprü","p":[["Şim",126.148,126.379],["di ",126.393,126.625],["bu ",126.639,126.87],["ge",126.885,127.116],["ce ",127.131,127.608],["son ",127.623,127.854],["kez ",127.869,128.1],["an",128.115,128.592],["la ",128.607,129.33]]},{"sec":"Köprü","p":[["Ben ",130.082,130.313],["se",130.328,130.559],["ni ",130.574,130.805],["ağ",130.82,131.051],["la",131.066,131.297],["ya ",131.311,131.543],["ağ",131.557,131.789],["la",131.803,132.034],["ya ",132.049,132.28],["sev",132.295,132.772],["dim ",132.787,133.633]]},{"sec":"Son nakarat","p":[["Ağ",133.77,134.002],["la",134.016,134.248],["ya ",134.262,134.739],["ağ",134.754,134.985],["la",135.0,135.231],["ya ",135.246,135.723],["dans ",135.738,136.461],["e",136.475,136.707],["di",136.721,136.952],["yo",136.967,137.198],["rum ",137.213,137.567]]},{"sec":"Son nakarat","p":[["Gö",137.705,137.936],["züm",137.951,138.182],["de ",138.197,138.428],["yaş, ",138.443,139.166],["e",139.18,139.411],["lim",139.426,139.657],["de ",139.672,139.903],["te",139.918,140.149],["le",140.164,140.395],["fon ",140.41,140.887],["var ",140.902,141.502]]},{"sec":"Son nakarat","p":[["Ağ",141.639,141.87],["la",141.885,142.116],["ya ",142.131,142.608],["ağ",142.623,142.854],["la",142.869,143.1],["ya ",143.115,143.592],["dans ",143.607,144.33],["e",144.344,144.575],["di",144.59,144.821],["yo",144.836,145.067],["rum ",145.082,145.436]]},{"sec":"Son nakarat","p":[["Bu ",145.574,145.805],["pist",145.82,146.051],["te ",146.066,146.297],["her",146.311,146.543],["ke",146.557,146.789],["sin ",146.803,147.28],["bir ",147.295,147.526],["gi",147.541,147.772],["de",147.787,148.018],["ni ",148.033,148.264],["var ",148.279,149.37]]},{"sec":"Kapanış","p":[["Ağ",149.508,149.739],["la",149.754,149.985],["ya ",150.0,150.477],["ağ",150.492,150.723],["la",150.738,150.969],["ya ",150.984,151.461],["dans ",151.475,152.198],["e",152.213,152.444],["di",152.459,152.69],["yo",152.705,152.936],["rum ",152.951,153.305]]},{"sec":"Kapanış","p":[["Bu ",153.443,153.674],["pist",153.689,153.92],["te ",153.934,154.166],["her",154.18,154.411],["ke",154.426,154.657],["sin ",154.672,155.149],["bir ",155.164,155.395],["gi",155.41,155.641],["de",155.656,155.887],["ni ",155.902,156.133],["var ",156.148,157.239]]},{"sec":"Kapanış","p":[["Ağ",157.377,157.608],["la",157.623,157.854],["ya ",157.869,158.346],["ağ",158.361,158.592],["la",158.607,158.838],["ya ",158.852,159.33],["dans ",159.344,160.067],["e",160.082,160.313],["di",160.328,160.559],["yo",160.574,160.805],["rum ",160.82,161.174]]},{"sec":"Kapanış","p":[["Bu ",161.311,161.543],["pist",161.557,161.789],["te ",161.803,162.034],["her",162.049,162.28],["ke",162.295,162.526],["sin ",162.541,163.018],["bir ",163.033,163.264],["gi",163.279,163.51],["de",163.525,163.756],["ni ",163.77,164.002],["var ",164.016,165.108]]}],"gaps":[[55.1,70.8,"Drop: saz riff'i"],[165.2,177,"Çıkış"]]};
+const SRC={v:'orijinal_rehber_vokal.mp3',a:'orijinal_altyapi.mp3'};
+const $=id=>document.getElementById(id), au=$('au');
+const L=D.lines.map((l,i)=>({...l,i,s:l.p[0][1],e:l.p[l.p.length-1][2]}));
+const secs=[];L.forEach(l=>{const last=secs[secs.length-1];if(last&&last.name===l.sec&&l.i===last.to+1){last.to=l.i;last.e=l.e}else secs.push({name:l.sec,from:l.i,to:l.i,s:l.s,e:l.e})});
+const fmt=t=>{t=Math.max(0,t);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let curLine=-1,loopSec=null,state={v:true,slow:false};
+try{Object.assign(state,JSON.parse(localStorage.getItem('prova-hbgv')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('prova-hbgv',JSON.stringify(state))}catch(e){}};
+$('chips').innerHTML=secs.map((s,k)=>`<button type="button" data-k="${k}">${esc(s.name)} · ${fmt(s.s)}</button>`).join('');
+let h='',prev='';L.forEach(l=>{if(l.sec!==prev||secs.find(s=>s.from===l.i)){h+=`<h3>${esc(l.sec)}</h3>`;prev=l.sec}h+=`<p data-i="${l.i}" id="l${l.i}">${esc(l.p.map(x=>x[0]).join(''))}</p>`});
+$('lyr').innerHTML=h;
+function seek(t){au.currentTime=Math.max(0,t);tick(true)}
+function lineAt(t){let k=-1;for(const l of L){if(t>=l.s-0.35)k=l.i;else break}if(k<0)return -1;const l=L[k];const nx=L[k+1];if(t>l.e+0.6&&(!nx||nx.s-l.e>2.5))return -1;return k}
+function renderLine(k){
+ const cur=$('cur');
+ if(k<0){const t=au.currentTime;const g=D.gaps.find(g=>t>=g[0]&&t<g[1]);const nx=L.find(l=>l.s>t);
+  cur.innerHTML=`<span class="gap">${g?esc(g[2]):(t<0.1?"Oynat'a bas; heceler vuruşla birlikte kırmızıya boyanacak.":'…')}</span>`;
+  $('nxt').textContent=nx?('Sıradaki: '+nx.p.map(x=>x[0]).join('')):'';$('sec').textContent=g?g[2]:(nx?nx.sec+' geliyor':'Son');return}
+ const l=L[k];cur.innerHTML=l.p.map(x=>`<span>${esc(x[0])}</span>`).join('');
+ const nx=L[k+1];$('nxt').textContent=nx?'Sıradaki: '+nx.p.map(x=>x[0]).join(''):'';$('sec').textContent=l.sec;
+ document.querySelectorAll('.lyr p.on').forEach(p=>p.classList.remove('on'));const el=$('l'+k);if(el)el.classList.add('on');
+}
+const dots=[...document.querySelectorAll('.beats i')];
+function tick(force){
+ const t=au.currentTime;
+ if(loopSec&&!au.paused&&t>loopSec.e+0.6){au.currentTime=Math.max(0,loopSec.s-2.2)}
+ const k=lineAt(t);if(k!==curLine||force){curLine=k;renderLine(k)}
+ if(k>=0){const spans=$('cur').children;L[k].p.forEach((x,j)=>{const f=t<=x[1]?0:t>=x[2]?100:(t-x[1])/(x[2]-x[1])*100;if(spans[j])spans[j].style.setProperty('--p',f.toFixed(1)+'%')})}
+ const beat=t*D.bpm/60,b=Math.floor(beat)%4;dots.forEach((d,j)=>d.classList.toggle('on',!au.paused&&j===b&&beat%1<0.35));
+ $('bar').textContent='ölçü '+(Math.floor(beat/4)+1);
+ $('seek').value=t;$('tnow').textContent=fmt(t);
+}
+function loop(){tick(false);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+function applyRate(){au.playbackRate=au.defaultPlaybackRate=state.slow?0.8:1;try{au.preservesPitch=true}catch(e){}}
+function setVoc(on){state.v=on;save();$('voc').setAttribute('aria-pressed',on);$('voc').textContent=on?'Rehber vokal açık':'Rehber vokal kapalı (sadece altyapı)';
+ const want=on?SRC.v:SRC.a;if(au.getAttribute('src')===want)return;const t=au.currentTime,pl=!au.paused;au.setAttribute('src',want);au.load();
+ au.addEventListener('loadedmetadata',()=>{au.currentTime=t;applyRate();if(pl)au.play().catch(()=>{})},{once:true})}
+$('play').addEventListener('click',()=>{if(au.paused){applyRate();au.play().catch(()=>{})}else au.pause()});
+au.addEventListener('play',()=>$('play').textContent='Duraklat');au.addEventListener('pause',()=>$('play').textContent='Oynat');
+au.addEventListener('loadedmetadata',()=>{$('seek').max=au.duration;$('tend').textContent=fmt(au.duration)});
+$('voc').addEventListener('click',()=>setVoc(!state.v));
+$('slow').addEventListener('click',()=>{state.slow=!state.slow;save();$('slow').setAttribute('aria-pressed',state.slow);applyRate()});
+$('loop').addEventListener('click',()=>{if(loopSec){loopSec=null}else{const t=au.currentTime;loopSec=secs.find(s=>t>=s.s-2.5&&t<=s.e+0.6)||secs.find(s=>s.s>t)||secs[0]}
+ $('loop').setAttribute('aria-pressed',!!loopSec);$('loop').textContent=loopSec?('Tekrarlanıyor: '+loopSec.name+' (kapat)'):'Bu bölümü tekrarla'});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=secs[+b.dataset.k];seek(s.s-2);if(loopSec){loopSec=s;$('loop').textContent='Tekrarlanıyor: '+s.name+' (kapat)'}});
+$('lyr').addEventListener('click',e=>{const p=e.target.closest('p[data-i]');if(p)seek(L[+p.dataset.i].s-1.5)});
+$('seek').addEventListener('input',e=>seek(+e.target.value));
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){e.preventDefault();$('play').click()}});
+$('slow').setAttribute('aria-pressed',state.slow);
+if(!state.v)setVoc(false);else{$('voc').setAttribute('aria-pressed',true)}
+tick(true);
+}
+</script>
+</body>
+</html>
