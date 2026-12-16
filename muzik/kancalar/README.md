@@ -116,8 +116,13 @@ TON=-3 python3 araclar/kanca_demo.py kancalar/utanmasam_v2.json /tmp/gecici kanc
 
 ## Sıradaki
 
-1. Sen tonunu seç.
-2. Şu soruya düzeltmeden üç cevap yaz: **utanmasan ne yapardın?** Kıtalar senin cevaplarından kurulacak; ölçü ve melodi benim işim. Şimdiye kadarki "yapay" eleştirilerinin ortak nedeni, satırların hepsinin benden çıkması.
-3. Kıtalar hikâye anlatmayacak; aynı cümlenin etrafında dönen, şimdiki zamanda anlar olacak. Sonra tam şarkı, akorlar, TikTok anları ve kendi sesinle kayıt.
+"Utanmasam" tam şarkıya dönüştü: [`../sarki-02-utanmasam/`](../sarki-02-utanmasam/). Kancayla açılıyor, 2:43 sürüyor, üç tonda önizlemesi var.
+
+Tam şarkıyı kurarken nakaratın iki satırı değişti: "Utanmasam ağlayacağım" Cengiz Kurtoğlu'nun "Utanmasam Ağlarım"ına, "Gururum var…" da Sezen Aksu'nun "Geri Dön"üne fazla yakın çıktı (`../sarki-02-utanmasam/ozgunluk.md`). Bu klasördeki `utanmasam_v2` demoları eski nakaratı söylüyor; güncel söz şarkı klasöründe.
+
+Senden beklenenler:
+
+1. Tonunu seç.
+2. Şu soruya düzeltmeden üç cevap yaz: **utanmasan ne yapardın?** Nakaratın 1. ve 3. satırı senin cümlenle değişebilir.
 
 Hiçbir kanca sarmazsa listede 14 aday daha var.

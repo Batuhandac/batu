@@ -2,7 +2,9 @@
 
 Kullanım: python3 uretim.py <sarki_klasoru> <gecici_klasor> <ornek_klasoru> [ton]
   ornek_klasoru: ornekleri_indir.sh'in indirdiği yer (FreePats örnekleri)
-  ton: yarım ses kaydırma (ör. +3). Verilirse yalnızca <gecici>/altyapi_ton+3.wav yazılır (vokal_isle.py kullanır).
+  ton: yarım ses kaydırma (ör. -3). Verilirse <gecici>/altyapi_ton-3.wav yazılır (vokal_isle.py kullanır) ve durur;
+       VOKAL=<o tonda rehber.wav> de verilirse önizlemeler "ton-3_" önekiyle o tonda üretilir.
+  SARKI=<tanim.json>: başka bir şarkının sözü, melodisi ve bölüm düzeni (bkz. sarki01.py).
   Önce: python3 sarki01.py <sarki_klasoru> <gecici_klasor>   (zamanlama + rehber vokal)
 Çıktı: <sarki>/onizleme/orijinal_rehber_vokal.mp3, orijinal_altyapi.mp3, akustik_altyapi.mp3;
        gecici klasörde kanal kanal wav ve aynı adlarla wav.
@@ -197,8 +199,11 @@ def impact(b, g=0.6):
     put("fx", np.tanh(1.5 * (0.9 * boom + 0.35 * nz)), b, g)
 
 # ---------- Düzen ----------
-b_in, b_out = SEC["intro"][0], SEC["outro"][0]
-motif(GP, b_in, 80); GP.olcu(b_in + 4, shape("D7"), "parmak", v=72)
+if "intro" in SEC:
+    b_in = SEC["intro"][0]; motif(GP, b_in, 80); GP.olcu(b_in + 4, shape("D7"), "parmak", v=72)
+if "acilis" in SEC:
+    # Kancayla açılış: ilk saniyede söz. Yalnız parmakla gitar; son ölçüde akor bir kez vurulup çınlar.
+    na = SEC["acilis"][1]; pick("acilis", "parmak", 72, bars=range(0, na - 1)); pick("acilis", "tutus", 76, bars=[na - 1])
 # Kıta 1: parmakla gitar; 808 ve seyrek kick 3. ölçüde, hi-hat 5. ölçüden
 pick("verse1", "parmak", 74); bass("verse1", P_LONG)
 kicks("verse1", [0, 2.5], bars=range(2, 8)); claps("verse1", 66, bars=range(2, 8)); hats("verse1", "8", bars=range(4, 8))
@@ -220,21 +225,28 @@ strum("verse2", "chuck", 70, tek=True); pick("verse2", "parmak", 60)
 kicks("verse2", [0, 2.5, 3.25]); claps("verse2", 80); hats("verse2", "8"); bass("verse2", P_LONG)
 pre("pre2"); chorus("chorus2"); post("post2")
 # Köprü: sadece gitar ve ses; son iki ölçüde akor tutuşları (bII = Abmaj7, sonra D7)
-pick("bridge", "parmak", 70, bars=range(0, 6)); pick("bridge", "tutus", 78, bars=[6, 7])
+nbr = SEC["bridge"][1]
+pick("bridge", "parmak", 70, bars=range(0, nbr - 2)); pick("bridge", "tutus", 78, bars=[nbr - 2, nbr - 1])
 chorus("chorus3", son=True)
 # Kapanış: yarım zamanlı tarama, hafif davul; son satır a cappella (durak)
 strum("tag", "yarim", 80, bars=[0, 1]); kicks("tag", [0], bars=[0, 1]); hats("tag", "8", bars=[0, 1]); bass("tag", P_LONG)
-motif(GP, b_out, 74); GP.olcu(b_out + 4, shape("Gm"), "tutus", v=66)
+if "outro" in SEC:
+    b_out = SEC["outro"][0]; motif(GP, b_out, 74); GP.olcu(b_out + 4, shape("Gm"), "tutus", v=66)
+else:                                   # çıkış yoksa: çıplak son satırdan sonra tek akor çınlar
+    b_son = SEC["tag"][0] + 4 * (SEC["tag"][1] - 1); GP.olcu(b_son, shape(SEC["tag"][2][-1]), "tutus", v=70)
 # Akustik sürümün bası (ana sürümde 808 var)
 for sec in ("verse1", "pre1", "chorus1", "post1", "verse2", "pre2", "chorus2", "post2", "chorus3", "tag"): acoustic_bass(sec)
 
 # Durak pencereleri (vuruş): "tam" her şeyi susturur (vokal hariç), "davul" sadece ritmi
 STOPS_FULL = [
-    (line_beat("pre1", 1) + 2.5, SEC["chorus1"][0]),            # "bu çıktı:"
-    (line_beat("pre2", 1) + 2.5, SEC["chorus2"][0]),
-    (line_beat("bridge", 3) + 4.5, SEC["chorus3"][0]),          # "o da yanlışmış" çıplak
-    (line_beat("tag", 1), SEC["outro"][0]),                     # "Ben hâlâ varamadım" a cappella
+    (line_beat("pre1", 1) + S.DURAK["pre"], SEC["chorus1"][0]),            # nakarat öncesinin son sözü çıplak
+    (line_beat("pre2", 1) + S.DURAK["pre"], SEC["chorus2"][0]),
+    (line_beat("bridge", len(SEC["bridge"][3]) - 1) + S.DURAK["bridge"], SEC["chorus3"][0]),   # köprünün son sözü çıplak
+    # kapanışın son satırı a cappella: çıkış varsa oraya kadar, yoksa bir ölçü (sonra tek akor)
+    (line_beat("tag", 1), SEC["outro"][0] if "outro" in SEC else line_beat("tag", 1) + 4),
 ]
+if "son_nakarat" in S.DURAK:      # son nakaratın son satırında söz değişiyorsa duyulsun: orada müzik susar
+    STOPS_FULL.append((line_beat("chorus3", len(SEC["chorus3"][3]) - 1) + S.DURAK["son_nakarat"], SEC["tag"][0]))
 STOPS_DRUM = [(line_beat(sec, 0) + 6.0, line_beat(sec, 1)) for sec in ("chorus1", "chorus2", "chorus3")]
 
 # ---------- MIDI kanallarını örneklerle çal ----------
@@ -276,13 +288,14 @@ stems = {
 # Bölüm dinamiği (dB): sadece gitar + vokal dinlense de her nakarata yükselmeli (referans_harman.md "susturma testi").
 # Kanal kompresöründen SONRA uygulanır, yoksa kompresör farkı yer.
 DYN = {
-    "gitarP": {"intro": -3.5, "verse1": -4.0, "pre1": -1.5, "verse2": -4.0, "pre2": -2.0, "bridge": -3.0, "tag": -2.0, "outro": -2.5},
+    "gitarP": {"intro": -3.5, "acilis": -3.0, "verse1": -4.0, "pre1": -1.5, "verse2": -4.0, "pre2": -2.0, "bridge": -3.0, "tag": -2.0, "outro": -2.5},
     "gitarL": {"pre1": -2.0, "chorus1": 2.0, "post1": 0.5, "verse2": -3.5, "pre2": -2.0, "chorus2": 2.0, "chorus3": 3.0, "tag": -2.0},
     "gitarR": {"pre1": -2.0, "chorus1": 2.0, "post1": 0.5, "verse2": -3.5, "pre2": -2.0, "chorus2": 2.0, "chorus3": 3.0, "tag": -2.0},
 }
 def dyn_env(table, ramp=0.06):
     e = np.ones(N)
     for name, db in table.items():
+        if name not in SEC: continue
         b0, n = SEC[name][0], SEC[name][1]
         e[smp(b0):smp(b0 + 4 * n)] = 10 ** (db / 20)
     k = int(ramp * FS); return np.convolve(e, np.ones(k) / k, "same")
@@ -366,15 +379,20 @@ def limit(x, lufs=None):
 master = Pedalboard([Compressor(-14, 2, 30, 200), LowShelfFilter(80, 1.0), HighShelfFilter(6000, 1.5)])
 inst = master(bus.astype(np.float32), FS)
 if TON:
-    l = meter.integrated_loudness(inst.T); inst = limit(inst * 10 ** ((-12 - l) / 20), -12)
-    path = os.path.join(TMP, f"altyapi_ton{TON:+d}.wav"); sf.write(path, inst[:, :END].T, FS)
-    print("tamam:", path); sys.exit(0)
+    l = meter.integrated_loudness(inst.T); alt = limit(inst * 10 ** ((-12 - l) / 20), -12)
+    path = os.path.join(TMP, f"altyapi_ton{TON:+d}.wav"); sf.write(path, alt[:, :END].T, FS)
+    print("tamam:", path)
+    if "VOKAL" not in os.environ: sys.exit(0)        # yalnız altyapı istendi (vokal_isle.py için)
+ON = f"ton{TON:+d}" if TON else "orijinal"           # çıktı adlarının öneki
 
 # ---------- Rehber vokal ----------
 # Rehber ses: VOKAL=vokal_insan.wav verilirse sarkici.py'nin sesi (Piper), yoksa MBROLA
 v, vfs = sf.read(os.path.join(TMP, os.environ.get("VOKAL", "vokal_orijinal.wav"))); v = resample_poly(v, FS, vfs)
 v = np.pad(v, (0, max(0, N - len(v))))[:N].astype(np.float32)
-vchain = Pedalboard([HighpassFilter(100), Compressor(-20, 3, 8, 100), PeakFilter(3000, 2.5, 1), HighShelfFilter(9000, 2)])
+if "VOKAL" in os.environ:   # sarkici.py'nin sesi: gövde (200 Hz) biraz açık, 3 kHz az; ince ve genizden duyulmasın
+    vchain = Pedalboard([HighpassFilter(80), LowShelfFilter(200, 2.0), Compressor(-20, 3, 8, 100), PeakFilter(3000, 1.5, 1), HighShelfFilter(9000, 1.5)])
+else:
+    vchain = Pedalboard([HighpassFilter(100), Compressor(-20, 3, 8, 100), PeakFilter(3000, 2.5, 1), HighShelfFilter(9000, 2)])
 v = vchain(v[None, :], FS)[0]
 vst = np.stack([v, v])
 vrev = Pedalboard([HighpassFilter(250), LowpassFilter(9000), Convolution(IR_PLAKA, mix=1.0)])(vst, FS)
@@ -392,15 +410,15 @@ def mp3(x, name):
     wav = os.path.join(TMP, name + ".wav"); sf.write(wav, x.T, FS)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-b:a", "192k", os.path.join(out, name + ".mp3")], check=True)
 
-out = os.path.join(SONG_DIR, "onizleme")
+out = os.path.join(SONG_DIR, "onizleme"); os.makedirs(out, exist_ok=True)
 li, lv = meter.integrated_loudness(inst.T), meter.integrated_loudness(vox.T)
-g, extra = finish(inst + vox * 10 ** ((li + 1.0 - lv) / 20), os.path.join(out, "orijinal_rehber_vokal.mp3"))
-mp3(limit(inst * g)[:, :END] * extra, "orijinal_altyapi")       # rehberli sürümle aynı kazanç: ses açıp kapatınca seviye zıplamasın
+g, extra = finish(inst + vox * 10 ** ((li + 1.0 - lv) / 20), os.path.join(out, ON + "_rehber_vokal.mp3"))
+mp3(limit(inst * g)[:, :END] * extra, ON + "_altyapi")       # rehberli sürümle aynı kazanç: ses açıp kapatınca seviye zıplamasın
 # Akustik sürüm taslağı (gitarlar + bas + yaylı + klarnet; davulsuz)
 # akustik referans (referans_harman.md): gövde 90-300 Hz payı >= 0,5; alt bas (<90) davulsuz sürümde az olmalı
 ak = Pedalboard([HighpassFilter(45), LowShelfFilter(90, -3.0), PeakFilter(200, 3.0, 0.8), Compressor(-16, 2, 20, 200),
                  HighShelfFilter(7000, -1.0)])(ak_bus.astype(np.float32), FS)
 la = meter.integrated_loudness(ak.T); ak = limit(ak * 10 ** ((-14 - la) / 20), -14)[:, :END]
-mp3(ak, "akustik_altyapi")
+mp3(ak, "akustik_altyapi" if not TON else ON + "_akustik_altyapi")
 json.dump({"duraklar": STOPS_FULL, "davul_duraklari": STOPS_DRUM}, open(os.path.join(TMP, "duraklar.json"), "w"))
 print("tamam:", out)

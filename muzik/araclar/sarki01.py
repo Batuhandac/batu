@@ -1,7 +1,8 @@
 """VARINCA YAZ — taslak üretici.
 
 Üretir: MIDI parçaları, hece zamanlaması (JSON) ve rehber vokal (MBROLA tr1 ile, WAV).
-Kullanım: python3 sarki01.py <sarki_klasoru> [gecici_klasor]
+Kullanım: [SARKI=<tanim.json>] python3 sarki01.py <sarki_klasoru> [gecici_klasor]
+  SARKI verilirse söz, melodi ve bölüm düzeni o dosyadan okunur (ör. sarki-02-utanmasam/tanim.json).
 Gerekenler: pip install mido; apt install espeak-ng mbrola mbrola-tr1
 """
 import sys, os, json, math, random, subprocess
@@ -97,6 +98,23 @@ SONG = [
  ("tag","Kapanış",62,4,["Gm","F","Eb","D7"],["T1","T2"],"light",8),
  ("outro","Çıkış",66,2,["Gm","Gm"],[],"none",8),
 ]
+# Durak yerleri (vuruş, satırın içinde): nakarat öncesinin ve köprünün son satırında müzik buradan
+# nakarata kadar susar, söz çıplak kalır.
+DURAK = {"pre": 2.5, "bridge": 4.5}
+# Başka bir şarkı aynı araçlarla üretilsin diye: SARKI=<tanim.json> verilirse söz, melodi ve bölüm
+# düzeni oradan okunur. {"L": {anahtar: [metin, melodi]}, "SONG": [[bölüm, etiket, ölçü sayısı,
+# akorlar, satırlar, davul, satır uzunluğu], ...], "DURAK": {...}}. Başlangıç ölçüleri sırayla hesaplanır.
+# Bölüm adları düzeni belirler (uretim.py): "acilis" = kancayla açılış (yalnız gitar ve ses),
+# "intro"/"outro" yoksa giriş/çıkış figürü çalınmaz, "tag"in son satırı çıplak sestir.
+TANIM = os.environ.get("SARKI")
+if TANIM:
+    _t = json.load(open(TANIM, encoding="utf-8"))
+    L = {k: tuple(v) for k, v in _t["L"].items()}
+    LINES = {k: (txt, parse(spec)) for k, (txt, spec) in L.items()}
+    SONG, _b = [], 0
+    for _name, _label, _n, _chords, _lines, _dmode, _lb in _t["SONG"]:
+        SONG.append((_name, _label, _b, _n, _chords, _lines, _dmode, _lb)); _b += _n
+    DURAK.update(_t.get("DURAK", {}))
 NBARS = SONG[-1][2] + SONG[-1][3]
 # Klarnet: nakarat sonrasının son ölçüsünde (D7) Hicaz cevabı. (vuruş, süre, nota)
 KLARNET = [(0, .5, "A5"), (.5, .25, "Bb5"), (.75, .25, "A5"), (1, .5, "G5"), (1.5, .5, "F#5"),
@@ -129,7 +147,7 @@ def build():
     def beat(bar, b=0.0): return bar * 4 + b
     for name, label, s, n, chords, lines, dmode, lb in SONG:
         for i, ch in enumerate(chords):
-            vel = 50 if name in ("intro","outro","bridge") else 62
+            vel = 50 if name in ("intro","outro","bridge","acilis") else 62
             for nt in CH[ch]: ev(T["akor"], beat(s + i), beat(s + i, 4) - 0.05, p(nt), hum(vel))
             if dmode != "none":
                 ev(T["bas"], beat(s + i), beat(s + i, 3.6), p(ROOT[ch]) - 12, hum(100))

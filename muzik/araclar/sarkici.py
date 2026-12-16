@@ -9,9 +9,11 @@ MBROLA'nın robot sesi yerine Piper'ın Türkçe erkek sesini (dfki, ~100 Hz) ku
 Anlaşılırlık için (konuşma tanıma ile ölçüldü): ünlüler şarkıdaki gibi açık söylenir
 (æ->e, ɪ->i, ʊ->u); uzun ünlüde geçişler konuşma hızında kalır, orta kısım tek yönde
 yavaşça ilerler (ileri-geri gezinme "nınını" diye duyuluyordu); k, t, b, g gibi
-patlamalılardan önce kısa kapanma konur (yoksa "gel"in g'si eriyordu).
+patlamalılardan önce kısa kapanma konur (yoksa "gel"in g'si eriyordu); ünlü yalnız dolu
+kısmından uzatılır (satır sonunda sönen ya da ötümsüzleşen ünlüde nota sessiz kalıyordu).
 
-Kullanım: python3 sarkici.py <zamanlama.json> <cikti.wav> [ses_modeli.onnx]
+Kullanım: [TON=-3] python3 sarkici.py <zamanlama.json> <cikti.wav> [ses_modeli.onnx]
+  TON: yarım ses kaydırma (kalın ses için -3 = Mi minör, -5 = Re minör).
 Ses modeli yoksa indirilir (rhasspy/piper-voices, tr_TR-dfki-medium).
 LİSANS: Ses modeli CC BY-NC-SA 4.0 (dfki-ot-data). Bu araçla çıkan vokal yalnızca prova
 içindir, ticari yayına girmez. Asıl vokal sanatçının kendi sesi olacak.
@@ -99,6 +101,13 @@ def hecele(fon, n):
         i = uz[0]; ph, s, e, _, _ = birim[i]; m = (s + e) // 2
         birim[i:i + 1] = [(ph, s, m, True, False), (ph, m, e, True, False)]
         ui = [i for i, b in enumerate(birim) if b[3]]
+    # ünlü sayısı fazla ise yan yana aynı ünlüleri birleştir ("yalvardığım" -> [ɯɯɯ]: dı-ğım için ɯ + ɯɯ)
+    while len(ui) > n:
+        for k in range(len(birim) - 1, 0, -1):
+            if birim[k][3] and birim[k - 1][3] and birim[k][0] == birim[k - 1][0]:
+                x, y = birim[k - 1], birim[k]; birim[k - 1:k + 1] = [(x[0], x[1], y[2], True, False)]; break
+        else: break
+        ui = [i for i, b in enumerate(birim) if b[3]]
     if len(ui) != n: return None
     heceler = []
     for k, v in enumerate(ui):
@@ -142,12 +151,22 @@ def satir_soyle(voice, line, oktav=-1, ton=0):
         i = int(math.floor(x)); w = x - i; j = min(i + 1, len(f0) - 1)
         return np.exp((1 - w) * lsp[i] + w * lsp[j]), (1 - w) * ap[i] + w * ap[j], f0[i] > 0 or f0[j] > 0
     E = sp.sum(axis=1)
-    v_en = [E[fr(vs):max(fr(vs) + 1, fr(ve))].mean() for _, (vs, ve), _ in hec]
+    def kararli(a, b):
+        """Ünlünün dolu kısmı: enerjisi tepe değerinin %30'undan yüksek, tepeyi içeren kesintisiz çerçeveler.
+        Satır sonunda sönen ("soruyor"un o'su) ya da ötümsüzleşen ("utan"ın u'su, "yut"un u'su) ünlü
+        uzatılınca notanın çoğu sessiz kalıyordu; uzatma yalnız bu dolu kısımdan yapılır."""
+        b = max(a, b); pk = a + int(np.argmax(E[a:b + 1])); esik = 0.3 * E[pk]; lo = hi = pk
+        while lo > a and E[lo - 1] >= esik: lo -= 1
+        while hi < b and E[hi + 1] >= esik: hi += 1
+        return lo, hi
+    def v_cerceve(vs, ve): return fr(vs), max(fr(vs), fr(ve) - 1)
+    v_en = [E[slice(*(lambda lo, hi: (lo, hi + 1))(*kararli(*v_cerceve(vs, ve))))].mean() for _, (vs, ve), _ in hec]
     hedef_en = float(np.median(v_en))
     def ekle(src_a, src_b, dur, f_hedef, sesli_zorla=False, perde=None, kazanc=1.0):
         nfr = max(1, int(round(dur * 1000 / FP)))
         a, b = fr(src_a), max(fr(src_a), fr(src_b) - 1)
         n_src = b - a + 1
+        klo, khi = kararli(a, b) if sesli_zorla else (a, b)
         g = min(5, n_src // 3) if sesli_zorla else 0         # ünlünün giriş/çıkış geçişi (en çok 25 ms)
         for j in range(nfr):
             if sesli_zorla and nfr > n_src and g > 0 and nfr > 2 * g + 1:
@@ -155,13 +174,18 @@ def satir_soyle(voice, line, oktav=-1, ton=0):
                 # (yoksa "gel" uzayınca g/l rengi bütün notaya yayılıp kelime çamurlaşıyor);
                 # arada kararlı kısım yavaşça, tek yönde ilerler. Eski ileri-geri gezinme
                 # ~7 Hz'lik bir dalgalanma yapıyor, uzun notada "nınınını" diye duyuluyordu.
+                k0, k1 = max(a + g, klo), max(max(a + g, klo), min(b - g, khi))
                 if j < g: x = a + j
-                elif j >= nfr - g: x = b - (nfr - 1 - j)
-                else: x = (a + g) + ((b - g) - (a + g)) * ((j - g) / max(nfr - 2 * g - 1, 1))
+                elif j >= nfr - g: x = min(b, k1 + g) - (nfr - 1 - j)     # çıkış geçişi dolu kısmın hemen ardından
+                else: x = k0 + (k1 - k0) * ((j - g) / max(nfr - 2 * g - 1, 1))
             else:
                 x = a + (b - a) * (j / max(nfr - 1, 1))
             spx, apx, sesli = kare(min(max(x, 0), len(f0) - 1))
-            if sesli_zorla: apx = np.minimum(apx, ap_tavan); spx = spx * kazanc
+            if sesli_zorla:
+                kzz = kazanc
+                if g <= j < nfr - g:     # kararlı kısımda hiçbir çerçeve hedefin yarısından sönük kalmasın
+                    kzz = max(kazanc, min(40.0, 0.5 * hedef_en / max(float(spx.sum()), 1e-12)))
+                apx = np.minimum(apx, ap_tavan); spx = spx * kzz
             out_sp.append(spx); out_ap.append(apx)
             ff = perde(j * FP / 1000) if perde else f_hedef
             out_f0.append(ff if (sesli or sesli_zorla) else 0.0)
@@ -216,7 +240,7 @@ def satir_soyle(voice, line, oktav=-1, ton=0):
                 derin = min(1.0, (uzun - 0.25) / 0.3) * 0.28
                 f = f * 2 ** (derin * math.sin(2 * math.pi * 5.4 * uzun) / 12)
             return f
-        kz = float(np.clip(hedef_en / max(v_en[k], 1e-12), 1.0, 6.0))   # satır sonunda sönen ünlüleri kaldır
+        kz = float(np.clip(hedef_en / max(v_en[k], 1e-12), 1.0, 16.0))  # sönük ünlüleri kaldır (en çok 12 dB)
         ekle(vs, ve, v_son - v_bas, f_ilk, sesli_zorla=True, perde=perde, kazanc=kz); imlec = v_son
         f_son = hz(notes[-1][0])
         for (s, e), d in zip(co, co_d): unsuz(s, e, d, f_son); imlec += d
@@ -232,7 +256,7 @@ def main():
     Z = json.load(open(zam, encoding="utf-8"))
     toplam = np.zeros(int((Z["sure"] + 3) * FS))
     for line in Z["satirlar"]:
-        y, t0 = satir_soyle(voice, line)
+        y, t0 = satir_soyle(voice, line, ton=int(os.environ.get("TON", "0")))
         if y is None: continue
         a = max(0, int(round(t0 * FS)))
         y = y.astype(np.float64)
