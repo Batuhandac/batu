@@ -15,7 +15,7 @@ for ln in d["satirlar"]:
     for k, sy in enumerate(ln["syl"]):
         start = pos
         while pos < len(text) and not low(text[pos]).isalpha(): pos += 1   # baştaki tırnak vb.
-        for ch in sy["t"]:
+        for ch in sy.get("y", sy["t"]):                                        # yazılışı (söylenişi farklıysa "y")
             if text[pos] == "'" and ch != "'": pos += 1                       # hecenin içindeki kesme (Müslüm'ü)
             assert low(text[pos]) == ch, (ln["key"], sy["t"], text[pos:])
             pos += 1

@@ -49,11 +49,18 @@ L = {
  "T2": ("Ben hâlâ varamadım", "ben Bb4 .5 1|hâ C5 1 1.5|lâ Bb4 1.5 2|va A4 2.5 3|ra Bb4 3 3.5|ma A4 3.5 4|dım G4 4 7"),
 }
 def parse(spec):
+    """Hece "söylenen[yazılan]" olabilir: "bi[bir]", "di[diye]". Rehber vokal ve hece sayısı söyleneni,
+    prova sayfası yazılanı kullanır. Konuşmada "bir" -> "bi", "diyecektin" -> "dicektin" diye çıkar;
+    melodi ağızdan çıkan heceye yazılır, söz metni doğru yazımla kalır."""
     syl = []
     for tok in spec.split("|"):
         t, n, a, b = tok.split()
-        if t == "~": syl[-1]["n"].append((p(n), float(a), float(b)))
-        else: syl.append({"t": t, "n": [(p(n), float(a), float(b))]})
+        if t == "~": syl[-1]["n"].append((p(n), float(a), float(b))); continue
+        y = None
+        if "[" in t: t, y = t[:-1].split("[")
+        d = {"t": t, "n": [(p(n), float(a), float(b))]}
+        if y is not None: d["y"] = y
+        syl.append(d)
     return syl
 LINES = {k: (txt, parse(spec)) for k, (txt, spec) in L.items()}
 
@@ -131,7 +138,9 @@ def build():
             for sy in syl:
                 notes = [(m, beat(s, lb * i + a) * SPB, (beat(s, lb * i + z) - 0.03) * SPB) for m, a, z in sy["n"]]
                 for m, a, z in notes: ev(T["melodi"], a / SPB, z / SPB, m, hum(100))
-                out.append({"t": sy["t"], "n": [[m, round(a, 3), round(z, 3)] for m, a, z in notes]})
+                o = {"t": sy["t"], "n": [[m, round(a, 3), round(z, 3)] for m, a, z in notes]}
+                if "y" in sy: o["y"] = sy["y"]
+                out.append(o)
             timing.append({"sec": label, "key": key, "text": txt, "syl": out})
         for bar in range(s, s + n): drums(T["davul"], beat(bar), dmode, bar - s, n)
     return T, total, timing
