@@ -20,9 +20,10 @@ import sys, os, glob, json, subprocess
 import numpy as np, mido, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import butter, sosfilt, sosfilt_zi, resample_poly
 from pedalboard import (Pedalboard, Reverb, Compressor, HighpassFilter, LowpassFilter, PeakFilter,
-                        HighShelfFilter, LowShelfFilter, Limiter, Delay, Chorus)
+                        HighShelfFilter, LowShelfFilter, Limiter, Delay, Chorus, Convolution)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sarki01 as S
+import oda
 
 SONG_DIR, TMP, SMP = sys.argv[1:4]
 TON = int(sys.argv[4]) if len(sys.argv) > 4 else 0
@@ -319,7 +320,15 @@ CH = {
 LEVEL = {"piyano": -19, "gitar": -20, "yayli": -24, "perk": -22, "kick": -17, "bas808": -16, "hat": -24, "snare": -24, "fx": -27}
 AKUSTIK = ("piyano", "gitar", "yayli")      # akustik sürüm taslağı: davulsuz, 808'siz
 meter = pyln.Meter(FS)
-rev = Pedalboard([HighpassFilter(250), Reverb(room_size=0.7, damping=0.45, wet_level=1.0, dry_level=0.0, width=1.0)])
+# Yankı: üretilmiş darbe tepkisiyle konvolüsyon (oda.py). Seviye ölçülerek ayarlanır: eski Freeverb dry'ın
+# yalnızca 7,5 LU altındaydı (vokalde 7,2) ve demoyu "yıkanmış" duyuruyordu; modern pop -11 / -13 civarı.
+IR_ODA = oda.ir_uret(os.path.join(TMP, "ir_oda.wav"), rt60=1.5)
+IR_PLAKA = oda.ir_uret(os.path.join(TMP, "ir_plaka.wav"), rt60=2.0, on_gecikme_ms=28, parlaklik=0.85, erken=False)
+rev = Pedalboard([HighpassFilter(250), Convolution(IR_ODA, mix=1.0)])
+def wet_at(wet, dry, lu):
+    """Yankı dönüşünü dry sinyalin 'lu' LU altına ayarla."""
+    lw, ld = meter.integrated_loudness(wet.T), meter.integrated_loudness(dry.T)
+    return wet * 10 ** ((ld - lu - lw) / 20) if np.isfinite(lw) and np.isfinite(ld) else wet
 bus = np.zeros((2, N)); send = np.zeros((2, N)); ak_bus = np.zeros((2, N)); ak_send = np.zeros((2, N))
 for k, y in stems.items():
     board, pan, rs = CH[k]
@@ -333,7 +342,7 @@ for k, y in stems.items():
         ak = st if k != "yayli" else np.stack([y_ak * np.sqrt(0.5 - pan / 2) * 1.414, y_ak * np.sqrt(0.5 + pan / 2) * 1.414]) * 10 ** ((LEVEL[k] - l) / 20)
         ak_bus += ak; ak_send += ak * rs
     if not TON: sf.write(os.path.join(TMP, f"kanal_{k}.wav"), st.T.astype(np.float32), FS)
-bus += rev(send.astype(np.float32), FS); ak_bus += rev(ak_send.astype(np.float32), FS)
+bus += wet_at(rev(send.astype(np.float32), FS), bus, 11); ak_bus += wet_at(rev(ak_send.astype(np.float32), FS), ak_bus, 11)
 def limit(x):
     """Tepe sınırlayıcı, 4 kat örneklemede (kick tıkı örnek arası tepeleri +4 dB taşırıyordu).
     pedalboard Limiter eşiği 0 dBFS'e yükseltir; geri alıp tepeyi -2 dBFS'te tut (mp3 tepeyi biraz yükseltiyor)."""
@@ -357,9 +366,9 @@ v = np.pad(v, (0, max(0, N - len(v))))[:N].astype(np.float32)
 vchain = Pedalboard([HighpassFilter(100), Compressor(-20, 3, 8, 100), PeakFilter(3000, 2.5, 1), HighShelfFilter(9000, 2)])
 v = vchain(v[None, :], FS)[0]
 vst = np.stack([v, v])
-vrev = Pedalboard([HighpassFilter(250), Reverb(room_size=0.55, wet_level=1.0, dry_level=0.0, width=1.0)])(vst, FS)
-vdel = Pedalboard([HighpassFilter(400), Delay(delay_seconds=SPB, feedback=0.28, mix=1.0)])(vst, FS)
-vox = vst + 0.2 * vrev + 0.09 * vdel
+vrev = Pedalboard([HighpassFilter(250), LowpassFilter(9000), Convolution(IR_PLAKA, mix=1.0)])(vst, FS)
+vdel = Pedalboard([HighpassFilter(400), LowpassFilter(5000), Delay(delay_seconds=SPB, feedback=0.28, mix=1.0)])(vst, FS)
+vox = vst + wet_at(vrev, vst, 13) + wet_at(vdel, vst, 20)
 
 def finish(mix, path, lufs=-11.0):
     l = meter.integrated_loudness(mix.T); mix = mix * 10 ** ((lufs - l) / 20)
