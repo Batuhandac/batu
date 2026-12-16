@@ -75,14 +75,17 @@ Yapı, listedeki 47 şarkının zaman damgalı sözlerinden çıkan ölçülere 
   - `orijinal_rehber_vokal.mp3`: Sözler rehber vokalle söyleniyor, arkada melodi hafifçe obuayla da çalıyor. **Ritmi ve hangi hecenin hangi vuruşa düştüğünü buradan öğren.** Vokal robotik, çünkü konuşma sentezinden ses ses üretildi. Perdesi ve zamanlaması ise ölçüldü: 361 notanın hepsi doğru perdede, ±50 cent içinde (`../araclar/perde_kontrol.py`). Rehber vokal rahat bir erkek aralığında, yazılan melodinin bir oktav altında.
   - `orijinal_altyapi.mp3`: Melodisiz altyapı. **Bunun üstüne telefona söyle**, sesini test et.
   - `kulup_rehber_vokal.mp3`: Kulüp versiyonu aynı vokalle, 16 ölçülük DJ girişi ve çıkışı dahil.
+  - `akustik_altyapi.mp3`: Akustik sürüm taslağı (piyano, naylon gitar, yaylılar; davulsuz). Resmî sped-up yerine çıkacak sürüm budur (`tiktok.md` §5).
+  - `tiktok/`: TikTok'ta kullanılacak 4 anın 15 saniyelik klipleri, vokalli ve altyapılı. Hangisinin ne için olduğu `tiktok.md`'de.
+- **`tiktok.md`:** Hangi satırlar TikTok'ta kullanılacak, hangi videolar çekilecek, yayın sırası, 12 haftalık tohumlama planı.
 - **`zamanlama_orijinal.json` / `zamanlama_kulup.json`:** Her hecenin saniye cinsinden başlangıcı, bitişi ve notası. Karaoke sayfası ve vokal sentezi bu dosyaları kullanıyor.
 - **MIDI dosyaları (`midi/`):** DAW'a sürükle, her parçaya kendi sesini ata. `*_melodi`, `*_akor`, `*_bas`, `*_davul`, `*_riff` ayrı ayrı. `*_tum` hepsi bir arada, `*_altyapi` melodisiz.
   - Davul kanalı GM düzeninde. 36 kick, 38 trampet, 39 el çırpma, 42 kapalı hi-hat, 62–64 conga/darbuka, 70 shaker.
 - **`onizleme/prova.html`:** Karaoke prova sayfası. Heceler vuruşla birlikte yanıyor, rehber vokal açılıp kapanabiliyor.
 - **Araçlar (`../araclar/`):**
   - `sarki01.py`: Sözler, melodi, yapı ve hece eşlemesi bu dosyada. MIDI, zamanlama ve rehber vokal üretir.
-  - `uretim.py`: Orijinal versiyonun altyapısını gerçek enstrüman örnekleriyle (CC0 piyano, naylon gitar, darbuka) ve sentez 808/davulla üretir. Durakları, köprüdeki kulüp geçişini ve mix'i yapar. Örnekleri `ornekleri_indir.sh` indirir, lisanslar `../LISANSLAR.md`'de.
+  - `uretim.py`: Orijinal versiyonun altyapısını gerçek enstrüman örnekleriyle (CC0 piyano, naylon gitar, darbuka) ve sentez 808/davulla üretir. Durakları, köprüdeki kulüp geçişini, mix'i ve akustik taslağı yapar. Son argüman olarak yarım ses verilirse (ör. `+3`) altyapıyı o tonda üretir. Alt frekans dengesi hitlerle ölçüldü: 90 Hz altı %64 (hitler %62), 90–300 Hz %17 (hitler %26, üst sınır %32). Örnekleri `ornekleri_indir.sh` indirir, lisanslar `../LISANSLAR.md`'de.
   - `karistir.sh`: Kulüp versiyonunun (henüz basit General MIDI sesleriyle) önizlemesini üretir.
   - `perde_kontrol.py`: Rehber vokalin ya da senin kaydının perdesini notalarla karşılaştırır.
-  - `vokal_isle.py`: Senin kaydını şarkıya hizalar, tonunu bulur, akort eder (sertlik ayarlı autotune), istersen satır zamanlamasını düzeltir, efekt ve çift ses ekleyip altyapıyla karıştırır. Satır satır rapor yazar.
+  - `vokal_isle.py`: Senin kaydını şarkıya hizalar ve tonunu bulur. Varsayılan akort doğaldır: yalnızca belirgin biçimde kaymış notaları düzeltir, nefesi ve nota içindeki kayışı bırakır (hit vokaller böyle; `tiktok.md` §7). İstersen satır zamanlamasını düzeltir. Efekt ekler, çift sesi yalnızca son nakarata koyar. Altyapıyı `uretim.py` ile senin tonunda üretip karıştırır ve satır satır rapor yazar.
   - `prova_veri.py`: Prova sayfasının verisini üretir.

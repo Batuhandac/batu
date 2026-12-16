@@ -1,9 +1,11 @@
 """VARINCA YAZ — gerçek enstrüman örnekleriyle altyapı ve önizleme.
 
-Kullanım: python3 uretim.py <sarki_klasoru> <gecici_klasor> <ornek_klasoru>
+Kullanım: python3 uretim.py <sarki_klasoru> <gecici_klasor> <ornek_klasoru> [ton]
   ornek_klasoru: ornekleri_indir.sh'in indirdiği yer (CC0 FreePats örnekleri)
+  ton: yarım ses kaydırma (ör. +3). Verilirse yalnızca <gecici>/altyapi_ton+3.wav yazılır (vokal_isle.py kullanır).
   Önce: python3 sarki01.py <sarki_klasoru> <gecici_klasor>   (zamanlama + rehber vokal)
-Çıktı: <sarki>/onizleme/orijinal_rehber_vokal.mp3, orijinal_altyapi.mp3; gecici klasörde kanal kanal wav.
+Çıktı: <sarki>/onizleme/orijinal_rehber_vokal.mp3, orijinal_altyapi.mp3, akustik_altyapi.mp3;
+       gecici klasörde kanal kanal wav ve aynı adlarla wav.
 
 Düzen (akis_tempo.md ve tiktok.md'ye göre):
   - Piyano: kıtada arpej, nakaratta senkoplu akor. Naylon gitar: Hicaz riff'i (giriş, drop, çıkış) ve nakarat aralarında cevap.
@@ -23,6 +25,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sarki01 as S
 
 SONG_DIR, TMP, SMP = sys.argv[1:4]
+TON = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+if TON:                                    # bütün perdeli notalar S.p'den geçer; davul notaları geçmez
+    _p = S.p; S.p = lambda n: _p(n) + TON
 FS, SPB = 44100, S.SPB
 rng = np.random.default_rng(11)
 NB = S.NBARS
@@ -111,7 +116,7 @@ def kick_sig():
     return np.tanh(2.0 * y)
 def hat_sig(open_=False):
     n = int((0.35 if open_ else 0.08) * FS)
-    y = sosfilt(butter(4, 7000, "hp", fs=FS, output="sos"), rng.normal(0, 1, n))
+    y = sosfilt(butter(4, [7000, 14000], "bp", fs=FS, output="sos"), rng.normal(0, 1, n))   # 14 kHz üstü yok: mp3 ve telefonda tepe taşmasın
     return y * np.exp(-np.arange(n) / ((0.12 if open_ else 0.018) * FS))
 def snare_sig():
     n = int(0.25 * FS); t = np.arange(n) / FS
@@ -295,6 +300,7 @@ kenv = np.convolve(np.abs(stems["kick"]) > 0.05, np.ones(int(0.01 * FS)), "same"
 duck_curve = np.ones(N); idx = np.flatnonzero(np.diff(kenv.astype(int)) == 1)
 dl = int(0.14 * FS); shape = 1 - 0.55 * np.exp(-np.arange(dl) / (0.05 * FS))
 for i in idx: duck_curve[i:i + dl] = np.minimum(duck_curve[i:i + dl], shape[:len(duck_curve[i:i + dl])])
+yayli_kuru = stems["yayli"].copy()             # akustik sürümde kick yok, yaylılar pompalamasın
 stems["bas808"] *= duck_curve; stems["yayli"] *= 0.5 + 0.5 * duck_curve
 
 # ---------- Kanal işlemleri, pan, reverb ----------
@@ -310,21 +316,40 @@ CH = {
     "snare": (Pedalboard([HighpassFilter(150), Compressor(-14, 3, 3, 90)]), 0.05, 0.18),
     "fx": (Pedalboard([HighpassFilter(30)]), 0.0, 0.25),
 }
-LEVEL = {"piyano": -19, "gitar": -20, "yayli": -24, "perk": -22, "kick": -17, "bas808": -16, "hat": -26, "snare": -24, "fx": -27}
+LEVEL = {"piyano": -19, "gitar": -20, "yayli": -24, "perk": -22, "kick": -17, "bas808": -16, "hat": -24, "snare": -24, "fx": -27}
+AKUSTIK = ("piyano", "gitar", "yayli")      # akustik sürüm taslağı: davulsuz, 808'siz
 meter = pyln.Meter(FS)
 rev = Pedalboard([HighpassFilter(250), Reverb(room_size=0.7, damping=0.45, wet_level=1.0, dry_level=0.0, width=1.0)])
-bus = np.zeros((2, N)); send = np.zeros((2, N))
+bus = np.zeros((2, N)); send = np.zeros((2, N)); ak_bus = np.zeros((2, N)); ak_send = np.zeros((2, N))
 for k, y in stems.items():
     board, pan, rs = CH[k]
+    if k == "yayli": y_ak = proc(yayli_kuru, board)
     y = proc(y, board)
     l = meter.integrated_loudness(y)
     if np.isfinite(l): y = y * 10 ** ((LEVEL[k] - l) / 20)
     st = np.stack([y * np.sqrt(0.5 - pan / 2) * 1.414, y * np.sqrt(0.5 + pan / 2) * 1.414])
     bus += st; send += st * rs
-    sf.write(os.path.join(TMP, f"kanal_{k}.wav"), st.T.astype(np.float32), FS)
-bus += rev(send.astype(np.float32), FS)
-master = Pedalboard([Compressor(-14, 2, 30, 200), LowShelfFilter(80, 1.0), HighShelfFilter(12000, 1.0)])
+    if k in AKUSTIK:
+        ak = st if k != "yayli" else np.stack([y_ak * np.sqrt(0.5 - pan / 2) * 1.414, y_ak * np.sqrt(0.5 + pan / 2) * 1.414]) * 10 ** ((LEVEL[k] - l) / 20)
+        ak_bus += ak; ak_send += ak * rs
+    if not TON: sf.write(os.path.join(TMP, f"kanal_{k}.wav"), st.T.astype(np.float32), FS)
+bus += rev(send.astype(np.float32), FS); ak_bus += rev(ak_send.astype(np.float32), FS)
+def limit(x):
+    """Tepe sınırlayıcı, 4 kat örneklemede (kick tıkı örnek arası tepeleri +4 dB taşırıyordu).
+    pedalboard Limiter eşiği 0 dBFS'e yükseltir; geri alıp tepeyi -2 dBFS'te tut (mp3 tepeyi biraz yükseltiyor)."""
+    u = resample_poly(x.astype(np.float64), 4, 1, axis=-1).astype(np.float32)
+    u = Limiter(threshold_db=-2.0, release_ms=80)(u, FS * 4) * 10 ** (-2.0 / 20)
+    return resample_poly(u, 1, 4, axis=-1).astype(np.float32)
+
+# tiktok.md §7: hitlerde 90 Hz altı enerji ~%62, 90-300 Hz ~%26; telefonda duyulsun diye 6 kHz üstü biraz açık
+master = Pedalboard([Compressor(-14, 2, 30, 200), LowShelfFilter(80, 1.0), HighShelfFilter(6000, 3.5)])
 inst = master(bus.astype(np.float32), FS)
+END = int((NB * 4 * SPB + 4) * FS)
+if TON:
+    l = meter.integrated_loudness(inst.T); inst = inst * 10 ** ((-12 - l) / 20)
+    inst = limit(inst)
+    path = os.path.join(TMP, f"altyapi_ton{TON:+d}.wav"); sf.write(path, inst[:, :END].T, FS)
+    print("tamam:", path); sys.exit(0)
 
 # ---------- Rehber vokal ----------
 v, vfs = sf.read(os.path.join(TMP, "vokal_orijinal.wav")); v = resample_poly(v, FS, vfs)
@@ -335,9 +360,6 @@ vst = np.stack([v, v])
 vrev = Pedalboard([HighpassFilter(250), Reverb(room_size=0.55, wet_level=1.0, dry_level=0.0, width=1.0)])(vst, FS)
 vdel = Pedalboard([HighpassFilter(400), Delay(delay_seconds=SPB, feedback=0.28, mix=1.0)])(vst, FS)
 vox = vst + 0.2 * vrev + 0.09 * vdel
-
-def limit(x):   # pedalboard Limiter eşiği 0 dBFS'e yükseltir; geri alıp tepeyi -3 dBFS'te tut (mp3 tepeyi ~1,5 dB yükseltiyor)
-    return Limiter(threshold_db=-3.0, release_ms=80)(x.astype(np.float32), FS) * 10 ** (-3.0 / 20)
 
 def finish(mix, path, lufs=-11.0):
     l = meter.integrated_loudness(mix.T); mix = mix * 10 ** ((lufs - l) / 20)
@@ -356,5 +378,11 @@ inst2 = limit(inst * g)[:, :int((NB * 4 * SPB + 4) * FS)]
 sf.write(os.path.join(TMP, "orijinal_altyapi.wav"), inst2.T, FS)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(TMP, "orijinal_altyapi.wav"), "-b:a", "192k",
                 os.path.join(out, "orijinal_altyapi.mp3")], check=True)
+# Akustik sürüm taslağı (tiktok.md §6, §9.8: resmi sped-up yerine akustik sürüm)
+ak = Pedalboard([Compressor(-16, 2, 20, 200), LowShelfFilter(120, 2.0), HighShelfFilter(6000, 2.0)])(ak_bus.astype(np.float32), FS)
+la = meter.integrated_loudness(ak.T); ak = limit(ak * 10 ** ((-13 - la) / 20))[:, :END]
+sf.write(os.path.join(TMP, "akustik_altyapi.wav"), ak.T, FS)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(TMP, "akustik_altyapi.wav"), "-b:a", "192k",
+                os.path.join(out, "akustik_altyapi.mp3")], check=True)
 json.dump({"duraklar": STOPS_FULL, "davul_duraklari": STOPS_DRUM}, open(os.path.join(TMP, "duraklar.json"), "w"))
 print("tamam:", out)

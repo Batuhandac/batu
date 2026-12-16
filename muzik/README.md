@@ -30,9 +30,11 @@
 ## Bu hafta (16–21 Aralık)
 
 - [ ] Yeni sözleri (`sarki-01-varinca-yaz/sozler.md`) oku. Sondaki beş soruyu kendi hayatınla cevapla.
+- [ ] `sarki-01-varinca-yaz/tiktok.md`'yi oku, `onizleme/tiktok/` kliplerini dinle. TikTok'ta kullanılacak 4 andan hangisi sana en çok "bu ben" diyor?
 - [ ] `onizleme/orijinal_rehber_vokal.mp3`'ü dinle, ritmi ondan öğren (prova sayfası da var).
-- [ ] `orijinal_altyapi.mp3` çalarken nakaratı telefona söyle. Bu senin ses testin. Kaydı buraya yüklersen perde doğruluğunu ve ses aralığını ölçerim.
 - [ ] Telefona 2–3 dakika gerçek bir ayrılık hikâyesi anlat (söz değil, sohbet). Satırları senin cümlelerinle değiştireceğiz.
+
+**Son aşama (ses):** Söz, müzik ve TikTok anları onaylanınca: `orijinal_altyapi.mp3` çalarken nakaratı telefona söyle, kaydı gönder. `araclar/vokal_isle.py` hizalar, tonunu bulur, doğal akort eder ve altyapıyla karıştırır. Kancayı 3 tonda deneyeceğiz (şimdiki, +2, +4).
 - [ ] `kurulum.md`'nin 1. bölümünü kur.
 - [ ] Elektrocu arkadaşla konuş: tam olarak ne çalıyor, hangi programı kullanıyor?
 - [ ] İsim kısa listesine bak ve oyla (aşağıda).

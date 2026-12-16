@@ -1,22 +1,29 @@
 """Senin ses kaydını şarkıya oturtur: hizalar, akort eder, efekt verir, altyapıyla karıştırır.
 
 Kullanım:
-  python3 vokal_isle.py <kayit.(m4a|mp3|wav|...)> <sarki_klasoru> [--tmp KLASOR] [--sertlik 0.7]
-                        [--zaman] [--ton N] [--ad ornek]
+  python3 vokal_isle.py <kayit.(m4a|mp3|wav|...)> <sarki_klasoru> --ornekler KLASOR [--tmp KLASOR]
+                        [--esik 25] [--kalan 8] [--sertlik 0] [--zaman] [--ton N] [--ad ornek]
 
 Ne yapar:
   1. Kaydı şarkının zaman çizelgesine hizalar (kayda ne zaman bastığın önemli değil).
   2. Hangi tonda söylediğini bulur. Farklı bir tonda söylediysen altyapıyı senin tonuna kaydırır.
-  3. Her notayı zamanlama dosyasındaki notaya akort eder. --sertlik 0 doğal, 1 tam autotune efekti.
+  3. Akort, varsayılan olarak doğal (tiktok.md §7: hit vokallerin %51'i ızgarada, demomuz %77-82):
+     yalnızca --esik centten fazla kaymış notalar düzeltilir ve onlar da tam ortaya değil --kalan cent
+     yakınına çekilir. Nota içindeki kayış, düşüş, titreme korunur; dokunulmayan notalar senin gerçek
+     kaydındır (yeniden sentezlenmez). --sertlik 1 bilerek "autotune efekti" ister.
   4. --zaman verilirse satır satır zamanlamayı da düzeltir (geç ya da erken girdiğin satırları kaydırır).
-  5. Kompresör, EQ, reverb, delay ve nakaratlarda çift ses ekler, altyapıyla karıştırır.
+  5. Kompresör, EQ, reverb, delay; çift ses yalnızca son nakaratta ve "Varınca yaz" satırlarının altında
+     değil (kanca satırı tek ve çıplak kalır). Gürültü azaltma hafif: nefes ve hırıltı kalır.
+     Altyapı uretim.py'nin gerçek enstrümanlı altyapısıdır; farklı tonda söylediysen o tonda yeniden üretilir.
   6. Satır satır rapor yazar: hangi satırda geç kaldın, hangi notalarda detone oldun.
 Çıktı: <sarki>/onizleme/<ad>.mp3 ve <sarki>/onizleme/<ad>_rapor.md
 Gerekenler: pip install pyworld pedalboard noisereduce pyloudnorm mido soundfile scipy; apt install ffmpeg fluidsynth
+            (altyapı için uretim.py ve ornekleri_indir.sh)
+Sonra kontrol: rapor ızgarada kalan ses oranını yazar; hedef %45-65 (hit aralığı).
 """
 import argparse, json, math, os, subprocess
 import numpy as np
-import pyworld as pw, pyloudnorm as pyln, noisereduce as nr, mido, soundfile as sf
+import pyworld as pw, pyloudnorm as pyln, noisereduce as nr, soundfile as sf
 from scipy.signal import correlate, resample_poly, find_peaks
 from scipy.ndimage import uniform_filter1d
 from pedalboard import (Pedalboard, HighpassFilter, Compressor, PeakFilter, HighShelfFilter,
@@ -25,14 +32,17 @@ from pedalboard import (Pedalboard, HighpassFilter, Compressor, PeakFilter, High
 ap = argparse.ArgumentParser()
 ap.add_argument("kayit"); ap.add_argument("sarki")
 ap.add_argument("--tmp", default="/tmp")
-ap.add_argument("--sertlik", type=float, default=0.7)
+ap.add_argument("--ornekler", required=True, help="ornekleri_indir.sh'in indirdiği klasör")
+ap.add_argument("--esik", type=float, default=25, help="bu kadar centten az kaymış notalara dokunma")
+ap.add_argument("--kalan", type=float, default=8, help="düzeltilen notayı ortadan bu kadar cent uzakta bırak")
+ap.add_argument("--sertlik", type=float, default=0.0, help="0 doğal; 1 tam autotune efekti (her notaya uygulanır)")
 ap.add_argument("--zaman", action="store_true")
 ap.add_argument("--ton", type=int, default=None)
 ap.add_argument("--ad", default="senin_sesin_ornek")
 A = ap.parse_args()
 
 FS, FP, HOP = 44100, 5.0, 0.01           # örnekleme, WORLD çerçevesi (ms), hizalama çerçevesi (sn)
-SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
+HERE = os.path.dirname(os.path.abspath(__file__))
 Z = json.load(open(os.path.join(A.sarki, "zamanlama_orijinal.json"), encoding="utf-8"))
 BEAT = 60 / Z["bpm"]
 
@@ -44,7 +54,7 @@ def load(path):
 # ---------- 1. Kayıt: temizle, perde çıkar ----------
 x = load(A.kayit)
 x = x / (np.max(np.abs(x)) + 1e-9) * 0.9
-x = nr.reduce_noise(y=x, sr=FS, stationary=True, prop_decrease=0.6)
+x = nr.reduce_noise(y=x, sr=FS, stationary=True, prop_decrease=0.4)   # yalnız oda uğultusu; nefes kalsın
 x16 = resample_poly(x, 160, 441)
 f0, tpos = pw.harvest(x16, 16000, f0_floor=65, f0_ceil=900, frame_period=FP)
 sp = pw.cheaptrick(x, f0, tpos, FS)
@@ -106,7 +116,7 @@ for sec, txt, ls, le in lines:
 
 # ---------- 4. Akort ----------
 corr = np.full(len(f0), np.nan)
-acc_before = []
+acc_before, touched, skipped = [], 0, 0
 for m, a, b, li in notes:
     ua, ub = a - O * HOP - shift[li], b - O * HOP - shift[li]                # notayı gerçekte söylediğin an
     i0, i1 = int((ua + 0.02) / (FP / 1000)), int((ub - 0.01) / (FP / 1000))
@@ -116,8 +126,14 @@ for m, a, b, li in notes:
     tgt = m + TON + 12 * OKT
     mid = seg[int(len(seg) * .2):max(int(len(seg) * .8), int(len(seg) * .2) + 1)]
     med = np.nanmedian(mid) if np.any(~np.isnan(mid)) else np.nanmedian(seg)
-    acc_before.append((li, 100 * (med - tgt)))
-    corr[i0:i1][v] = A.sertlik * (tgt - seg[v]) + (1 - A.sertlik) * (tgt - med)
+    dev = 100 * (med - tgt); acc_before.append((li, dev))
+    if abs(dev) > 350:                       # büyük olasılıkla perde izleme hatası ya da bilerek başka nota: dokunma
+        corr[i0:i1][v] = 0.0; skipped += 1; continue
+    if A.sertlik == 0 and abs(dev) <= A.esik:
+        corr[i0:i1][v] = 0.0; continue
+    note_shift = -(dev - np.sign(dev) * min(abs(dev), A.kalan)) / 100   # ortaya değil, --kalan cent yakınına
+    corr[i0:i1][v] = A.sertlik * (tgt - seg[v]) + (1 - A.sertlik) * note_shift
+    touched += 1
 voiced = f0 > 0
 # notaların dışındaki sesli çerçeveler: komşu notalardan ara değer, hiç nota yoksa dokunma
 idx = np.arange(len(f0)); runs = np.split(idx[voiced], np.where(np.diff(idx[voiced]) > 1)[0] + 1)
@@ -132,7 +148,17 @@ f0n = np.where(voiced, f0 * 2 ** (corr / 12), 0.0)
 def synth(f, cents=0.0):
     y = pw.synthesize(np.where(f > 0, f * 2 ** (cents / 1200), 0.0), sp, apr, FS, FP)
     return y[:len(x)] if len(y) >= len(x) else np.pad(y, (0, len(x) - len(y)))
-lead_u = synth(f0n)
+# Yalnızca düzeltilen yerler yeniden sentezlenir; geri kalanı senin ham kaydın (nefes, hırıltı, oda)
+w = (np.abs(corr) > 0.01).astype(float)
+w = np.clip(uniform_filter1d(np.convolve(w, np.ones(5), "same").clip(0, 1), size=5), 0, 1)   # 25 ms yumuşak geçiş
+wt = np.interp(np.arange(len(x)) / FS, tpos, w)
+lead_u = x * (1 - wt) + synth(f0n) * wt
+
+def grid_stats(f):
+    c = 1200 * np.log2(f[f > 0] / 440.0); c = (c + 50) % 100 - 50
+    return 100 * np.mean(np.abs(c) <= 15)
+grid_before, grid_after = grid_stats(f0), grid_stats(f0n)
+print(f"akort: {touched} nota düzeltildi, {skipped} nota atlandı | ızgarada (±15 c): {grid_before:.0f}% -> {grid_after:.0f}%")
 
 # ---------- 5. Şarkı zamanına yerleştir ----------
 N = int((Z["sure"] + 6) * FS)
@@ -158,10 +184,10 @@ def place(sig_u):
     return out
 lead = place(lead_u)
 
-# Nakaratlarda çift ses (±8 cent, 12/20 ms gecikme), iki yana
+# Çift ses (±8 cent, 12/20 ms gecikme) yalnızca son nakaratta, kanca satırının altında değil (tiktok.md §9.4)
 chorus_mask = np.zeros(N)
 for sec, txt, ls, le in lines:
-    if "akarat" in sec or sec == "Kapanış":
+    if sec == "Son nakarat" and not txt.startswith("Varınca yaz"):
         chorus_mask[int((ls - 0.1) * FS):int((le + 0.3) * FS)] = 1
 chorus_mask = uniform_filter1d(chorus_mask, int(0.05 * FS))
 dl = place(synth(f0n, +8)); dr = place(synth(f0n, -8))
@@ -172,33 +198,27 @@ chain = Pedalboard([HighpassFilter(90), Compressor(threshold_db=-22, ratio=3.5, 
                     Compressor(threshold_db=-12, ratio=2, attack_ms=2, release_ms=60)])
 lead = chain(lead.astype(np.float32), FS)
 dl = chain(dl.astype(np.float32), FS); dr = chain(dr.astype(np.float32), FS)
-dry = np.stack([lead + 0.35 * dl, lead + 0.35 * dr])
+dry = np.stack([lead + 0.3 * dl, lead + 0.3 * dr])
 send = np.stack([lead, lead]).astype(np.float32)
 rev = Pedalboard([HighpassFilter(200), Reverb(room_size=0.6, damping=0.5, wet_level=1.0, dry_level=0.0, width=1.0)])(send, FS)
 dly = Pedalboard([HighpassFilter(300), Delay(delay_seconds=BEAT, feedback=0.3, mix=1.0)])(send, FS)
 vox = dry + 0.22 * rev + 0.10 * dly
 
-# ---------- 6. Altyapı (gerekirse senin tonuna kaydırılmış) ----------
-mid_in = os.path.join(A.sarki, "midi", "orijinal_altyapi.mid")
-mf = mido.MidiFile(mid_in)
-if TON:
-    for tr in mf.tracks:
-        for msg in tr:
-            if msg.type in ("note_on", "note_off") and msg.channel != 9: msg.note = max(0, min(127, msg.note + TON))
-mid_t = os.path.join(A.tmp, "altyapi_ton.mid"); mf.save(mid_t)
-bw = os.path.join(A.tmp, "altyapi_ton.wav")
-subprocess.run(["fluidsynth", "-ni", "-q", "-g", "0.7", "-R", "1", "-C", "1", "-r", str(FS), "-F", bw, SF2, mid_t],
-               check=True, capture_output=True)
+# ---------- 6. Altyapı: uretim.py'nin gerçek enstrümanlı altyapısı, senin tonunda ----------
+bw = os.path.join(A.tmp, "orijinal_altyapi.wav" if TON == 0 else f"altyapi_ton{TON:+d}.wav")
+if not os.path.exists(bw):
+    subprocess.run(["python3", os.path.join(HERE, "uretim.py"), A.sarki, A.tmp, A.ornekler, str(TON)], check=True)
 back, bfs = sf.read(bw, always_2d=True); back = back.T
+if bfs != FS: back = resample_poly(back, FS, bfs, axis=1)
 back = np.pad(back, ((0, 0), (0, max(0, N - back.shape[1]))))[:, :N]
 
 meter = pyln.Meter(FS)
 lb = meter.integrated_loudness(back.T); lv = meter.integrated_loudness(vox.T)
-vox = vox * 10 ** ((lb + 1.5 - lv) / 20)
+vox = vox * 10 ** ((lb + 1.0 - lv) / 20)          # uretim.py'deki rehber vokal dengesiyle aynı
 mix = back + vox
 lm = meter.integrated_loudness(mix.T)
-mix = (mix * 10 ** ((-14 - lm) / 20)).astype(np.float32)
-mix = Limiter(threshold_db=-1.5, release_ms=100)(mix, FS) * 10 ** (-1.5 / 20)   # Limiter eşiği 0 dBFS'e yükseltir; geri al
+mix = (mix * 10 ** ((-11 - lm) / 20)).astype(np.float32)                       # önizlemelerle aynı ses seviyesi
+mix = Limiter(threshold_db=-3.0, release_ms=80)(mix, FS) * 10 ** (-3.0 / 20)   # Limiter eşiği 0 dBFS'e yükseltir; geri al
 end = int(min(N, (Z["sure"] + 4) * FS)); mix = mix[:, :end]
 outdir = os.path.join(A.sarki, "onizleme"); os.makedirs(outdir, exist_ok=True)
 wav = os.path.join(A.tmp, A.ad + ".wav"); sf.write(wav, mix.T, FS)
@@ -211,7 +231,10 @@ R = [f"# Kayıt raporu: {os.path.basename(A.kayit)}", "",
      f"- **Hizalama:** kayıt şarkıya göre {O * HOP:+.2f} sn kaydırıldı.",
      f"- **Ton:** {'şarkının tonunda söylemişsin' if TON == 0 else f'{TON:+d} yarım ses farklı söylemişsin; altyapıyı senin tonuna kaydırdım'}.",
      f"- **Oktav:** " + ("yazılan melodinin oktavında." if OKT == 0 else f"yazılan melodinin {abs(OKT)} oktav {'altında' if OKT < 0 else 'üstünde'}."),
-     f"- **Akort sertliği:** {A.sertlik} (0 doğal, 1 tam autotune). Satır zamanlaması {'düzeltildi' if A.zaman else 'olduğu gibi bırakıldı'}.", "",
+     f"- **Akort:** {'autotune efekti, sertlik ' + str(A.sertlik) if A.sertlik else f'doğal; yalnızca {A.esik:.0f} centten fazla kayan notalar düzeltildi'} ({touched} nota). Satır zamanlaması {'düzeltildi' if A.zaman else 'olduğu gibi bırakıldı'}.",
+     f"- **Izgarada kalan ses (±15 cent):** akorttan önce %{grid_before:.0f}, sonra %{grid_after:.0f}. Hit aralığı %45-65 (medyan %51); %70 üstü robotik duyulur."
+     + (" Fazla düz: `--kalan 15` ya da `--esik 35` ile yeniden çalıştır." if grid_after > 65 else
+        " Az: detone duyulan satır varsa `--esik 15` ile yeniden çalıştır." if grid_after < 45 else " Aralıkta."), "",
      "| Satır | Bölüm | Zamanlama | Notalar ±50 cent içinde (akorttan önce) | En kötü nota |", "|---|---|---|---|---|"]
 tot_ok = tot = 0
 for i, (sec, txt, ls, le) in enumerate(lines):
