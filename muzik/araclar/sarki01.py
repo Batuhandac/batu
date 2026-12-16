@@ -9,10 +9,6 @@ import mido
 
 BPM, TPB = 122, 480
 SPB = 60 / BPM
-ROOTDIR = sys.argv[1] if len(sys.argv) > 1 else "."
-TMP = sys.argv[2] if len(sys.argv) > 2 else "/tmp"
-MIDI_DIR = os.path.join(ROOTDIR, "midi")
-os.makedirs(MIDI_DIR, exist_ok=True)
 random.seed(7)
 
 NOTE = {"C":0,"C#":1,"D":2,"Eb":3,"E":4,"F":5,"F#":6,"G":7,"Ab":8,"A":9,"Bb":10,"B":11}
@@ -262,27 +258,32 @@ def pho_for(timing, octave=-1):
     lines.append("_ 300")
     return "\n".join(lines) + "\n"
 
-for club in (False, True):
-    tag = "kulup" if club else "orijinal"
-    T, total, timing = build(club)
-    progs = dict(PROG)
-    if club: progs["akor"] = (1, 89)
-    full = mido.MidiFile(type=1, ticks_per_beat=TPB); full.tracks.append(header())
-    inst = mido.MidiFile(type=1, ticks_per_beat=TPB); inst.tracks.append(header())
-    for k, evs in T.items():
-        chan, prog = progs[k]
-        full.tracks.append(to_track(k, evs, chan, prog))
-        if k != "melodi": inst.tracks.append(to_track(k, evs, chan, prog))
-        one = mido.MidiFile(type=1, ticks_per_beat=TPB); one.tracks.append(header()); one.tracks.append(to_track(k, evs, chan, prog))
-        one.save(os.path.join(MIDI_DIR, f"{tag}_{k}.mid"))
-    full.save(os.path.join(MIDI_DIR, f"{tag}_tum.mid"))
-    inst.save(os.path.join(MIDI_DIR, f"{tag}_altyapi.mid"))
-    with open(os.path.join(ROOTDIR, f"zamanlama_{tag}.json"), "w", encoding="utf-8") as f:
-        json.dump({"bpm": BPM, "surum": tag, "sure": round(total * 4 * SPB, 2), "satirlar": timing}, f, ensure_ascii=False)
-    msg = ""
-    if not club:   # kulüp versiyonu aynı vokali 16 ölçü (≈31,48 sn) gecikmeyle kullanır
-        pho = os.path.join(TMP, "vokal_orijinal.pho")
-        with open(pho, "w") as f: f.write(pho_for(timing))
-        r = subprocess.run(["mbrola", "-e", "/usr/share/mbrola/tr1/tr1", pho, os.path.join(TMP, "vokal_orijinal.wav")], capture_output=True, text=True)
-        msg = "| vokal: " + ("tamam" if r.returncode == 0 else r.stderr[:300])
-    print(tag, "ölçü:", total, "süre: %.0f sn" % (total * 4 * SPB), msg)
+if __name__ == "__main__":
+    ROOTDIR = sys.argv[1] if len(sys.argv) > 1 else "."
+    TMP = sys.argv[2] if len(sys.argv) > 2 else "/tmp"
+    MIDI_DIR = os.path.join(ROOTDIR, "midi")
+    os.makedirs(MIDI_DIR, exist_ok=True)
+    for club in (False, True):
+        tag = "kulup" if club else "orijinal"
+        T, total, timing = build(club)
+        progs = dict(PROG)
+        if club: progs["akor"] = (1, 89)
+        full = mido.MidiFile(type=1, ticks_per_beat=TPB); full.tracks.append(header())
+        inst = mido.MidiFile(type=1, ticks_per_beat=TPB); inst.tracks.append(header())
+        for k, evs in T.items():
+            chan, prog = progs[k]
+            full.tracks.append(to_track(k, evs, chan, prog))
+            if k != "melodi": inst.tracks.append(to_track(k, evs, chan, prog))
+            one = mido.MidiFile(type=1, ticks_per_beat=TPB); one.tracks.append(header()); one.tracks.append(to_track(k, evs, chan, prog))
+            one.save(os.path.join(MIDI_DIR, f"{tag}_{k}.mid"))
+        full.save(os.path.join(MIDI_DIR, f"{tag}_tum.mid"))
+        inst.save(os.path.join(MIDI_DIR, f"{tag}_altyapi.mid"))
+        with open(os.path.join(ROOTDIR, f"zamanlama_{tag}.json"), "w", encoding="utf-8") as f:
+            json.dump({"bpm": BPM, "surum": tag, "sure": round(total * 4 * SPB, 2), "satirlar": timing}, f, ensure_ascii=False)
+        msg = ""
+        if not club:   # kulüp versiyonu aynı vokali 16 ölçü (≈31,48 sn) gecikmeyle kullanır
+            pho = os.path.join(TMP, "vokal_orijinal.pho")
+            with open(pho, "w") as f: f.write(pho_for(timing))
+            r = subprocess.run(["mbrola", "-e", "/usr/share/mbrola/tr1/tr1", pho, os.path.join(TMP, "vokal_orijinal.wav")], capture_output=True, text=True)
+            msg = "| vokal: " + ("tamam" if r.returncode == 0 else r.stderr[:300])
+        print(tag, "ölçü:", total, "süre: %.0f sn" % (total * 4 * SPB), msg)

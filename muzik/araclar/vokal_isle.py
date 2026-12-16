@@ -198,7 +198,7 @@ vox = vox * 10 ** ((lb + 1.5 - lv) / 20)
 mix = back + vox
 lm = meter.integrated_loudness(mix.T)
 mix = (mix * 10 ** ((-14 - lm) / 20)).astype(np.float32)
-mix = Limiter(threshold_db=-1.5, release_ms=100)(mix, FS)
+mix = Limiter(threshold_db=-1.5, release_ms=100)(mix, FS) * 10 ** (-1.5 / 20)   # Limiter eşiği 0 dBFS'e yükseltir; geri al
 end = int(min(N, (Z["sure"] + 4) * FS)); mix = mix[:, :end]
 outdir = os.path.join(A.sarki, "onizleme"); os.makedirs(outdir, exist_ok=True)
 wav = os.path.join(A.tmp, A.ad + ".wav"); sf.write(wav, mix.T, FS)

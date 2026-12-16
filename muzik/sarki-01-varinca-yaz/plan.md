@@ -71,7 +71,7 @@ Yapı, listedeki 47 şarkının zaman damgalı sözlerinden çıkan ölçülere 
 
 ## Dosyalar
 
-- **Rehber MP3'ler (`onizleme/`):** Sadece fikir vermek için, hazır şarkı değil. Basit General MIDI sesleriyle üretildi.
+- **Rehber MP3'ler (`onizleme/`):** Sadece fikir vermek için, hazır şarkı değil. Orijinal versiyon gerçek enstrüman örnekleriyle (`uretim.py`), kulüp versiyonu şimdilik basit General MIDI sesleriyle üretildi.
   - `orijinal_rehber_vokal.mp3`: Sözler rehber vokalle söyleniyor, arkada melodi hafifçe obuayla da çalıyor. **Ritmi ve hangi hecenin hangi vuruşa düştüğünü buradan öğren.** Vokal robotik, çünkü konuşma sentezinden ses ses üretildi. Perdesi ve zamanlaması ise ölçüldü: 361 notanın hepsi doğru perdede, ±50 cent içinde (`../araclar/perde_kontrol.py`). Rehber vokal rahat bir erkek aralığında, yazılan melodinin bir oktav altında.
   - `orijinal_altyapi.mp3`: Melodisiz altyapı. **Bunun üstüne telefona söyle**, sesini test et.
   - `kulup_rehber_vokal.mp3`: Kulüp versiyonu aynı vokalle, 16 ölçülük DJ girişi ve çıkışı dahil.
@@ -81,7 +81,8 @@ Yapı, listedeki 47 şarkının zaman damgalı sözlerinden çıkan ölçülere 
 - **`onizleme/prova.html`:** Karaoke prova sayfası. Heceler vuruşla birlikte yanıyor, rehber vokal açılıp kapanabiliyor.
 - **Araçlar (`../araclar/`):**
   - `sarki01.py`: Sözler, melodi, yapı ve hece eşlemesi bu dosyada. MIDI, zamanlama ve rehber vokal üretir.
-  - `karistir.sh`: MIDI'yi ve vokali mp3 önizlemelere çevirir.
+  - `uretim.py`: Orijinal versiyonun altyapısını gerçek enstrüman örnekleriyle (CC0 piyano, naylon gitar, darbuka) ve sentez 808/davulla üretir. Durakları, köprüdeki kulüp geçişini ve mix'i yapar. Örnekleri `ornekleri_indir.sh` indirir, lisanslar `../LISANSLAR.md`'de.
+  - `karistir.sh`: Kulüp versiyonunun (henüz basit General MIDI sesleriyle) önizlemesini üretir.
   - `perde_kontrol.py`: Rehber vokalin ya da senin kaydının perdesini notalarla karşılaştırır.
   - `vokal_isle.py`: Senin kaydını şarkıya hizalar, tonunu bulur, akort eder (sertlik ayarlı autotune), istersen satır zamanlamasını düzeltir, efekt ve çift ses ekleyip altyapıyla karıştırır. Satır satır rapor yazar.
   - `prova_veri.py`: Prova sayfasının verisini üretir.
