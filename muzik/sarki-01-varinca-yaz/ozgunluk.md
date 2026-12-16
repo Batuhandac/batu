@@ -10,6 +10,27 @@ Sözler iki katmanda kontrol ediliyor:
 
 v2'de yalnızca birebir aramayı yapmıştım. Söz analizi, v2'nin hiçbir satırı kopya olmadan dört güncel hitin cümle kalıbını tekrarladığını gösterdi (Tekir, BLOK3, Poizi, Ahiyan). Bu yüzden v2'nin nakaratı ve başlığı tamamen çıktı.
 
+### v5 "VARINCA YAZ" (16 Aralık 2026, sözler baştan yazıldı)
+
+Başlık, nakaratın 1. ve 4. satırı v3/v4'ten kalıyor; onlar aşağıda kontrol edildi. v5'te gelen her yeni satır iki yoldan kontrol edildi:
+- **Web'de tırnaklı arama.** Ayırt edici ifadeler birebir arandı.
+- **110 şarkılık söz derlemi.** Listedeki şarkılar ve dört referans sanatçının en çok dinlenenleri içinde aynı ifade geçiyor mu?
+
+| Satır / ifade | Web'de birebir arama | 110 şarkılık derlem | Karar |
+|---|---|---|---|
+| "Varınca Yaz" (başlık, yeniden) | Bu adla bir şarkı çıkmadı | Geçmiyor | Kalıyor. Yayından hemen önce Spotify ve YouTube'da bir kez daha bakılacak |
+| "Taksini de ben çağırdım ya" | Eşleşme yok. Simge'nin 2025 tarihli "Taksi"si var, konusu ve sözü farklı ([lyricsraag](https://lyricsraag.com/taksi-anlatasim-var-translation/)) | "taksi" yalnız Emir Can'ın "Nalan"ında, başka bir kalıpla ("Ben karşının taksisiyim") | Kalıyor |
+| "Yirmi dakikalık yol, ben sabahladım" | Türkçe bir eşleşme yok | Geçmiyor | Kalıyor |
+| "Hâlâ ses yok, daha varmadın?" | Eşleşme yok. "Ses Kes" (Emrah Karaduman, Demet Akalın) başka bir ifade ([milliyet](https://www.milliyet.com.tr/emrah-karaduman-ve-demet-akalin-li--ses-kes--sarkisi-elbette-tutacakti--molatik-9560/)) | Geçmiyor | Kalıyor |
+| "Uyumuştur dedim, şarjı bitmiştir" / "Taksici yolu uzatmıştır" | Eşleşme yok | Geçmiyor | Kalıyor |
+| "Meğer gruba 'Vardım' atmışsın" / "Bir tek bana yazmamışsın, olsun" | Eşleşme yok | "meğer" ve "olsun" sık kullanılan kelimeler; bu kalıpta geçmiyor | Kalıyor |
+| "Kaç kere 'Dön' yazıp sildim" | Eşleşme yok | "sildim" yalnız Emir Can'ın "Geçmiş Geçmişte"sinde, başka anlamda ("sildim ben bizi") | Kalıyor |
+| "Bir an 'yazıyor' çıktı, kayboldu" | Eşleşme yok | Geçmiyor | Kalıyor |
+| "Bile bile 'Vardın mı?' yazdım" | Eşleşme yok. 2024 tarihli "Bile Bile" adlı bir single var, satır benzemiyor ([shazam](https://www.shazam.com/song/1776579652/bile-bile)) | "bile bile" yalnız Mabel Matiz'in "Umrumdışı"nda, başka bağlamda | Kalıyor |
+| "Gitme diyecektim ama / Ağzımdan başka şey çıktı" | Eşleşme yok | Geçmiyor | Kalıyor |
+
+**Rakip taslaktan alınanlar:** "Taksini de ben çağırdım" ve "gruba 'Vardım' yazmış" fikirleri bu proje için çalışan ayrı bir ajanın taslağından geldi. Dışarıdan alınmış bir söz değil.
+
 ### v4 "VARINCA YAZ" (16 Aralık 2026, gitar merkezli sürüm)
 
 Başlık ve nakarat v3'teki kontrolden geçmişti (aşağıda). v4'te yeni gelen satırlar şöyle kontrol edildi:

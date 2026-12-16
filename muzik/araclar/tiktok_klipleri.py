@@ -20,11 +20,12 @@ def line(key, n=1):
 
 # (dosya adı, prova düğmesi, başlangıç satırı, önce kaç sn, bitiş satırı, sonra kaç sn, akustik de kesilsin mi)
 ANLAR = [
-    ("1_varinca_yaz_demistim", "1 · Varınca yaz demiştim", ("P2", 1), 0.3, ("C2", 1), 0.6, True),
-    ("2_beni_dogru_bildin", "2 · Bir beni doğru bildin", ("V2a", 1), 0.4, ("V2d", 1), 0.2, False),
-    ("3_varinca_yaz_tezahurat", "3 · Tezahürat + klarnet", ("C4", 1), 0.2, ("PCb", 1), 3.1, False),
-    ("4_kopru_son_nakarat", "4 · Köprü → son nakarat", ("B3", 1), 0.3, ("C1", 3), 0.6, False),
-    ("5_ben_hala_varamadim", "5 · Ben hâlâ varamadım", ("T1", 1), 0.4, ("T2", 1), 4.0, False),
+    ("1_varinca_yaz_demistim", "1 · Gitme diyecektim ama…", ("P1", 1), 0.3, ("C2", 1), 0.6, True),
+    ("2_meger_gruba_atmissin", "2 · Meğer gruba \"Vardım\" atmışsın", ("V2a", 1), 0.4, ("V2d", 1), 0.4, False),
+    ("3_yirmi_dakikalik_yol", "3 · Yirmi dakikalık yol… + tezahürat", ("C3", 1), 0.2, ("PCb", 1), 3.1, False),
+    ("4_kopru_son_nakarat", "4 · \"Yazıyor\" çıktı, kayboldu → son nakarat", ("B3", 1), 0.3, ("C1", 3), 0.6, False),
+    ("5_bile_bile_vardin_mi", "5 · Bile bile \"Vardın mı?\" yazdım", ("T1", 1), 0.4, ("T2", 1), 4.0, False),
+    ("6_taksini_ben_cagirdim", "6 · Taksini de ben çağırdım ya", ("V1c", 1), 0.4, ("V1d", 1), 0.4, False),
 ]
 
 def kes(src, a, b, dst, fin=0.03, fout=0.5):

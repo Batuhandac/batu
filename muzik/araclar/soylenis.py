@@ -20,6 +20,8 @@ KURALLAR = [
     (r"eyecek", "icek"), (r"ayacak", "ıcak"),        # söyleyecek -> söylicek, anlayacak -> anlıcak
     (r"eyeceğ", "iceğ"), (r"ayacağ", "ıcağ"),
     (r"acağım\b", "ıcam"), (r"eceğim\b", "icem"),    # yapacağım -> yapıcam, gideceğim -> gidicem
+    (r"\bdakika", "dakka"),
+    (r"yorum\b", "yom"), (r"yorsun\b", "yosun"), (r"yor\b", "yo"),   # diyorum -> diyom, yazıyor -> yazıyo
 ]
 
 def kucuk(t): return t.replace("I", "ı").replace("İ", "i").lower()

@@ -31,10 +31,11 @@
 
 ## Bu hafta (16–21 Aralık)
 
-- [ ] v4 sözlerini (`sarki-01-varinca-yaz/sozler.md`) oku. "Senin hayatınla değişecek yerler"deki beş soruyu cevapla: Kerem'in yerine arkadaşının adı, Moda'nın yerine gerçek yer, Müslüm'ün yerine kızın gerçekten söylediği şarkıcı.
+- [ ] v5 sözlerini (`sarki-01-varinca-yaz/sozler.md`) oku. Sözler bu kez altı ajanlı kontrolden geçti; bulgular ve kör test sonuçları orada. "Senin hayatınla değişecek yerler"deki dört soruyu cevapla: sahne, yol kaç dakika, o gece kafandan geçen bahaneler, kızın "vardım"ı nereye yazdığı.
+- [ ] Sözleri 3–5 arkadaşına, şarkı olduğunu söylemeden mesaj olarak at: "Bu satırlardan hangisi sana yapay geliyor?" Asıl kör test bu.
 - [ ] `onizleme/prova.html` ile rehber vokali dinle, ritmi ondan öğren.
 - [ ] Gitarın varsa `sarki-01-varinca-yaz/gitar.md`'yi aç: kapo 3, barre yok. Nakaratı (Em D C B7) çalarak söyle.
-- [ ] `sarki-01-varinca-yaz/tiktok.md`'yi oku, `onizleme/tiktok/` kliplerini dinle. Beş andan hangisi sana en çok "bu ben" diyor?
+- [ ] `sarki-01-varinca-yaz/tiktok.md`'yi oku, `onizleme/tiktok/` kliplerini dinle. Altı andan hangisi sana en çok "bu ben" diyor?
 - [ ] Telefona 2–3 dakika gerçek bir ayrılık hikâyesi anlat (söz değil, sohbet). Satırları senin cümlelerinle değiştireceğiz.
 - [ ] `kurulum.md`'nin 1. bölümünü kur.
 - [ ] Elektrocu arkadaşla konuş: tam olarak ne çalıyor, hangi programı kullanıyor?

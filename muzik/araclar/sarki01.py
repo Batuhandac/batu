@@ -15,38 +15,41 @@ NOTE = {"C":0,"C#":1,"D":2,"Eb":3,"E":4,"F":5,"F#":6,"G":7,"Ab":8,"A":9,"Bb":10,
 def p(n): return 12 * (int(n[-1]) + 1) + NOTE[n[:-1]]
 
 # ---------- Söz + melodi: "hece nota başlangıç bitiş" (vuruş, satırın içinde); "~" = önceki heceyi uzat ----------
-# v4 "VARINCA YAZ". Sol minör, 94 BPM. Notalar yazılan oktavda; rehber vokal bir oktav aşağıda söyler.
-# Dayanak: research_notes/Tek şarkı analizi/referans_harman.md (Emir Can İğrek x Zeynep Bastık x Çakal x BLOK3)
+# v5.2 "VARINCA YAZ". Sol minör, 94 BPM. Notalar yazılan oktavda; rehber vokal bir oktav aşağıda söyler.
+# Hece "söylenen[yazılan]": "bi[bir]", "di[diye]|cek|tim" (diyecektim -> dicektim), "dak[daki]|ka" (dakika -> dakka).
+# Vurgu konuşmadaki gibi: olumsuzda -ma'dan önceki hece (uZATmadım, YAZmamışsın, vaRAmadım), soru eki alçak.
 L = {
  # Nakarat (Gm F Eb D7, ölçü başına bir akor; tepe nota Eb5 = söylenen Eb4)
  "C1": ("Varınca yaz demiştim", "va D5 0 .5|rın D5 .5 1|ca Eb5 1 1.5|yaz D5 1.5 3|de C5 3.5 4|miş Bb4 4 4.5|tim A4 4.5 6"),
- "C2": ("Hâlâ yazmadın, hiç mi varmadın?", "hâ C5 0 .5|lâ C5 .5 1|yaz D5 1 1.5|ma C5 1.5 2|dın Bb4 2 3|hiç Bb4 3.5 4|mi A4 4 4.5|var Bb4 4.5 5|ma A4 5 5.5|dın F#4 5.5 7"),
- "C3": ("Arabanı izledim, köşeyi döndün", "a G4 0 .5|ra Bb4 .5 1|ba D5 1 1.5|nı D5 1.5 2|iz Eb5 2 2.5|le D5 2.5 3|dim C5 3 3.75|kö C5 4 4.5|şe Bb4 4.5 5|yi A4 5 5.5|dön C5 5.5 6|dün A4 6 7"),
+ "C2": ("Hâlâ ses yok, daha varmadın?", "hâ C5 0 .5|lâ C5 .5 1|ses D5 1 1.5|yok Bb4 1.5 3|da A4 3.5 4|ha Bb4 4 4.5|var C5 4.5 5|ma A4 5 5.5|dın F#4 5.5 7"),
+ "C3": ("Yirmi dakikalık yol, ben sabahladım", "yir G4 0 .5|mi Bb4 .5 1|dak[daki] D5 1 1.5|ka D5 1.5 1.75|lık D5 1.75 2|yol Eb5 2 3.25|ben C5 3.5 4|sa C5 4 4.5|bah Bb4 4.5 5|la Bb4 5 5.5|dım A4 5.5 7"),
  "C4": ("Yoksa vardın da bana mı yazmadın?", "yok Bb4 0 .5|sa C5 .5 1|var D5 1 1.5|dın C5 1.5 2|da Bb4 2 2.5|ba C5 2.5 3|na Bb4 3 3.5|mı A4 3.5 4|yaz C5 4 4.5|ma Bb4 4.5 5|dın A4 5 7"),
  # Nakarat sonrası: başlık üç kez, 2-3 perdede (Zeynep'in "Ara, ara, ara"sı, Çakal'ın nakarat tekrarları gibi)
  "PCa": ("Varınca yaz, varınca yaz", "va D5 0 .25|rın D5 .25 .5|ca Eb5 .5 1|yaz D5 1 2.5|va C5 4 4.25|rın C5 4.25 4.5|ca D5 4.5 5|yaz C5 5 6.5"),
  "PCb": ("Varınca yaz", "va D5 0 .25|rın D5 .25 .5|ca Eb5 .5 1|yaz D5 1 3"),
- # Kıta 1 (Gm Dm7 Cm Cm): alçak, yakın, konuşur gibi
- "V1a": ("Montunu giydin, bardağın yarım kaldı", "mon G4 .5 1|tu G4 1 1.25|nu G4 1.25 1.5|giy Bb4 1.5 2|din A4 2 3|bar F4 3.5 4|da G4 4 4.5|ğın A4 4.5 5|ya A4 5 5.5|rım Bb4 5.5 6|kal A4 6 6.5|dı G4 6.5 7.5"),
- "V1b": ("Her yere geç kalırdın, bu gece erken kalktın", "her G4 .5 1|ye G4 1 1.25|re G4 1.25 1.5|geç C5 1.5 2|ka Bb4 2 2.5|lır A4 2.5 3|dın G4 3 3.5|bu G4 4 4.5|ge A4 4.5 5|ce Bb4 5 5.5|er A4 5.5 6|ken G4 6 6.5|kalk F4 6.5 7|tın Eb4 7 7.75"),
- "V1c": ("Felek de acele etti, araban hemen geldi", "fe Bb4 .5 1|lek A4 1 1.5|de G4 1.5 2|a G4 2 2.25|ce G4 2.25 2.5|le A4 2.5 3|et Bb4 3 3.5|ti A4 3.5 4|a G4 4 4.25|ra G4 4.25 4.5|ban A4 4.5 5|he Bb4 5 5.5|men A4 5.5 6|gel G4 6 6.5|di F4 6.5 7.5"),
- "V1d": ("Camı indirdin, bir şey diyecektin", "ca G4 .5 1|mı G4 1 1.5|in C5 1.5 2|dir Bb4 2 2.5|din G4 2.5 3.5|bir G4 4 4.5|şey A4 4.5 5|di Bb4 5 5.5|ye C5 5.5 6|cek Bb4 6 6.5|tin A4 6.5 7.5"),
- # Nakarat öncesi (Eb D7, satır başına bir ölçü). Kerem: gerçek bir arkadaşının adıyla değişecek.
- "P1": ("Kerem dürttü: \"Söyle şunu\"", "ke Bb4 0 .5|rem Bb4 .5 1|dürt C5 1 1.5|tü Bb4 1.5 2|söy D5 2 2.5|le C5 2.5 3|şu Bb4 3 3.25|nu C5 3.25 3.75"),
- "P2": ("Ağzımdan bir tek bu çıktı:", "ağ A4 0 .5|zım A4 .5 1|dan Bb4 1 1.5|bir A4 1.5 1.75|tek A4 1.75 2|bu F#4 2 2.5|çık A4 2.5 3|tı D4 3 3.75"),
- # Kıta 2
- "V2a": ("Her şarkının sözünü yanlış bilirdin", "her G4 .5 1|şar G4 1 1.5|kı Bb4 1.5 1.75|nın A4 1.75 2|sö G4 2 2.5|zü G4 2.5 3|nü F4 3 3.5|yan G4 4 4.5|lış A4 4.5 5|bi Bb4 5 5.5|lir A4 5.5 6|din G4 6 7.5"),
- "V2b": ("Müslüm'ü bile gülerek söylerdin", "müs G4 .5 1|lü C5 1 1.5|mü Bb4 1.5 2|bi A4 2 2.5|le G4 2.5 3.5|gü G4 4 4.5|le A4 4.5 5|rek Bb4 5 5.5|söy A4 5.5 6|ler G4 6 6.5|din Eb4 6.5 7.5"),
- "V2c": ("Yarısını uydururdun, ben hepsini ezberledim", "ya Bb4 .5 1|rı A4 1 1.25|sı G4 1.25 1.5|nı G4 1.5 2|uy G4 2 2.5|du A4 2.5 2.75|rur Bb4 2.75 3.25|dun A4 3.25 4|ben A4 4 4.5|hep G4 4.5 4.75|si G4 4.75 5|ni A4 5 5.5|ez Bb4 5.5 6|ber A4 6 6.25|le G4 6.25 6.5|dim F4 6.5 7.5"),
- "V2d": ("Bir beni doğru bildin, o da yanlışmış", "bir G4 .5 1|be C5 1 1.5|ni Bb4 1.5 2|doğ A4 2 2.5|ru G4 2.5 3|bil A4 3 3.5|din G4 3.5 4|o C5 4.5 5|da Bb4 5 5.5|yan A4 5.5 6|lış G4 6 6.5|mış Eb4 6.5 7.5"),
- # Köprü (Cm Gm Ebmaj7 D | Cm Gm Abmaj7 D7): sadece gitar ve ses
- "B1": ("Gitme demedim, diyemedim", "git Eb5 .5 1|me D5 1 1.5|de C5 1.5 2|me Bb4 2 2.5|dim C5 2.5 4|di Bb4 4.5 5|ye A4 5 5.5|me G4 5.5 6|dim G4 6 7.5"),
- "B2": ("Moda'da bar kapanana kadar dans ettim", "mo Bb4 .5 1|da Bb4 1 1.25|da Bb4 1.25 1.5|bar D5 1.5 2|ka C5 2 2.25|pa Bb4 2.25 2.5|na Bb4 2.5 2.75|na A4 2.75 3|ka Bb4 3 3.5|dar C5 3.5 4|dans D5 4 5|et C5 5 5.5|tim A4 5.5 7"),
- "B3": ("Kerem gördü, hiçbir şey demedi", "ke G4 .5 1|rem G4 1 1.5|gör C5 1.5 2|dü Bb4 2 3|hiç G4 3.5 4|bir G4 4 4.25|şey A4 4.25 4.75|de Bb4 4.75 5.25|me A4 5.25 5.75|di G4 5.75 7"),
- "B4": ("Bir beni doğru bildin, o da yanlışmış", "bir C5 .5 1|be Eb5 1 1.5|ni D5 1.5 2|doğ C5 2 2.5|ru C5 2.5 3|bil Bb4 3 3.5|din Ab4 3.5 4|o A4 4.5 5|da Bb4 5 5.5|yan A4 5.5 6|lış F#4 6 6.5|mış D4 6.5 7.75"),
- # Kapanış: tek harf değişir (demiştim -> demiştin), son satır a cappella
- "T1": ("Varınca yaz demiştin", "va D5 0 .5|rın D5 .5 1|ca Eb5 1 1.5|yaz D5 1.5 3|de C5 3.5 4|miş Bb4 4 4.5|tin A4 4.5 6"),
- "T2": ("Ben hâlâ varamadım", "ben Bb4 .5 1|hâ C5 1 1.5|lâ Bb4 1.5 2|va A4 2.5 3|ra Bb4 3 3.5|ma A4 3.5 4|dım G4 4 7"),
+ # İkinci nakarat sonrası: kız vardı, çocuk biliyor; tezahüratın sonu sitem olur
+ "PCc": ("Bir \"Vardım\" yaz, o kadar", "bi[bir] D5 0 .25|var D5 .25 .5|dım Eb5 .5 1|yaz D5 1 2|o C5 2.25 2.75|ka Bb4 2.75 3|dar G4 3 3.75"),
+ # Kıta 1 (Gm Dm7 Cm Cm): alçak, yakın, anlatır gibi. Her satır bir olay; yorum yok.
+ "V1a": ("Daha yeni geldik, \"Ben kalkayım\" dedin", "da G4 .5 .75|ha G4 .75 1|ye A4 1 1.25|ni Bb4 1.25 1.5|gel A4 1.5 2|dik G4 2 3|ben A4 3.5 4|kal C5 4 4.5|ka Bb4 4.5 5|yım A4 5 5.5|de G4 5.5 6|din F4 6 7.5"),
+ "V1b": ("Sabah işin varmış, peki dedim", "sa G4 .5 1|bah G4 1 1.5|i A4 1.5 2|şin Bb4 2 2.5|var C5 2.5 3|mış Bb4 3 3.5|pe A4 4 4.5|ki G4 4.5 5|de G4 5 5.5|dim Eb4 5.5 7"),
+ "V1c": ("Herkes \"Otursana biraz\" dedi", "her Bb4 .5 1|kes A4 1 1.5|o Bb4 2 2.25|tur D5 2.25 2.75|sa C5 2.75 3|na Bb4 3 3.5|bi A4 3.5 4|raz C5 4 4.75|de A4 5 5.5|di G4 5.5 7"),
+ "V1d": ("Taksini de ben çağırdım ya", "tak G4 .5 1|si G4 1 1.5|ni Bb4 1.5 2|de A4 2 3|ben C5 4 4.5|ça Bb4 4.5 5|ğır A4 5 5.5|dım G4 5.5 6.5|ya Eb4 6.5 7.5"),
+ # Nakarat öncesi (Eb D7, satır başına bir ölçü). "Gitme" şarkıda yalnız burada geçer.
+ "P1": ("Gitme diyecektim ama", "git Bb4 0 .5|me Bb4 .5 1|di[diye] C5 1 1.5|cek D5 1.5 2|tim C5 2 2.75|a Bb4 3 3.25|ma C5 3.25 3.75"),
+ "P2": ("Ağzımdan başka şey çıktı", "ağ A4 0 .5|zım A4 .5 1|dan Bb4 1 1.25|baş A4 1.25 1.75|ka A4 1.75 2|şey F#4 2 2.5|çık A4 2.5 3|tı D4 3 3.75"),
+ # Kıta 2: kendini avutur (-mıştır, -mıştır, -mıştır), sonra "meğer … -mışsın": tahmin bilgiye döner
+ "V2a": ("Uyumuştur dedim, şarjı bitmiştir", "u G4 .25 .75|yu A4 .75 1|muş Bb4 1 1.5|tur A4 1.5 2|de G4 2 2.5|dim G4 2.5 3|şar A4 3.5 4|jı A4 4 4.5|bit C5 4.5 5|miş Bb4 5 5.5|tir A4 5.5 7"),
+ "V2b": ("Taksici yolu uzatmıştır", "tak G4 .5 1|si G4 1 1.5|ci A4 1.5 2|yo Bb4 2.5 3|lu A4 3 3.5|u A4 4 4.5|zat Bb4 4.5 5|mış C5 5 5.5|tır G4 5.5 7"),
+ "V2c": ("Meğer gruba \"Vardım\" atmışsın", "me Bb4 .5 1|ğer A4 1 2|gru G4 2 2.5|ba A4 2.5 3|var D5 3.5 4|dım C5 4 4.5|at A4 4.5 5|mış A4 5 5.5|sın F4 5.5 7"),
+ "V2d": ("Bir tek bana yazmamışsın, olsun", "bi[bir] G4 .5 1|tek G4 1 1.5|ba A4 1.5 2|na Bb4 2 2.5|yaz C5 2.5 3|ma Bb4 3 3.25|mış A4 3.25 3.5|sın G4 3.5 4.5|ol G4 5.5 6|sun Eb4 6 7.5"),
+ # Köprü (Cm Gm Ebmaj7 D | Cm Gm Abmaj7 D7): sadece gitar ve ses. Gece ilerler, "yazıyor" çıkıp kaybolur.
+ "B1": ("Kaç kere \"Dön\" yazıp sildim", "kaç Eb5 .5 1|ke D5 1 1.5|re C5 1.5 2|dön Eb5 2 3.5|ya D5 4 4.5|zıp D5 4.5 5|sil C5 5 5.5|dim Bb4 5.5 7.5"),
+ "B2": ("Saat üç oldu, dört oldu", "sa Bb4 .5 .75|at Bb4 .75 1|üç C5 1 1.5|ol Bb4 1.5 2|du G4 2 3|dört D5 4 4.5|ol C5 4.5 5|du A4 5 7"),
+ "B3": ("Bir an \"yazıyor\" çıktı, kayboldu", "bi[bir] Bb4 .5 1|an C5 1 2|ya D5 2 2.5|zı D5 2.5 2.75|yo[yor] D5 2.75 3.5|çık C5 4 4.5|tı Bb4 4.5 5|kay A4 5.5 6|bol Bb4 6 6.5|du G4 6.5 7.5"),
+ "B4": ("Sen de mi yazıp sildin yoksa?", "sen Eb5 .5 1|de C5 1 1.5|mi C5 1.5 2|ya Bb4 2 2.5|zıp C5 2.5 3|sil Ab4 3 3.5|din G4 3.5 4|yok A4 4.5 5|sa F#4 5 7"),
+ # Kapanış: "Dön" yazamadı; sonunda cevabını bildiği soruyu yazar. Son satır a cappella
+ "T1": ("Varınca yaz demiştim", "va D5 0 .5|rın D5 .5 1|ca Eb5 1 1.5|yaz D5 1.5 3|de C5 3.5 4|miş Bb4 4 4.5|tim A4 4.5 6"),
+ "T2": ("Bile bile \"Vardın mı?\" yazdım", "bi Bb4 .5 1|le A4 1 1.5|bi Bb4 1.5 2|le G4 2 2.5|var Bb4 3 3.5|dın C5 3.5 4|mı A4 4 4.5|yaz A4 5 5.5|dım G4 5.5 7.5"),
 }
 def parse(spec):
     """Hece "söylenen[yazılan]" olabilir: "bi[bir]", "di[diye]". Rehber vokal ve hece sayısı söyleneni,
@@ -88,7 +91,7 @@ SONG = [
  ("verse2","Kıta 2",24,8,VERSE,["V2a","V2b","V2c","V2d"],"light",8),
  ("pre2","Nakarat öncesi",32,2,PRE,["P1","P2"],"build",4),
  ("chorus2","Nakarat",34,8,CHOR,CHL,"full",8),
- ("post2","Nakarat sonrası",42,4,POST,["PCa","PCb"],"full",8),
+ ("post2","Nakarat sonrası",42,4,POST,["PCa","PCc"],"full",8),
  ("bridge","Köprü",46,8,BRIDGE,["B1","B2","B3","B4"],"none",8),
  ("chorus3","Son nakarat",54,8,CHOR,CHL,"full",8),
  ("tag","Kapanış",62,4,["Gm","F","Eb","D7"],["T1","T2"],"light",8),

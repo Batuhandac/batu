@@ -1,4 +1,4 @@
-# VARINCA YAZ — prodüksiyon planı (v4)
+# VARINCA YAZ — prodüksiyon planı (v4 müziği, v5 sözleri)
 
 v4'te iki büyük karar değişti. İkisi de `research_notes/Tek şarkı analizi/referans_harman.md`'deki analizden geliyor:
 - **Tempo 122'den 94'e indi.** Emir Can, Zeynep Bastık ve BLOK3'ün en çok dinlenen şarkılarının neredeyse hepsi 86–102 BPM aralığında, düz çalıyor. 122 yarım tempo yalnızca Çakal'a uyuyordu.
@@ -81,7 +81,7 @@ Kulüp (afro house) sürümü bu yüzden kaldırıldı. Şarkı tutarsa remix ol
   - `tiktok/`: TikTok'ta kullanılacak 5 anın klipleri, vokalli ve altyapılı. Hangisinin ne için olduğu `tiktok.md`'de.
   - `prova.html`: Karaoke prova sayfası. Heceler vuruşla birlikte yanıyor, rehber vokal açılıp kapanabiliyor, TikTok anlarına tek tıkla gidiliyor.
 - **`gitar.md`:** Akor kâğıdı. Kapo 3, tutuşlar, tarama kalıpları, parmak tabları, bölüm bölüm çalış.
-- **`sozler.md`:** v4 sözleri, her satırın gerekçesi ve senin hayatınla değişecek yerler.
+- **`sozler.md`:** v5 sözleri, ajan kontrollerinin bulguları, her bölümün gerekçesi ve senin hayatınla değişecek yerler.
 - **`tiktok.md`:** Hangi anlar kullanılacak, hangi videolar çekilecek, yayın sırası, 12 haftalık tohumlama planı.
 - **`zamanlama_orijinal.json`:** Her hecenin saniye cinsinden başlangıcı, bitişi ve notası. Prova sayfası, klipler ve vokal işleme bu dosyayı kullanıyor.
 - **MIDI (`midi/`):** DAW'a sürükle, her parçaya kendi sesini ata. `orijinal_melodi`, `_akor`, `_bas`, `_davul`, `_riff` ayrı ayrı; `_tum` hepsi bir arada, `_altyapi` melodisiz. Davul kanalı GM düzeninde (36 kick, 38 trampet, 39 el çırpma, 42 kapalı hi-hat).

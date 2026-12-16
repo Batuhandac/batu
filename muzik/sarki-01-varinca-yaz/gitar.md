@@ -100,23 +100,23 @@ Her kutu bir ölçü. Sözler o ölçüde başlıyor.
 | Bölüm | Akorlar | Nasıl çal | Sözler |
 |---|---|---|---|
 | **Giriş** | Em · B7 | parmak (ilk ölçü kanca figürü) | — |
-| **Kıta 1** | Em · Bm7 · Am · Am, iki kez | parmak, yumuşak | Montunu giydin… |
-| **Nakarat öncesi** | C · B7 | C'ye tek vuruş (tutuş), B7 yarım kalıp; **B7'de "3&"te sustur** | Kerem dürttü… / Ağzımdan bir tek bu çıktı: |
+| **Kıta 1** | Em · Bm7 · Am · Am, iki kez | parmak, yumuşak | Daha yeni geldik… |
+| **Nakarat öncesi** | C · B7 | C'ye tek vuruş (tutuş), B7 yarım kalıp; **B7'de "3&"te sustur** | Gitme diyecektim ama / Ağzımdan başka şey çıktı |
 | **Nakarat** | Em · D · C · B7, iki kez | tok kalıp, güçlü | Varınca yaz demiştim… |
 | **Nakarat sonrası** | Cmaj7 · Bm7 · Cmaj7 · B7 | pop kalıbı | Varınca yaz, varınca yaz… |
-| **Kıta 2** | Em · Bm7 · Am · Am, iki kez | tok kalıp ama yumuşak (kıta 1'den bir basamak dolu) | Her şarkının sözünü… |
+| **Kıta 2** | Em · Bm7 · Am · Am, iki kez | tok kalıp ama yumuşak (kıta 1'den bir basamak dolu) | Uyumuştur dedim… |
 | **Nakarat öncesi** | C · B7 | kıta 1'deki gibi, sonda sustur | |
 | **Nakarat** | Em · D · C · B7, iki kez | tok kalıp | |
 | **Nakarat sonrası** | Cmaj7 · Bm7 · Cmaj7 · B7 | pop | |
-| **Köprü** | Am · Em · Cmaj7 · B7 · Am · Em · **Fmaj7** · B7 | parmak, en sessiz yer; Fmaj7 ve B7'ye tek vuruş, **B7'yi vurur vurmaz sustur** | Gitme demedim… |
+| **Köprü** | Am · Em · Cmaj7 · B7 · Am · Em · **Fmaj7** · B7 | parmak, en sessiz yer; Fmaj7 ve B7'ye tek vuruş, **B7'yi vurur vurmaz sustur** | Kaç kere "Dön" yazıp sildim… |
 | **Son nakarat** | Em · D · C · B7, iki kez | tok kalıp, en güçlü | |
-| **Kapanış** | Em · D · (sus) · (sus) | yarım kalıp iki ölçü, sonra **gitarı sustur** | Varınca yaz demiştin / *Ben hâlâ varamadım* (sessiz) |
+| **Kapanış** | Em · D · (sus) · (sus) | yarım kalıp iki ölçü, sonra **gitarı sustur** | Varınca yaz demiştim / *Bile bile "Vardın mı?" yazdım* (sessiz) |
 | **Çıkış** | Em · Em | kanca figürü, sonra Em tutuş | — |
 
 **Üç sessizlik şarkının en önemli anları.** Gitarla tek başına çalarken de sustur:
-1. **"…bu çıktı:" dan sonra:** Nakarat sessizliğin içine düşer.
-2. **Köprünün sonunda, "o da yanlışmış"tan sonra:** Son nakarat boşluktan gelir.
-3. **"Ben hâlâ varamadım":** Gitarsız, sadece ses.
+1. **"…başka şey çıktı"dan sonra:** Nakarat sessizliğin içine düşer.
+2. **Köprünün sonunda, "…yazıp sildin yoksa?"dan sonra:** Son nakarat boşluktan gelir.
+3. **"Bile bile 'Vardın mı?' yazdım":** Gitarsız, sadece ses.
 
 ## Tek gitarla çalarken dinamik
 
