@@ -1,91 +1,98 @@
-# VARINCA YAZ — prodüksiyon planı
+# VARINCA YAZ — prodüksiyon planı (v4)
+
+v4'te iki büyük karar değişti. İkisi de `research_notes/Tek şarkı analizi/referans_harman.md`'deki analizden geliyor:
+- **Tempo 122'den 94'e indi.** Emir Can, Zeynep Bastık ve BLOK3'ün en çok dinlenen şarkılarının neredeyse hepsi 86–102 BPM aralığında, düz çalıyor. 122 yarım tempo yalnızca Çakal'a uyuyordu.
+- **Şarkı gitarın etrafında yeniden kuruldu.** Tek gitar ve tek sesle çalınabiliyor. Spotify sürümü aynı gitar düzeninin altına davul ve 808 ekliyor; akorları değiştirmiyor. Hem akustik hem prodüksiyonlu çalışan şarkılar böyle yapılmış ("KUSURA BAKMA", "Dargın", "Her Mevsim Yazım").
+
+Kulüp (afro house) sürümü bu yüzden kaldırıldı. Şarkı tutarsa remix olarak ayrıca yapılır (`tiktok.md` §5).
 
 ## Temel kararlar
 
 | | |
 |---|---|
-| Tempo | **122 BPM** (iki versiyonda da aynı). Listede iki küme var: 85–100 ve 110–132 BPM. Zeki Arkun "AYRILIYORUZ" (#2) de 120 BPM yarım tempo; yani bu tempo listede karşılığı olan bir tercih. |
-| Ton / makam | **Re minör**. Nakarat ve kıta sonları La üzerinde **Hicaz** (La Si♭ Do# Re Mi Fa Sol). Çeyrek ses yok, bu yüzden her DAW'da ve her synth'te çalışır. |
-| Akor kalıbı | Nakarat: Dm – C – B♭ – A (Endülüs kadansı, arabeskin ve flamenkonun ortak omurgası) |
-| Süre | Orijinal 2:45, kulüp versiyonu 3:48. Listedeki ilk 50 şarkının ortancası 3:05, ortadaki yarısı 2:42–3:33 (`research_notes/Tek şarkı analizi/akis_tempo.md`). |
-| Vokal aralığı | Rehber melodi La3 – Si♭4 aralığında. Erkek sesi için orta-üst bölge. Gerekirse bütün şarkı ±1–2 ton kaydırılır. |
+| Tempo | **94 BPM**, düz sekizlik. Prodüksiyonda hi-hat on altılık (188 hissi). |
+| Ton | **Sol minör.** Gitarda **kapo 3** ile Em ailesi tutuşları (`gitar.md`). Ton değişirse sadece kapo değişir. |
+| Kıta | Gm – Dm7 – Cm – Cm. Minör beşli (Dm7), BLOK3 rengi. |
+| Nakarat | Gm – F – E♭ – D7. Endülüs dizisi, sonda majör beşli (D7): Emir Can / Zeynep'in Hicaz kalkışı. |
+| Nakarat sonrası | E♭maj7 – Dm7 – E♭maj7 – D7, dördüncü ölçüde klarnet Hicaz cevabı. |
+| Köprü | Cm – Gm – E♭maj7 – D – Cm – Gm – **A♭maj7** – D7. A♭maj7 (♭II) bir kez, arabesk rengi. |
+| Süre | **2:54** (68 ölçü). BLOK3'ün şarkıları 2:29–3:06. |
+| Vokal | Rehber vokal yazılan melodinin bir oktav altında: ortanca Si♭3, nakaratın tepesi Mi♭4. Hit erkek vokallerin tepe notaları Do4–Mi4. |
 
-## Teknik numara: tek vokal kaydı, iki şarkı
+## Bölüm haritası
 
-İki versiyon da 122 BPM grid'inde.
+| Bölüm | Ölçü | Başlar | Gitar | Prodüksiyon |
+|---|---|---|---|---|
+| Giriş | 1–2 | 0:00 | kanca figürü (B telinde "va-rın-ca yaz"), sonra parmak | sadece gitar |
+| Kıta 1 | 3–10 | 0:05 | parmak | 808 uzun notalar; kick ve el çırpma 5. ölçüden, hi-hat 7. ölçüden |
+| Nakarat öncesi | 11–12 | 0:25 | tutuş, yarım tarama | kick yok; yaylı, yükselen hi-hat, rüzgâr efekti. "…bu çıktı:"dan sonra **her şey susar** |
+| Nakarat | 13–20 | 0:31 | çift gitar, tok vuruşlu tarama | tam davul, on altılık hi-hat, 808, vuruş efekti; 1. satırın sonunda davul bir anlık susar |
+| Nakarat sonrası | 21–24 | 0:51 | pop tarama | "Varınca yaz" ×3; dördüncü ölçüde klarnet |
+| Kıta 2 | 25–32 | 1:01 | tek gitar tok tarama + parmak | kick, el çırpma, sekizlik hi-hat |
+| Nakarat öncesi | 33–34 | 1:22 | | 1. gibi |
+| Nakarat | 35–42 | 1:27 | | 1. gibi |
+| Nakarat sonrası | 43–46 | 1:47 | | 1. gibi |
+| Köprü | 47–54 | 1:57 | parmak, son iki ölçü tutuş | **davul yok**: gitar ve ses. "…o da yanlışmış"tan sonra her şey susar |
+| Son nakarat | 55–62 | 2:18 | çift gitar + parmak | en dolu: yaylılar bir oktav yukarıda |
+| Kapanış | 63–66 | 2:38 | yarım tarama 2 ölçü | "Ben hâlâ varamadım" **a cappella** |
+| Çıkış | 67–68 | 2:48 | kanca figürü, Em tutuş | sadece gitar |
 
-- **Orijinal versiyon yarım tempo (half-time) çalıyor.** Trampet her ölçünün 3. vuruşunda olduğu için kulak şarkıyı 61 BPM'lik ağır bir arabesk-pop olarak duyuyor.
-- **Kulüp versiyonu aynı grid'de dört dörtlük (four-on-the-floor) afro house.**
+İlk vokal 0:05 (hitlerin ortancası 0:17), ilk nakarat 0:31 (hitlerin ortancası 0:32).
 
-Vokal **bir kez kaydedilir** ve iki versiyona da hiç zaman esnetmeden oturur. Bu hem maliyeti yarıya indirir, hem kışın ağır orijinali, yazın kulüp versiyonunu çıkarmayı mümkün kılar ("kışın damar, yazın house").
+## Ses
 
-## Bölüm haritası (122 BPM'de ölçü)
+**Bu sürümdeki sesler (`araclar/uretim.py`):**
+- **Gitar:** FreePats çelik telli akustik gitar örnekleri. Gerçek tutuşlarla, tel tel çalınıyor (`araclar/gitar.py`): taramada teller 6–25 ms arayla vuruluyor, aynı telde yeni nota eskisini kesiyor, tok vuruş (chuck) ayrıca sentezleniyor. Nakaratta iki gitar sağa ve sola açılıyor.
+- **Klarnet:** Sadece nakarat sonrasının 4. ölçüsünde bir Hicaz cevabı. Yatak yapmıyor.
+- **Alt:** Prodüksiyonda 808 (akorun kök sesi), akustik sürümde parmakla çalınan bas gitar.
+- **Davul:** Sentez kick, trampet ve hi-hat; el çırpma örnekten.
+- **Oda:** Kendi ürettiğimiz bir oda yankısı (konvolüsyon, RT60 ≈ 1,1 sn). Vokalde ayrı bir plaka yankısı ve vuruşa oturan delay.
 
-Yapı, listedeki 47 şarkının zaman damgalı sözlerinden çıkan ölçülere göre kuruldu:
-- **İlk vokal:** Hitlerde ortanca 0:17, bizde 0:08.
-- **İlk nakarat:** Hitlerde ortanca 0:32, bizde 0:31.
-- **En uzun vokalsiz bölüm:** Hitlerde ortanca 9 sn, bizde 4 ölçü, yani yaklaşık 8 sn.
-- **Vokalin kapladığı süre:** Hitlerde %77, bizde yaklaşık %80.
+**Ölçülen denge (hit referanslarıyla):**
 
-| Bölüm | Ölçü | Süre | Akorlar (her biri 2 ölçü) | Orijinal davul | Kulüp davulu |
-|---|---|---|---|---|---|
-| Giriş | 1–4 | 0:00 | Dm A | yok, saz riff'i ve yaylı | yok (kulüpte 16 ölçülük DJ girişinden sonra) |
-| Kıta 1 | 5–12 | 0:08 | Dm Gm Dm A | hafif yarım tempo | 4/4 hafif, rim |
-| Nakarat öncesi | 13–16 | 0:24 | B♭ A | yükselen, son 2 ölçüde trampet rulosu | yükselen |
-| Nakarat | 17–24 | 0:31 | Dm C B♭ A | tam + darbuka | tam + conga |
-| Drop | 25–28 | 0:47 | Dm C | tam + saz riff'i + "Varınca yaz" kesiti | tam + saz + kesit |
-| Kıta 2 | 29–36 | 0:55 | kıta gibi | hafif | hafif |
-| Nakarat öncesi 2 | 37–44 | 1:11 | B♭ A B♭ A | yükselen | yükselen |
-| Nakarat 2 | 45–52 | 1:27 | | tam | tam |
-| Drop 2 | 53–56 | 1:42 | Dm C | tam + saz + kesit | tam |
-| Köprü | 57–64 | 1:50 | Gm Dm B♭ A | ilk yarı boş, sonra sadece kick | kick yok, shaker, rulo |
-| Son nakarat | 65–72 | 2:06 | | tam | tam |
-| Kapanış | 73–80 | 2:22 | Dm C B♭ A | tam + saz | tam + saz |
-| Çıkış | 81–84 | 2:37 | Dm | yok | 16 ölçülük DJ çıkışı |
+| | 90 Hz altı | 90–300 Hz | 4 kHz üstü | Hedef |
+|---|---|---|---|---|
+| Ana altyapı | 0,66 | 0,17 | 0,022 | hitlerin ortancası 0,62 / 0,26 / 0,014; prodüksiyonda 90 Hz altı 0,55–0,70 |
+| Akustik sürüm | 0,12 | **0,54** | 0,022 | akustik referanslar: 90–300 Hz ≥ 0,5 |
 
-**Hece yoğunluğu:** Nakarat saniyede yaklaşık 2,3 hece (hitlerin ortancası 2,33), kıtalar biraz daha yoğun. Hitlerin 43'te 28'inde nakarat kıtadan daha seyrek.
-
-## Ses paleti
-
-**Orijinal (damar):**
-- **Yaylılar:** Geniş bir arabesk yaylı grubu, şarkının duygusal yatağı.
-- **Saz:** Elektro bağlama ya da saz, kısa tavırlı riff'ler çalıyor.
-- **Ritim:** Altta 808 bas. Darbukada maksum benzeri bir "düm-tek" deseni.
-- **Uzun notalarda:** Ney ya da kaval sesi.
-- **Vokal efekti:** Uzun ve koyu bir reverb, kıta sonlarında hafif bir delay "atışı".
-
-**Kulüp (house):**
-- **Davul:** Afro house davulu: dört dörtlük kick, offbeat hi-hat, 16'lık shaker ve conga.
-- **Bas ve pad:** Synkoplu bir afro bas, akorlar yaylı yerine sıcak bir pad'de.
-- **Saz:** Aynı riff, filtre süpürmeyle giriyor.
-- **Vokal kesitleri:** "Varınca yaz" drop'ta kesilip ritmik olarak tekrarlanıyor. "v", "c" ve "z" sesleri kesite vuruş veriyor; eski "ağlaya"da hiç sert ünsüz yoktu.
+**Susturma testi:** Sadece gitarlar + rehber vokal dinlendiğinde her nakarat kıtadan yüksek mi? Evet. Gitarlar nakaratta kıtaya göre 2–4 dB, son nakaratta yaklaşık 6 dB daha yüksek. Köprü en alçak yer.
 
 **Kaçın:** Tanınan bir şarkıdan izinsiz sample almayın. Ünlü bir şarkıcının ses taklidini kullanmayın. Telifli bir loop'u değiştirmeden kullanmayın.
 
 ## Hedef ölçüler (mix ve master)
 
-- **Ses yüksekliği:** Entegre ses yüksekliği orijinalde −9/−10 LUFS, kulüpte −8/−9 LUFS. Spotify zaten yaklaşık −14 LUFS'a çeker. Amaç, dinamiği öldürmeden rakiplerle aynı yoğunlukta durmak.
-- **Tepe değeri:** True peak ≤ −1 dBTP.
-- **Vokal:** Nakaratta vokal her şeyin önünde durur. Kulübün kick'i vokale yer açar: sidechain kullanın ya da 2–4 kHz bandını oyun.
-- **Referans karşılaştırması:** Listedeki 2–3 arabesk-pop parçasıyla ve bir afro house parçasıyla aynı ses seviyesinde A/B yapın. Referans parçalar sadece kulak içindir, projeye eklenmez.
+- **Ses yüksekliği:** Önizlemeler −11 LUFS, akustik sürüm −14 LUFS. Gerçek master'da −9/−10 LUFS; Spotify zaten yaklaşık −14 LUFS'a çeker.
+- **Tepe değeri:** True peak ≤ −1 dBTP. Önizlemelerde −1,4 ile −3,0 dBTP arası.
+- **Vokal:** Nakaratta vokal her şeyin önünde durur. Kick'e yer açmak için 808 ve yaylılar kick vurunca kısılır (sidechain).
+- **Referans karşılaştırması:** Bir BLOK3, bir Emir Can ve bir Zeynep Bastık parçasıyla aynı ses seviyesinde A/B yapın. Referans parçalar sadece kulak içindir, projeye eklenmez.
+
+## Bu sürümün sınırı
+
+Önizlemelerde en ucuz duyulan şey rehber vokal: konuşma sentezinden nota nota üretildi, robotik. Sadece ritmi ve hece yerlerini göstermek için var. Asıl kalite iki şeyden gelecek:
+1. **Senin sesin.** `vokal_isle.py` ile hizalanır ve doğal akort edilir.
+2. **Gerçek gitar.** Bu düzeni gerçek bir gitarla kaydetmek (sen ya da bir gitarist) örnek tabanlı gitardan her zaman daha canlı olur. `gitar.md` bunun için yazıldı. Son mix ve master için bir mühendise para ayırmak da kaliteyi en çok artıracak harcama.
 
 ## Dosyalar
 
-- **Rehber MP3'ler (`onizleme/`):** Sadece fikir vermek için, hazır şarkı değil. Orijinal versiyon gerçek enstrüman örnekleriyle (`uretim.py`), kulüp versiyonu şimdilik basit General MIDI sesleriyle üretildi.
-  - `orijinal_rehber_vokal.mp3`: Sözler rehber vokalle söyleniyor, arkada melodi hafifçe obuayla da çalıyor. **Ritmi ve hangi hecenin hangi vuruşa düştüğünü buradan öğren.** Vokal robotik, çünkü konuşma sentezinden ses ses üretildi. Perdesi ve zamanlaması ise ölçüldü: 361 notanın hepsi doğru perdede, ±50 cent içinde (`../araclar/perde_kontrol.py`). Rehber vokal rahat bir erkek aralığında, yazılan melodinin bir oktav altında.
+- **Önizlemeler (`onizleme/`):** Sadece fikir vermek için, hazır şarkı değil.
+  - `orijinal_rehber_vokal.mp3`: Sözler rehber vokalle söyleniyor. **Ritmi ve hangi hecenin hangi vuruşa düştüğünü buradan öğren.** Perde ölçüldü: 336 notanın hepsi doğru perdede, ±50 cent içinde (`../araclar/perde_kontrol.py`).
   - `orijinal_altyapi.mp3`: Melodisiz altyapı. **Bunun üstüne telefona söyle**, sesini test et.
-  - `kulup_rehber_vokal.mp3`: Kulüp versiyonu aynı vokalle, 16 ölçülük DJ girişi ve çıkışı dahil.
-  - `akustik_altyapi.mp3`: Akustik sürüm taslağı (piyano, naylon gitar, yaylılar; davulsuz). Resmî sped-up yerine çıkacak sürüm budur (`tiktok.md` §5).
-  - `tiktok/`: TikTok'ta kullanılacak 4 anın 15 saniyelik klipleri, vokalli ve altyapılı. Hangisinin ne için olduğu `tiktok.md`'de.
-- **`tiktok.md`:** Hangi satırlar TikTok'ta kullanılacak, hangi videolar çekilecek, yayın sırası, 12 haftalık tohumlama planı.
-- **`zamanlama_orijinal.json` / `zamanlama_kulup.json`:** Her hecenin saniye cinsinden başlangıcı, bitişi ve notası. Karaoke sayfası ve vokal sentezi bu dosyaları kullanıyor.
-- **MIDI dosyaları (`midi/`):** DAW'a sürükle, her parçaya kendi sesini ata. `*_melodi`, `*_akor`, `*_bas`, `*_davul`, `*_riff` ayrı ayrı. `*_tum` hepsi bir arada, `*_altyapi` melodisiz.
-  - Davul kanalı GM düzeninde. 36 kick, 38 trampet, 39 el çırpma, 42 kapalı hi-hat, 62–64 conga/darbuka, 70 shaker.
-- **`onizleme/prova.html`:** Karaoke prova sayfası. Heceler vuruşla birlikte yanıyor, rehber vokal açılıp kapanabiliyor.
+  - `akustik_altyapi.mp3`: Akustik sürüm taslağı (gitarlar, bas gitar, klarnet, hafif yaylı; davulsuz). Resmî sped-up yerine çıkacak ikinci sürüm budur (`tiktok.md` §5).
+  - `tiktok/`: TikTok'ta kullanılacak 5 anın klipleri, vokalli ve altyapılı. Hangisinin ne için olduğu `tiktok.md`'de.
+  - `prova.html`: Karaoke prova sayfası. Heceler vuruşla birlikte yanıyor, rehber vokal açılıp kapanabiliyor, TikTok anlarına tek tıkla gidiliyor.
+- **`gitar.md`:** Akor kâğıdı. Kapo 3, tutuşlar, tarama kalıpları, parmak tabları, bölüm bölüm çalış.
+- **`sozler.md`:** v4 sözleri, her satırın gerekçesi ve senin hayatınla değişecek yerler.
+- **`tiktok.md`:** Hangi anlar kullanılacak, hangi videolar çekilecek, yayın sırası, 12 haftalık tohumlama planı.
+- **`zamanlama_orijinal.json`:** Her hecenin saniye cinsinden başlangıcı, bitişi ve notası. Prova sayfası, klipler ve vokal işleme bu dosyayı kullanıyor.
+- **MIDI (`midi/`):** DAW'a sürükle, her parçaya kendi sesini ata. `orijinal_melodi`, `_akor`, `_bas`, `_davul`, `_riff` ayrı ayrı; `_tum` hepsi bir arada, `_altyapi` melodisiz. Davul kanalı GM düzeninde (36 kick, 38 trampet, 39 el çırpma, 42 kapalı hi-hat).
 - **Araçlar (`../araclar/`):**
-  - `sarki01.py`: Sözler, melodi, yapı ve hece eşlemesi bu dosyada. MIDI, zamanlama ve rehber vokal üretir.
-  - `uretim.py`: Orijinal versiyonun altyapısını gerçek enstrüman örnekleriyle (CC0 piyano, naylon gitar, darbuka) ve sentez 808/davulla üretir. Durakları, köprüdeki kulüp geçişini, mix'i ve akustik taslağı yapar. Son argüman olarak yarım ses verilirse (ör. `+3`) altyapıyı o tonda üretir. Alt frekans dengesi hitlerle ölçüldü: 90 Hz altı %64 (hitler %62), 90–300 Hz %17 (hitler %26, üst sınır %32). Örnekleri `ornekleri_indir.sh` indirir, lisanslar `../LISANSLAR.md`'de.
-  - `karistir.sh`: Kulüp versiyonunun (henüz basit General MIDI sesleriyle) önizlemesini üretir.
-  - `perde_kontrol.py`: Rehber vokalin ya da senin kaydının perdesini notalarla karşılaştırır.
-  - `vokal_isle.py`: Senin kaydını şarkıya hizalar ve tonunu bulur. Varsayılan akort doğaldır: yalnızca belirgin biçimde kaymış notaları düzeltir, nefesi ve nota içindeki kayışı bırakır (hit vokaller böyle; `tiktok.md` §7). İstersen satır zamanlamasını düzeltir. Efekt ekler, çift sesi yalnızca son nakarata koyar. Altyapıyı `uretim.py` ile senin tonunda üretip karıştırır ve satır satır rapor yazar.
+  - `sarki01.py`: Sözler, melodi, akorlar, yapı ve hece eşlemesi. MIDI, zamanlama ve rehber vokal üretir.
+  - `gitar.py`: Gitar çalma motoru: tutuşlar, kapo, tarama ve parmak kalıpları.
+  - `oda.py`: Yankı için oda ve plaka dürtü tepkisi üretir.
+  - `uretim.py`: Altyapıyı, rehberli mix'i ve akustik sürümü üretir. Son argüman olarak yarım ses verilirse (ör. `+2`) altyapıyı o tonda üretir. Örnekleri `ornekleri_indir.sh` indirir, lisanslar `../LISANSLAR.md`'de.
+  - `tiktok_klipleri.py`: TikTok anlarını satırlara göre keser.
   - `prova_veri.py`: Prova sayfasının verisini üretir.
+  - `perde_kontrol.py`: Rehber vokalin ya da senin kaydının perdesini notalarla karşılaştırır.
+  - `vokal_isle.py`: Senin kaydını şarkıya hizalar, tonunu bulur, doğal akort eder (yalnızca belirgin kayan notalar), efekt verir, altyapıyı senin tonunda üretip karıştırır ve satır satır rapor yazar.
+
+**Sıra:** `sarki01.py` → `uretim.py` → `tiktok_klipleri.py` → `prova_veri.py`.

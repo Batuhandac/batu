@@ -29,6 +29,10 @@ TUTUS = {
     "Dsus2": [None, None, 0, 2, 3, 0],
     "Bbmaj7": [None, 1, 3, 2, 3, 1],
     "Asus4": [None, 0, 2, 2, 3, 0],
+    "Bm7":  [None, 2, 0, 2, 0, 2],
+    "B7":   [None, 2, 1, 2, 0, 2],
+    "Cmaj7": [None, 3, 2, 0, 0, 0],
+    "Fmaj7": [None, None, 3, 2, 1, 0],
 }
 
 def notalar(akor, kapo=0):
@@ -70,6 +74,10 @@ class Gitar:
             i = self.acik[tel]
             if i is not None and self.ev[i][2] > b0: self.ev[i][2] = max(self.ev[i][1] + 0.02, b0)
         self.chucks.append((b0, v))
+
+    def tel(self, b, tel, perde, d=1.0, v=70):
+        """Belirli bir teli (0 = 6. kalın tel ... 5 = 1. ince tel) belirli perdede çal (kapo eklenir)."""
+        self._nota(tel, b + self.rng.normal(0, self.zj * 0.7), d, ACIK[tel] + perde + self.kapo, v + self.rng.normal(0, 4))
 
     def tek(self, b, akor, tel_sira, v=70, d=1.5):
         """Parmakla: tutuşun içinden tel_sira'ncı (0 = en kalın çalınan) teli çal."""

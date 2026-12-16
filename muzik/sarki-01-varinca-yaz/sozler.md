@@ -1,126 +1,158 @@
-# VARINCA YAZ — sözler v3
+# VARINCA YAZ — sözler v4
 
-Bu taslak bir analizin üstüne yazıldı. Önce Spotify Türkiye listesinden 28 şarkının sözlerini, 50 şarkının tempo ve yapısını, 6 sanatçının çıkış hikâyesini inceledim (`research_notes/Tek şarkı analizi/`). Sonra çıkan 23 kurala göre şarkıyı sıfırdan yazdım. v2'den yalnızca "Gitme demedim, diyemedim" satırı kaldı.
+v4, iki şeyin üstüne yazıldı:
+- **Senin eleştirin:** "Kanka dedi: 'Oğlum, sen niye çağırdın?'" satırı zayıf ve anlamsızdı.
+- **İstediğin harman:** Emir Can İğrek, Zeynep Bastık, Çakal ve BLOK3. Dördünün en çok dinlenen şarkılarını söz, akor, tempo ve ses olarak inceledim (`research_notes/Tek şarkı analizi/referans_harman.md`). v3'ün her satırına bu dördüne göre "kalsın / düzelt / çıkar" kararı verdim. v4 bu kararların sonucu.
 
-**Hikâye, tek cümleyle:** Mekândaydılar. Kız şarkı bitmeden montunu giydi, gidiyordu. Çocuk "gitme" diyemedi. Onun yerine beyefendilik yaptı: taksiyi çağırdı, kapıyı açtı, en son "varınca yaz" dedi. Kız hâlâ yazmadı. Çocuk içeri döndü, mekân kapanana kadar dans etti.
+**Hikâye, tek cümleyle:** Bir gece kız şarkı bitmeden montunu giydi. Araba geldi, kız camı indirdi, bir şey diyecekti. Arkadaşı Kerem çocuğu dürttü: "Söyle şunu." Çocuğun aklındaki "gitme"ydi, ağzından çıkan "varınca yaz" oldu. Kız hâlâ yazmadı.
 
-**Neden bu hikâye?**
-- **Herkes bu cümleyi kurmuştur.** "Varınca yaz" Türkiye'de herkesin her gün söylediği bir cümle, ama bu adla bir şarkı yok.
-- **Başlık sert ünsüzlü ve kıza söylenen bir cümle.** Listedeki başlıkların ortak özelliği bu: "Kusura bakma", "Napıyosun mesela", "Uyuyamadın di mi".
-- **"Ağlaya ağlaya dans" fikri sözlerden müziğe geçti.** Sözlerde dans yalnızca bir satırda, o gecenin bir detayı olarak geçiyor. Hitler bunu böyle yapıyor.
+**v3'ten ne değişti?**
+- **"Kanka dedi…" ve "Bilmiyom ya, beyefendilik işte" çıktı.** Yerine arkadaşın adıyla, tek bir **emir** geldi: "Kerem dürttü: 'Söyle şunu'". Çakal'ın Rüştü'sü ve Emir Can'ın Ali Cabbar'ı da böyle: arkadaş ya da baba soru sormuyor, garip bir şey istiyor. Soru, cevabını hemen istediği için gerilimi öldürüyordu. Emir ise gerilimi nakarata kadar taşıyor.
+- **"Beyefendilik" kelimesi tamamen çıktı.** Dört sanatçının hiçbiri şarkının fikrini soyut bir isimle söylemiyor. v3'te bu fikri 3 kez söylüyor, 5 kez de sayıyordu: taksi, kapı, plaka, para, "son anda susarım". Artık hiç söylenmiyor, sadece bir kez gösteriliyor: "gitme" yerine "varınca yaz" çıkıyor.
+- **"Haritada döndün köşeyi" yerine "Arabanı izledim, köşeyi döndün" geldi.** İlk dinleyişte anlaşılıyor, konuşma sırasıyla kurulu.
+- **En iyi satır öne çıktı.** "Bi' beni doğru bildin, o da yanlışmış" v3'te kıta 2'nin dibinde kayboluyordu. Şimdi kıta 2'yi bitiriyor ve köprüde, müzik tamamen susmuşken bir kez daha geliyor.
+- **Kapanış tek kelimeyle dönüyor.** "Varınca yaz demiş**tim**" → "Varınca yaz demiş**tin**". Emir Can'ın "Nalan"ında son nakarat da tek kelime değiştirip bütün şarkıyı yeniden boyuyor.
 
-Zaman damgaları önizleme dosyalarına göre (122 BPM, yarım tempo hissi, toplam 2:45).
+Zaman damgaları `onizleme/orijinal_rehber_vokal.mp3`'e göre: 94 BPM, Sol minör, toplam 2:54.
 
 ---
 
-**[GİRİŞ — 0:00]** *(4 ölçü, sadece saz ve tel; vokal yok)*
+**[GİRİŞ — 0:00]** *(sadece gitar: kancanın ezgisi B telinde)*
 
-**[KITA 1 — 0:08]** *(alçak, konuşur gibi)*
+**[KITA 1 — 0:05]** *(alçak, konuşur gibi; parmakla gitar)*
 Montunu giydin, daha şarkı bitmemiş
-Her yere geç kalan kız, bu sefer erken
-Taksini ben çağırdım
-Kapıyı da ben açtım, of
+Her yere geç kalırdın, bi' bu gece erken
+Felek acele etti, araba iki dakkada geldi
+Camı indirdin, bi' şey diyecektin
 
-**[NAKARAT ÖNCESİ — 0:24]**
-Kanka dedi: "Oğlum, sen niye çağırdın?"
-Bilmiyom ya, beyefendilik işte
+**[NAKARAT ÖNCESİ — 0:25]** *(davul çekilir)*
+Kerem dürttü: "Söyle şunu"
+Ağzımdan bi' tek bu çıktı: *(her şey susar)*
 
 **[NAKARAT — 0:31]**
 Varınca yaz demiştim
 Hâlâ yazmadın, hiç mi varmadın?
-Haritada döndün köşeyi
+Arabanı izledim, köşeyi döndün
 Yoksa vardın da bana mı yazmadın?
 
-**[DROP — 0:47]** *(vokal kesiti / koro)*
-Varınca yaz
+**[NAKARAT SONRASI — 0:51]** *(üç perdeli tezahürat; dördüncü ölçüde klarnet cevap verir)*
+Varınca yaz, varınca yaz
 Varınca yaz
 
-**[KITA 2 — 0:55]**
-Plakasını ezberledim, ne gerek varsa
-Parasını bile ben ödedim
+**[KITA 2 — 1:01]**
 Her şarkının sözünü yanlış bilirdin
+Müslüm'ü bile gülerek söylerdin
+Yarısı uydurma, ben hepsini ezberledim
 Bi' beni doğru bildin, o da yanlışmış
 
-**[NAKARAT ÖNCESİ — 1:11]**
-Kanka dedi: "Oğlum, sen niye çağırdın?"
-Bilmiyom ya, beyefendilik işte
-Hep böyle yaparım, son anda susarım
+**[NAKARAT ÖNCESİ — 1:22]**
+Kerem dürttü: "Söyle şunu"
 Ağzımdan bi' tek bu çıktı:
 
 **[NAKARAT — 1:27]**
 Varınca yaz demiştim
 Hâlâ yazmadın, hiç mi varmadın?
-Haritada döndün köşeyi
+Arabanı izledim, köşeyi döndün
 Yoksa vardın da bana mı yazmadın?
 
-**[DROP — 1:42]**
-Varınca yaz
+**[NAKARAT SONRASI — 1:47]**
+Varınca yaz, varınca yaz
 Varınca yaz
 
-**[KÖPRÜ — 1:50]** *(davul çekilir, yakın)*
+**[KÖPRÜ — 1:57]** *(sadece gitar ve ses)*
 Gitme demedim, diyemedim
-Beyefendi oldum da ne oldu?
-Mekân kapanana kadar dans ettim
-Işıklar yanınca herkes gördü
+Moda'da bar kapanana kadar dans ettim
+Kerem gördü, hiç bi' şey demedi
+Bi' beni doğru bildin, o da yanlışmış *(her şey susar)*
 
-**[SON NAKARAT — 2:06]**
+**[SON NAKARAT — 2:18]**
 Varınca yaz demiştim
 Hâlâ yazmadın, hiç mi varmadın?
-Haritada döndün köşeyi
+Arabanı izledim, köşeyi döndün
 Yoksa vardın da bana mı yazmadın?
 
-**[KAPANIŞ — 2:22]**
-Varınca yaz demiştim
-Hâlâ yazmadın, hiç mi varmadın?
-Haritada döndün köşeyi
-Varınca yaz demiştim, hâlâ yazmadın
+**[KAPANIŞ — 2:38]**
+Varınca yaz demiştin
+Ben hâlâ varamadım *(a cappella)*
 
-**[ÇIKIŞ — 2:37]** *(saz, sönerek)*
+**[ÇIKIŞ — 2:48]** *(girişteki gitar figürü)*
 
 ---
 
 ## Satırlar neden böyle?
 
-- **"Her yere geç kalan kız, bu sefer erken":** Kızın bir huyu var ve bu huy ona karşı dönüyor. v2'de kızın yüzü yoktu. Listedeki şarkıların çoğu sevgiliye en az bir huy, bir kusur ya da bir sitem veriyor.
-- **"Taksini ben çağırdım / Kapıyı da ben açtım":** Çocuk burada kendini kötü gösteriyor. Hitlerin 28'de 22'sinde anlatıcının zayıf, gururlu ya da gülünç göründüğü bir itiraf var.
-- **"Kanka dedi: 'Oğlum, sen niye çağırdın?'":** Gerçek bir insanın garip, tam cümlesi ve ardından tavırlı bir cevap: "Bilmiyom ya, beyefendilik işte." Bu, "herkes geçer diyor" gibi genel bir öğüdün yerine geldi.
-- **"Haritada döndün köşeyi":** Taksi uygulamasında küçük arabanın köşeyi dönüşü. Telefon var ama "elimde telefon" türünden hazır bir sahne değil. Sadece bu hikâyeye ait bir görüntü.
-- **"Bi' beni doğru bildin, o da yanlışmış":** Önceki satırdaki "sözleri yanlış bilmek" huyu burada kelime oyununa dönüyor. Tek satırda hem sitem hem sevgi var.
-- **"Hiç mi varmadın?":** Nakaratın tek gerçek sorusu. Hem "eve hiç varmadın mı?" hem "bana hiç varmadın mı?" diye okunabiliyor.
-- **Konuşma dili bilerek bırakıldı:** "Bilmiyom", "bi'", "of", "ya". Rehber vokal ve sen, yazılanı söyleyeceksiniz.
+Her satırın yanında hangi sanatçıdan ne aldığı yazıyor. Satır hiçbirinden kopya değil; alınan şey bir teknik.
 
-## Kural kontrolü (23 kuraldan özet)
+**Kıta 1**
+- **"Montunu giydin, daha şarkı bitmemiş":** v3'ten aynen kaldı. Bir hareketle açılıyor, saat yerine zamanı şarkı söylüyor, doğrudan "sen"e konuşuyor. Emir Can "Can Dostum"a da böyle bir hareketle (giyinmek) başlıyor.
+- **"Her yere geç kalırdın, bi' bu gece erken":** Kızın bir huyu var ve bu huy ona karşı dönüyor. v3'te "geç kalan **kız**" diyordu, yani bir satır önce "sen" olan kız birden üçüncü kişi oluyordu. Bu dört sanatçı bir kıtanın içinde kişi değiştirmiyor, o yüzden düzeldi.
+- **"Felek acele etti, araba iki dakkada geldi":** Emir Can'ın imzası: eski bir arabesk deyimi (felek) gündelik, biraz gülünç, modern bir detayla çarpıştırmak. Uygulamadan çağrılan araba hep geç gelir; o gece iki dakikada geldi. Felek bile kızın gitmesine yardım etti.
+- **"Camı indirdin, bi' şey diyecektin":** v3'te kıta "kapıyı da ben açtım" diye bir iyilik daha sayıyordu. Emir Can'ın "Kor"unda her kıtanın dördüncü satırı hikâyeyi döndürür; bu satır da öyle. Kız da bir şey diyecekti ve demedi. Böylece susan iki kişi oluyor.
 
-| Kural | v2 | v3 |
-|---|---|---|
-| Başlık 1–3 kelime, en fazla 7 hece | 4 kelime, 8 hece | **2 kelime, 5 hece** |
-| Nakarat kıza konuşuyor | hayır | **evet** |
-| Başlıkta sert ünsüz | "ağlaya": yok | **v, c, z** |
-| Konuşma dili kısaltmaları (100 kelimede) | 0 | **≈2,9** (listenin ortancası 2,25) |
-| Kesin sözcükler (hep, hiç, her) / yumuşatanlar (belki, biraz) | 0 / 3 | **4 / 0** |
-| Kızın bir huyu, bir yüzü var | yok | **var:** her yere geç kalır, şarkı sözlerini yanlış bilir |
-| Herkesin aklına gelen detaylar (gece 3, son görülme, silinen numara, fotoğraf, DJ) | 5 | **0** |
-| Saat bilgisi | 1 | **0** |
-| Nakaratta saniyede hece | 2,75 | **≈2,3** (hitlerin ortancası 2,33) |
-| İlk vokal / ilk nakarat | 0:00 / 0:39 | **0:08 / 0:31** (hitler: 0:17 / 0:32) |
-| Uzunluk | 2:53 | **2:45** |
+**Nakarat öncesi**
+- **"Kerem dürttü: 'Söyle şunu'":** Arkadaşın adı ve tek bir emir, 7 hece. Çakal arkadaşını adıyla çağırır, Emir Can'ın babası tuhaf bir şey ister. "Söyle şunu" neyi söyleyeceğini söylemiyor; dinleyen cevabı nakaratta duyuyor. "Kerem" yer tutucu: buraya arkadaşının gerçek adı gelecek.
+- **"Ağzımdan bi' tek bu çıktı:":** v3'ten kaldı. Nakaratı çocuğun kendi sözünün alıntısına çeviriyor. Satırın sonunda müzik tamamen susuyor, "Varınca yaz" sessizliğin içine düşüyor.
+
+**Nakarat**
+- **"Varınca yaz demiştim":** Başlık nakaratın ilk sözü. BLOK3'ün "KUSURA BAKMA"sı ve Zeynep'in "Dargın"ı da nakarata başlıkla giriyor. Kıza söylenen gündelik bir cümle, sert ünsüzlü (v, c, z), tutulacak açık bir "a" var.
+- **"Hâlâ yazmadın, hiç mi varmadın?":** Türkü dilinde "varmak" aynı zamanda "biriyle evlenmek" demek. Emir Can'ın "Ali Cabbar"ında da "başkasına varmış" böyle geçer. Yani soru iki türlü okunuyor: "Eve hiç varmadın mı?" ve "Bana hiç varmayacak mıydın?"
+- **"Arabanı izledim, köşeyi döndün":** v3'teki "Haritada döndün köşeyi" görüntüsü kaldı ama ilk dinleyişte çözülecek hale geldi. "Haritada" soyut kalıyordu, devrik cümle de yazı diliydi. Çocuk ya camdan ya telefondan arabayı izliyor; dinleyen ikisini de kendi hayatından tanır.
+- **"Yoksa vardın da bana mı yazmadın?":** Küçük, gerçek bir sitem sorusu. Aynı soruyu tekrarlamıyor, bir öncekini keskinleştiriyor.
+
+**Nakarat sonrası**
+- **"Varınca yaz ×3":** Zeynep'in "Ara, ara, ara"sı ve Çakal'ın tezahürat nakaratları gibi: tek kelime, 2–3 perde, üç kez. TikTok'ta insanların ağzına takılacak yer burası. Arkasında klarnet tek bir Hicaz cevabı veriyor. Klarnet yatak yapmıyor, sadece Emir Can'ın türkü dünyasını hatırlatan bir imza atıyor.
+
+**Kıta 2**
+- **"Her şarkının sözünü yanlış bilirdin":** Kızın ikinci huyu. Sevgiyle anlatılan bir kusur.
+- **"Müslüm'ü bile gülerek söylerdin":** Kıtanın tek arabesk çarpışması. En ağır şarkıları bile gülerek söyleyen bir kız. Dinleyen kızı bir cümlede görüyor.
+- **"Yarısı uydurma, ben hepsini ezberledim":** BLOK3 türü bir itiraf. Çocuk kızın uydurduğu yanlış sözleri ezberlemiş. Biraz gülünç, biraz acı. Kendi yaptığını yargılamıyor; v3'teki "ne gerek varsa" bu yüzden çıktı.
+- **"Bi' beni doğru bildin, o da yanlışmış":** Şarkının en iyi satırı. Önceki satırlardaki "yanlış bilmek" huyu kelime oyununa dönüyor: hem sitem hem sevgi.
+
+**Köprü**
+- **"Gitme demedim, diyemedim":** Şarkının fikri tek bir yerde, bu kadar açık söyleniyor. v3'te aynı şeyi söyleyen "Hep böyle yaparım, son anda susarım" satırı vardı; o çıktı.
+- **"Moda'da bar kapanana kadar dans ettim":** Çakal'ın "dans ettim Antalya'da"sı gibi, dans o gecenin bir detayı. "Mekân" bir kategoriydi; bir yer adı ise gerçek bir yer. "Moda" yer tutucu: gerçekte neredeydiyseniz o yazılacak.
+- **"Kerem gördü, hiç bi' şey demedi":** Nakarat öncesindeki arkadaş geri geliyor ve hikâyeyi kapatıyor. Az önce "Söyle şunu" diyen arkadaş şimdi susuyor. v3'teki "Işıklar yanınca herkes gördü" satırında "ışıklar" klişe listesindeydi, "herkes" de belirsizdi.
+- **"Bi' beni doğru bildin, o da yanlışmış":** İkinci kez geliyor, bu sefer arkasında sessizlik var.
+
+**Kapanış**
+- **"Varınca yaz demiştin":** Bir harf değişti: "demiştim" → "demiştin". Şarkı boyunca bunu söyleyen çocuktu; şimdi bir zamanlar kızın da ona söylediği anlaşılıyor.
+- **"Ben hâlâ varamadım":** Müziksiz, tek başına. Yine iki anlamlı: "Eve varamadım" (o geceden çıkamadım) ve "Kimseye varamadım."
+
+## Kural kontrolü
+
+| Kural (kaynağı) | Hedef | v3 | v4 |
+|---|---|---|---|
+| Fikir soyut bir isimle söylenmesin (dört sanatçı) | 0 | "beyefendilik" ×3 | **0** |
+| Arkadaşın satırı (Çakal, Emir Can) | adıyla, bir emir | "kanka", soru | **"Kerem", emir** |
+| Her bölümde bir eski deyim + bir modern detay çarpışması (Emir Can) | bölüm başına 1 | 0 | **kıta 1: felek / araba; kıta 2: Müslüm / yanlış sözler; nakarat: varmak** |
+| Kıtanın içinde kişi değişmesin | yok | 1 | **0** |
+| Nakarat başlıkla açılsın (BLOK3, Zeynep) | evet | evet | **evet** |
+| Nakarat sonrası tezahürat (Zeynep, Çakal) | 1 kelime ×3 | ×2 | **×3** |
+| Son nakarat / kapanış tek kelimeyle dönsün (Emir Can) | 1 kelime | yeni satır | **"demiştim" → "demiştin"** |
+| Nakaratta saniyede hece (`akis_tempo.md`) | ≈2,33 (hitlerin ortancası) | ≈2,3 | **2,33** |
+| İlk vokal / ilk nakarat | ≤0:17 / ≈0:31 | 0:08 / 0:31 | **0:05 / 0:31** |
+| Uzunluk (BLOK3 2:29–3:06) | 2:35–3:00 | 2:45 | **2:54** |
+| Nakaratın ses aralığı | 9–12 yarım ses | ölçülmedi | **9** (rehberde Fa#3–Mi♭4; nakaratın tepesi Mi♭4) |
+| Benzersiz satırlardaki kelime sayısı (Emir Can 55–84) | 55–90 | 104 | **99** ⚠ |
+| Satır tekrar oranı (Emir Can 1,6–2,5) | ≥1,8 | 1,73 | **1,62** ⚠ |
+
+**Tutmayan iki ölçü, dürüstçe:** Kelime sayısı hedefin biraz üstünde, tekrar oranı da biraz altında. Sebebi şu: kıta 2 ve köprü tam dörder yeni satır. BLOK3 ve Çakal'ın kıtaları da daha çok kelimeli, yani harmanın içinde kalıyoruz. Ama Emir Can tarafına çekmek istersen ilk aday "Yarısı uydurma, ben hepsini ezberledim" satırı. Yerine kıta 2'nin ilk satırını tekrar söylersin. O zaman 94 kelime ve 1,7 oran olur.
 
 ## Senin hayatınla değişecek yerler
 
-Bu sözler hâlâ benim uydurduğum bir hikâye. Seninle konuşup gerçeğe çevirmeden yayınlamayacağız. Analizin en net sonucu bu: BLOK3 "Üzülmezsem duygusal parça yapamam" diyor. En samimi satır, gerçekten yaşanmış olandır.
+Bu hikâye hâlâ benim kurduğum bir hikâye. Seninle konuşup gerçeğe çevirmeden yayınlamayacağız. Analizin en net sonucu bu: en samimi satır gerçekten yaşanmış olandır.
 
-1. **Kanka satırı:** Bir arkadaşının sana gerçekten söylediği, aklında kalan garip bir cümle var mı? Onu kelimesi kelimesine koyalım.
-2. **Kızın huyu:** "Her yere geç kalan" ve "şarkı sözlerini yanlış bilen" benim uydurmam. Senin bildiğin gerçek bir huy, hâlâ hoşuna giden bir kusur?
-3. **İtiraf:** Ayrılıktan sonra yaptığın, kimseye anlatmadığın küçük ve biraz utanç verici bir şey? "Plakasını ezberledim" yerine o gelsin.
-4. **Ona ne derdin?** Gülüm, güzelim, kızım, bir isim... Kapanıştaki son satıra koyacağım.
-5. **Yer:** Mekân mı, düğün mü, bir arkadaşın evi mi? Gerçekte neredeydin?
+1. **Kerem:** Yanında olsa seni dürtecek arkadaşının gerçek adı ne? İki heceli bir isim ritme en iyi oturur (Ke-rem, Mu-rat, Bu-rak, Em-re gibi). Mert ya da Can gibi tek heceli bir isimse "dürttü"yü uzatırız.
+2. **Moda:** Gerçekte neredeydiniz? Bir semt, bir mekân adı, bir şehir. 2 hece "Moda" gibi oturur, daha uzunsa satırı birlikte ayarlarız.
+3. **Müslüm:** Kızın yanlış söylediği ya da gülerek söylediği gerçek bir şarkıcı var mı? Ferdi, Orhan, Bergen, Sezen olabilir. Gerçek olanı yazalım.
+4. **Kızın huyu:** "Her yere geç kalırdı" ve "şarkı sözlerini yanlış bilirdi" benim uydurmam. Senin bildiğin gerçek, hâlâ hoşuna giden bir kusur var mı?
+5. **Araba:** Taksi miydi, uygulamadan çağrılan araç mı, bir arkadaşın arabası mı? Gerçek detay neyse "araba" ve "iki dakka" ona göre değişir.
 
 ## Ses kayıtları (telefonla yeterli)
 
-1. **Hikâye anlatma, 2–3 dakika:** Söz değil; bir arkadaşına anlatır gibi gerçek bir ayrılık hikâyesi. Kendi kısaltmalarını, hitaplarını ve cümlelerini oradan alacağım. Bu dosya sadece sende ve bende kalır.
+1. **Hikâye anlatma, 2–3 dakika:** Sözler değil; bir arkadaşına anlatır gibi gerçek bir ayrılık hikâyesi. Kendi kısaltmalarını, hitaplarını ve cümlelerini oradan alacağım. Bu dosya sadece sende ve bende kalır; herkese açık depoya konmaz.
 2. **Ses aralığı:** "Aaa" diye en kalın sesinden en inceye kayarak çık, sonra geri in.
-3. **Bir nakarat:** Sevdiğin herhangi bir şarkıdan, müziksiz.
-4. **Altyapı üstüne:** `onizleme/orijinal_altyapi.mp3` çalarken nakaratı söyle. `araclar/perde_kontrol.py` ile hangi notada kaydığını, hangi hecede geciktiğini ölçerim.
+3. **Altyapı üstüne:** `onizleme/orijinal_altyapi.mp3` çalarken nakaratı söyle. Ya da gitarla `gitar.md`'deki akorları çalarak söyle. `araclar/perde_kontrol.py` ile hangi notada kaydığını, hangi hecede geciktiğini ölçerim.
 
 ## Not
 

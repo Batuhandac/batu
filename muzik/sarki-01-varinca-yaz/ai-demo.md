@@ -7,17 +7,17 @@ Amaç **demo**: melodiyi, tonu ve vokal rengini denemek, şarkıyı kendimize ve
 Suno'nun **ücretli planı** ile çalış. Ücretsiz planın çıktısı ticari olarak kullanılamıyor.
 
 1. Suno'da "Custom" modunu seç.
-2. Lyrics alanına `sozler.md`'deki sözleri bölüm etiketleriyle yapıştır: `[Intro]`, `[Verse 1]`, `[Pre-Chorus]`, `[Chorus]`, `[Drop]`, `[Verse 2]`, `[Bridge]`, `[Final Chorus]`, `[Outro]`.
+2. Lyrics alanına `sozler.md`'deki sözleri bölüm etiketleriyle yapıştır: `[Intro]`, `[Verse 1]`, `[Pre-Chorus]`, `[Chorus]`, `[Post-Chorus]`, `[Verse 2]`, `[Bridge]`, `[Final Chorus]`, `[Outro]`.
 3. Style alanına aşağıdakilerden birini yaz (İngilizce yazmak daha iyi sonuç veriyor):
 
-**Orijinal (damar):**
+**Ana sürüm:**
 ```
-Turkish arabesk pop, emotional male vocal, melismatic, hicaz scale, half-time groove, 122 bpm, baglama riffs, big string section, darbuka, deep 808, dark reverb, heartbreak
+Turkish acoustic pop, intimate male vocal, steel-string acoustic guitar strumming with percussive slaps, 94 bpm, G minor, harmonic minor lift in chorus, deep 808 sub, soft trap hats, short clarinet answer, close dry vocal, heartbreak
 ```
 
-**Kulüp:**
+**Akustik:**
 ```
-Turkish afro house, 122 bpm, emotional male vocal, hicaz melody, baglama riff, congas, shakers, deep rolling bass, warm pads, vocal chops on drop, club mix
+Turkish acoustic ballad, solo steel-string guitar, fingerpicking verses, strummed chorus, 94 bpm, G minor, intimate male vocal, room sound, no drums
 ```
 
 **Hariç tut (Exclude):**

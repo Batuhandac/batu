@@ -1,51 +1,52 @@
 """VARINCA YAZ — taslak üretici.
 
-Üretir: MIDI parçaları (orijinal + kulüp), hece zamanlaması (JSON) ve rehber vokal (MBROLA tr1 ile, WAV).
+Üretir: MIDI parçaları, hece zamanlaması (JSON) ve rehber vokal (MBROLA tr1 ile, WAV).
 Kullanım: python3 sarki01.py <sarki_klasoru> [gecici_klasor]
 Gerekenler: pip install mido; apt install espeak-ng mbrola mbrola-tr1
 """
 import sys, os, json, math, random, subprocess
 import mido
 
-BPM, TPB = 122, 480
+BPM, TPB = 94, 480
 SPB = 60 / BPM
 random.seed(7)
 
 NOTE = {"C":0,"C#":1,"D":2,"Eb":3,"E":4,"F":5,"F#":6,"G":7,"Ab":8,"A":9,"Bb":10,"B":11}
 def p(n): return 12 * (int(n[-1]) + 1) + NOTE[n[:-1]]
 
-# ---------- Söz + melodi: "hece nota başlangıç bitiş" (vuruş, satır başına 8 vuruş = 2 ölçü); "~" = önceki heceyi uzat ----------
-# v3 "VARINCA YAZ". Kurallar: research_notes/Tek şarkı analizi/ (soz_zanaati.md, akis_tempo.md)
+# ---------- Söz + melodi: "hece nota başlangıç bitiş" (vuruş, satırın içinde); "~" = önceki heceyi uzat ----------
+# v4 "VARINCA YAZ". Sol minör, 94 BPM. Notalar yazılan oktavda; rehber vokal bir oktav aşağıda söyler.
+# Dayanak: research_notes/Tek şarkı analizi/referans_harman.md (Emir Can İğrek x Zeynep Bastık x Çakal x BLOK3)
 L = {
- # Nakarat (Dm - C - Bb - A, son akor Hicaz)
- "C1": ("Varınca yaz demiştim", "va A4 0 .5|rın A4 .5 1|ca Bb4 1 1.5|yaz A4 1.5 3|de G4 3.5 4|miş F4 4 5|tim E4 5 6.5"),
- "C2": ("Hâlâ yazmadın, hiç mi varmadın?", "hâ G4 0 .5|lâ G4 .5 1|yaz A4 1 1.5|ma G4 1.5 2|dın E4 2 3|hiç E4 3.5 4|mi F4 4 4.5|var G4 4.5 5|ma F4 5 5.5|dın E4 5.5 7"),
- "C3": ("Haritada döndün köşeyi", "ha F4 0 .5|ri F4 .5 1|ta F4 1 1.5|da D4 1.5 2|dön Bb4 2 3|dün A4 3 3.5|kö G4 4 4.5|şe F4 4.5 5|yi D4 5 6.5"),
- "C4": ("Yoksa vardın da bana mı yazmadın?", "yok E4 0 .5|sa F4 .5 1|var E4 1 1.5|dın D4 1.5 2|da C#4 2 2.5|ba D4 2.5 3|na E4 3 3.5|mı F4 3.5 4|yaz E4 4 5|ma D4 5 5.5|dın C#4 5.5 6|~ A3 6 7.5"),
- "T4": ("Varınca yaz demiştim, hâlâ yazmadın", "va A3 0 .5|rın D4 .5 1|ca E4 1 1.5|yaz F4 1.5 2.5|de E4 2.5 3|miş D4 3 3.5|tim C#4 3.5 4.5|hâ D4 4.5 5|lâ D4 5 5.5|yaz E4 5.5 6|ma C#4 6 6.5|dın D4 6.5 7.75"),
- # Drop'taki vokal parçası (koro / chop)
- "PCa": ("Varınca yaz", "va A4 0 .25|rın A4 .25 .5|ca Bb4 .5 1|yaz A4 1 2.5"),
- "PCb": ("Varınca yaz", "va F4 0 .25|rın F4 .25 .5|ca G4 .5 1|yaz E4 1 2.5"),
- # Kıta 1 (Dm - Gm - Dm - A)
- "V1a": ("Montunu giydin, daha şarkı bitmemiş", "mon A3 .5 1|tu A3 1 1.25|nu A3 1.25 1.5|giy D4 1.5 2|din D4 2 2.5|da C4 3 3.25|ha C4 3.25 3.5|şar D4 3.5 4|kı E4 4 4.5|bit F4 4.5 5|me E4 5 5.5|miş D4 5.5 6.5"),
- "V1b": ("Her yere geç kalan kız, bu sefer erken", "her Bb3 .5 1|ye Bb3 1 1.25|re Bb3 1.25 1.5|geç D4 1.5 2|ka D4 2 2.5|lan C4 2.5 3|kız Bb3 3 3.5|bu A3 4 4.5|se Bb3 4.5 5|fer D4 5 5.5|er C4 5.5 6|ken Bb3 6 7"),
- "V1c": ("Taksini ben çağırdım", "tak D4 .5 1|si F4 1 1.5|ni E4 1.5 2|ben D4 2 3|ça A3 3.5 4|ğır C4 4 4.5|dım D4 4.5 6"),
- "V1d": ("Kapıyı da ben açtım, of", "ka E4 .5 1|pı E4 1 1.5|yı F4 1.5 2|da E4 2 2.5|ben D4 2.5 3|aç C#4 3 3.5|tım D4 3.5 4.5|of A3 5 7"),
+ # Nakarat (Gm F Eb D7, ölçü başına bir akor; tepe nota Eb5 = söylenen Eb4)
+ "C1": ("Varınca yaz demiştim", "va D5 0 .5|rın D5 .5 1|ca Eb5 1 1.5|yaz D5 1.5 3|de C5 3.5 4|miş Bb4 4 4.5|tim A4 4.5 6"),
+ "C2": ("Hâlâ yazmadın, hiç mi varmadın?", "hâ C5 0 .5|lâ C5 .5 1|yaz D5 1 1.5|ma C5 1.5 2|dın Bb4 2 3|hiç Bb4 3.5 4|mi A4 4 4.5|var Bb4 4.5 5|ma A4 5 5.5|dın F#4 5.5 7"),
+ "C3": ("Arabanı izledim, köşeyi döndün", "a G4 0 .5|ra Bb4 .5 1|ba D5 1 1.5|nı D5 1.5 2|iz Eb5 2 2.5|le D5 2.5 3|dim C5 3 3.75|kö C5 4 4.5|şe Bb4 4.5 5|yi A4 5 5.5|dön C5 5.5 6|dün A4 6 7"),
+ "C4": ("Yoksa vardın da bana mı yazmadın?", "yok Bb4 0 .5|sa C5 .5 1|var D5 1 1.5|dın C5 1.5 2|da Bb4 2 2.5|ba C5 2.5 3|na Bb4 3 3.5|mı A4 3.5 4|yaz C5 4 4.5|ma Bb4 4.5 5|dın A4 5 7"),
+ # Nakarat sonrası: başlık üç kez, 2-3 perdede (Zeynep'in "Ara, ara, ara"sı, Çakal'ın nakarat tekrarları gibi)
+ "PCa": ("Varınca yaz, varınca yaz", "va D5 0 .25|rın D5 .25 .5|ca Eb5 .5 1|yaz D5 1 2.5|va C5 4 4.25|rın C5 4.25 4.5|ca D5 4.5 5|yaz C5 5 6.5"),
+ "PCb": ("Varınca yaz", "va D5 0 .25|rın D5 .25 .5|ca Eb5 .5 1|yaz D5 1 3"),
+ # Kıta 1 (Gm Dm7 Cm Cm): alçak, yakın, konuşur gibi
+ "V1a": ("Montunu giydin, daha şarkı bitmemiş", "mon G4 .5 1|tu G4 1 1.25|nu G4 1.25 1.5|giy Bb4 1.5 2|din A4 2 3|da F4 3.5 4|ha G4 4 4.5|şar A4 4.5 5|kı A4 5 5.5|bit Bb4 5.5 6|me A4 6 6.5|miş G4 6.5 7.5"),
+ "V1b": ("Her yere geç kalırdın, bi' bu gece erken", "her G4 .5 1|ye G4 1 1.25|re G4 1.25 1.5|geç C5 1.5 2|ka Bb4 2 2.5|lır A4 2.5 3|dın G4 3 3.5|bi G4 4 4.25|bu A4 4.25 4.5|ge Bb4 4.5 5|ce A4 5 5.5|er G4 5.5 6|ken Eb4 6 7.5"),
+ "V1c": ("Felek acele etti, araba iki dakkada geldi", "fe Bb4 .5 1|lek A4 1 1.5|a G4 1.5 2|ce G4 2 2.5|le A4 2.5 3|et Bb4 3 3.5|ti A4 3.5 4|a G4 4 4.25|ra G4 4.25 4.5|ba G4 4.5 4.75|i A4 4.75 5|ki Bb4 5 5.25|dak A4 5.25 5.75|ka G4 5.75 6|da F4 6 6.25|gel G4 6.25 6.75|di D4 6.75 7.5"),
+ "V1d": ("Camı indirdin, bi' şey diyecektin", "ca G4 .5 1|mı G4 1 1.5|in C5 1.5 2|dir Bb4 2 2.5|din G4 2.5 3.5|bi G4 4 4.5|şey A4 4.5 5|di Bb4 5 5.5|ye C5 5.5 6|cek Bb4 6 6.5|tin A4 6.5 7.5"),
+ # Nakarat öncesi (Eb D7, satır başına bir ölçü). Kerem: gerçek bir arkadaşının adıyla değişecek.
+ "P1": ("Kerem dürttü: \"Söyle şunu\"", "ke Bb4 0 .5|rem Bb4 .5 1|dürt C5 1 1.5|tü Bb4 1.5 2|söy D5 2 2.5|le C5 2.5 3|şu Bb4 3 3.25|nu C5 3.25 3.75"),
+ "P2": ("Ağzımdan bi' tek bu çıktı:", "ağ A4 0 .5|zım A4 .5 1|dan Bb4 1 1.5|bi A4 1.5 1.75|tek A4 1.75 2|bu F#4 2 2.5|çık A4 2.5 3|tı D4 3 3.75"),
  # Kıta 2
- "V2a": ("Plakasını ezberledim, ne gerek varsa", "pla A3 .5 .75|ka A3 .75 1|sı A3 1 1.25|nı C4 1.25 1.5|ez D4 1.5 2|ber D4 2 2.5|le C4 2.5 3|dim D4 3 3.5|ne E4 4 4.5|ge F4 4.5 5|rek E4 5 5.5|var D4 5.5 6|sa D4 6 7"),
- "V2b": ("Parasını bile ben ödedim", "pa Bb3 .5 .75|ra Bb3 .75 1|sı Bb3 1 1.25|nı D4 1.25 1.5|bi D4 1.5 2|le C4 2 2.5|ben Bb3 2.5 3.5|ö D4 4 4.5|de C4 4.5 5|dim Bb3 5 6.5"),
- "V2c": ("Her şarkının sözünü yanlış bilirdin", "her A3 .5 1|şar D4 1 1.5|kı D4 1.5 2|nın C4 2 2.5|sö D4 2.5 3|zü E4 3 3.5|nü F4 3.5 4|yan E4 4 4.5|lış D4 4.5 5|bi C4 5 5.5|lir D4 5.5 6|din D4 6 7"),
- "V2d": ("Bi' beni doğru bildin, o da yanlışmış", "bi E4 .5 1|be F4 1 1.5|ni E4 1.5 2|doğ F4 2 2.5|ru E4 2.5 3|bil D4 3 3.5|din C#4 3.5 4|o E4 4.5 5|da D4 5 5.5|yan C#4 5.5 6|lış Bb3 6 6.5|mış A3 6.5 7.75"),
- # Nakarat öncesi (Bb - A)
- "P1": ("Kanka dedi: \"Oğlum, sen niye çağırdın?\"", "kan D4 .5 1|ka D4 1 1.5|de F4 1.5 2|di F4 2 2.5|oğ G4 3 3.5|lum F4 3.5 4|sen F4 4 4.5|ni G4 4.5 5|ye A4 5 5.5|ça G4 5.5 6|ğır F4 6 6.5|dın G4 6.5 7.5"),
- "P2": ("Bilmiyom ya, beyefendilik işte", "bil A4 .5 1|mi G4 1 1.5|yom F4 1.5 2.5|ya E4 2.5 3|be E4 3.5 4|ye F4 4 4.25|fen E4 4.25 4.5|di D4 4.5 5|lik C#4 5 5.5|iş D4 5.5 6|te E4 6 7.5"),
- "P3": ("Hep böyle yaparım, son anda susarım", "hep D4 .5 1|böy D4 1 1.5|le F4 1.5 2|ya F4 2 2.5|pa G4 2.5 3|rım F4 3 4|son D4 4 4.5|an F4 4.5 5|da G4 5 5.5|su A4 5.5 6|sa G4 6 6.5|rım F4 6.5 7.5"),
- "P4": ("Ağzımdan bi' tek bu çıktı:", "ağ E4 .5 1.25|zım E4 1.25 1.5|dan F4 1.5 2|bi E4 2 2.5|tek D4 2.5 3|bu C#4 3 3.5|çık D4 3.5 4|tı E4 4 6"),
- # Köprü (Gm - Dm - Bb - A)
- "B1": ("Gitme demedim, diyemedim", "git D4 .5 1|me D4 1 1.5|de G4 1.5 2|me A4 2 2.5|dim Bb4 2.5 4|di A4 4.5 5|ye G4 5 5.5|me F4 5.5 6|dim G4 6 7.5"),
- "B2": ("Beyefendi oldum da ne oldu?", "be F4 .5 1|ye F4 1 1.5|fen E4 1.5 2|di F4 2 2.5|ol A4 2.5 3|dum A4 3 3.5|da G4 3.5 4|ne F4 4 4.5|ol E4 4.5 5|du D4 5 7"),
- "B3": ("Mekân kapanana kadar dans ettim", "me D4 .5 1|kân F4 1 1.5|ka F4 1.5 2|pa F4 2 2.5|na G4 2.5 3|na F4 3 3.5|ka F4 3.5 4|dar D4 4 4.5|dans Bb4 4.5 5.5|et A4 5.5 6|tim G4 6 7.5"),
- "B4": ("Işıklar yanınca herkes gördü", "ı E4 .5 1|şık F4 1 1.5|lar E4 1.5 2|ya D4 2 2.5|nın C#4 2.5 3|ca D4 3 3.5|her E4 4 4.5|kes F4 4.5 5|gör E4 5 6|dü C#4 6 6.5|~ A3 6.5 7.75"),
+ "V2a": ("Her şarkının sözünü yanlış bilirdin", "her G4 .5 1|şar G4 1 1.5|kı Bb4 1.5 1.75|nın A4 1.75 2|sö G4 2 2.5|zü G4 2.5 3|nü F4 3 3.5|yan G4 4 4.5|lış A4 4.5 5|bi Bb4 5 5.5|lir A4 5.5 6|din G4 6 7.5"),
+ "V2b": ("Müslüm'ü bile gülerek söylerdin", "müs G4 .5 1|lü C5 1 1.5|mü Bb4 1.5 2|bi A4 2 2.5|le G4 2.5 3.5|gü G4 4 4.5|le A4 4.5 5|rek Bb4 5 5.5|söy A4 5.5 6|ler G4 6 6.5|din Eb4 6.5 7.5"),
+ "V2c": ("Yarısı uydurma, ben hepsini ezberledim", "ya Bb4 .5 1|rı A4 1 1.5|sı G4 1.5 2|uy G4 2 2.5|dur A4 2.5 3|ma Bb4 3 3.5|ben A4 4 4.5|hep G4 4.5 4.75|si G4 4.75 5|ni A4 5 5.5|ez Bb4 5.5 6|ber A4 6 6.25|le G4 6.25 6.5|dim F4 6.5 7.5"),
+ "V2d": ("Bi' beni doğru bildin, o da yanlışmış", "bi G4 .5 1|be C5 1 1.5|ni Bb4 1.5 2|doğ A4 2 2.5|ru G4 2.5 3|bil A4 3 3.5|din G4 3.5 4|o C5 4.5 5|da Bb4 5 5.5|yan A4 5.5 6|lış G4 6 6.5|mış Eb4 6.5 7.5"),
+ # Köprü (Cm Gm Ebmaj7 D | Cm Gm Abmaj7 D7): sadece gitar ve ses
+ "B1": ("Gitme demedim, diyemedim", "git Eb5 .5 1|me D5 1 1.5|de C5 1.5 2|me Bb4 2 2.5|dim C5 2.5 4|di Bb4 4.5 5|ye A4 5 5.5|me G4 5.5 6|dim G4 6 7.5"),
+ "B2": ("Moda'da bar kapanana kadar dans ettim", "mo Bb4 .5 1|da Bb4 1 1.25|da Bb4 1.25 1.5|bar D5 1.5 2|ka C5 2 2.25|pa Bb4 2.25 2.5|na Bb4 2.5 2.75|na A4 2.75 3|ka Bb4 3 3.5|dar C5 3.5 4|dans D5 4 5|et C5 5 5.5|tim A4 5.5 7"),
+ "B3": ("Kerem gördü, hiç bi' şey demedi", "ke G4 .5 1|rem G4 1 1.5|gör C5 1.5 2|dü Bb4 2 3|hiç G4 3.5 4|bi G4 4 4.25|şey A4 4.25 4.75|de Bb4 4.75 5.25|me A4 5.25 5.75|di G4 5.75 7"),
+ "B4": ("Bi' beni doğru bildin, o da yanlışmış", "bi C5 .5 1|be Eb5 1 1.5|ni D5 1.5 2|doğ C5 2 2.5|ru C5 2.5 3|bil Bb4 3 3.5|din Ab4 3.5 4|o A4 4.5 5|da Bb4 5 5.5|yan A4 5.5 6|lış F#4 6 6.5|mış D4 6.5 7.75"),
+ # Kapanış: tek harf değişir (demiştim -> demiştin), son satır a cappella
+ "T1": ("Varınca yaz demiştin", "va D5 0 .5|rın D5 .5 1|ca Eb5 1 1.5|yaz D5 1.5 3|de C5 3.5 4|miş Bb4 4 4.5|tin A4 4.5 6"),
+ "T2": ("Ben hâlâ varamadım", "ben Bb4 .5 1|hâ C5 1 1.5|lâ Bb4 1.5 2|va A4 2.5 3|ra Bb4 3 3.5|ma A4 3.5 4|dım G4 4 7"),
 }
 def parse(spec):
     syl = []
@@ -56,123 +57,86 @@ def parse(spec):
     return syl
 LINES = {k: (txt, parse(spec)) for k, (txt, spec) in L.items()}
 
-CH = {"Dm":["D3","F3","A3","D4"], "C":["C3","E3","G3","C4"], "Bb":["Bb2","D3","F3","Bb3"],
-      "A":["A2","C#3","E3","A3"], "Gm":["G2","Bb2","D3","G3"]}
-ROOT = {"Dm":"D2","C":"C2","Bb":"Bb1","A":"A1","Gm":"G1"}
-RIFF = {
- "Dm":["A4","Bb4","A4","G4","F4","E4","F4","D4",None,"D4","E4","F4","G4","F4","E4","D4"],
- "C": ["G4","A4","G4","F4","E4","D4","E4","C4",None,"C4","D4","E4","F4","E4","D4","C4"],
- "Bb":["F4","G4","F4","E4","D4","C4","D4","Bb3",None,"Bb3","C4","D4","F4","E4","D4","C4"],
- "A": ["A4","Bb4","A4","G4","F4","E4","F4","E4",None,"D4","C#4","Bb3","C#4","Bb3","A3","A3"],
- "Gm":["G4","A4","G4","F4","D4","C4","D4","Bb3",None,"Bb3","C4","D4","F4","E4","D4","C4"],
-}
-VERSE, CHOR = ["Dm","Gm","Dm","A"], ["Dm","C","Bb","A"]
+# Duyulan akorlar (MIDI ve 808 için) ve gitarda kapo 3 ile tutuşları (Em ailesi: en kolay açık akorlar)
+CH = {"Gm":["G3","Bb3","D4","G4"], "Dm7":["D3","F3","A3","C4"], "Cm":["C3","Eb3","G3","C4"], "Eb":["Eb3","G3","Bb3","Eb4"],
+      "D7":["D3","F#3","A3","C4"], "D":["D3","F#3","A3","D4"], "F":["F3","A3","C4","F4"],
+      "Ebmaj7":["Eb3","G3","Bb3","D4"], "Abmaj7":["Ab2","C3","Eb3","G3"]}
+ROOT = {"Gm":"G2","Dm7":"D2","Cm":"C2","Eb":"Eb2","D7":"D2","D":"D2","F":"F2","Ebmaj7":"Eb2","Abmaj7":"Ab2"}
+KAPO = 3
+SEKIL = {"Gm":"Em","Dm7":"Bm7","Cm":"Am","Eb":"C","D7":"B7","D":"B7","F":"D","Ebmaj7":"Cmaj7","Abmaj7":"Fmaj7"}
+VERSE = ["Gm","Dm7","Cm","Cm"] * 2          # BLOK3: minör beşli (Dm7), majör beşli yok
+CHOR = ["Gm","F","Eb","D7"] * 2             # Emir Can / Zeynep: Endülüs inişi, majör beşli (D7)
+PRE = ["Eb","D7"]
+POST = ["Ebmaj7","Dm7","Ebmaj7","D7"]       # BLOK3'ün VImaj7 rengi
+BRIDGE = ["Cm","Gm","Ebmaj7","D","Cm","Gm","Abmaj7","D7"]   # sonda bII (Abmaj7): Emir Can rengi
 CHL = ["C1","C2","C3","C4"]
-# (bölüm, etiket, başlangıç ölçüsü, ölçü, akorlar, satırlar, davul, riff)
-# Yapı akis_tempo.md'ye göre: ilk vokal ~0:08, ilk nakarat ~0:31, en uzun enstrümantal boşluk 4 ölçü, toplam ~2:45
+# (bölüm, etiket, başlangıç ölçüsü, ölçü sayısı, akorlar (ölçü başına bir), satırlar, davul, satır uzunluğu (vuruş))
+# 94 BPM'de bir ölçü 2,55 sn. İlk vokal 0:05, ilk nakarat 0:31, toplam 68 ölçü = 2:54.
 SONG = [
- ("intro","Giriş",0,4,["Dm","A"],[],"none",True),
- ("verse1","Kıta 1",4,8,VERSE,["V1a","V1b","V1c","V1d"],"light",False),
- ("pre1","Nakarat öncesi",12,4,["Bb","A"],["P1","P2"],"build",False),
- ("chorus1","Nakarat",16,8,CHOR,CHL,"full",False),
- ("post1","Drop",24,4,["Dm","C"],["PCa","PCb"],"full",True),
- ("verse2","Kıta 2",28,8,VERSE,["V2a","V2b","V2c","V2d"],"light",False),
- ("pre2","Nakarat öncesi",36,8,["Bb","A","Bb","A"],["P1","P2","P3","P4"],"build",False),
- ("chorus2","Nakarat",44,8,CHOR,CHL,"full",False),
- ("post2","Drop",52,4,["Dm","C"],["PCa","PCb"],"full",True),
- ("bridge","Köprü",56,8,["Gm","Dm","Bb","A"],["B1","B2","B3","B4"],"break",False),
- ("chorus3","Son nakarat",64,8,CHOR,CHL,"full",False),
- ("tag","Kapanış",72,8,CHOR,["C1","C2","C3","T4"],"full",True),
- ("outro","Çıkış",80,4,["Dm","Dm"],[],"none",True),
+ ("intro","Giriş",0,2,["Gm","D7"],[],"none",8),
+ ("verse1","Kıta 1",2,8,VERSE,["V1a","V1b","V1c","V1d"],"light",8),
+ ("pre1","Nakarat öncesi",10,2,PRE,["P1","P2"],"build",4),
+ ("chorus1","Nakarat",12,8,CHOR,CHL,"full",8),
+ ("post1","Nakarat sonrası",20,4,POST,["PCa","PCb"],"full",8),
+ ("verse2","Kıta 2",24,8,VERSE,["V2a","V2b","V2c","V2d"],"light",8),
+ ("pre2","Nakarat öncesi",32,2,PRE,["P1","P2"],"build",4),
+ ("chorus2","Nakarat",34,8,CHOR,CHL,"full",8),
+ ("post2","Nakarat sonrası",42,4,POST,["PCa","PCb"],"full",8),
+ ("bridge","Köprü",46,8,BRIDGE,["B1","B2","B3","B4"],"none",8),
+ ("chorus3","Son nakarat",54,8,CHOR,CHL,"full",8),
+ ("tag","Kapanış",62,4,["Gm","F","Eb","D7"],["T1","T2"],"light",8),
+ ("outro","Çıkış",66,2,["Gm","Gm"],[],"none",8),
 ]
 NBARS = SONG[-1][2] + SONG[-1][3]
+# Klarnet: nakarat sonrasının son ölçüsünde (D7) Hicaz cevabı. (vuruş, süre, nota)
+KLARNET = [(0, .5, "A5"), (.5, .25, "Bb5"), (.75, .25, "A5"), (1, .5, "G5"), (1.5, .5, "F#5"),
+           (2, .5, "Eb5"), (2.5, .5, "F#5"), (3, 1, "D5")]
 
 def ev(track, s, e, note, vel): track.append((s, 1, note, vel)); track.append((e, 0, note, 0))
 def hum(v): return max(1, min(127, v + random.randint(-6, 6)))
 
-def drums(t, b, mode, club, idx, n):
-    K, S, CL, HH, OH, SH, RIM, CHI, CHO_, CLO, CRASH = 36, 38, 39, 42, 46, 70, 37, 62, 63, 64, 49
+def drums(t, b, mode, idx, n):
+    """GM davul (DAW için kılavuz). 94 BPM düz; hi-hat'ler on altılık (yarım zamanın iki katı hissi)."""
+    K, S, CL, HH, OH, CRASH = 36, 38, 39, 42, 46, 49
     hit = lambda note, x, v: ev(t, b + x, b + x + .2, note, hum(v))
-    last = idx == n - 1
     if mode == "none": return
-    if club:
-        if mode == "break":
-            for x in range(16): hit(SH, x * .25, 50 if x % 2 else 64)
-            if last:
-                for x in range(16): hit(S, x * .25, 40 + x * 5)
-            return
-        for x in range(4): hit(K, x, 112)
-        for x in (1, 3): hit(RIM if mode == "light" else CL, x, 88)
-        for x in (.5, 1.5, 2.5, 3.5): hit(HH, x, 78)
-        for x in range(16): hit(SH, x * .25, 46 if x % 2 else 60)
-        if mode != "light":
-            for x, nt in ((.75, CHO_), (1.5, CHI), (2.25, CLO), (2.75, CHO_), (3.5, CHI)): hit(nt, x, 80)
-        if idx % 2 == 1: hit(OH, 3.5, 70)
-        if mode == "build" and idx >= n - 2:
-            for x in range(16): hit(S, x * .25, 45 + x * 4)
-        if idx == 0 and mode == "full": hit(CRASH, 0, 90)
+    if mode == "build":                       # nakarat öncesi: kick yok, sadece yükselen trampet
+        for x in range(16): hit(S, x * .25, 40 + 4 * x + 30 * (idx == n - 1))
         return
-    if mode == "break":
-        if idx >= n // 2: hit(K, 0, 90)
-        if last:
-            for x in range(16): hit(S, x * .25, 40 + x * 5)
-        return
-    for x in ([0, 2.75] if mode == "light" else [0, .75, 2.75, 3.5]): hit(K, x, 110)
-    hit(S, 2, 100)
-    if mode != "light": hit(CL, 2, 90)
-    step = .25 if (mode == "build" and idx >= n - 2) else .5
+    for x in ([0, 2.5] if mode == "light" else [0, .75, 2.5, 3.25]): hit(K, x, 108)
+    hit(S, 2, 96 if mode == "full" else 80); hit(CL, 2, 84 if mode == "full" else 60)
+    step = .25 if mode == "full" else .5
     x = 0.0
-    while x < 4: hit(HH, x, 70 if x % 1 == 0 else 55); x += step
-    if mode != "light":
-        for x, nt in ((0, CLO), (.5, CHI), (1.5, CHI), (2, CLO), (3, CHI), (3.25, CHI)): hit(nt, x, 85)
-    if idx % 4 == 3 and mode == "full":
-        for x in (3.5, 3.625, 3.75, 3.875): hit(HH, x, 60)
-    if mode == "build" and last:
-        for x in range(8): hit(S, 2 + x * .25, 50 + x * 8)
-    if idx == 0 and mode == "full": hit(CRASH, 0, 90)
+    while x < 4: hit(HH, x, 72 if x % 1 == 0 else 52); x += step
+    if mode == "full" and idx % 2 == 1:
+        for x in (3.5, 3.625, 3.75, 3.875): hit(HH, x, 58)
+    if idx == 0 and mode == "full": hit(CRASH, 0, 88)
 
-def build(club):
-    off = 16 if club else 0
-    total = NBARS + (32 if club else 0)
+def build():
+    total = NBARS
     T = {k: [] for k in ["melodi","akor","bas","davul","riff"]}
     timing = []
-    def beat(bar, b=0.0): return (bar + off) * 4 + b
-    for name, label, s, n, chords, lines, dmode, riff in SONG:
+    def beat(bar, b=0.0): return bar * 4 + b
+    for name, label, s, n, chords, lines, dmode, lb in SONG:
         for i, ch in enumerate(chords):
-            b0 = s + 2 * i
-            vel = 52 if name in ("intro","outro","bridge") else 64
-            for nt in CH[ch]: ev(T["akor"], beat(b0), beat(b0, 8) - 0.05, p(nt), hum(vel))
-            if dmode != "none" and not (name == "bridge" and i < 2):
-                r = p(ROOT[ch])
-                for bb in (0, 1):
-                    if club and dmode != "break":
-                        for st, du, iv in ((.5,.45,0),(1.5,.45,0),(2.5,.45,0),(3.25,.2,7),(3.5,.45,12)):
-                            ev(T["bas"], beat(b0 + bb, st), beat(b0 + bb, st + du), r + iv, hum(96))
-                    elif not club:
-                        ev(T["bas"], beat(b0 + bb), beat(b0 + bb, 3.6), r, hum(100))
-            if riff:
-                rv = 70 if name in ("intro","tag") else 92
-                for k, nt in enumerate(RIFF[ch]):
-                    if nt: ev(T["riff"], beat(b0, k * .5), beat(b0, k * .5 + .45), p(nt), hum(rv))
+            vel = 50 if name in ("intro","outro","bridge") else 62
+            for nt in CH[ch]: ev(T["akor"], beat(s + i), beat(s + i, 4) - 0.05, p(nt), hum(vel))
+            if dmode != "none":
+                ev(T["bas"], beat(s + i), beat(s + i, 3.6), p(ROOT[ch]) - 12, hum(100))
+        if name.startswith("post"):
+            for x, d, nt in KLARNET: ev(T["riff"], beat(s + 3, x), beat(s + 3, x + d) - 0.03, p(nt), hum(88))
         for i, key in enumerate(lines):
             txt, syl = LINES[key]
-            lb = s + 2 * i
             out = []
             for sy in syl:
-                notes = [(m, beat(lb, a) * SPB, (beat(lb, z) - 0.03) * SPB) for m, a, z in sy["n"]]
+                notes = [(m, beat(s, lb * i + a) * SPB, (beat(s, lb * i + z) - 0.03) * SPB) for m, a, z in sy["n"]]
                 for m, a, z in notes: ev(T["melodi"], a / SPB, z / SPB, m, hum(100))
                 out.append({"t": sy["t"], "n": [[m, round(a, 3), round(z, 3)] for m, a, z in notes]})
             timing.append({"sec": label, "key": key, "text": txt, "syl": out})
-        for bar in range(s, s + n): drums(T["davul"], beat(bar), dmode, club, bar - s, n)
-    if club:
-        for bar in list(range(0, 16)) + list(range(NBARS + 16, NBARS + 32)):
-            drums(T["davul"], bar * 4, "full", True, bar % 16, 16)
-        for bar in range(8, 16, 2):
-            for k, nt in enumerate(RIFF["Dm"] if (bar // 2) % 2 == 0 else RIFF["A"]):
-                if nt: ev(T["riff"], bar * 4 + k * .5, bar * 4 + k * .5 + .45, p(nt), hum(60))
+        for bar in range(s, s + n): drums(T["davul"], beat(bar), dmode, bar - s, n)
     return T, total, timing
 
-PROG = {"melodi": (0, 68), "akor": (1, 48), "bas": (2, 38), "riff": (3, 106), "davul": (9, 0)}
+PROG = {"melodi": (0, 68), "akor": (1, 25), "bas": (2, 33), "riff": (3, 71), "davul": (9, 0)}
 def to_track(name, evs, chan, prog):
     tr = mido.MidiTrack(); tr.append(mido.MetaMessage("track_name", name=name, time=0))
     if chan != 9: tr.append(mido.Message("program_change", channel=chan, program=prog, time=0))
@@ -185,7 +149,7 @@ def header():
     tr = mido.MidiTrack()
     tr.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(BPM), time=0))
     tr.append(mido.MetaMessage("time_signature", numerator=4, denominator=4, time=0))
-    tr.append(mido.MetaMessage("key_signature", key="Dm", time=0))
+    tr.append(mido.MetaMessage("key_signature", key="Gm", time=0))
     return tr
 
 # ---------- Rehber vokal: hece -> fonem (espeak-ng), nota süresi ve perdesi -> MBROLA .pho ----------
@@ -263,27 +227,22 @@ if __name__ == "__main__":
     TMP = sys.argv[2] if len(sys.argv) > 2 else "/tmp"
     MIDI_DIR = os.path.join(ROOTDIR, "midi")
     os.makedirs(MIDI_DIR, exist_ok=True)
-    for club in (False, True):
-        tag = "kulup" if club else "orijinal"
-        T, total, timing = build(club)
-        progs = dict(PROG)
-        if club: progs["akor"] = (1, 89)
-        full = mido.MidiFile(type=1, ticks_per_beat=TPB); full.tracks.append(header())
-        inst = mido.MidiFile(type=1, ticks_per_beat=TPB); inst.tracks.append(header())
-        for k, evs in T.items():
-            chan, prog = progs[k]
-            full.tracks.append(to_track(k, evs, chan, prog))
-            if k != "melodi": inst.tracks.append(to_track(k, evs, chan, prog))
-            one = mido.MidiFile(type=1, ticks_per_beat=TPB); one.tracks.append(header()); one.tracks.append(to_track(k, evs, chan, prog))
-            one.save(os.path.join(MIDI_DIR, f"{tag}_{k}.mid"))
-        full.save(os.path.join(MIDI_DIR, f"{tag}_tum.mid"))
-        inst.save(os.path.join(MIDI_DIR, f"{tag}_altyapi.mid"))
-        with open(os.path.join(ROOTDIR, f"zamanlama_{tag}.json"), "w", encoding="utf-8") as f:
-            json.dump({"bpm": BPM, "surum": tag, "sure": round(total * 4 * SPB, 2), "satirlar": timing}, f, ensure_ascii=False)
-        msg = ""
-        if not club:   # kulüp versiyonu aynı vokali 16 ölçü (≈31,48 sn) gecikmeyle kullanır
-            pho = os.path.join(TMP, "vokal_orijinal.pho")
-            with open(pho, "w") as f: f.write(pho_for(timing))
-            r = subprocess.run(["mbrola", "-e", "/usr/share/mbrola/tr1/tr1", pho, os.path.join(TMP, "vokal_orijinal.wav")], capture_output=True, text=True)
-            msg = "| vokal: " + ("tamam" if r.returncode == 0 else r.stderr[:300])
-        print(tag, "ölçü:", total, "süre: %.0f sn" % (total * 4 * SPB), msg)
+    tag = "orijinal"
+    T, total, timing = build()
+    full = mido.MidiFile(type=1, ticks_per_beat=TPB); full.tracks.append(header())
+    inst = mido.MidiFile(type=1, ticks_per_beat=TPB); inst.tracks.append(header())
+    for k, evs in T.items():
+        chan, prog = PROG[k]
+        full.tracks.append(to_track(k, evs, chan, prog))
+        if k != "melodi": inst.tracks.append(to_track(k, evs, chan, prog))
+        one = mido.MidiFile(type=1, ticks_per_beat=TPB); one.tracks.append(header()); one.tracks.append(to_track(k, evs, chan, prog))
+        one.save(os.path.join(MIDI_DIR, f"{tag}_{k}.mid"))
+    full.save(os.path.join(MIDI_DIR, f"{tag}_tum.mid"))
+    inst.save(os.path.join(MIDI_DIR, f"{tag}_altyapi.mid"))
+    with open(os.path.join(ROOTDIR, f"zamanlama_{tag}.json"), "w", encoding="utf-8") as f:
+        json.dump({"bpm": BPM, "ton": "Sol minör (gitarda kapo 3, Em tutuşları)", "surum": tag,
+                   "sure": round(total * 4 * SPB, 2), "satirlar": timing}, f, ensure_ascii=False)
+    pho = os.path.join(TMP, "vokal_orijinal.pho")
+    with open(pho, "w") as f: f.write(pho_for(timing))
+    r = subprocess.run(["mbrola", "-e", "/usr/share/mbrola/tr1/tr1", pho, os.path.join(TMP, "vokal_orijinal.wav")], capture_output=True, text=True)
+    print(tag, "ölçü:", total, "süre: %.0f sn" % (total * 4 * SPB), "| vokal: " + ("tamam" if r.returncode == 0 else r.stderr[:300]))

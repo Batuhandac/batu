@@ -10,7 +10,30 @@ Sözler iki katmanda kontrol ediliyor:
 
 v2'de yalnızca birebir aramayı yapmıştım. Söz analizi, v2'nin hiçbir satırı kopya olmadan dört güncel hitin cümle kalıbını tekrarladığını gösterdi (Tekir, BLOK3, Poizi, Ahiyan). Bu yüzden v2'nin nakaratı ve başlığı tamamen çıktı.
 
-### v3 "VARINCA YAZ" (16 Aralık 2026)
+### v4 "VARINCA YAZ" (16 Aralık 2026, gitar merkezli sürüm)
+
+Başlık ve nakarat v3'teki kontrolden geçmişti (aşağıda). v4'te yeni gelen satırlar şöyle kontrol edildi:
+- **Web'de tırnaklı arama.** Ayırt edici satırlar birebir arandı.
+- **lrclib.** Başlık ve sanatçı araması yapıldı.
+- **56 şarkılık söz derlemi.** Listedeki 28 şarkı ile dört referans sanatçının (Emir Can İğrek, Zeynep Bastık, Çakal, BLOK3) en çok dinlenen şarkıları.
+
+| Satır / ifade | Birebir arama | Kalıp karşılaştırması | Karar |
+|---|---|---|---|
+| "Varınca yaz demiştin" / "Ben hâlâ varamadım" (kapanış) | Eşleşme yok. İki ifade de tırnakla arandı; çıkan sonuçların hiçbirinde geçmiyor | Emir Can'ın "Ali Cabbar"ında "başkasına varmış" var. "Varmak"ın evlenmek anlamı bir türkü deyimi, kimsenin malı değil. Kalıp farklı. | Kalıyor |
+| "Bi' beni doğru bildin, o da yanlışmış" | Eşleşme yok. Gülben Ergen'in "Bay Doğru"su doğru/yanlış oyunu yapıyor, satır benzemiyor ([last.fm](https://last.fm/tr/music/G%C3%BClben+Ergen/_/Bay+Do%C4%9Fru/+lyrics)) | Çakal'da "doğrusu yanlış kalmış" türünden bir karşıtlık var, kalıp farklı. | Kalıyor. Yayın öncesi tekrar bakılacak |
+| "Felek acele etti, araba iki dakkada geldi" | "Felek acele etti" için eşleşme yok. "Felek" yüzlerce türküde geçen ortak bir kelime (ör. Zekeriya Ünlü, "Felek Sen Ne Feleksen") | Derlemde yok. | Kalıyor |
+| "Kerem dürttü: 'Söyle şunu'" / "Kerem gördü, hiç bi' şey demedi" | Eşleşme yok | Çakal arkadaşını adıyla çağırıyor ("Rüştü"). Bizde ad ve cümle farklı. Sonunda zaten arkadaşının gerçek adı gelecek. | Kalıyor |
+| "Arabanı izledim, köşeyi döndün" | Eşleşme yok | Yok. | Kalıyor |
+| "Müslüm'ü bile gülerek söylerdin" | Eşleşme yok | Bir şarkıcının adını anmak telif konusu değil. | Kalıyor. Gerçek isimle değişebilir |
+| "Yarısı uydurma, ben hepsini ezberledim" | Eşleşme yok | "Ezberlemek" bir klişe ailesi ("numarasını ezbere bilmek"). Bizde ezberlenen şey kızın yanlış bildiği sözler, kalıp farklı. | Kalıyor |
+| "Moda'da bar kapanana kadar dans ettim" | Eşleşme yok | Çakal'da "dans ettim Antalya'da" türü bir satır var. Biz tekniği aldık (dansa bir yer adı vermek), cümleyi değil. | Kalıyor. Gerçek yerle değişecek |
+| "Camı indirdin, bi' şey diyecektin" | Eşleşme yok | Yok. | Kalıyor |
+
+**Elenen aday:** "On beş dakika" ifadesi düşünülmüştü. Çağrı Sinci'nin "On Beş Dakika" adlı, yine beklemeyi anlatan bir şarkısı olduğu için kullanılmadı.
+
+**Not:** Bu aramalar internette metni bulunan şarkıları kapsıyor. Yayından önce son sözlerle hepsini bir kez daha yapacağız.
+
+### v3 (kayıt için)
 
 | Satır / ifade | Birebir arama | Listedeki 28 şarkıyla kalıp karşılaştırması | Karar |
 |---|---|---|---|
@@ -33,7 +56,8 @@ Sınırı da açıkça yazayım: Bu arama, internette metni bulunan şarkıları
 ## 2. Melodi
 
 - **Rehber melodi sıfırdan yazıldı.** Hiçbir şarkıdan alınmadı ya da uyarlanmadı. v3'ün melodisi de yeni sözler için baştan yazıldı (`araclar/sarki01.py`).
-- **Herkese açık yapı taşları kullanıldı.** Hicaz makamı, Re minör ve Dm–C–B♭–A akor dizisi (Endülüs kadansı) yüzyıllardır binlerce şarkıda geçiyor. Bunlar kimsenin malı değil ve tek başlarına telif konusu olmaz. Telif, ayırt edici melodi ile ritmin birleşimini korur.
+- **Herkese açık yapı taşları kullanıldı.** Hicaz rengi, minör ton ve Endülüs dizisi (i–VII–VI–V) yüzyıllardır binlerce şarkıda geçiyor. Bunlar kimsenin malı değil ve tek başlarına telif konusu olmaz. Telif, ayırt edici melodi ile ritmin birleşimini korur.
+- **v4'te "Dargın" yakınlığını bilerek azalttık.** Zeynep Bastık ile Emir Can'ın "Dargın"ı Dm–C–B♭–A7, 86 BPM. v3'ün nakaratı da Re minörde aynı diziydi. v4 Sol minörde, 94 BPM'de; kıtada başka bir döngü (Gm–Dm7–Cm) ve majör beşli yalnızca nakaratın sonunda. Dizi aynı aileden ama ton, tempo, melodi ve ritim farklı.
 - **Basit bir melodi, tesadüfen var olan bir şarkıya benzeyebilir.** Bunu yakalamak için yayından önce iki test yapacağız:
   1. **Mırıldanarak arama:** Nakarat melodisini Google uygulamasının "mırıldanarak ara" özelliğine (Google Hum to Search) ve SoundHound'a mırıldan. Bilinen bir şarkıyla yüksek güvenle eşleşirse melodiyi değiştiririz.
   2. **Kulak testi:** Arabesk ve pop dinleyen 5 kişiye nakaratı dinlet ve sor: "Bu sana hangi şarkıyı hatırlatıyor?" İki kişi aynı şarkıyı söylerse o kısmı değiştiririz.

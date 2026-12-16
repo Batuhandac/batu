@@ -2,6 +2,8 @@
 
 **Konsept:** Arabeskin kalbi, kulübün ritmi. Kırmızı ışıkta iki gerçek insan.
 **Motto:** Ağlaya ağlaya dans.
+
+**Not (v4):** İstediğin harmana göre (Emir Can, Zeynep Bastık, Çakal, BLOK3) ilk şarkı gitar merkezli kuruldu: tek gitarla çalınabiliyor, Spotify sürümü altına davul ve 808 ekliyor. Kulüp ritmi şarkı tutarsa remix olarak gelecek. Proje adı ve motto bu yöne hâlâ uyuyor mu, birlikte bakalım.
 **Hedef:** Spotify Türkiye'de önce Top 200, sonra Top 50, ardından sahne davetleri. Strateji ve verinin tamamı: [`../reports/Türkiye Top 50 hızlı çıkış stratejisi.md`](../reports/Türkiye%20Top%2050%20hızlı%20çıkış%20stratejisi.md)
 
 ## Klasörler
@@ -24,20 +26,21 @@
 | 4. Kanca testi | Sen: TikTok ve Reels'ta 7–15 saniyelik klipler, 18:00–21:00 arası | Kazanan kanca |
 | 5. Gerçek prodüksiyon | Sen ve elektrocu arkadaş: FL Studio'da, MIDI'ler iskelet olarak | Proje dosyası |
 | 6. Gerçek vokal | Sen ya da bulacağımız vokalist | Ham vokaller |
-| 7. Mix ve master | Ekip, gerekirse dışarıdan bir mühendis | Orijinal ve kulüp master'ları |
+| 7. Mix ve master | Ekip, gerekirse dışarıdan bir mühendis | Ana ve akustik master'ları |
 | 8. Yayın | Distribütör + Spotify pitch (en geç 7 gün önce) | Cuma çıkışı |
 
 ## Bu hafta (16–21 Aralık)
 
-- [ ] Yeni sözleri (`sarki-01-varinca-yaz/sozler.md`) oku. Sondaki beş soruyu kendi hayatınla cevapla.
-- [ ] `sarki-01-varinca-yaz/tiktok.md`'yi oku, `onizleme/tiktok/` kliplerini dinle. TikTok'ta kullanılacak 4 andan hangisi sana en çok "bu ben" diyor?
-- [ ] `onizleme/orijinal_rehber_vokal.mp3`'ü dinle, ritmi ondan öğren (prova sayfası da var).
+- [ ] v4 sözlerini (`sarki-01-varinca-yaz/sozler.md`) oku. "Senin hayatınla değişecek yerler"deki beş soruyu cevapla: Kerem'in yerine arkadaşının adı, Moda'nın yerine gerçek yer, Müslüm'ün yerine kızın gerçekten söylediği şarkıcı.
+- [ ] `onizleme/prova.html` ile rehber vokali dinle, ritmi ondan öğren.
+- [ ] Gitarın varsa `sarki-01-varinca-yaz/gitar.md`'yi aç: kapo 3, barre yok. Nakaratı (Em D C B7) çalarak söyle.
+- [ ] `sarki-01-varinca-yaz/tiktok.md`'yi oku, `onizleme/tiktok/` kliplerini dinle. Beş andan hangisi sana en çok "bu ben" diyor?
 - [ ] Telefona 2–3 dakika gerçek bir ayrılık hikâyesi anlat (söz değil, sohbet). Satırları senin cümlelerinle değiştireceğiz.
-
-**Son aşama (ses):** Söz, müzik ve TikTok anları onaylanınca: `orijinal_altyapi.mp3` çalarken nakaratı telefona söyle, kaydı gönder. `araclar/vokal_isle.py` hizalar, tonunu bulur, doğal akort eder ve altyapıyla karıştırır. Kancayı 3 tonda deneyeceğiz (şimdiki, +2, +4).
 - [ ] `kurulum.md`'nin 1. bölümünü kur.
 - [ ] Elektrocu arkadaşla konuş: tam olarak ne çalıyor, hangi programı kullanıyor?
 - [ ] İsim kısa listesine bak ve oyla (aşağıda).
+
+**Son aşama (ses):** Söz, müzik ve TikTok anları onaylanınca: `orijinal_altyapi.mp3` çalarken (ya da gitarla) nakaratı telefona söyle, kaydı gönder. `araclar/vokal_isle.py` hizalar, tonunu bulur, doğal akort eder ve altyapıyla karıştırır. Kancayı 3 tonda deneyeceğiz (şimdiki, −2, +2); gitarda sadece kapo değişir.
 
 ## İsim adayları
 

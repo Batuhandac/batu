@@ -219,6 +219,8 @@ mix = back + vox
 lm = meter.integrated_loudness(mix.T)
 mix = (mix * 10 ** ((-11 - lm) / 20)).astype(np.float32)                       # önizlemelerle aynı ses seviyesi
 mix = Limiter(threshold_db=-3.0, release_ms=80)(mix, FS) * 10 ** (-3.0 / 20)   # Limiter eşiği 0 dBFS'e yükseltir; geri al
+l2 = meter.integrated_loudness(mix.T)                                          # ilk kademesi sesi 1-4 dB yükseltebiliyor
+if l2 > -11: mix = mix * 10 ** ((-11 - l2) / 20)
 end = int(min(N, (Z["sure"] + 4) * FS)); mix = mix[:, :end]
 outdir = os.path.join(A.sarki, "onizleme"); os.makedirs(outdir, exist_ok=True)
 wav = os.path.join(A.tmp, A.ad + ".wav"); sf.write(wav, mix.T, FS)
