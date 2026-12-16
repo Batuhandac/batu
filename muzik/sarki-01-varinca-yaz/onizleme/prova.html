@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varınca yaz prova</title>
+<meta name="claude:search" content="Bir şarkının prova sayfası: rehber vokalli ya da vokalsiz altyapı çalarken sözlerin heceleri vuruşla birlikte kırmızıya boyanıyor. Bölüm atlama, bölüm tekrarı, yavaşlatma ve vuruş göstergesi var. Karaoke, şarkı provası, söz takip ekranı.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0e;--pan:#16171b;--line:#2a2b31;--ink:#f3f3f5;--mute:#8d8f97;--red:#ff3434}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(16px,3vw,32px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0}
+.sub{color:var(--mute);margin:6px 0 0}
+.stage{background:radial-gradient(120% 120% at 50% 0%,#24090b 0%,var(--pan) 55%);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,36px);margin-top:18px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#sec{font-weight:600;color:var(--red);font-size:15px}
+.beats{display:flex;gap:8px;align-items:center}
+.beats i{width:14px;height:14px;border-radius:50%;background:#33343a;display:block}
+.beats i.on{background:var(--red)}
+.beats i.one.on{box-shadow:0 0 0 3px rgba(255,52,52,.35)}
+#bar{color:var(--mute);font-size:14px;margin-left:6px;min-width:5.5em}
+#cur{font-weight:800;font-size:clamp(28px,6vw,46px);line-height:1.2;min-height:2.5em}
+#cur span{--p:0%;background:linear-gradient(90deg,var(--red) var(--p),#55575f var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:pre-wrap}
+#cur .gap{color:var(--mute);font-weight:600;font-size:.6em;background:none}
+#nxt{color:var(--mute);font-size:clamp(17px,2.6vw,21px);min-height:1.6em}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.times{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--pan);border:1px solid #3c3e45;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#0c0c0e;font-weight:600}
+#play{min-width:120px;font-weight:800;font-size:17px;background:var(--ink);color:#0c0c0e;border-color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin-top:10px}
+.chips button{flex:none;font-size:14px;padding:8px 12px}
+.tip{color:var(--mute);font-size:15px;margin-top:14px;max-width:68ch}
+.lyr{margin-top:8px}
+.lyr h3{font-size:14px;font-weight:600;color:var(--red);margin:18px 0 4px}
+.lyr p{margin:0;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:17px;color:#c9cad0}
+.lyr p:hover{background:var(--pan)}
+.lyr p.on{background:var(--pan);color:var(--ink);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Varınca yaz: prova</h1>
+<p class="sub">122 BPM · Re minör, nakaratta Hicaz · rehber vokal bir oktav aşağıda, rahat erkek aralığında</p>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="stage" aria-live="off">
+ <div class="top"><span id="sec">Başa dön ve oynat</span><div class="beats" aria-hidden="true"><i class="one"></i><i></i><i></i><i></i><span id="bar"></span></div></div>
+ <div id="cur"><span class="gap">Oynat'a bas; heceler vuruşla birlikte kırmızıya boyanacak.</span></div>
+ <div id="nxt"></div>
+ <div><input type="range" id="seek" min="0" max="170" step="0.1" value="0" aria-label="Şarkı konumu"><div class="times"><span id="tnow">0:00</span><span id="tend">2:50</span></div></div>
+</section>
+<div class="ctl">
+ <button id="play" type="button">Oynat</button>
+ <button id="voc" type="button" aria-pressed="true">Rehber vokal açık</button>
+ <button id="slow" type="button" aria-pressed="false">Yavaş (0,8×)</button>
+ <button id="loop" type="button" aria-pressed="false">Bu bölümü tekrarla</button>
+</div>
+<div class="chips" id="chips"></div>
+<p class="tip">Önce rehber vokalle iki üç kez dinle ve hecelerin hangi vuruşa düştüğünü izle. Sonra rehberi kapat, telefonun kaydı açıkken altyapının üstüne söyle. Zorlandığın bölümü seç, "Bu bölümü tekrarla"ya bas ve gerekirse yavaşlat. Rehber vokal robotik çünkü sentezle üretildi, ama perdesi ve zamanlaması ölçülerek doğrulandı. Drop bölümlerindeki kısa "Varınca yaz"lar koro ya da vokal kesiti; istersen onları da söyle.</p>
+<div class="lyr" id="lyr"></div>
+</div></main>
+<audio id="au" preload="auto" src="orijinal_rehber_vokal.mp3"></audio>
+<script>
+{
+const D={"bpm": 122, "lines": [{"sec": "Kıta 1", "p": [["Mon", 8.115, 8.346], ["tu", 8.361, 8.469], ["nu ", 8.484, 8.592], ["giy", 8.607, 8.838], ["din, ", 8.852, 9.084], ["da", 9.344, 9.452], ["ha ", 9.467, 9.575], ["şar", 9.59, 9.821], ["kı ", 9.836, 10.067], ["bit", 10.082, 10.313], ["me", 10.328, 10.559], ["miş", 10.574, 11.051]]}, {"sec": "Kıta 1", "p": [["Her ", 12.049, 12.28], ["ye", 12.295, 12.403], ["re ", 12.418, 12.526], ["geç ", 12.541, 12.772], ["ka", 12.787, 13.018], ["lan ", 13.033, 13.264], ["kız, ", 13.279, 13.51], ["bu ", 13.77, 14.002], ["se", 14.016, 14.248], ["fer ", 14.262, 14.493], ["er", 14.508, 14.739], ["ken", 14.754, 15.231]]}, {"sec": "Kıta 1", "p": [["Tak", 15.984, 16.215], ["si", 16.23, 16.461], ["ni ", 16.475, 16.707], ["ben ", 16.721, 17.198], ["ça", 17.459, 17.69], ["ğır", 17.705, 17.936], ["dım", 17.951, 18.674]]}, {"sec": "Kıta 1", "p": [["Ka", 19.918, 20.149], ["pı", 20.164, 20.395], ["yı ", 20.41, 20.641], ["da ", 20.656, 20.887], ["ben ", 20.902, 21.133], ["aç", 21.148, 21.379], ["tım, ", 21.393, 21.87], ["of", 22.131, 23.1]]}, {"sec": "Nakarat öncesi", "p": [["Kan", 23.852, 24.084], ["ka ", 24.098, 24.33], ["de", 24.344, 24.575], ["di: \"", 24.59, 24.821], ["Oğ", 25.082, 25.313], ["lum, ", 25.328, 25.559], ["sen ", 25.574, 25.805], ["ni", 25.82, 26.051], ["ye ", 26.066, 26.297], ["ça", 26.311, 26.543], ["ğır", 26.557, 26.789], ["dın?\"", 26.803, 27.28]]}, {"sec": "Nakarat öncesi", "p": [["Bil", 27.787, 28.018], ["mi", 28.033, 28.264], ["yom ", 28.279, 28.756], ["ya, ", 28.77, 29.002], ["be", 29.262, 29.493], ["ye", 29.508, 29.616], ["fen", 29.631, 29.739], ["di", 29.754, 29.985], ["lik ", 30.0, 30.231], ["iş", 30.246, 30.477], ["te", 30.492, 31.215]]}, {"sec": "Nakarat", "p": [["Va", 31.475, 31.707], ["rın", 31.721, 31.952], ["ca ", 31.967, 32.198], ["yaz ", 32.213, 32.936], ["de", 33.197, 33.428], ["miş", 33.443, 33.92], ["tim", 33.934, 34.657]]}, {"sec": "Nakarat", "p": [["Hâ", 35.41, 35.641], ["lâ ", 35.656, 35.887], ["yaz", 35.902, 36.133], ["ma", 36.148, 36.379], ["dın, ", 36.393, 36.87], ["hiç ", 37.131, 37.362], ["mi ", 37.377, 37.608], ["var", 37.623, 37.854], ["ma", 37.869, 38.1], ["dın?", 38.115, 38.838]]}, {"sec": "Nakarat", "p": [["Ha", 39.344, 39.575], ["ri", 39.59, 39.821], ["ta", 39.836, 40.067], ["da ", 40.082, 40.313], ["dön", 40.328, 40.805], ["dün ", 40.82, 41.051], ["kö", 41.311, 41.543], ["şe", 41.557, 41.789], ["yi", 41.803, 42.526]]}, {"sec": "Nakarat", "p": [["Yok", 43.279, 43.51], ["sa ", 43.525, 43.756], ["var", 43.77, 44.002], ["dın ", 44.016, 44.248], ["da ", 44.262, 44.493], ["ba", 44.508, 44.739], ["na ", 44.754, 44.985], ["mı ", 45.0, 45.231], ["yaz", 45.246, 45.723], ["ma", 45.738, 45.969], ["dın?", 45.984, 46.952]]}, {"sec": "Drop", "p": [["Va", 47.213, 47.321], ["rın", 47.336, 47.444], ["ca ", 47.459, 47.69], ["yaz", 47.705, 48.428]]}, {"sec": "Drop", "p": [["Va", 51.148, 51.256], ["rın", 51.27, 51.379], ["ca ", 51.393, 51.625], ["yaz", 51.639, 52.362]]}, {"sec": "Kıta 2", "p": [["Pla", 55.328, 55.436], ["ka", 55.451, 55.559], ["sı", 55.574, 55.682], ["nı ", 55.697, 55.805], ["ez", 55.82, 56.051], ["ber", 56.066, 56.297], ["le", 56.311, 56.543], ["dim, ", 56.557, 56.789], ["ne ", 57.049, 57.28], ["ge", 57.295, 57.526], ["rek ", 57.541, 57.772], ["var", 57.787, 58.018], ["sa", 58.033, 58.51]]}, {"sec": "Kıta 2", "p": [["Pa", 59.262, 59.37], ["ra", 59.385, 59.493], ["sı", 59.508, 59.616], ["nı ", 59.631, 59.739], ["bi", 59.754, 59.985], ["le ", 60.0, 60.231], ["ben ", 60.246, 60.723], ["ö", 60.984, 61.215], ["de", 61.23, 61.461], ["dim", 61.475, 62.198]]}, {"sec": "Kıta 2", "p": [["Her ", 63.197, 63.428], ["şar", 63.443, 63.674], ["kı", 63.689, 63.92], ["nın ", 63.934, 64.166], ["sö", 64.18, 64.411], ["zü", 64.426, 64.657], ["nü ", 64.672, 64.903], ["yan", 64.918, 65.149], ["lış ", 65.164, 65.395], ["bi", 65.41, 65.641], ["lir", 65.656, 65.887], ["din", 65.902, 66.379]]}, {"sec": "Kıta 2", "p": [["Bi' ", 67.131, 67.362], ["be", 67.377, 67.608], ["ni ", 67.623, 67.854], ["doğ", 67.869, 68.1], ["ru ", 68.115, 68.346], ["bil", 68.361, 68.592], ["din, ", 68.607, 68.838], ["o ", 69.098, 69.33], ["da ", 69.344, 69.575], ["yan", 69.59, 69.821], ["lış", 69.836, 70.067], ["mış", 70.082, 70.682]]}, {"sec": "Nakarat öncesi", "p": [["Kan", 71.066, 71.297], ["ka ", 71.311, 71.543], ["de", 71.557, 71.789], ["di: \"", 71.803, 72.034], ["Oğ", 72.295, 72.526], ["lum, ", 72.541, 72.772], ["sen ", 72.787, 73.018], ["ni", 73.033, 73.264], ["ye ", 73.279, 73.51], ["ça", 73.525, 73.756], ["ğır", 73.77, 74.002], ["dın?\"", 74.016, 74.493]]}, {"sec": "Nakarat öncesi", "p": [["Bil", 75.0, 75.231], ["mi", 75.246, 75.477], ["yom ", 75.492, 75.969], ["ya, ", 75.984, 76.215], ["be", 76.475, 76.707], ["ye", 76.721, 76.83], ["fen", 76.844, 76.952], ["di", 76.967, 77.198], ["lik ", 77.213, 77.444], ["iş", 77.459, 77.69], ["te", 77.705, 78.428]]}, {"sec": "Nakarat öncesi", "p": [["Hep ", 78.934, 79.166], ["böy", 79.18, 79.411], ["le ", 79.426, 79.657], ["ya", 79.672, 79.903], ["pa", 79.918, 80.149], ["rım, ", 80.164, 80.641], ["son ", 80.656, 80.887], ["an", 80.902, 81.133], ["da ", 81.148, 81.379], ["su", 81.393, 81.625], ["sa", 81.639, 81.87], ["rım", 81.885, 82.362]]}, {"sec": "Nakarat öncesi", "p": [["Ağ", 82.869, 83.223], ["zım", 83.238, 83.346], ["dan ", 83.361, 83.592], ["bi' ", 83.607, 83.838], ["tek ", 83.852, 84.084], ["bu ", 84.098, 84.33], ["çık", 84.344, 84.575], ["tı:", 84.59, 85.559]]}, {"sec": "Nakarat", "p": [["Va", 86.557, 86.789], ["rın", 86.803, 87.034], ["ca ", 87.049, 87.28], ["yaz ", 87.295, 88.018], ["de", 88.279, 88.51], ["miş", 88.525, 89.002], ["tim", 89.016, 89.739]]}, {"sec": "Nakarat", "p": [["Hâ", 90.492, 90.723], ["lâ ", 90.738, 90.969], ["yaz", 90.984, 91.215], ["ma", 91.23, 91.461], ["dın, ", 91.475, 91.952], ["hiç ", 92.213, 92.444], ["mi ", 92.459, 92.69], ["var", 92.705, 92.936], ["ma", 92.951, 93.182], ["dın?", 93.197, 93.92]]}, {"sec": "Nakarat", "p": [["Ha", 94.426, 94.657], ["ri", 94.672, 94.903], ["ta", 94.918, 95.149], ["da ", 95.164, 95.395], ["dön", 95.41, 95.887], ["dün ", 95.902, 96.133], ["kö", 96.393, 96.625], ["şe", 96.639, 96.87], ["yi", 96.885, 97.608]]}, {"sec": "Nakarat", "p": [["Yok", 98.361, 98.592], ["sa ", 98.607, 98.838], ["var", 98.852, 99.084], ["dın ", 99.098, 99.33], ["da ", 99.344, 99.575], ["ba", 99.59, 99.821], ["na ", 99.836, 100.067], ["mı ", 100.082, 100.313], ["yaz", 100.328, 100.805], ["ma", 100.82, 101.051], ["dın?", 101.066, 102.034]]}, {"sec": "Drop", "p": [["Va", 102.295, 102.403], ["rın", 102.418, 102.526], ["ca ", 102.541, 102.772], ["yaz", 102.787, 103.51]]}, {"sec": "Drop", "p": [["Va", 106.23, 106.338], ["rın", 106.352, 106.461], ["ca ", 106.475, 106.707], ["yaz", 106.721, 107.444]]}, {"sec": "Köprü", "p": [["Git", 110.41, 110.641], ["me ", 110.656, 110.887], ["de", 110.902, 111.133], ["me", 111.148, 111.379], ["dim, ", 111.393, 112.116], ["di", 112.377, 112.608], ["ye", 112.623, 112.854], ["me", 112.869, 113.1], ["dim", 113.115, 113.838]]}, {"sec": "Köprü", "p": [["Be", 114.344, 114.575], ["ye", 114.59, 114.821], ["fen", 114.836, 115.067], ["di ", 115.082, 115.313], ["ol", 115.328, 115.559], ["dum ", 115.574, 115.805], ["da ", 115.82, 116.051], ["ne ", 116.066, 116.297], ["ol", 116.311, 116.543], ["du?", 116.557, 117.526]]}, {"sec": "Köprü", "p": [["Me", 118.279, 118.51], ["kân ", 118.525, 118.756], ["ka", 118.77, 119.002], ["pa", 119.016, 119.248], ["na", 119.262, 119.493], ["na ", 119.508, 119.739], ["ka", 119.754, 119.985], ["dar ", 120.0, 120.231], ["dans ", 120.246, 120.723], ["et", 120.738, 120.969], ["tim", 120.984, 121.707]]}, {"sec": "Köprü", "p": [["I", 122.213, 122.444], ["şık", 122.459, 122.69], ["lar ", 122.705, 122.936], ["ya", 122.951, 123.182], ["nın", 123.197, 123.428], ["ca ", 123.443, 123.674], ["her", 123.934, 124.166], ["kes ", 124.18, 124.411], ["gör", 124.426, 124.903], ["dü", 124.918, 125.764]]}, {"sec": "Son nakarat", "p": [["Va", 125.902, 126.133], ["rın", 126.148, 126.379], ["ca ", 126.393, 126.625], ["yaz ", 126.639, 127.362], ["de", 127.623, 127.854], ["miş", 127.869, 128.346], ["tim", 128.361, 129.084]]}, {"sec": "Son nakarat", "p": [["Hâ", 129.836, 130.067], ["lâ ", 130.082, 130.313], ["yaz", 130.328, 130.559], ["ma", 130.574, 130.805], ["dın, ", 130.82, 131.297], ["hiç ", 131.557, 131.789], ["mi ", 131.803, 132.034], ["var", 132.049, 132.28], ["ma", 132.295, 132.526], ["dın?", 132.541, 133.264]]}, {"sec": "Son nakarat", "p": [["Ha", 133.77, 134.002], ["ri", 134.016, 134.248], ["ta", 134.262, 134.493], ["da ", 134.508, 134.739], ["dön", 134.754, 135.231], ["dün ", 135.246, 135.477], ["kö", 135.738, 135.969], ["şe", 135.984, 136.215], ["yi", 136.23, 136.952]]}, {"sec": "Son nakarat", "p": [["Yok", 137.705, 137.936], ["sa ", 137.951, 138.182], ["var", 138.197, 138.428], ["dın ", 138.443, 138.674], ["da ", 138.689, 138.92], ["ba", 138.934, 139.166], ["na ", 139.18, 139.411], ["mı ", 139.426, 139.657], ["yaz", 139.672, 140.149], ["ma", 140.164, 140.395], ["dın?", 140.41, 141.379]]}, {"sec": "Kapanış", "p": [["Va", 141.639, 141.87], ["rın", 141.885, 142.116], ["ca ", 142.131, 142.362], ["yaz ", 142.377, 143.1], ["de", 143.361, 143.592], ["miş", 143.607, 144.084], ["tim", 144.098, 144.821]]}, {"sec": "Kapanış", "p": [["Hâ", 145.574, 145.805], ["lâ ", 145.82, 146.051], ["yaz", 146.066, 146.297], ["ma", 146.311, 146.543], ["dın, ", 146.557, 147.034], ["hiç ", 147.295, 147.526], ["mi ", 147.541, 147.772], ["var", 147.787, 148.018], ["ma", 148.033, 148.264], ["dın?", 148.279, 149.002]]}, {"sec": "Kapanış", "p": [["Ha", 149.508, 149.739], ["ri", 149.754, 149.985], ["ta", 150.0, 150.231], ["da ", 150.246, 150.477], ["dön", 150.492, 150.969], ["dün ", 150.984, 151.215], ["kö", 151.475, 151.707], ["şe", 151.721, 151.952], ["yi", 151.967, 152.69]]}, {"sec": "Kapanış", "p": [["Va", 153.443, 153.674], ["rın", 153.689, 153.92], ["ca ", 153.934, 154.166], ["yaz ", 154.18, 154.657], ["de", 154.672, 154.903], ["miş", 154.918, 155.149], ["tim, ", 155.164, 155.641], ["hâ", 155.656, 155.887], ["lâ ", 155.902, 156.133], ["yaz", 156.148, 156.379], ["ma", 156.393, 156.625], ["dın", 156.639, 157.239]]}], "gaps": [[0.0, 7.82, "Giriş"], [157.24, 170.25, "Çıkış"]]};
+const SRC={v:'orijinal_rehber_vokal.mp3',a:'orijinal_altyapi.mp3'};
+const $=id=>document.getElementById(id), au=$('au');
+const L=D.lines.map((l,i)=>({...l,i,s:l.p[0][1],e:l.p[l.p.length-1][2]}));
+const secs=[];L.forEach(l=>{const last=secs[secs.length-1];if(last&&last.name===l.sec&&l.i===last.to+1){last.to=l.i;last.e=l.e}else secs.push({name:l.sec,from:l.i,to:l.i,s:l.s,e:l.e})});
+const fmt=t=>{t=Math.max(0,t);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let curLine=-1,loopSec=null,state={v:true,slow:false};
+try{Object.assign(state,JSON.parse(localStorage.getItem('prova-varinca-yaz')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('prova-varinca-yaz',JSON.stringify(state))}catch(e){}};
+$('chips').innerHTML=secs.map((s,k)=>`<button type="button" data-k="${k}">${esc(s.name)} · ${fmt(s.s)}</button>`).join('');
+let h='',prev='';L.forEach(l=>{if(l.sec!==prev||secs.find(s=>s.from===l.i)){h+=`<h3>${esc(l.sec)}</h3>`;prev=l.sec}h+=`<p data-i="${l.i}" id="l${l.i}">${esc(l.p.map(x=>x[0]).join(''))}</p>`});
+$('lyr').innerHTML=h;
+function seek(t){au.currentTime=Math.max(0,t);tick(true)}
+function lineAt(t){let k=-1;for(const l of L){if(t>=l.s-0.35)k=l.i;else break}if(k<0)return -1;const l=L[k];const nx=L[k+1];if(t>l.e+0.6&&(!nx||nx.s-l.e>2.5))return -1;return k}
+function renderLine(k){
+ const cur=$('cur');
+ if(k<0){const t=au.currentTime;const g=D.gaps.find(g=>t>=g[0]&&t<g[1]);const nx=L.find(l=>l.s>t);
+  cur.innerHTML=`<span class="gap">${g?esc(g[2]):(t<0.1?"Oynat'a bas; heceler vuruşla birlikte kırmızıya boyanacak.":'…')}</span>`;
+  $('nxt').textContent=nx?('Sıradaki: '+nx.p.map(x=>x[0]).join('')):'';$('sec').textContent=g?g[2]:(nx?nx.sec+' geliyor':'Son');return}
+ const l=L[k];cur.innerHTML=l.p.map(x=>`<span>${esc(x[0])}</span>`).join('');
+ const nx=L[k+1];$('nxt').textContent=nx?'Sıradaki: '+nx.p.map(x=>x[0]).join(''):'';$('sec').textContent=l.sec;
+ document.querySelectorAll('.lyr p.on').forEach(p=>p.classList.remove('on'));const el=$('l'+k);if(el)el.classList.add('on');
+}
+const dots=[...document.querySelectorAll('.beats i')];
+function tick(force){
+ const t=au.currentTime;
+ if(loopSec&&!au.paused&&t>loopSec.e+0.6){au.currentTime=Math.max(0,loopSec.s-2.2)}
+ const k=lineAt(t);if(k!==curLine||force){curLine=k;renderLine(k)}
+ if(k>=0){const spans=$('cur').children;L[k].p.forEach((x,j)=>{const f=t<=x[1]?0:t>=x[2]?100:(t-x[1])/(x[2]-x[1])*100;if(spans[j])spans[j].style.setProperty('--p',f.toFixed(1)+'%')})}
+ const beat=t*D.bpm/60,b=Math.floor(beat)%4;dots.forEach((d,j)=>d.classList.toggle('on',!au.paused&&j===b&&beat%1<0.35));
+ $('bar').textContent='ölçü '+(Math.floor(beat/4)+1);
+ $('seek').value=t;$('tnow').textContent=fmt(t);
+}
+function loop(){tick(false);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+function applyRate(){au.playbackRate=au.defaultPlaybackRate=state.slow?0.8:1;try{au.preservesPitch=true}catch(e){}}
+function setVoc(on){state.v=on;save();$('voc').setAttribute('aria-pressed',on);$('voc').textContent=on?'Rehber vokal açık':'Rehber vokal kapalı (sadece altyapı)';
+ const want=on?SRC.v:SRC.a;if(au.getAttribute('src')===want)return;const t=au.currentTime,pl=!au.paused;au.setAttribute('src',want);au.load();
+ au.addEventListener('loadedmetadata',()=>{au.currentTime=t;applyRate();if(pl)au.play().catch(()=>{})},{once:true})}
+$('play').addEventListener('click',()=>{if(au.paused){applyRate();au.play().catch(()=>{})}else au.pause()});
+au.addEventListener('play',()=>$('play').textContent='Duraklat');au.addEventListener('pause',()=>$('play').textContent='Oynat');
+au.addEventListener('loadedmetadata',()=>{$('seek').max=au.duration;$('tend').textContent=fmt(au.duration)});
+$('voc').addEventListener('click',()=>setVoc(!state.v));
+$('slow').addEventListener('click',()=>{state.slow=!state.slow;save();$('slow').setAttribute('aria-pressed',state.slow);applyRate()});
+$('loop').addEventListener('click',()=>{if(loopSec){loopSec=null}else{const t=au.currentTime;loopSec=secs.find(s=>t>=s.s-2.5&&t<=s.e+0.6)||secs.find(s=>s.s>t)||secs[0]}
+ $('loop').setAttribute('aria-pressed',!!loopSec);$('loop').textContent=loopSec?('Tekrarlanıyor: '+loopSec.name+' (kapat)'):'Bu bölümü tekrarla'});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=secs[+b.dataset.k];seek(s.s-2);if(loopSec){loopSec=s;$('loop').textContent='Tekrarlanıyor: '+s.name+' (kapat)'}});
+$('lyr').addEventListener('click',e=>{const p=e.target.closest('p[data-i]');if(p)seek(L[+p.dataset.i].s-1.5)});
+$('seek').addEventListener('input',e=>seek(+e.target.value));
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){e.preventDefault();$('play').click()}});
+$('slow').setAttribute('aria-pressed',state.slow);
+if(!state.v)setVoc(false);else{$('voc').setAttribute('aria-pressed',true)}
+tick(true);
+}
+</script>
+</body>
+</html>

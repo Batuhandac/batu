@@ -28,7 +28,7 @@ rap, english vocals, heavy autotune, female vocal, trap hi-hats
 4. Her stilden **en az 10 versiyon** üret ve aşağıdaki listeyle puanla. En iyi 2–3'ünü sakla.
    - [ ] Kanca ilk 10 saniyede geliyor mu?
    - [ ] Nakaratı bir kez dinledikten sonra mırıldanabiliyor musun?
-   - [ ] "Bu pistte herkesin bir gideni var" satırı kalabalık şarkısı gibi mi duruyor?
+   - [ ] "Varınca yaz demiştim" satırını bir kez duyunca aklında kalıyor mu?
    - [ ] Türkçe telaffuz doğru mu, vurgular yerinde mi?
 5. Beğendiğin melodik fikirleri **not et ve kendi sesinle telefona söyle**. Suno'nun bestesini olduğu gibi kullanma. MESAM, bestesi AI'a ait kısımların besteci payını bekletiyor. Melodiyi kendin söyleyip değiştirdiğinde yazarlık sende kalır.
 

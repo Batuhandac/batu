@@ -9,8 +9,9 @@
 | Klasör / dosya | İçerik |
 |---|---|
 | [`kurulum.md`](kurulum.md) | Bilgisayara ne kurulacak: ücretsizler önce |
-| [`sarki-01-herkesin-bir-gideni-var/`](sarki-01-herkesin-bir-gideni-var/) | İlk single "HERKESİN BİR GİDENİ VAR": sözler, özgünlük kontrolü, prodüksiyon planı, AI demo rehberi, MIDI, rehber vokal ve önizlemeler |
-| [`araclar/`](araclar/) | Taslak müziği üreten betik |
+| [`sarki-01-varinca-yaz/`](sarki-01-varinca-yaz/) | İlk single "VARINCA YAZ": sözler, özgünlük kontrolü, prodüksiyon planı, AI demo rehberi, MIDI, rehber vokal, önizlemeler ve prova sayfası |
+| [`araclar/`](araclar/) | Taslak müziği, rehber vokali ve önizlemeleri üreten betikler; perde ölçer |
+| [`../research_notes/Tek şarkı analizi/`](../research_notes/Tek%20şarkı%20analizi/) | Listedeki şarkıların söz, tempo ve yapı analizi; sanatçıların çıkış hikâyeleri. Sözler bu kurallara göre yazılıyor. |
 | [`yazarlik/`](yazarlik/) | Tarihli söz taslakları, ses notları, prompt'lar. "AI mı?" sorusuna kanıt ve MESAM kaydı için |
 
 ## Her şarkının yolu: AI + insan
@@ -28,9 +29,10 @@
 
 ## Bu hafta (16–21 Aralık)
 
-- [ ] `onizleme/orijinal_rehber_vokal.mp3`'ü dinle, ritmi ondan öğren (karaoke sayfası da var).
+- [ ] Yeni sözleri (`sarki-01-varinca-yaz/sozler.md`) oku. Sondaki beş soruyu kendi hayatınla cevapla.
+- [ ] `onizleme/orijinal_rehber_vokal.mp3`'ü dinle, ritmi ondan öğren (prova sayfası da var).
 - [ ] `orijinal_altyapi.mp3` çalarken nakaratı telefona söyle. Bu senin ses testin. Kaydı buraya yüklersen perde doğruluğunu ve ses aralığını ölçerim.
-- [ ] `sozler.md`'deki dört açık soruyu cevapla. Hayatından bir detay ekle.
+- [ ] Telefona 2–3 dakika gerçek bir ayrılık hikâyesi anlat (söz değil, sohbet). Satırları senin cümlelerinle değiştireceğiz.
 - [ ] `kurulum.md`'nin 1. bölümünü kur.
 - [ ] Elektrocu arkadaşla konuş: tam olarak ne çalıyor, hangi programı kullanıyor?
 - [ ] İsim kısa listesine bak ve oyla (aşağıda).
