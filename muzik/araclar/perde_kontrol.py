@@ -1,6 +1,6 @@
 """Rehber vokalin (ya da senin kaydının) perdesini zamanlama dosyasıyla karşılaştırır.
 
-Kullanım: python3 perde_kontrol.py <zamanlama_orijinal.json> <vokal.wav> [oktav_kaydirma=-1] [gecikme_sn=0]
+Kullanım: python3 perde_kontrol.py <zamanlama_orijinal.json> <vokal.wav> [oktav_kaydirma=-1] [gecikme_sn=0] [ton=0]
 Her notanın ortasındaki perdeyi ölçer; yazılı notadan ±50 cent içinde olanları sayar.
 Kendi kaydın için: oktav_kaydirma=0 (yazıldığı gibi) ya da -1 (bir oktav aşağı); kaydın şarkıdan
 önce/sonra başlıyorsa gecikmeyi saniye cinsinden ver. Gerekenler: pip install praat-parselmouth
@@ -11,10 +11,11 @@ import parselmouth
 zf, wav = sys.argv[1], sys.argv[2]
 octave = int(sys.argv[3]) if len(sys.argv) > 3 else -1
 delay = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0
+ton = int(sys.argv[5]) if len(sys.argv) > 5 else 0
 d = json.load(open(zf, encoding="utf-8"))
 pitch = parselmouth.Sound(wav).to_pitch(time_step=0.01, pitch_floor=60, pitch_ceiling=700)
 
-def hz(m): return 440 * 2 ** ((m + 12 * octave - 69) / 12)
+def hz(m): return 440 * 2 ** ((m + ton + 12 * octave - 69) / 12)
 ok = total = silent = 0
 worst = []
 for line in d["satirlar"]:

@@ -83,4 +83,5 @@ Yapı, listedeki 47 şarkının zaman damgalı sözlerinden çıkan ölçülere 
   - `sarki01.py`: Sözler, melodi, yapı ve hece eşlemesi bu dosyada. MIDI, zamanlama ve rehber vokal üretir.
   - `karistir.sh`: MIDI'yi ve vokali mp3 önizlemelere çevirir.
   - `perde_kontrol.py`: Rehber vokalin ya da senin kaydının perdesini notalarla karşılaştırır.
+  - `vokal_isle.py`: Senin kaydını şarkıya hizalar, tonunu bulur, akort eder (sertlik ayarlı autotune), istersen satır zamanlamasını düzeltir, efekt ve çift ses ekleyip altyapıyla karıştırır. Satır satır rapor yazar.
   - `prova_veri.py`: Prova sayfasının verisini üretir.
