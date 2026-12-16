@@ -1,8 +1,9 @@
 [
  {
-  "ad": "1_utanmasam",
+  "ad": "utanmasam_v2",
   "baslik": "Utanmasam",
-  "dosya": "1_utanmasam.mp3",
+  "ton": 0,
+  "dosya": "utanmasam_v2.mp3",
   "satirlar": [
    [
     "Utanmasam \"dön\" diyeceğim",
@@ -15,26 +16,31 @@
     10.84
    ],
    [
-    "Utanmasam, utanmasam",
-    12.13,
-    16.58
-   ],
-   [
     "Utanmasam ağlayacağım",
-    17.24,
-    21.37
+    12.13,
+    16.26
    ],
    [
-    "Ama utanıyorum işte",
+    "Sen giderken utanmadın",
+    16.92,
+    21.53
+   ],
+   [
+    "Utanmasam, utanmasam",
     22.34,
-    25.52
+    26.79
    ],
    [
-    "Sen de biraz utan be",
+    "Ah, bir utanmasam",
     27.13,
     29.51
    ]
-  ]
+  ],
+  "tonlar": {
+   "0": "utanmasam_v2.mp3",
+   "-3": "utanmasam_v2_ton-3.mp3",
+   "-5": "utanmasam_v2_ton-5.mp3"
+  }
  },
  {
   "ad": "2_kolay_gelsin",
