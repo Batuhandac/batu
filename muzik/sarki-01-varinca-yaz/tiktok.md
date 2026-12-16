@@ -15,10 +15,10 @@ Zamanlar v4'e göre (94 BPM, 2:54). Klipler `onizleme/tiktok/` klasöründe; sat
 
 | # | An | Klip | Hangi video için |
 |---|---|---|---|
-| **1** | "Ağzımdan bi' tek bu çıktı:" → **her şey susar** → **"Varınca yaz demiştim / Hâlâ yazmadın, hiç mi varmadın?"** | 0:27,8–0:40,8 | Ana an. Kameraya söyleme, gitarla cover, söz klibi, dizi edit'i ("beklemek, dönmemek"), POV ve mizah |
-| 2 | "Her şarkının sözünü yanlış bilirdin … **Bi' beni doğru bildin, o da yanlışmış**" | 1:01,2–1:21,6 | Söz klibi, hayal kırıklığı edit'leri. Kelime oyunu ekranda yazı olarak okununca çalışıyor |
+| **1** | "Ağzımdan bir tek bu çıktı:" → **her şey susar** → **"Varınca yaz demiştim / Hâlâ yazmadın, hiç mi varmadın?"** | 0:27,8–0:40,8 | Ana an. Kameraya söyleme, gitarla cover, söz klibi, dizi edit'i ("beklemek, dönmemek"), POV ve mizah |
+| 2 | "Her şarkının sözünü yanlış bilirdin … **Bir beni doğru bildin, o da yanlışmış**" | 1:01,2–1:21,6 | Söz klibi, hayal kırıklığı edit'leri. Kelime oyunu ekranda yazı olarak okununca çalışıyor |
 | 3 | "Yoksa vardın da bana mı yazmadın?" → **"Varınca yaz, varınca yaz / Varınca yaz"** → klarnet | 0:45,8–1:01,2 | Herkesin birlikte söyleyeceği yer. DJ videoları, geçiş edit'leri, senin Mixtrack videoların, konserde seyirciye söyletilecek kısım |
-| 4 | Köprü: "Kerem gördü, hiç bi' şey demedi / **Bi' beni doğru bildin, o da yanlışmış**" → sessizlik → son nakarat | 2:07,7–2:22,3 | Geçiş videosu: sessizlikte karanlık, son nakaratın vuruşunda ışık. "Önce / sonra" formatı |
+| 4 | Köprü: "Kerem gördü, hiçbir şey demedi / **Bir beni doğru bildin, o da yanlışmış**" → sessizlik → son nakarat | 2:07,7–2:22,3 | Geçiş videosu: sessizlikte karanlık, son nakaratın vuruşunda ışık. "Önce / sonra" formatı |
 | 5 | **"Varınca yaz demiştin / Ben hâlâ varamadım"** (müziksiz) | 2:37,9–2:51,8 | Hikâyenin sonu: ekranda tek harfin değiştiği an ("demiştim" → "demiştin"). Kapanış edit'leri, mektup ya da mesaj ekranı videoları |
 
 Her anın bir rehber vokalli, bir de altyapı sürümü var. 1. anın ayrıca akustik sürümü var: kameraya söyleme ya da gitarla çalma videosunu bunun üstüne çekersin.

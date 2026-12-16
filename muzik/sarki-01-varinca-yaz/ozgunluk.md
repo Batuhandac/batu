@@ -20,14 +20,16 @@ Başlık ve nakarat v3'teki kontrolden geçmişti (aşağıda). v4'te yeni gelen
 | Satır / ifade | Birebir arama | Kalıp karşılaştırması | Karar |
 |---|---|---|---|
 | "Varınca yaz demiştin" / "Ben hâlâ varamadım" (kapanış) | Eşleşme yok. İki ifade de tırnakla arandı; çıkan sonuçların hiçbirinde geçmiyor | Emir Can'ın "Ali Cabbar"ında "başkasına varmış" var. "Varmak"ın evlenmek anlamı bir türkü deyimi, kimsenin malı değil. Kalıp farklı. | Kalıyor |
-| "Bi' beni doğru bildin, o da yanlışmış" | Eşleşme yok. Gülben Ergen'in "Bay Doğru"su doğru/yanlış oyunu yapıyor, satır benzemiyor ([last.fm](https://last.fm/tr/music/G%C3%BClben+Ergen/_/Bay+Do%C4%9Fru/+lyrics)) | Çakal'da "doğrusu yanlış kalmış" türünden bir karşıtlık var, kalıp farklı. | Kalıyor. Yayın öncesi tekrar bakılacak |
-| "Felek acele etti, araba iki dakkada geldi" | "Felek acele etti" için eşleşme yok. "Felek" yüzlerce türküde geçen ortak bir kelime (ör. Zekeriya Ünlü, "Felek Sen Ne Feleksen") | Derlemde yok. | Kalıyor |
-| "Kerem dürttü: 'Söyle şunu'" / "Kerem gördü, hiç bi' şey demedi" | Eşleşme yok | Çakal arkadaşını adıyla çağırıyor ("Rüştü"). Bizde ad ve cümle farklı. Sonunda zaten arkadaşının gerçek adı gelecek. | Kalıyor |
+| "Bir beni doğru bildin, o da yanlışmış" | Eşleşme yok. Gülben Ergen'in "Bay Doğru"su doğru/yanlış oyunu yapıyor, satır benzemiyor ([last.fm](https://last.fm/tr/music/G%C3%BClben+Ergen/_/Bay+Do%C4%9Fru/+lyrics)) | Çakal'da "doğrusu yanlış kalmış" türünden bir karşıtlık var, kalıp farklı. | Kalıyor. Yayın öncesi tekrar bakılacak |
+| "Felek de acele etti, araban hemen geldi" | "Felek acele etti" için eşleşme yok. "Felek" yüzlerce türküde geçen ortak bir kelime (ör. Zekeriya Ünlü, "Felek Sen Ne Feleksen") | Derlemde yok. | Kalıyor |
+| "Kerem dürttü: 'Söyle şunu'" / "Kerem gördü, hiçbir şey demedi" | Eşleşme yok | Çakal arkadaşını adıyla çağırıyor ("Rüştü"). Bizde ad ve cümle farklı. Sonunda zaten arkadaşının gerçek adı gelecek. | Kalıyor |
 | "Arabanı izledim, köşeyi döndün" | Eşleşme yok | Yok. | Kalıyor |
 | "Müslüm'ü bile gülerek söylerdin" | Eşleşme yok | Bir şarkıcının adını anmak telif konusu değil. | Kalıyor. Gerçek isimle değişebilir |
-| "Yarısı uydurma, ben hepsini ezberledim" | Eşleşme yok | "Ezberlemek" bir klişe ailesi ("numarasını ezbere bilmek"). Bizde ezberlenen şey kızın yanlış bildiği sözler, kalıp farklı. | Kalıyor |
+| "Yarısını uydururdun, ben hepsini ezberledim" | Eşleşme yok | "Ezberlemek" bir klişe ailesi ("numarasını ezbere bilmek"). Bizde ezberlenen şey kızın yanlış bildiği sözler, kalıp farklı. | Kalıyor |
 | "Moda'da bar kapanana kadar dans ettim" | Eşleşme yok | Çakal'da "dans ettim Antalya'da" türü bir satır var. Biz tekniği aldık (dansa bir yer adı vermek), cümleyi değil. | Kalıyor. Gerçek yerle değişecek |
-| "Camı indirdin, bi' şey diyecektin" | Eşleşme yok | Yok. | Kalıyor |
+| "Camı indirdin, bir şey diyecektin" | Eşleşme yok | Yok. | Kalıyor |
+| "Montunu giydin, bardağın yarım kaldı" | Eşleşme yok. "Yarım kaldı" sık geçen bir ifade (aynı adlı şarkılar var); "bardağın yarım kaldı" görüntüsü geçmiyor | Yok. | Kalıyor |
+| "Her yere geç kalırdın, bu gece erken kalktın" | İki ifade birlikte aranınca eşleşme yok | Yok. | Kalıyor |
 
 **Elenen aday:** "On beş dakika" ifadesi düşünülmüştü. Çağrı Sinci'nin "On Beş Dakika" adlı, yine beklemeyi anlatan bir şarkısı olduğu için kullanılmadı.
 

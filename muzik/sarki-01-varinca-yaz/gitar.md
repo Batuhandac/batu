@@ -101,7 +101,7 @@ Her kutu bir ölçü. Sözler o ölçüde başlıyor.
 |---|---|---|---|
 | **Giriş** | Em · B7 | parmak (ilk ölçü kanca figürü) | — |
 | **Kıta 1** | Em · Bm7 · Am · Am, iki kez | parmak, yumuşak | Montunu giydin… |
-| **Nakarat öncesi** | C · B7 | C'ye tek vuruş (tutuş), B7 yarım kalıp; **B7'de "3&"te sustur** | Kerem dürttü… / Ağzımdan bi' tek bu çıktı: |
+| **Nakarat öncesi** | C · B7 | C'ye tek vuruş (tutuş), B7 yarım kalıp; **B7'de "3&"te sustur** | Kerem dürttü… / Ağzımdan bir tek bu çıktı: |
 | **Nakarat** | Em · D · C · B7, iki kez | tok kalıp, güçlü | Varınca yaz demiştim… |
 | **Nakarat sonrası** | Cmaj7 · Bm7 · Cmaj7 · B7 | pop kalıbı | Varınca yaz, varınca yaz… |
 | **Kıta 2** | Em · Bm7 · Am · Am, iki kez | tok kalıp ama yumuşak (kıta 1'den bir basamak dolu) | Her şarkının sözünü… |

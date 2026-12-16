@@ -21,7 +21,7 @@ def line(key, n=1):
 # (dosya adı, prova düğmesi, başlangıç satırı, önce kaç sn, bitiş satırı, sonra kaç sn, akustik de kesilsin mi)
 ANLAR = [
     ("1_varinca_yaz_demistim", "1 · Varınca yaz demiştim", ("P2", 1), 0.3, ("C2", 1), 0.6, True),
-    ("2_beni_dogru_bildin", "2 · Bi' beni doğru bildin", ("V2a", 1), 0.4, ("V2d", 1), 0.2, False),
+    ("2_beni_dogru_bildin", "2 · Bir beni doğru bildin", ("V2a", 1), 0.4, ("V2d", 1), 0.2, False),
     ("3_varinca_yaz_tezahurat", "3 · Tezahürat + klarnet", ("C4", 1), 0.2, ("PCb", 1), 3.1, False),
     ("4_kopru_son_nakarat", "4 · Köprü → son nakarat", ("B3", 1), 0.3, ("C1", 3), 0.6, False),
     ("5_ben_hala_varamadim", "5 · Ben hâlâ varamadım", ("T1", 1), 0.4, ("T2", 1), 4.0, False),
