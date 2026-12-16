@@ -12,10 +12,11 @@ Altyapıdaki her ses ya tarafımızdan sentezlendi ya da ticari şarkıda kullan
 | Yaylılar | FluidR3 GM SoundFont (Debian `fluid-soundfont-gm` paketi) | MIT |
 | 808 bas, kick, trampet, hi-hat, riser, darbe | `araclar/uretim.py` içinde sıfırdan sentezlendi | bizim |
 | Yankı (oda ve plaka) | `araclar/oda.py` içinde üretilen dürtü tepkisi | bizim |
-| Rehber vokal | MBROLA tr1 sesiyle sentez (sadece prova için, yayında kullanılmayacak) | MBROLA veritabanı lisansı: ticari olmayan kullanım |
+| Rehber vokal (eski) | MBROLA tr1 sesiyle sentez (sadece prova için, yayında kullanılmayacak) | MBROLA veritabanı lisansı: ticari olmayan kullanım |
+| Rehber vokal (yeni, `araclar/sarkici.py`) | Piper Türkçe erkek sesi `tr_TR-dfki-medium` ([rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices)), WORLD vokoderiyle melodiye oturtuldu (sadece prova için) | Ses modeli CC BY-NC-SA 4.0: ticari olmayan kullanım. Model depoya konmuyor (`muzik/.sesler/`) |
 
 **Notlar:**
 - **v3'te kullanılıp v4'te çıkanlar:** FreePats "Upright Piano KW" piyano ve "Spanish Classical Guitar" naylon gitar (ikisi de CC0 1.0). İndirme betiği hâlâ indiriyor; eski sürümleri yeniden üretmek için.
 - **CC0 ne demek:** Ses kamu malı. Ticari şarkıda kullanılabilir, isim vermek bile gerekmez. Örnekleri `araclar/ornekleri_indir.sh` indirir; depoya konmuyor (yaklaşık 110 MB).
-- **Rehber vokal yayına girmez.** Yayındaki vokal senin sesin olacak. MBROLA seslerinin lisansı ticari kullanıma izin vermiyor, rehber vokal zaten sadece prova için.
+- **Rehber vokal yayına girmez.** Yayındaki vokal senin sesin olacak. MBROLA'nın ve Piper dfki sesinin lisansı ticari kullanıma izin vermiyor; iki rehber vokal de sadece prova için.
 - **Gerçek prodüksiyonda** (FL Studio, elektrocu arkadaş) eklenecek her sample'ın lisansı bu tabloya yazılsın.

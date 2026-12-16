@@ -1,0 +1,150 @@
+[
+ {
+  "ad": "1_utanmasam",
+  "baslik": "Utanmasam",
+  "dosya": "1_utanmasam.mp3",
+  "satirlar": [
+   [
+    "Utanmasam \"dön\" diyeceğim",
+    1.92,
+    6.05
+   ],
+   [
+    "Gururum var, bir de sen varsın",
+    7.03,
+    10.84
+   ],
+   [
+    "Utanmasam, utanmasam",
+    12.13,
+    16.58
+   ],
+   [
+    "Utanmasam ağlayacağım",
+    17.24,
+    21.37
+   ],
+   [
+    "Ama utanıyorum işte",
+    22.34,
+    25.52
+   ],
+   [
+    "Sen de biraz utan be",
+    27.13,
+    29.51
+   ]
+  ]
+ },
+ {
+  "ad": "2_kolay_gelsin",
+  "baslik": "Kolay Gelsin",
+  "dosya": "2_kolay_gelsin.mp3",
+  "satirlar": [
+   [
+    "Beni unutacakmışsın, kolay gelsin",
+    1.6,
+    6.37
+   ],
+   [
+    "Kolay gelsin, kolay gelsin",
+    6.71,
+    11.47
+   ],
+   [
+    "Ben de denedim, bilirim, olmuyor",
+    11.81,
+    16.58
+   ],
+   [
+    "Kolay gelmiyor ama... kolay gelsin",
+    16.92,
+    21.85
+   ],
+   [
+    "Sen de dene bakalım",
+    22.34,
+    25.04
+   ],
+   [
+    "Kolay gelsin",
+    27.45,
+    29.51
+   ]
+  ]
+ },
+ {
+  "ad": "3_ilk_ben_yazmam",
+  "baslik": "İlk Ben Yazmam",
+  "dosya": "3_ilk_ben_yazmam.mp3",
+  "satirlar": [
+   [
+    "İlk ben yazmam, biliyorsun",
+    1.6,
+    5.73
+   ],
+   [
+    "Sen de yazmazsın, biliyorum",
+    6.71,
+    10.52
+   ],
+   [
+    "İkimiz de bekliyoruz",
+    12.13,
+    15.3
+   ],
+   [
+    "İkimiz de uyumuyoruz",
+    17.24,
+    21.05
+   ],
+   [
+    "Çevrim içisin, görüyorum",
+    22.34,
+    25.2
+   ],
+   [
+    "Ben de, ben de",
+    27.45,
+    29.51
+   ]
+  ]
+ },
+ {
+  "ad": "0_kontrol_varinca_yaz",
+  "baslik": "Varınca Yaz (şimdiki)",
+  "dosya": "0_kontrol_varinca_yaz.mp3",
+  "satirlar": [
+   [
+    "Varınca yaz demiştim",
+    1.6,
+    5.41
+   ],
+   [
+    "Hâlâ ses yok, daha varmadın?",
+    6.71,
+    11.16
+   ],
+   [
+    "Yirmi dakikalık yol, ben sabahladım",
+    11.81,
+    16.26
+   ],
+   [
+    "Yoksa vardın da bana mı yazmadın?",
+    16.92,
+    21.37
+   ],
+   [
+    "Varınca yaz, varınca yaz",
+    22.03,
+    26.16
+   ],
+   [
+    "Varınca yaz",
+    27.13,
+    29.03
+   ]
+  ]
+ }
+]

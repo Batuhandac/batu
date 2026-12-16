@@ -1,0 +1,350 @@
+[
+ {
+  "sira": 1,
+  "baslik": "Kolay Gelsin",
+  "kaynak": "bizim",
+  "ortalama": 7.89,
+  "puanlar_19erkek_23kadin_AR": [
+   7.0,
+   8.0,
+   8.7
+  ],
+  "yapaylik": 4.67
+ },
+ {
+  "sira": 2,
+  "baslik": "Biz Neyiz?",
+  "kaynak": "bizim",
+  "ortalama": 7.67,
+  "puanlar_19erkek_23kadin_AR": [
+   8.3,
+   7.7,
+   7.0
+  ],
+  "yapaylik": 4.33
+ },
+ {
+  "sira": 3,
+  "baslik": "Utanmasam",
+  "kaynak": "bizim",
+  "ortalama": 7.56,
+  "puanlar_19erkek_23kadin_AR": [
+   6.0,
+   8.7,
+   8.0
+  ],
+  "yapaylik": 2.33
+ },
+ {
+  "sira": 4,
+  "baslik": "Canın Sağ Olsun",
+  "kaynak": "bizim",
+  "ortalama": 7.44,
+  "puanlar_19erkek_23kadin_AR": [
+   6.7,
+   9.0,
+   6.7
+  ],
+  "yapaylik": 4.33
+ },
+ {
+  "sira": 5,
+  "baslik": "Varınca Yaz",
+  "kaynak": "bizim",
+  "ortalama": 7.44,
+  "puanlar_19erkek_23kadin_AR": [
+   8.0,
+   5.7,
+   8.7
+  ],
+  "yapaylik": 4.0
+ },
+ {
+  "sira": 6,
+  "baslik": "İlk Ben Yazmam",
+  "kaynak": "bizim",
+  "ortalama": 7.33,
+  "puanlar_19erkek_23kadin_AR": [
+   8.0,
+   7.3,
+   6.7
+  ],
+  "yapaylik": 4.0
+ },
+ {
+  "sira": 7,
+  "baslik": "Takmıyorum",
+  "kaynak": "bizim",
+  "ortalama": 7.11,
+  "puanlar_19erkek_23kadin_AR": [
+   7.3,
+   7.0,
+   7.0
+  ],
+  "yapaylik": 6.0
+ },
+ {
+  "sira": 8,
+  "baslik": "Ne Diyeyim",
+  "kaynak": "bizim",
+  "ortalama": 7.0,
+  "puanlar_19erkek_23kadin_AR": [
+   6.3,
+   7.7,
+   7.0
+  ],
+  "yapaylik": 3.33
+ },
+ {
+  "sira": 9,
+  "baslik": "Bi' Şey Olursa Ara",
+  "kaynak": "bizim",
+  "ortalama": 7.0,
+  "puanlar_19erkek_23kadin_AR": [
+   6.3,
+   6.7,
+   8.0
+  ],
+  "yapaylik": 4.33
+ },
+ {
+  "sira": 10,
+  "baslik": "Gözümden Düştün",
+  "kaynak": "bizim",
+  "ortalama": 6.67,
+  "puanlar_19erkek_23kadin_AR": [
+   6.0,
+   8.0,
+   6.0
+  ],
+  "yapaylik": 4.0
+ },
+ {
+  "sira": 11,
+  "baslik": "Hayırdır",
+  "kaynak": "bizim",
+  "ortalama": 6.56,
+  "puanlar_19erkek_23kadin_AR": [
+   5.0,
+   7.0,
+   7.7
+  ],
+  "yapaylik": 4.0
+ },
+ {
+  "sira": 12,
+  "baslik": "Gitsene",
+  "kaynak": "bizim",
+  "ortalama": 6.56,
+  "puanlar_19erkek_23kadin_AR": [
+   6.3,
+   6.3,
+   7.0
+  ],
+  "yapaylik": 3.33
+ },
+ {
+  "sira": 13,
+  "baslik": "Ne Alaka",
+  "kaynak": "bizim",
+  "ortalama": 6.56,
+  "puanlar_19erkek_23kadin_AR": [
+   8.0,
+   6.3,
+   5.3
+  ],
+  "yapaylik": 6.0
+ },
+ {
+  "sira": 14,
+  "baslik": "Neyse",
+  "kaynak": "bizim",
+  "ortalama": 6.56,
+  "puanlar_19erkek_23kadin_AR": [
+   6.3,
+   6.3,
+   7.0
+  ],
+  "yapaylik": 4.33
+ },
+ {
+  "sira": 15,
+  "baslik": "Yok Bi' Şey",
+  "kaynak": "bizim",
+  "ortalama": 6.33,
+  "puanlar_19erkek_23kadin_AR": [
+   6.3,
+   6.7,
+   6.0
+  ],
+  "yapaylik": 6.0
+ },
+ {
+  "sira": 16,
+  "baslik": "Uyuyamadın Di mi?",
+  "kaynak": "gerçek hit",
+  "ortalama": 6.33,
+  "puanlar_19erkek_23kadin_AR": [
+   7.3,
+   6.7,
+   5.0
+  ],
+  "yapaylik": 2.67
+ },
+ {
+  "sira": 17,
+  "baslik": "Geri Ver",
+  "kaynak": "gerçek hit",
+  "ortalama": 5.89,
+  "puanlar_19erkek_23kadin_AR": [
+   6.0,
+   5.7,
+   6.0
+  ],
+  "yapaylik": 2.0
+ },
+ {
+  "sira": 18,
+  "baslik": "Dön Demiyorum",
+  "kaynak": "bizim",
+  "ortalama": 5.89,
+  "puanlar_19erkek_23kadin_AR": [
+   5.0,
+   6.3,
+   6.3
+  ],
+  "yapaylik": 5.0
+ },
+ {
+  "sira": 19,
+  "baslik": "Geçmiş Geçmişte",
+  "kaynak": "gerçek hit",
+  "ortalama": 5.67,
+  "puanlar_19erkek_23kadin_AR": [
+   4.3,
+   6.3,
+   6.3
+  ],
+  "yapaylik": 2.67
+ },
+ {
+  "sira": 20,
+  "baslik": "Döndüm",
+  "kaynak": "gerçek hit",
+  "ortalama": 4.44,
+  "puanlar_19erkek_23kadin_AR": [
+   4.0,
+   3.7,
+   5.7
+  ],
+  "yapaylik": 2.33
+ },
+ {
+  "sira": 21,
+  "baslik": "Aklın Hep Bende",
+  "kaynak": "gerçek hit",
+  "ortalama": 4.33,
+  "puanlar_19erkek_23kadin_AR": [
+   2.3,
+   5.7,
+   5.0
+  ],
+  "yapaylik": 3.33
+ },
+ {
+  "sira": 22,
+  "baslik": "Daha İyi",
+  "kaynak": "gerçek hit",
+  "ortalama": 4.0,
+  "puanlar_19erkek_23kadin_AR": [
+   3.3,
+   4.7,
+   4.0
+  ],
+  "yapaylik": 3.67
+ },
+ {
+  "sira": 23,
+  "baslik": "Benim Olsana",
+  "kaynak": "gerçek hit",
+  "ortalama": 3.78,
+  "puanlar_19erkek_23kadin_AR": [
+   3.3,
+   4.7,
+   3.3
+  ],
+  "yapaylik": 3.0
+ },
+ {
+  "sira": 24,
+  "baslik": "Bu Bir Vedaymış",
+  "kaynak": "gerçek hit",
+  "ortalama": 3.56,
+  "puanlar_19erkek_23kadin_AR": [
+   3.0,
+   4.0,
+   3.7
+  ],
+  "yapaylik": 3.67
+ },
+ {
+  "sira": 25,
+  "baslik": "Rüya Gibiydin",
+  "kaynak": "gerçek hit",
+  "ortalama": 3.22,
+  "puanlar_19erkek_23kadin_AR": [
+   3.0,
+   3.3,
+   3.3
+  ],
+  "yapaylik": 5.0
+ },
+ {
+  "sira": 26,
+  "baslik": "Kusura Bakma",
+  "kaynak": "gerçek hit",
+  "ortalama": 3.22,
+  "puanlar_19erkek_23kadin_AR": [
+   3.0,
+   3.7,
+   3.0
+  ],
+  "yapaylik": 5.33
+ },
+ {
+  "sira": 27,
+  "baslik": "Kızamıyorum",
+  "kaynak": "bizim",
+  "ortalama": 3.11,
+  "puanlar_19erkek_23kadin_AR": [
+   3.3,
+   2.3,
+   3.7
+  ],
+  "yapaylik": 7.0
+ },
+ {
+  "sira": 28,
+  "baslik": "Sana Rağmen",
+  "kaynak": "gerçek hit",
+  "ortalama": 2.78,
+  "puanlar_19erkek_23kadin_AR": [
+   3.0,
+   2.7,
+   2.7
+  ],
+  "yapaylik": 4.0
+ },
+ {
+  "sira": 29,
+  "baslik": "Kırgınım",
+  "kaynak": "gerçek hit",
+  "ortalama": 2.44,
+  "puanlar_19erkek_23kadin_AR": [
+   2.0,
+   2.7,
+   2.7
+  ],
+  "yapaylik": 4.33
+ }
+]

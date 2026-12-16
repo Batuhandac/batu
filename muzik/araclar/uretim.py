@@ -371,7 +371,8 @@ if TON:
     print("tamam:", path); sys.exit(0)
 
 # ---------- Rehber vokal ----------
-v, vfs = sf.read(os.path.join(TMP, "vokal_orijinal.wav")); v = resample_poly(v, FS, vfs)
+# Rehber ses: VOKAL=vokal_insan.wav verilirse sarkici.py'nin sesi (Piper), yoksa MBROLA
+v, vfs = sf.read(os.path.join(TMP, os.environ.get("VOKAL", "vokal_orijinal.wav"))); v = resample_poly(v, FS, vfs)
 v = np.pad(v, (0, max(0, N - len(v))))[:N].astype(np.float32)
 vchain = Pedalboard([HighpassFilter(100), Compressor(-20, 3, 8, 100), PeakFilter(3000, 2.5, 1), HighShelfFilter(9000, 2)])
 v = vchain(v[None, :], FS)[0]

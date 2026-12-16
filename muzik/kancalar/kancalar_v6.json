@@ -1,0 +1,97 @@
+[
+ {
+  "ad": "1_utanmasam",
+  "baslik": "Utanmasam",
+  "satirlar": {
+   "C1": [
+    "Utanmasam \"dön\" diyeceğim",
+    "u Bb4 .5 1|tan D5 1 1.75|ma C5 1.75 2|sam Bb4 2 3|dön F5 3.5 4.75|diy[diye] D5 5 5.5|cem[ceğim] C5 5.5 7"
+   ],
+   "C2": [
+    "Gururum var, bir de sen varsın",
+    "gu Bb4 .5 .75|ru C5 .75 1|rum D5 1 1.5|var Eb5 1.5 2.75|bi[bir] C5 3 3.25|de D5 3.25 3.5|sen Eb5 3.5 4|~ D5 4 4.5|var C5 4.5 5|sın A4 5 6.5"
+   ],
+   "C3": [
+    "Utanmasam, utanmasam",
+    "u D5 .5 1|tan F5 1 1.75|ma Eb5 1.75 2|sam D5 2 3.5|u C5 4.5 5|tan F5 5 5.75|ma Eb5 5.75 6|sam C5 6 7.5"
+   ],
+   "C4": [
+    "Utanmasam ağlayacağım",
+    "u Bb4 .5 1|tan Eb5 1 1.75|ma D5 1.75 2|sam Bb4 2 3|ağ D5 3.5 4.5|lıy[laya] C5 4.5 5|cam[cağım] A4 5 7"
+   ],
+   "PCa": [
+    "Ama utanıyorum işte",
+    "a G4 .5 .75|ma Bb4 .75 1|u Bb4 1 1.25|ta C5 1.25 1.5|nı D5 1.5 2|yom[yorum] D5 2 3|iş C5 3.5 4|te A4 4 5.5"
+   ],
+   "PCb": [
+    "Sen de biraz utan be",
+    "sen D5 0 .5|de C5 .5 .75|bi Bb4 .75 1|raz C5 1 1.5|u D5 1.5 1.75|tan Eb5 1.75 2.5|be D5 2.5 3.75"
+   ]
+  }
+ },
+ {
+  "ad": "2_kolay_gelsin",
+  "baslik": "Kolay Gelsin",
+  "satirlar": {
+   "C1": [
+    "Beni unutacakmışsın, kolay gelsin",
+    "be D5 0 .25|ni D5 .25 .5|u D5 .5 .75|nut[nuta] C5 .75 1|cak D5 1 1.5|mış C5 1.5 1.75|sın Bb4 1.75 2.75|ko D5 3.5 4|lay F5 4 5|gel Eb5 5 6|sin C5 6 7.5"
+   ],
+   "C2": [
+    "Kolay gelsin, kolay gelsin",
+    "ko Bb4 0 .5|lay Eb5 .5 1.5|gel D5 1.5 2.5|sin Bb4 2.5 3.5|ko A4 4 4.5|lay D5 4.5 5.5|gel C5 5.5 6.5|sin A4 6.5 7.5"
+   ],
+   "C3": [
+    "Ben de denedim, bilirim, olmuyor",
+    "ben D5 0 .5|de C5 .5 .75|de Bb4 .75 1|ne C5 1 1.25|dim D5 1.25 2|bi D5 2.5 2.75|li Eb5 2.75 3|rim F5 3 3.5|ol F5 4 5|mu Eb5 5 5.5|yo[yor] C5 5.5 6.5|~ A4 6.5 7.5"
+   ],
+   "C4": [
+    "Kolay gelmiyor ama... kolay gelsin",
+    "ko Bb4 0 .25|lay C5 .25 .75|gel Eb5 .75 1.25|mi D5 1.25 1.5|yo[yor] C5 1.5 2|a Bb4 2.5 2.75|ma C5 2.75 3.5|ko A4 4 4.5|lay D5 4.5 5.5|gel C5 5.5 6.5|sin A4 6.5 7.75"
+   ],
+   "PCa": [
+    "Sen de dene bakalım",
+    "sen D5 .5 1|de C5 1 1.25|de Bb4 1.25 1.5|ne C5 1.5 2|ba D5 2.5 2.75|ka C5 2.75 3|lım Bb4 3 4|~ A4 4 4.75"
+   ],
+   "PCb": [
+    "Kolay gelsin",
+    "ko D5 .5 1|lay F5 1 2|gel Eb5 2 2.5|sin D5 2.5 3.75"
+   ]
+  }
+ },
+ {
+  "ad": "3_ilk_ben_yazmam",
+  "baslik": "İlk Ben Yazmam",
+  "satirlar": {
+   "C1": [
+    "İlk ben yazmam, biliyorsun",
+    "ilk Bb4 0 .5|ben D5 .5 1.5|yaz C5 1.5 2|mam Bb4 2 3|bi A4 3.5 3.75|li Bb4 3.75 4|yo[yor] C5 4 4.75|sun A4 4.75 6.5"
+   ],
+   "C2": [
+    "Sen de yazmazsın, biliyorum",
+    "sen Eb5 0 1|de D5 1 1.5|yaz C5 1.5 2|maz Bb4 2 2.5|sın Bb4 2.5 3.5|bi A4 3.5 3.75|li Bb4 3.75 4|yom[yorum] A4 4 6"
+   ],
+   "C3": [
+    "İkimiz de bekliyoruz",
+    "i D5 .5 .75|ki Eb5 .75 1|miz F5 1 2|de Eb5 2 2.5|bek D5 2.5 3|li C5 3 3.5|yoz[yoruz] D5 3.5 4|~ C5 4 5.5"
+   ],
+   "C4": [
+    "İkimiz de uyumuyoruz",
+    "i D5 .5 .75|ki Eb5 .75 1|miz F5 1 2|de Eb5 2 2.5|u D5 3 3.5|yu D5 3.5 4|mu C5 4 4.5|yoz[yoruz] A4 4.5 5.5|~ F#4 5.5 6.5"
+   ],
+   "PCa": [
+    "Çevrim içisin, görüyorum",
+    "çev Bb4 .5 .75|rim Bb4 .75 1|i C5 1 1.25|çi D5 1.25 1.75|sin Bb4 1.75 2.5|gö G4 3 3.25|rü Bb4 3.25 3.5|yom[yorum] A4 3.5 5"
+   ],
+   "PCb": [
+    "Ben de, ben de",
+    "ben D5 .5 1|de Bb4 1 2|ben D5 2.5 3|de G4 3 3.75"
+   ]
+  }
+ },
+ {
+  "ad": "0_kontrol_varinca_yaz",
+  "baslik": "Varınca Yaz (şimdiki)",
+  "satirlar": {}
+ }
+]
