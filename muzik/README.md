@@ -45,6 +45,8 @@
 
 **17 Aralık, dördüncü tur (v7):** v6 için iki şey söyledin: ne yaşadıkları ve neden utandığı belli değil; "-yom" diye söylemiyoruz. Poizi, BLOK3 ve Çakal'ın 34 ayrılık şarkısında bağlamın nasıl verildiğine baktım (`research_notes/Yapanlar nasıl yapıyor/baglam.md`): çoğu ne olduğunu tek düz cümleyle söylüyor, yanına somut bir ayrıntı koyuyor. Söze bu eklendi ("O gece 'arama' dedim, kapıyı çarpıp çıktım", "Küsünce hep sen arardın", "Tokan hâlâ bileğimde"), "-yom" söyleyişleri kalktı. Bu turda önizleme iki tonda: Sol ve Mi minör.
 
+**17 Aralık, beşinci tur (v8):** v7 için "hikâye fazla özel; bölüm girişleri vurucu olsun; insanlar 'bunu bi' ben yaşadım' sansın, satırları story'ye yazabilsin" dedin. Aynı 34 şarkıya bu kez ayrıntının ne kadar özel olduğuna bakarak döndüm: ilişkinin süresini sayıyla söyleyen, sevgilinin adını veren yok; ayrıntılar herkeste olan şeyler (içki, sigara, fotoğraf). v7'nin özel satırları ("O gece…", "İki yıl", "Tokan…") çıktı; yerlerine herkesin kimseye söylemeden yaptığı şeyler geldi ("Engeli kaldırdım, belki yazarsın diye", "Sokağından geçiyorum, 'yolum düştü' diye", "Sen de bakıyor musun eski fotoğraflara?"). Her bölümün ilk satırı tek başına bir cümle.
+
 - [ ] **Nakaratı gitarla ya da çıplak sesle söyle.** Ağzına oturmayan hece ya da aceleye gelen yer varsa söyle. Hit yazanların hepsinde söz bu aşamada düzeliyor.
 - [ ] **Bir iki dakika anlat** (ses kaydı ya da düz yazı, düzeltmeden): utanmasan ne yapardın, ona tam olarak ne derdin, onu hatırlatan saçma bir şey var mı? Satırlar senin cümlelerinle değişecek. Ses kaydı depoya girmez.
 - [ ] Prova sayfasında üç tonu da nakaratta dene, hangisi rahat söyle (Sol, Mi ya da Re minör).

@@ -2,7 +2,7 @@
 
 Kural: beat, melodi ve söz çalıntı olmayacak. Tema ortak olabilir; ayırt edici satır, başlık ya da kanca başka bir şarkıyla aynı olamaz.
 
-Yöntem: yedi tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46, yedinci tur 7). Geçerli söz v7; değişmeyen satırlar için altıncı tur, değişenler için yedinci tur geçerli, öncekiler kayıt için duruyor. İlk altı turu bir ajan, yedinciyi ben yaptım. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
+Yöntem: sekiz tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46, yedinci tur 7, sekizinci turda web araması yok). Geçerli söz v8; her satır için en son tarandığı tur geçerli, öncekiler kayıt için duruyor. İlk altı turu bir ajan, yedinci ve sekizinciyi ben yaptım. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
 
 ## İlk tur (v1): iki gerçek çakışma
 
@@ -124,6 +124,23 @@ Art arda iki satırımızın aynı şarkıda geçtiği bir örnek bulunamadı. O
 
 Sınır: yedi web aramasının hiçbiri söz içi eşleşme için ilgili sonuç vermedi; genius ve musixmatch'e yine erişilemedi. Söz içi kontrol indirilmiş 225 şarkıya ve aynı adlı üç şarkıya dayanıyor.
 
+## Sekizinci tur (v8, değişen altı satır): değiştirilmesi gereken yok
+
+17 Aralık. Özel hikâye satırlarının yerine gelen altı satırın ayırt edici 10 ifadesi: dört katalogda 40 başlık sorgusu (iTunes TR, Deezer, MusicBrainz, lrclib; her birinde 10), aynı adlı bir şarkıda lrclib satır kontrolü, indirilmiş 229 şarkının sözünde yerel arama. Web araması yapılmadı (yedinci turda işe yaramamıştı). Bu turu ben yaptım.
+
+| Satır | Bulunan | Karar |
+|---|---|---|
+| Engeli kaldırdım, belki yazarsın diye | Oğuzhan Koç, "Engeli Kaldır" (2023, Deezer sıra değeri 104 bin): nakaratta beş kez "Engeli kaldır o engeli"; şarkıda "yazarsın" ya da "belki" geçmiyor. Aynı adla Sarp Türker (2022) ve tanınmayan iki kayıt; "Engeli Kaldırdım" adlı tanınmayan bir kayıt (StePne, 2026). "Belki yazarsın" hiçbir başlıkta yok | Düşük not. Uygulama düğmesinin adı; onlarda karşı tarafa emir, bizde birinci kişi ve geçmiş zaman. Kaldı |
+| Her gece "özledim" yazıp yazıp siliyorum | "Her Gece Özledim": Umut Ünal (2025), tanınmıyor. "Yazıp yazıp siliyorum" altıncı turda temizdi | Temiz |
+| Sokağından geçiyorum, "yolum düştü" diye | "Sokağından geçiyorum" bulunamadı. "Yolum düştü" yalnız türkü ve fasıl adlarında ("Yolum Düştü Meyhaneye", "Yolum Düştü Aydın'a"); deyim | Temiz |
+| Sen de bakıyor musun eski fotoğraflara? | "Sen de bakıyor musun" bulunamadı. "Eski Fotoğraflar" adlı çok sayıda kayıt, hepsi Deezer'da en düşük sıra değerinde. Poizi, "PARE PARE": "eski fotoğraf" geçen başka bir cümle | Temiz. Gündelik söz |
+| Ben silemedim hiçbirini, canım yanıyor | "Silemedim" adlı tanınmayan çok sayıda kayıt; Çelik, "Benimki De Kalp": "silemedim kalbimden". "Hiçbirini" bulunamadı. "Canım yanıyor" notu yedinci turda | Temiz |
+| Hiç bitmemiş gibi, hiçbi' şey olmamış gibi | Tam başlık: Oguzhan Aydin, "Hiç Bitmemiş Gibi" (2024), tanınmıyor | Temiz |
+
+Art arda iki satırımızın aynı şarkıda geçtiği bir örnek bulunamadı.
+
+Sınır: söz içi kontrol indirilmiş 229 şarkıya ve aynı adlı bir şarkıya dayanıyor; başlığı farklı olup içinde aynı cümle geçen bir şarkı bu yöntemle görünmez.
+
 ## Müzik
 
 Akor yürüyüşleri (Gm F Eb D7 Endülüs inişi; Gm Dm7 Cm) ortak malzeme, telif konusu değil. Melodi bu proje için yazıldı (`tanim.json`); ilk şarkının (`../sarki-01-varinca-yaz`) altyapı motoru ve düzen fikirleri yeniden kullanıldı, başka kaynaktan nota alınmadı. Ses örneklerinin lisansları: `../LISANSLAR.md`.
@@ -145,3 +162,7 @@ Söz tarafı: altıncı tur, yukarıda. Müzik tarafı: nakarat sekiz ölçüye 
 ## v7 notu (17 Aralık)
 
 Değişen satırların ezgisi yeniden yazıldı (kıta 1'in ilk satırı, kıta 2'nin dört satırı, köprünün ilk satırı); "-yorum" tam söylendiği için üç satır birer hece uzadı. Düzen ve akorlar v6 ile aynı. Bağlamın nasıl kurulacağına üç sanatçının 34 şarkısındaki sayılara bakarak karar verildi (`research_notes/Yapanlar nasıl yapıyor/baglam.md`); onlardan satır, kalıp ya da ezgi alınmadı.
+
+## v8 notu (17 Aralık)
+
+Değişen satırların ezgisi yeniden yazıldı (kıta 1'in birinci ve üçüncü satırının başı, kıta 2'nin birinci, üçüncü ve dördüncü satırı, nakaratın yedinci ölçüsü). Düzen ve akorlar aynı. Satırların ne kadar özel olacağına üç sanatçının 34 şarkısındaki sayımlara bakarak karar verildi (`research_notes/Yapanlar nasıl yapıyor/baglam.md`, son bölüm); onlardan satır, kalıp ya da ezgi alınmadı.

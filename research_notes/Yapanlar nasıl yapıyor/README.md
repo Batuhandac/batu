@@ -102,6 +102,8 @@ Hâlâ farklı olan iki şey: gitarımız hitlerdeki eşlikten seyrek çalıyor 
 
 **v7 notu.** v6'da ne yaşandığı ve neden utandığı belli değildi. Poizi, BLOK3 ve Çakal'ın 34 şarkısında bağlamın nasıl verildiği sayıldı: `baglam.md`. Söz ona göre değişti.
 
+**v8 notu.** v7'de bağlam tek bir çiftin hikâyesi olarak yazılmıştı (süre, eşya, belirli bir gece). Aynı 34 şarkıda ayrıntının ne kadar kişiye özel olduğu sayıldı: sayı, ad ve yer yok denecek kadar az; ayrıntılar herkeste olan şeyler. `baglam.md`, son ek. Söz ona göre değişti.
+
 ## 6. Onların yolu ile bizimki arasındaki fark
 
 | Onlar | Biz |

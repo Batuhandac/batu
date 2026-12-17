@@ -55,9 +55,38 @@ Kurulan bağlam bir cümle: iki yıllık ilişkide küsünce hep kız arardı; s
 
 Kendini suçlayan anlatı bu üç sanatçıda azınlıkta (%15). Yine de onu seçtim, çünkü "utanmak" ancak öyle anlam kazanıyor ve aynı duyguyu taşıyan "Kusura Bakma" da bu yoldan gidiyor. Bağlam gerçek hayatından farklıysa (süre, kim aradı, ne dendi) söyle, satırlar ona göre değişir. Baktığımız 25 liste şarkısının 23'ünü söyleyenin kendisi yazmış (`yazar_zihniyeti.md`); söz, söyleyenin başından geçene yakın oluyor.
 
+## Ek (v8): ayrıntı ne kadar özel?
+
+v7'yi dinleyen kullanıcı "hikâye fazla özel, iki yıl falan" dedi. Aynı 34 şarkıya bu kez şu soruyla döndüm: somut ayrıntı var, ama ne kadar kişiye özel? Sayım kelime kalıplarıyla yapıldı (`muzik/araclar/baglam_evrensel.py`), eşleşen satırları tek tek okuyup yanlış eşleşmeleri çıkardım.
+
+| 34 ayrılık şarkısında | Kaç şarkı |
+|---|---|
+| İlişkinin süresi sayıyla söyleniyor ("iki yıl" gibi) | 0 |
+| Ayrılıktan beri geçen süre sayıyla ("dört gün olmuş") | 1 |
+| Süre sayısız geçiyor ("yıllar", "aylar", "onca yıl") | 5 |
+| Sevgilinin adı (sık kullanılan 44 kadın adıyla arandı) | 0 |
+| Şehir ya da semt adı | 2 (ikisi de İstanbul) |
+| Saat ("saat üç" gibi) | 0 |
+| İçki | 6 |
+| Sigara | 5 |
+| Fotoğraf | 4 |
+| Telefon, mesaj, ekran, engel kelimeleri | 0 |
+| "Aramak" (aramadın, arar mısın) | 5 |
+
+İlk söylenen satıra da baktım (yapımcı etiketi ve "yeah" gibi girişler sayılmadı; 31 şarkı kaldı): hiçbirinde sayı, ad ya da yer yok; birinde eşya var (kahve); 18'i doğrudan "sen"e sesleniyor, kalanı söyleyenin hâlini anlatan bir cümle.
+
+Daha geniş derlemde (87 liste şarkısı) telefon, mesaj ve ekran kelimeleri 6 şarkıda geçiyor; saat söyleyen şarkı yok.
+
+**Okuma.** Bu şarkılarda ayrıntı somut ama herkeste olan şeylerden seçiliyor; dinleyeni dışarıda bırakacak sayı, ad ve yer yok denecek kadar az. v7'de "20 şarkıda ortak geçmişten somut ayrıntı var" bulgusunu "özel ayrıntı koy" diye uyguladım ("iki yıl", "tokan", "o gece kapıyı çarpıp çıktım"); yanlış olan buydu.
+
+**v8'de ne yapıldı.** Süre, toka ve o gecenin anlatımı çıktı. Yerlerine herkesin yapabileceği şeyler geldi: engeli kaldırmak, yazıp silmek, sokağından geçmek, eski fotoğraflara bakmak. Neden utandığı hâlâ söyleniyor (engeli koyan kendisi; "Büyük konuştum, haklıydın"), ama tek bir olaya bağlı değil.
+
+**Sayımla çelişen iki yer.** Taslakta beş satır telefonun etrafında ve bir satırda saat söyleniyor ("Saat üç"); üç sanatçı ikisini de yapmıyor. Telefon satırlarının ikisi kullanıcının kendi düzeltmesi; "bi' ben yapıyorum" denen şeylerin çoğu da bugün telefonda yaşanıyor. Bilerek bırakıldı, `sozler.md`'de açık soru olarak duruyor.
+
 ## Sınırlar
 
 - Kodlamayı tek kişi (ben) okuyarak yaptı; "somut ayrıntı" ile "genel cümle" arasındaki sınır yer yer yoruma açık. Sayıları kesin ölçü gibi değil, eğilim gibi oku.
 - Sözler lrclib'deki kullanıcı girişlerinden; yazım ve satır bölme hataları olabilir.
 - Üç sanatçı, 34 şarkı. Çakal'dan yalnız iki ayrılık şarkısı var; bulgu esas olarak BLOK3 ve Poizi'yi anlatıyor.
 - Bağlamın olması şarkıyı tutturmaz; yalnız bu şarkıların ortak yaptığı şeyi gösterir.
+- Ekteki sayım kelime kalıbına dayanıyor: kalıba girmeyen bir söyleyiş (örneğin içkiyi adını anmadan anlatan bir satır) sayılmamış olabilir. "Sevgilinin adı yok" yalnız aranan 44 ad için geçerli.

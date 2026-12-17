@@ -1,61 +1,109 @@
-# Utanmasam: sözler (taslak v7, bağlamla)
+# Utanmasam: sözler (taslak v8, herkesin kendini bulacağı satırlar)
 
 94 BPM · 64 ölçü · 2:43 · iki tonda önizleme: Sol ve Mi minör (`onizleme/`).
-Fikir tek cümle: "arama" diyen kendisi; özlüyor, aramaya utanıyor.
+Fikir tek cümle: engeli kendisi koymuş, büyük konuşmuş; özlüyor, yazmaya utanıyor.
 
-v6'yı dinleyip iki şey söyledin: ne yaşadıkları ve neden utandığı belli değil; bir de "-yom" diye söylemiyoruz. İkisi de düzeldi. Bağlamı nasıl kuracağıma Poizi, BLOK3 ve Çakal'ın 34 şarkısına bakarak karar verdim (`research_notes/Yapanlar nasıl yapıyor/baglam.md`).
+v7'yi dinleyip üç şey söyledin: hikâye fazla özel ("iki yıl" gibi); bölüm girişleri vurucu olsun; dinleyen "bunu bi' ben yaşadım" sansın ve satırları TikTok'ta, Reels'te, story'de kullanabilsin. v7'de bağlam eklerken tek bir çiftin hikâyesini yazmıştım. O satırlar çıktı; yerlerine herkesin kimseye söylemeden yaptığı şeyler geldi.
 
 ## Söz
 
-Söz ağızdan çıktığı gibi yazıldı (bi', dicem, arıycam); liste hitlerinin söz kâğıtları da böyle. Kalın yazılanlar senin satırların, eğik yazılanlar bu turda bağlam için gelenler.
+Kalın yazılanlar senin satırların, eğik yazılanlar bu turda gelenler.
 
 | Bölüm | Başlangıç | Satır | Hece |
 |---|---|---|---|
 | Açılış (yalnız gitar) | 0:00 | Utanmasam arıycam, "gel" dicem sana | 12 |
 | | | Kapına gelicem, hiçbi' şey olmamış gibi | 14 |
-| Kıta 1 | 0:10 | *O gece "arama" dedim, kapıyı çarpıp çıktım* | 15 |
+| Kıta 1 | 0:10 | *Engeli kaldırdım, belki yazarsın diye* | 13 |
 | | | **Çocuklara "geçti" dedim ama bi' türlü geçmedi** | 16 |
-| | | Bi' aydır "özledim" yazıp yazıp siliyorum | 14 |
+| | | *Her gece* "özledim" yazıp yazıp siliyorum | 14 |
 | | | Saat üç, yine içtim, **elimde telefonum** | 13 |
 | Nakarat öncesi | 0:31 | Adın ekranda, bakıyorum | 9 |
 | | | Bi' basamıyorum **şu tuşa** (çıplak ses) | 9 |
 | Nakarat | 0:36 | Utanmasam arıycam, "gel" dicem sana | 12 |
 | | | Kapına gelicem, hiçbi' şey olmamış gibi | 14 |
 | | | **Utanmasam sevicem**, sarılıcam sana | 13 |
-| | | *Hiç gitmemişim gibi*, hiçbi' şey olmamış gibi | 15 |
+| | | *Hiç bitmemiş gibi*, hiçbi' şey olmamış gibi | 14 |
 | Nakarat sonrası | 0:56 | Ah… (uzun, nağmeli) | |
 | | | Bi' utanmasam | 5 |
-| Kıta 2 | 1:06 | *Küsünce hep sen arardın, bu sefer aramadın* | 15 |
-| | | Annem *seni* sordu geçen, "bilmem" dedim, bilmez miyim | 16 |
-| | | *İki yıl, az mı?* Çok güzeldik be, yalan mı? (yalnız gitar) | 13 |
-| | | *Tokan hâlâ bileğimde*, canım yanıyor | 13 |
+| Kıta 2 | 1:06 | *Sokağından geçiyorum, "yolum düştü" diye* | 14 |
+| | | Annem seni sordu geçen, "bilmem" dedim, bilmez miyim | 16 |
+| | | *Sen de bakıyor musun eski fotoğraflara?* (yalnız gitar) | 14 |
+| | | *Ben silemedim hiçbirini*, canım yanıyor | 14 |
 | Nakarat öncesi, nakarat, nakarat sonrası | 1:27 | (aynı) | |
-| Köprü | 2:03 | *Büyük konuştum, haklıydın* | 8 |
+| Köprü | 2:03 | Büyük konuştum, haklıydın | 8 |
 | | | Bi' "naber" yaz, yeter bana ("yeter bana" çıplak ses) | 8 |
 | Son nakarat | 2:13 | (aynı; son "hiçbi' şey olmamış gibi" çıplak ses) | |
 | Kapanış | 2:33 | Ah… | |
 | | | Bi' utanmasam (çıplak ses, sonra tek akor) | 5 |
 
-"Siliyorum", "bakıyorum", "basamıyorum", "yanıyor" artık tam söyleniyor (si-li-yo-rum); v6'daki "-yom" ve "-yo" kısaltmaları kalktı, ezgi buna göre birer hece uzadı. "Saat" tek hece çıkar. Tekrarsız satır sayısı 18; söylenen 34 satırın 16'sı tekrar. "Utanmasam" şarkı boyunca 10 kez geçiyor.
+Söz ağızdan çıktığı gibi yazıldı (bi', dicem, arıycam). "-yorum" tam söylenir; "saat" tek hece çıkar. Tekrarsız satır sayısı 18; söylenen 34 satırın 16'sı tekrar. "Utanmasam" şarkı boyunca 10 kez geçiyor.
 
-## v6'dan ne değişti ve neden
+## v7'den ne değişti ve neden
 
-**Bağlam.** 34 şarkının 29'u ne olduğunu tek bir düz cümleyle söylüyor; arayamayan 12 şarkının 11'i nedenini de söylüyor; 20'sinde ortak geçmişten somut bir ayrıntı var. v6'da üçü de yoktu. Hikâye anlatan şarkı ise yalnız üç tane; bu yüzden hikâye yazmadım, hüküm cümlesi ve ayrıntı koydum.
+**Özel hikâye çıktı.** Altı yer değişti; nakaratın ilk üç satırı, nakarat öncesi, köprü ve senin dört satırın aynı.
 
-Kurduğum bağlam: iki yıllık ilişkide küsünce hep kız arardı; son kavgada "arama" deyip kapıyı çarpan oğlan, bu sefer kız aramadı. Büyük konuştuğu için aramaya utanıyor.
-
-| Soru | Cevabı taşıyan satır | Üç sanatçıda karşılığı |
+| Çıkan (v7) | Gelen (v8) | Neden |
 |---|---|---|
-| Ne oldu? | O gece "arama" dedim, kapıyı çarpıp çıktım | Ne olduğu düz cümleyle: 34 şarkının 29'u. "O gece" gibi belirli bir an: 8 şarkı |
-| Neden utanıyor? | "Arama" diyen kendisi; çocuklara "geçti" demiş; köprüde "Büyük konuştum, haklıydın" | Engelin nedeni söylenmiş: 12 şarkının 11'i. Kendini suçlayan: 5 şarkı ("Kusura Bakma" bunlardan) |
-| Ne yaşadılar? | Küsünce hep sen arardın · İki yıl, az mı? · Tokan hâlâ bileğimde | Ortak geçmişten somut ayrıntı: 20 şarkı (bir olay, eski bir söz, fotoğraf) |
-| Kim tanık? | Çocuklar, anne ("Annem seni sordu geçen") | Başka biri geçiyor: 19 şarkı |
+| O gece "arama" dedim, kapıyı çarpıp çıktım | Engeli kaldırdım, belki yazarsın diye | Eskisi tek bir geceyi anlatıyordu. Yenisi çoğu kişinin yapıp kimseye söylemediği şey; engeli koyanın kendisi olduğunu da söylüyor |
+| Bi' aydır "özledim" yazıp… | Her gece "özledim" yazıp… | Süre çıktı |
+| Küsünce hep sen arardın, bu sefer aramadın | Sokağından geçiyorum, "yolum düştü" diye | Bir çiftin alışkanlığı yerine herkesin bahanesi; nakarattaki "Kapına gelicem" ile bağlanıyor |
+| İki yıl, az mı? Çok güzeldik be, yalan mı? | Sen de bakıyor musun eski fotoğraflara? | Sayı çıktı; yerine karşı tarafa sorulan, story'ye olduğu gibi yazılabilen bir soru geldi |
+| Tokan hâlâ bileğimde | Ben silemedim hiçbirini | Toka bir kişinin eşyası; fotoğraf herkeste var |
+| Hiç gitmemişim gibi | Hiç bitmemiş gibi | Kimin gittiği söylenmiyor; dinleyen kendi hikâyesini koyar |
 
-Nakaratta tek kelime değişti: kapıyı çarpıp giden kendisi olduğu için "Hiç gitmemişsin gibi" → "Hiç gitmemişim gibi". Köprü "naber" isteğiyle artık bağlanıyor: hep kız arardı, yine onun yazmasını bekliyor.
+**Dayanak.** v7 için okuduğum 34 şarkıya bu kez "ayrıntı ne kadar özel" diye baktım (`research_notes/Yapanlar nasıl yapıyor/baglam.md`, son bölüm):
 
-Çıkan satırlar: "Sen bilirsin" dedim giderken, öyle demicektim · Sen iyi misin? İyisindir, iyi ol sen · Hiç mi özlemedin beni, bi' kere olsun? · "Ama benim" ve "hâlâ" ("canım yanıyor" kaldı). "Çok güzeldik be, yalan mı?" köprüden kıta 2'ye taşındı.
+| Üç sanatçının 34 ayrılık şarkısında | Kaç şarkı |
+|---|---|
+| İlişkinin süresi sayıyla söyleniyor ("iki yıl" gibi) | 0 |
+| Süre sayısız geçiyor ("yıllar", "aylar", "onca yıl") | 5 |
+| Sevgilinin adı | 0 |
+| Şehir ya da semt adı | 2 (ikisi de İstanbul) |
+| İçki · sigara · fotoğraf | 6 · 5 · 4 |
+| İlk söylenen satırda sayı, ad ya da yer | 31 şarkının 0'ı |
+| İlk söylenen satır "sen"e sesleniyor | 31 şarkının 18'i |
 
-**"-yom".** Rehber ses "siliyom", "bakıyom", "basamıyom", "yanıyo" diyordu. Dördü de tam hâline döndü. "Dicem", "arıycam", "gelicem", "sevicem", "bi'" duruyor; onlardan biri de batıyorsa söyle.
+v7'de "20 şarkıda ortak geçmişten somut ayrıntı var" bulgusunu özel ayrıntı diye uyguladım; hata oradaydı. Ayrıntılar somut ama herkeste olan şeyler: içki, sigara, fotoğraf. Sayı, ad ve yer yok denecek kadar az.
+
+**Bölüm girişleri.** Her bölümün ilk satırı önceki satıra ihtiyaç duymadan tek başına bir cümle:
+
+| Bölüm | İlk satır |
+|---|---|
+| Açılış ve nakarat | Utanmasam arıycam, "gel" dicem sana |
+| Kıta 1 | Engeli kaldırdım, belki yazarsın diye |
+| Nakarat öncesi | Adın ekranda, bakıyorum |
+| Kıta 2 | Sokağından geçiyorum, "yolum düştü" diye |
+| Kıta 2, ikinci yarı (davul susar) | Sen de bakıyor musun eski fotoğraflara? |
+| Köprü | Büyük konuştum, haklıydın |
+
+**Bağlam kayboldu mu?** v7'de sorduğun "ne yaşamışlar, neden utanıyor" sorusunun cevabı duruyor; yalnız tek bir olaya bağlı değil:
+
+| Soru | Cevabı taşıyan satır |
+|---|---|
+| Neden utanıyor? | Engeli koyan kendisi ("Engeli kaldırdım"); çocuklara "geçti" demiş; "Büyük konuştum, haklıydın" |
+| Ne yaşadılar? | Eski fotoğraflar; hiçbirini silememiş |
+| Şimdi ne yapıyor? | Her gece yazıp siliyor; saat üçte telefon elinde; sokağından geçiyor |
+| Kim tanık? | Çocuklar, anne |
+
+## Tek başına duran satırlar
+
+Story'ye, Reels yazısına ya da video üstüne olduğu gibi yazılabilecekler:
+
+- Utanmasam arıycam, "gel" dicem sana
+- Engeli kaldırdım, belki yazarsın diye
+- Çocuklara "geçti" dedim ama bi' türlü geçmedi
+- Her gece "özledim" yazıp yazıp siliyorum
+- Sokağından geçiyorum, "yolum düştü" diye
+- Annem seni sordu geçen, "bilmem" dedim, bilmez miyim
+- Sen de bakıyor musun eski fotoğraflara?
+- Büyük konuştum, haklıydın
+- Bi' "naber" yaz, yeter bana
+
+Hangisinin tutacağını ben bilemem; bunu ancak paylaşılınca görürüz. Listede olup sana yapay gelen varsa söyle.
+
+## v6'dan v7'ye ne değişmişti
+
+"Ne yaşadıkları ve neden utandığı belli değil" demiştin; bir de "-yom" diye söylemediğimizi. 34 şarkının 29'u ne olduğunu düz bir cümleyle söylüyor, arayamayan 12 şarkının 11'i nedenini de söylüyor; v6'da ikisi de yoktu. v7'de bunları ekledim ama tek bir çiftin hikâyesi olarak (o gece, iki yıl, toka); v8 o kısmı düzeltiyor. "Siliyom", "bakıyom", "basamıyom", "yanıyo" v7'de tam hâline döndü ve öyle kaldı. Köprü v7'de geldi: "Büyük konuştum, haklıydın".
 
 ## v5'ten v6'ya ne değişmişti
 
@@ -97,65 +145,65 @@ Nakaratın ve kıtanın vuruşlara nasıl oturduğu: `gitar.md`.
 
 Gerçek konuşma (4,6 milyon kelimelik yazışma) ve 110 liste hitiyle:
 
-| Ölçü | Konuşma | Hitler: ortanca (çeyrekler) | v4 ve v5 | v6 | v7 |
-|---|---|---|---|---|---|
-| Sözce başına kelime | 5 | 5 (4–5) | 4 | 5,5 | **5,5** |
-| Yüklemi sonda cümle % | 45 | 42 (26–57) | 50 | 44 | **50** |
-| Soru olan cümle % | 12 | 8 (3–16) | 17 | 17 | **6** |
-| "Düz" satır % (bütün kelimeleri en sık 5000 kelimeden) | 19 | 12 (5–17) | 28 | 17 | **11** |
-| Seyrek kelime % | 16 | 17 (13–23) | 6 | 9 | **13** |
-| Şarkı dili kelimesi / 1000 | 13 | 52 (29–81) | 44 | 43 | **42** |
-| Konuşma dolgusu / 1000 | 16 | 0 (0–5) | 0 | 0 | **0** |
-| Ünlem / 1000 | 14 | 11 (0–29) | 29 | 22 | **21** |
-| "Sen" / 1000 | 7 | 26 (15–46) | 29 | 54 | **42** |
+| Ölçü | Konuşma | Hitler: ortanca (çeyrekler) | v4 ve v5 | v6 | v7 | v8 |
+|---|---|---|---|---|---|---|
+| Sözce başına kelime | 5 | 5 (4–5) | 4 | 5,5 | 5,5 | **5** |
+| Yüklemi sonda cümle % | 45 | 42 (26–57) | 50 | 44 | 50 | **31** |
+| Soru olan cümle % | 12 | 8 (3–16) | 17 | 17 | 6 | **6** |
+| "Düz" satır % (bütün kelimeleri en sık 5000 kelimeden) | 19 | 12 (5–17) | 28 | 17 | 11 | **11** |
+| Seyrek kelime % | 16 | 17 (13–23) | 6 | 9 | 13 | **8** |
+| Şarkı dili kelimesi / 1000 | 13 | 52 (29–81) | 44 | 43 | 42 | **46** |
+| Konuşma dolgusu / 1000 | 16 | 0 (0–5) | 0 | 0 | 0 | **0** |
+| Ünlem / 1000 | 14 | 11 (0–29) | 29 | 22 | 21 | **11** |
+| "Sen" / 1000 | 7 | 26 (15–46) | 29 | 54 | 42 | **46** |
+| "Ben" / 1000 | 20 | 29 (14–39) | | 32 | 11 | **23** |
 
-Dokuz ölçünün yedisi hit bandında. Sözce başına kelime bandın yarım kelime üstünde; seyrek kelime payı %9'dan %13'e çıktı, bandın alt sınırında. Soru payı ve "sen" bu turda banda girdi.
+On ölçünün dokuzu hit bandında. Bant dışı kalan seyrek kelime payı: %13'ten %8'e düştü. Satırlar herkesin kullandığı kelimelerle kurulunca böyle oluyor; hitler bu ölçüde bizden daha seçici (%17). "Ben" v7'de bandın altındaydı, banda girdi; sözce başına kelime de ortancaya indi.
 
-Bağlam eklerken ilk yazdığım hâlde şarkı dili kelimesi binde 11'e düşmüştü (yalnız "özledim" kalmıştı): söz olay anlatıyor, duyguyu söylemiyordu. "O gece" ve "canım yanıyor" bu yüzden geri geldi.
+Kâğıt üstünde ezgi: nakarat iki ölçüde 13,2 hece (hitlerin yarısı 11 ile 14 arasında); kıta 1 14,0, kıta 2 14,5. Aynı nota / komşu nota / atlama: nakarat %19 / %58 / %23, kıta 1 %9 / %75 / %16, kıta 2 %11 / %72 / %18 (hitlerde %15 / %65 / %20).
 
 Bu ölçüler bir sözün tutup tutmayacağını söylemez; yalnız yazı gibi mi, konuşma gibi mi, hit gibi mi olduğuna sayı verir. Karar senin kulağında.
 
 ## Çakışma taraması
 
-Yedinci tur, 17 Aralık: bu turda değişen yedi satırın ayırt edici 12 ifadesi tarandı (dört katalogda 48 başlık sorgusu, 7 web araması, üç şarkıda satır kontrolü, indirilmiş 225 şarkının sözünde yerel arama). Satır satır sonuç: `ozgunluk.md`.
-
-**Taramadan sonra değişen bir yer.** Köprüyü önce "Haklıydın, büyük konuştum" diye yazmıştım. "Haklıydın" Göksel'in 2022 şarkısının adı ve nakaratı o kelimeyle açılıyor ("Haklıydın, iyi oldu aramadığın"). Kelimeyi satırın sonuna aldım: "Büyük konuştum, haklıydın".
-
-**Bilerek bırakılanlar.** Hepsi gündelik söz; hiçbirinde iki satırımız aynı şarkıda birlikte geçmiyor:
+Sekizinci tur, 17 Aralık: bu turda gelen altı satırın ayırt edici 10 ifadesi tarandı (dört katalogda 40 başlık sorgusu, bir şarkıda satır kontrolü, indirilmiş 229 şarkının sözünde yerel arama). Satır satır sonuç: `ozgunluk.md`.
 
 | Bizdeki söz | Bulunan | Not |
 |---|---|---|
-| haklıydın | Göksel, "Haklıydın" (2022); Nilüfer, "Haklıydın Aslında" | Tek kelime; bizde satır sonunda |
-| "arama" dedim | "Bir Daha Arama" adlı tanınmayan birkaç kayıt | Bizde "bi' daha" yok |
-| bi' türlü geçmedi (senin satırın) | Ozan Doğulu & Hande Ünsal, "Derdim Çok" (2017): nakarat öncesinde | Önceki turdan biliniyor |
-| elimde telefonum (senin satırın) | Şehinşah, Berkay Duman & Anıl Piyancı, "TYGA" (2025) | Önceki turdan biliniyor |
-| canım yanıyor | "Canım Yanıyor" adlı bilinen şarkılar (Azer Bülbül, Çağan Şengül, Hümeyra) | Deyim; bizde kıta satırının yarısı |
+| Engeli kaldırdım | Oğuzhan Koç, "Engeli Kaldır" (2023): nakaratı "Engeli kaldır o engeli"; Sarp Türker'in aynı adlı şarkısı (2022) | Uygulamalardaki düğmenin adı. Onlarda karşı tarafa emir, bizde "ben kaldırdım"; satırın devamı farklı. Bilerek bırakıldı |
+| eski fotoğraflar | "Eski Fotoğraflar" adlı, dinlenmesi ölçülemeyecek kadar az çok sayıda kayıt; Poizi'nin "PARE PARE"sinde "eski fotoğraf" geçen başka bir cümle | Gündelik söz |
+| silemedim | "Silemedim" adlı tanınmayan çok sayıda kayıt; Çelik, "Benimki De Kalp": "silemedim kalbimden" | Tek kelime; bizde silinemeyen fotoğraflar |
+| Her gece özledim | Umut Ünal, "Her Gece Özledim" (2025, tanınmıyor) | Bizde "özledim" yazılıp silinen mesaj |
+| Hiç bitmemiş gibi | Oguzhan Aydin, "Hiç Bitmemiş Gibi" (2024, tanınmıyor) | Gündelik söz |
+| yolum düştü | Yalnız türkü ve fasıl adlarında ("Yolum Düştü Meyhaneye") | Deyim |
 
-"Kapıyı çarpıp çıktım", "Küsünce hep sen arardın", "bu sefer aramadın", "Annem seni sordu", "İki yıl, az mı?", "Tokan hâlâ bileğimde" ve "Büyük konuştum" hiçbir başlıkta bulunamadı. Önceki turda not düşülen iki Zakkum teması ("Hiç gitmemişsin gibi", "Hiç mi özlemedin") artık sözde yok.
+"Belki yazarsın", "sokağından geçiyorum", "sen de bakıyor musun" ve "hiçbirini" hiçbir başlıkta bulunamadı. Önceki turlardan kalan notlar (bi' türlü geçmedi, elimde telefonum, canım yanıyor, haklıydın) `ozgunluk.md`'de duruyor.
 
-Sınır: bu turu ajan değil ben yaptım ve altıncı turdan dardı. Web araması Türkçe söz içi eşleşmede işe yaramadı (yedi aramanın hiçbiri ilgili sonuç vermedi); söz içi kontrol yalnız indirilmiş 225 şarkıya ve aynı adlı üç şarkıya dayanıyor. "Bulunamadı" yokluğun kanıtı değil.
+Sınır: bu turu da ben yaptım; web araması yapılmadı. Söz içi kontrol yalnız indirilmiş 229 şarkıya ve aynı adlı bir şarkıya dayanıyor. "Bulunamadı" yokluğun kanıtı değil.
 
 ## TikTok anları
 
 | An | Zaman |
 |---|---|
 | Açılış: "Utanmasam arıycam, 'gel' dicem sana / Kapına gelicem, hiçbi' şey olmamış gibi" | 0:00–0:10 |
-| Kıta: "O gece 'arama' dedim, kapıyı çarpıp çıktım / Çocuklara 'geçti' dedim ama bi' türlü geçmedi" | 0:10–0:20 |
-| Kıta: "Bi' aydır 'özledim' yazıp yazıp siliyorum / Saat üç, yine içtim, elimde telefonum" (davul burada dolu girer) | 0:20–0:31 |
+| Kıta: "Engeli kaldırdım, belki yazarsın diye / Çocuklara 'geçti' dedim ama bi' türlü geçmedi" | 0:10–0:20 |
+| Kıta: "Her gece 'özledim' yazıp yazıp siliyorum / Saat üç, yine içtim, elimde telefonum" (davul burada dolu girer) | 0:20–0:31 |
 | "Adın ekranda, bakıyorum / Bi' basamıyorum şu tuşa" → nakarat | 0:30–0:46 |
-| "Utanmasam sevicem, sarılıcam sana / Hiç gitmemişim gibi, hiçbi' şey olmamış gibi" + "Ah…" | 0:46–1:01 |
-| Kıta: "Küsünce hep sen arardın, bu sefer aramadın / Annem seni sordu geçen, 'bilmem' dedim, bilmez miyim" | 1:06–1:17 |
-| Kıta: "İki yıl, az mı? Çok güzeldik be, yalan mı? / Tokan hâlâ bileğimde, canım yanıyor" (soru yalnız gitarla) | 1:16–1:27 |
+| "Utanmasam sevicem, sarılıcam sana / Hiç bitmemiş gibi, hiçbi' şey olmamış gibi" + "Ah…" | 0:46–1:01 |
+| Kıta: "Sokağından geçiyorum, 'yolum düştü' diye / Annem seni sordu geçen, 'bilmem' dedim, bilmez miyim" | 1:06–1:17 |
+| Kıta: "Sen de bakıyor musun eski fotoğraflara? / Ben silemedim hiçbirini, canım yanıyor" (soru yalnız gitarla) | 1:16–1:27 |
 | "Büyük konuştum, haklıydın / Bi' 'naber' yaz, yeter bana" | 2:02–2:13 |
 | Son: "hiçbi' şey olmamış gibi" (müzik susar) + kapanış | 2:23–2:43 |
 
 ## Açık kalanlar
 
-- **Bağlam senin hayatına uyuyor mu?** Süreyi ("iki yıl"), kimin aradığını, kavgada ne dendiğini ve tokayı ben uydurdum. Baktığımız 25 liste şarkısının 23'ünü söyleyenin kendisi yazmış; söz, söyleyenin başından geçene yakın oluyor. Gerçeği farklıysa bir cümleyle yaz, satırları ona göre değiştiririm.
-- **Kendini suçlayan anlatı azınlıkta.** Üç sanatçının 34 şarkısının 23'ünde suçlu karşı taraf, yalnız 5'inde söyleyenin kendisi. "Utanmak" ancak ikincisiyle anlam kazandığı için onu seçtim; yanlış geldiyse söyle.
-- **Bu turda benim yazdığım satırlar:** "O gece 'arama' dedim, kapıyı çarpıp çıktım", "Küsünce hep sen arardın, bu sefer aramadın", "İki yıl, az mı?", "Tokan hâlâ bileğimde, canım yanıyor", "Büyük konuştum, haklıydın", "Hiç gitmemişim gibi". Batan olursa önceki turdaki gibi yaz.
-- Ton: bu turda Sol ve Mi minör kaydedildi. Re minör istersen eklenir.
+- **Telefon çok mu?** Beş satır telefonun etrafında: engel, yazıp silmek, "elimde telefonum", "adın ekranda", "şu tuşa" (ikisi senin). Liste şarkılarında bu kelimeler seyrek: 87 şarkının 6'sında, üç sanatçının 34 şarkısında hiç ("aramak" fiili 5 şarkıda). Bu şarkıyı ayırt da edebilir, dar da gösterebilir; ben ilkini düşündüm çünkü istediğin "bi' ben yapıyorum" itirafları bugün telefonda yaşanıyor. Fazla geldiyse bir kıtayı telefonsuz yazarım.
+- **"Saat üç".** 87 liste şarkısının hiçbirinde saat söylenmiyor. Senin dokunduğun satır olduğu için bıraktım.
+- **Bu turda benim yazdığım satırlar:** "Engeli kaldırdım, belki yazarsın diye", "Sokağından geçiyorum, 'yolum düştü' diye", "Sen de bakıyor musun eski fotoğraflara?", "Ben silemedim hiçbirini", "Hiç bitmemiş gibi". Batan olursa önceki turdaki gibi yaz.
+- **Kendini suçlayan anlatı azınlıkta.** Üç sanatçının 34 şarkısının 23'ünde suçlu karşı taraf, yalnız 5'inde söyleyenin kendisi. "Utanmak" ancak ikincisiyle anlam kazandığı için onu seçtim.
+- Seyrek kelime payı hit bandının altında (%8; hitlerde %13–23).
 - İçki geçen satır ("Saat üç, yine içtim, elimde telefonum") radyo ya da liste editörü için sorun olursa değişir.
+- Ton: Sol ve Mi minör kaydedildi. Re minör istersen eklenir.
 - Rehber vokal Piper sesiyle üretildi (CC BY-NC-SA 4.0, yalnız prova için; bkz. `../LISANSLAR.md`). Yayına girecek vokal senin sesin; süs, kayma ve satır sonu nağmesi onunla gelecek.
 - Yayın kaydı için bir prodüktörün miksi gerekiyor; bu altyapı ona verilecek taslak (`research_notes/Yapanlar nasıl yapıyor/README.md`, bölüm 6).
-- Önceki taslaklar git geçmişinde: v6 `cc80f7c`, v5 `e667378`, v4 `74c7a64`, v3 `3d40667`, v2 `067f9d3`.
+- Önceki taslaklar git geçmişinde: v7 `d61021b`, v6 `cc80f7c`, v5 `e667378`, v4 `74c7a64`, v3 `3d40667`, v2 `067f9d3`.
