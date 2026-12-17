@@ -2,7 +2,7 @@
 
 Kullanım:
   python3 vokal_isle.py <kayit.(m4a|mp3|wav|...)> <sarki_klasoru> --ornekler KLASOR [--tmp KLASOR]
-                        [--esik 25] [--kalan 8] [--sertlik 0] [--zaman] [--ton N] [--ad ornek]
+                        [--esik 25] [--kalan 8] [--sertlik 0] [--zaman] [--ton N] [--ad ornek] [--cikti KLASOR] [--klip]
 
 Ne yapar:
   1. Kaydı şarkının zaman çizelgesine hizalar (kayda ne zaman bastığın önemli değil).
@@ -16,7 +16,8 @@ Ne yapar:
      değil (kanca satırı tek ve çıplak kalır). Gürültü azaltma hafif: nefes ve hırıltı kalır.
      Altyapı uretim.py'nin gerçek enstrümanlı altyapısıdır; farklı tonda söylediysen o tonda yeniden üretilir.
   6. Satır satır rapor yazar: hangi satırda geç kaldın, hangi notalarda detone oldun.
-Çıktı: <sarki>/onizleme/<ad>.mp3 ve <sarki>/onizleme/<ad>_rapor.md
+Çıktı: <cikti>/<ad>.mp3 ve <cikti>/<ad>_rapor.md. --cikti verilmezse --tmp klasörüne yazılır: ses kaydı ve ondan
+       üretilen her şey depo dışında kalmalı (depo herkese açık). --klip yalnız söylediğin yeri verir (ör. tek nakarat).
 Gerekenler: pip install pyworld pedalboard noisereduce pyloudnorm mido soundfile scipy; apt install ffmpeg fluidsynth
             (altyapı için uretim.py ve ornekleri_indir.sh)
 Sonra kontrol: rapor ızgarada kalan ses oranını yazar; hedef %45-65 (hit aralığı).
@@ -39,6 +40,8 @@ ap.add_argument("--sertlik", type=float, default=0.0, help="0 doğal; 1 tam auto
 ap.add_argument("--zaman", action="store_true")
 ap.add_argument("--ton", type=int, default=None)
 ap.add_argument("--ad", default="senin_sesin_ornek")
+ap.add_argument("--cikti", default=None, help="çıktı klasörü; verilmezse --tmp (depo dışı)")
+ap.add_argument("--klip", action="store_true", help="yalnız söylenen bölgeyi ver (iki ölçü önce, bir ölçü sonra)")
 A = ap.parse_args()
 
 FS, FP, HOP = 44100, 5.0, 0.01           # örnekleme, WORLD çerçevesi (ms), hizalama çerçevesi (sn)
@@ -207,7 +210,9 @@ vox = dry + 0.22 * rev + 0.10 * dly
 # ---------- 6. Altyapı: uretim.py'nin gerçek enstrümanlı altyapısı, senin tonunda ----------
 bw = os.path.join(A.tmp, "orijinal_altyapi.wav" if TON == 0 else f"altyapi_ton{TON:+d}.wav")
 if not os.path.exists(bw):
-    subprocess.run(["python3", os.path.join(HERE, "uretim.py"), A.sarki, A.tmp, A.ornekler, str(TON)], check=True)
+    env = dict(os.environ); tj = os.path.join(A.sarki, "tanim.json")
+    if os.path.exists(tj): env["SARKI"] = tj
+    subprocess.run(["python3", os.path.join(HERE, "uretim.py"), A.sarki, A.tmp, A.ornekler, str(TON)], check=True, env=env)
 back, bfs = sf.read(bw, always_2d=True); back = back.T
 if bfs != FS: back = resample_poly(back, FS, bfs, axis=1)
 back = np.pad(back, ((0, 0), (0, max(0, N - back.shape[1]))))[:, :N]
@@ -222,7 +227,14 @@ mix = Limiter(threshold_db=-3.0, release_ms=80)(mix, FS) * 10 ** (-3.0 / 20)   #
 l2 = meter.integrated_loudness(mix.T)                                          # ilk kademesi sesi 1-4 dB yükseltebiliyor
 if l2 > -11: mix = mix * 10 ** ((-11 - l2) / 20)
 end = int(min(N, (Z["sure"] + 4) * FS)); mix = mix[:, :end]
-outdir = os.path.join(A.sarki, "onizleme"); os.makedirs(outdir, exist_ok=True)
+if A.klip:                                                                     # yalnız söylenen bölge
+    act = np.where(np.abs(lead) > 10 ** (-45 / 20))[0]
+    if len(act):
+        k0 = max(0, int(act[0] - 2 * 4 * BEAT * FS)); k1 = min(mix.shape[1], int(act[-1] + 4 * BEAT * FS))
+        mix = mix[:, k0:k1].copy(); f = int(0.3 * FS)
+        mix[:, :f] *= np.linspace(0, 1, f); mix[:, -f:] *= np.linspace(1, 0, f)
+        print(f"klip: şarkının {k0 / FS:.1f}–{k1 / FS:.1f} saniyeleri")
+outdir = A.cikti or A.tmp; os.makedirs(outdir, exist_ok=True)
 wav = os.path.join(A.tmp, A.ad + ".wav"); sf.write(wav, mix.T, FS)
 mp3 = os.path.join(outdir, A.ad + ".mp3")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-b:a", "192k", mp3], check=True)

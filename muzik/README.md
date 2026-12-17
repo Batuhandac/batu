@@ -47,8 +47,10 @@
 
 **17 Aralık, beşinci tur (v8):** v7 için "hikâye fazla özel; bölüm girişleri vurucu olsun; insanlar 'bunu bi' ben yaşadım' sansın, satırları story'ye yazabilsin" dedin. Aynı 34 şarkıya bu kez ayrıntının ne kadar özel olduğuna bakarak döndüm: ilişkinin süresini sayıyla söyleyen, sevgilinin adını veren yok; ayrıntılar herkeste olan şeyler (içki, sigara, fotoğraf). v7'nin özel satırları ("O gece…", "İki yıl", "Tokan…") çıktı; yerlerine herkesin kimseye söylemeden yaptığı şeyler geldi ("Engeli kaldırdım, belki yazarsın diye", "Sokağından geçiyorum, 'yolum düştü' diye", "Sen de bakıyor musun eski fotoğraflara?"). Her bölümün ilk satırı tek başına bir cümle.
 
-- [ ] **Nakaratı gitarla ya da çıplak sesle söyle.** Ağzına oturmayan hece ya da aceleye gelen yer varsa söyle. Hit yazanların hepsinde söz bu aşamada düzeliyor.
-- [ ] **Bir iki dakika anlat** (ses kaydı ya da düz yazı, düzeltmeden): utanmasan ne yapardın, ona tam olarak ne derdin, onu hatırlatan saçma bir şey var mı? Satırlar senin cümlelerinle değişecek. Ses kaydı depoya girmez.
+**17 Aralık, yön kararı:** "Böyle amatör çok örnek vardır, onlardan olmak istemiyorum" dedin. Saydım (`kancalar/ilk_hitler.md`, ek): 13 hit adını toplam 738 sanatçı kullanmış, 699'u dinlenmiyor. Ayıran söz değil; söyleyenin kendi sesi ve hikâyesi, arka arkaya çıkan şarkılar, ödünç kitle. Robot sesle söz üstünde daha fazla tur atmak bunu değiştirmez. İki seçim yaptın: nakaratı sen söyleyeceksin, kıtalar senin gerçek hikâyenden yazılacak.
+
+- [ ] **Nakaratı telefona söyle (20 saniye).** Prova sayfasını bilgisayarda aç, kulaklık tak, "Nakarat" bölümünü tekrara al; altyapıyla birlikte dört satırı iki üç tur söyle, kaydı sohbete ekle. `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor; güncel şarkıyla denendi (yalnız nakarat içeren deneme kaydı doğru yere oturdu). Kayıt ve ondan çıkan dosyalar depoya girmez.
+- [ ] **Hikâyeni iki üç cümleyle anlat** (aynı kayda konuşarak ya da yazarak): ne oldu, utanmasan ona ne derdin, onu hatırlatan saçma bir şey var mı? Kıtalar senin cümlelerinle yeniden yazılacak; nakarat kalıyor.
 - [ ] Prova sayfasında üç tonu da nakaratta dene, hangisi rahat söyle (Sol, Mi ya da Re minör).
 - [ ] `sarki-02-utanmasam/sozler.md`'yi oku. Batan satırı söyle; yalnız onu değiştiririm.
 - [ ] Gitarın varsa `sarki-02-utanmasam/gitar.md`: Mi minörde kapo yok, barre yok.
@@ -67,7 +69,7 @@ Aşağıdaki liste ilk şarkıya ait; "Utanmasam" tutarsa geçerliliğini yitiri
 - [ ] Elektrocu arkadaşla konuş: tam olarak ne çalıyor, hangi programı kullanıyor?
 - [ ] İsim kısa listesine bak ve oyla (aşağıda).
 
-**Son aşama (ses):** Söz, müzik ve TikTok anları onaylanınca: `orijinal_altyapi.mp3` çalarken (ya da gitarla) nakaratı telefona söyle, kaydı gönder. `araclar/vokal_isle.py` hizalar, tonunu bulur, doğal akort eder ve altyapıyla karıştırır. Kancayı 3 tonda deneyeceğiz (şimdiki, −2, +2); gitarda sadece kapo değişir.
+**Ses:** Bu adım öne alındı (yukarıda, 17 Aralık yön kararı). `araclar/vokal_isle.py` kaydı hizalar, tonunu bulur, doğal akort eder ve altyapıyla karıştırır; çıktıyı depo dışına yazar. Kancayı 3 tonda deneyeceğiz (şimdiki, −2, +2); gitarda sadece kapo değişir.
 
 ## İsim adayları
 
