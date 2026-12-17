@@ -20,12 +20,12 @@ Sol minör ve Mi minör aynı tutuşlarla çalınır; fark yalnız kapo. Re min�
 | Bölüm | Ölçü | Akorlar | Çalış |
 |---|---|---|---|
 | Açılış | 4 | Em · D · C · B7 | Parmakla arpej; son ölçüde akor bir kez vurulur, çınlar |
-| Kıta | 8 | Em · Bm7 · Am · Am (× 2) | Parmakla arpej, alçak sesle. Her satırın son hecesi bir vuruş tutulur |
-| Nakarat öncesi | 2 | C · B7 | İlk ölçü tek vuruş; ikinci ölçüde "Bi'" ile birlikte bir kez vur, "basamıyorum şu tuşa"da sus |
+| Kıta | 8 | Em · Bm7 · Am · Am (× 2) | Parmakla arpej, alçak sesle. Satırların son hecesi bir vuruş tutulur |
+| Nakarat öncesi | 2 | C · B7 | İlk ölçü tek vuruş. İkinci ölçünün başında bir kez vur (o vuruşta söz yok, nefes); "Bi' basamıyorum şu tuşa" çıplak ses |
 | Nakarat | 8 | Em · D · C · B7 (× 2) | Sekizlik tarama: aşağı, yukarı, tok, yukarı, aşağı, yukarı, tok, yukarı. "Tok" vuruşlar 2. ve 4. vuruşta, trampetle aynı yerde. Dört satır; her satır iki ölçü |
 | Nakarat sonrası | 4 | Cmaj7 · Bm7 · Cmaj7 · B7 | Düz tarama. İlk iki ölçü uzun "Ah…", üçüncü ölçüde "bi' utanmasam" |
 | Köprü | 4 | Am · Em · Fmaj7 · B7 | İlk iki ölçü arpej, son ikisi tek vuruş; "yeter bana"da sus |
-| Son nakarat | 8 | Em · D · C · B7 (× 2) | Son ölçünün başında (B7) sus; "hiçbi' şey olmamış gibi" çıplak ses |
+| Son nakarat | 8 | Em · D · C · B7 (× 2) | Dördüncü satır burada "Hiç gitmemiş gibi" diye başlar. Son ölçünün başında (B7) sus; "hiçbi' şey olmamış gibi" çıplak ses |
 | Kapanış | 4 | Cmaj7 · Bm7 · (çıplak ses) · Em | Yarım tarama; son akor bir kez vurulur |
 
 Sıra: Açılış, Kıta 1, Nakarat öncesi, Nakarat, Nakarat sonrası, Kıta 2, Nakarat öncesi, Nakarat, Nakarat sonrası, Köprü, Son nakarat, Kapanış.
@@ -38,40 +38,57 @@ Sıra: Açılış, Kıta 1, Nakarat öncesi, Nakarat, Nakarat sonrası, Kıta 2,
 | Mi minör | Re diyez (D#3) | Re (D4) | Çoğu erkek sesi |
 | Re minör | Do diyez (C#3) | Do (C4) | Kalın (bariton) ses |
 
-Melodi bir oktavdan dar. En tiz yer nakarattaki "sevicem"in son hecesi. Bağırmadan çıkabildiğin en yüksek ton doğru tondur.
+Melodi bir oktavdan dar. En tiz yer nakarattaki "sevicem"in son hecesi. Kıtalar bilerek aşağıda: en tiz notaları nakaratınkinden üç yarım ses kalın (Mi minörde kıta Si3'e, nakarat Re4'e çıkar), köprü kıtadan da aşağıda başlar. Bağırmadan çıkabildiğin en yüksek ton doğru tondur.
 
 ## Nakaratın ritmi
 
-Nakarat dört satır, her satır iki ölçü. Tek sayılı ölçüler aynı kalıpla söyleniyor; vuruşları say, söz şöyle oturuyor:
+Nakarat dört satır, her satır iki ölçü. Vuruşları say, söz şöyle oturuyor:
 
 | Vuruş | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
 | 1. ölçü (Em) | (nefes) u- | **TAN**-ma- | **SAM** a- | **RIY**-cam |
-| 2. ölçü (D) | (nefes) | **GEL** di- | **CEM** sa- | **NA** (tut) |
-| 3. ölçü (C) | (nefes) ka- | **PI**-na | **GE**-li- | **CEM** (tut) |
-| 4. ölçü (B7) | (nefes) hiç-bi' | **ŞEY** | **OL**-ma-mış | gi-bi |
+| 2. ölçü (D) | (nefes) | **GEL** (dur) di- | **CEM** sa- | **NA** (tut) |
+| 3. ölçü (C) | (nefes) ka-pı- | **NA** (tut) | **GE**-li- | **CEM** (tut) |
+| 4. ölçü (B7) | (nefes) **hiç**- | bi' şey | **OL**-ma-mış | gi-bi |
 | 5. ölçü (Em) | (nefes) u- | **TAN**-ma- | **SAM** se- | **Vİ**-cem (tut) |
-| 6. ölçü (D) | sa- | **RI**-lı- | **CAM** sa- | **NA** (tut) |
+| 6. ölçü (D) | (nefes) | sa-rı-lı- | **CAM** sa- | **NA** (tut) |
 | 7. ölçü (C) | (nefes) hiç | **BİT**-me- | **MİŞ** (tut) | **Gİ**-bi |
-| 8. ölçü (B7) | (nefes) hiç-bi' | **ŞEY** | **OL**-ma-mış | gi-bi |
+| 8. ölçü (B7) | (nefes) **hiç**- | bi' şey | **OL**-ma-mış | gi-bi |
 
-Her ölçünün ilk vuruşu boş: kick vurur, sen nefes alırsın, söz ikinci vuruşa doğru girer. 4. ve 8. ölçü aynı cümle, aynı ezgi. Kalın yazılan heceler vuruşun üstüne düşer; "(tut)" yazan heceler bir vuruş uzar.
+Her ölçünün ilk vuruşu boş: kick vurur, sen nefes alırsın, söz ikinci vuruşa doğru girer. 4. ve 8. ölçü aynı cümle, aynı ezgi. Kalın yazılan heceler vuruşun üstüne düşer; "(tut)" yazan heceler uzar.
+
+v8'den farkı (eski rehberle öğrendiysen):
+
+- **"ka-pı-NA":** ağırlık son hecede; eskiden "ka-PI-na" idi.
+- **"HİÇ-bi' şey":** "hiç" vuruştan yarım vuruş önce, tiz notada girer; "şey" artık vurgu almıyor.
+- **"gel":** tek başına söylenir, ardından çeyrek vuruş durup "dicem" gelir.
+- **"sevicem"** en tiz nota ve bir vuruş tutulur; ardından yarım vuruş nefes var.
+- Son nakaratta 7. ölçü "hiç **GİT**-me-**MİŞ** gi-bi".
+
+## Nakarat öncesinin ritmi
+
+| Vuruş | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 1. ölçü (C) | **A**-dın | **EK**-ran-da | ba-kı- | yo-rum |
+| 2. ölçü (B7) | (nefes) bi' | **BA**-sa-mı- | **YO**-rum | **ŞU** tu-şa |
+
+"Bi'" artık ikinci satırın başında, "basamıyorum"a bağlı. İkinci ölçüde gitar ilk vuruşta bir kez vurur, sonra her şey susar.
 
 ## Kıtanın ritmi
 
-Kıta satırları konuşur gibi, sık heceyle söyleniyor (iki ölçüde 13–16 hece). Her satır ikiye bölünür: ilk yarı ilk ölçüde, ikinci yarı ikinci ölçüde; son hece bir vuruş tutulur.
+Kıta satırları konuşur gibi, sık heceyle söyleniyor (iki ölçüde 12–16 hece). Her satır ikiye bölünür: ilk yarı ilk ölçüde, ikinci yarı ikinci ölçüde; son hece bir vuruş tutulur.
 
 | Satır | 1. ölçü | 2. ölçü |
 |---|---|---|
-| Kıta 1, 1 | Engeli kaldırdım, | belki yazarsın di-**ye** |
-| Kıta 1, 2 | Çocuklara "geçti" dedim ama | bi' türlü geçme-**di** |
-| Kıta 1, 3 | Her gece "özledim" yazıp | yazıp siliyo-**rum** |
-| Kıta 1, 4 | Saat üç, yine içtim, | elimde telefo-**num** |
-| Kıta 2, 1 | Sokağından geçiyorum, | "yolum düştü" di-**ye** |
-| Kıta 2, 2 | Annem seni sordu geçen, | "bilmem" dedim, bilmez mi-**yim** |
-| Kıta 2, 3 | Sen de bakıyor musun | eski fotoğrafla-**ra** |
-| Kıta 2, 4 | Ben silemedim hiçbirini, | canım yanı-**yor** |
+| Kıta 1, 1 | Engeli kaldır-**dım**, | belki yazarsın di-**ye** |
+| Kıta 1, 2 | Çocuklara "geçti" dedim | ama bi' türlü geçme-**di** |
+| Kıta 1, 3 | (yarım vuruş geç gir) Her gece "özledim" ya- | zıp, yazıp, siliyo-**rum** |
+| Kıta 1, 4 | Kafam güzel yine, | elimde telefo-**num** |
+| Kıta 2, 1 | Sizin ordan geçe-**mem**, | yolumu değiştir-**dim** |
+| Kıta 2, 2 | Annem seni sordu dün, "bil- | mem" dedim, bilmez mi-**yim** |
+| Kıta 2, 3 | (yarım vuruş geç gir) Sen de bakıyor mu-**sun** | eski fotoğrafla-**ra** |
+| Kıta 2, 4 | Ben sileme-**dim**, ca- | nım yanıyor hâ-lâ |
 
-Kıta 1'de üçüncü satırdan hemen önce davul bir vuruş susar, sonra dolu girer. Kıta 2'de üçüncü satır ("Sen de bakıyor musun eski fotoğraflara?") yalnız gitar ve sesle; dördüncü satırda davul geri gelir.
+Kıta 1'de üçüncü satırdan hemen önce davul bir vuruş susar, sonra dolu girer; o satıra yarım vuruş geç girilir. "yazıp, yazıp, siliyorum"da her kelimenin ikinci hecesi vuruşa düşer (ya-**ZIP**, ya-**ZIP**, si-**Lİ**-yo-rum). Kıta 2'de üçüncü satır ("Sen de bakıyor musun eski fotoğraflara?") yalnız gitar ve sesle; dördüncü satırda davul geri gelir. Her kıtanın dördüncü satırı nakarat öncesine yarım vuruş nefesle bağlanır; orada son hece uzatılmaz.
 
 "Siliyorum", "bakıyorum", "basamıyorum", "yanıyor" tam söylenir; "-yom" ve "-yo" kısaltması yok.

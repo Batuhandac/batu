@@ -1,4 +1,4 @@
-"""VARINCA YAZ v4 — gitar merkezli altyapı ve önizleme (gerçek enstrüman örnekleriyle).
+"""Gitar merkezli altyapı ve önizleme (gerçek enstrüman örnekleriyle). İlk şarkı "Varınca Yaz" için yazıldı; SARKI=<tanim.json> ile her şarkıya çalışır.
 
 Kullanım: python3 uretim.py <sarki_klasoru> <gecici_klasor> <ornek_klasoru> [ton]
   ornek_klasoru: ornekleri_indir.sh'in indirdiği yer (FreePats örnekleri)
@@ -9,16 +9,18 @@ Kullanım: python3 uretim.py <sarki_klasoru> <gecici_klasor> <ornek_klasoru> [to
 Çıktı: <sarki>/onizleme/orijinal_rehber_vokal.mp3, orijinal_altyapi.mp3, akustik_altyapi.mp3;
        gecici klasörde kanal kanal wav ve aynı adlarla wav.
 
-Düzen (research_notes/Tek şarkı analizi/referans_harman.md §4 tarifine göre):
-  - Giriş: gitar figürü tek başına (cover'cıların ilk duyacağı parça; kancanın ezgisi B telinde).
-  - Kıta: parmakla çalınan gitar, alttan 808, seyrek hi-hat; ses yakın ve alçak.
-  - Nakarat öncesi: kick yok; gitar taraması ve yaylı; "bu çıktı"nın altında müzik susar.
-  - Nakarat: iki yana açılmış çift gitar (chuck'lı tarama), tam davul, on altılık hi-hat, köke giden 808.
-    Nakaratın ilk satırından sonra davul iki vuruş susar ("Hâlâ yazmadın" vurarak girsin).
-  - Nakarat sonrası: başlık üç kez; son ölçüde klarnetle Hicaz cevabı (tek Türk rengi, yatak değil).
-  - Köprü: sadece gitar ve ses. "o da yanlışmış"ta her şey susar, son nakarat patlar.
-  - Kapanış: "Varınca yaz demiştin" yarım tempoda, "Ben hâlâ varamadım" a cappella; çıkışta giriş figürü.
-  Sessize alma testi: sadece gitar + vokal dinlenince bile her nakarata yükselmeli.
+Düzen ("düz" davul; sarki-02-utanmasam ve sonrası; yarı zamanlı eski düzen DUZEN="yarim" ile durur):
+  - Açılış: kanca ilk saniyede, yalnız parmakla gitar ve ses; son ölçüde akor bir kez vurulup çınlar.
+  - Kıta 1: parmakla gitar, 808 ve seyrek kick 3. ölçüden, el çırpma 2 ve 4'te, hi-hat 5. ölçüden.
+    İkinci beyitten önce davul bir vuruş susar (o beyit tek başına kesilip paylaşılabilsin).
+  - Nakarat öncesi: kick yok; tek tarama, yaylı ve yükselen hi-hat; son sözün altında her şey susar.
+  - Nakarat: iki yana açılmış çift gitar (sekizlik tok tarama), kick 1'de ve 3'ün "ve"sinde, trampet ve el
+    çırpma 2 ve 4'te, 808 kick'le birlikte. Yaylı yalnız son nakaratta.
+  - Nakarat sonrası: tarama + son ölçüde klarnetle Hicaz cevabı (tek yerli renk).
+  - Kıta 2: tek gitar tok tarama + parmakla gitar; soru satırında davul susar, cevapta geri gelir.
+  - Köprü: yalnız gitar ve ses; son sözün altında her şey susar, son nakarat patlar.
+  - Kapanış: yarım zamanlı tarama; son satır a cappella, ardından tek akor.
+  Ölçü: nakarat kıtadan yüksek ve parlak çıkmalı (karisim_olc.py bölüm bölüm yüksekliği ve parlaklığı yazar).
 """
 import sys, os, glob, json, subprocess
 import numpy as np, mido, soundfile as sf, pyloudnorm as pyln
@@ -112,7 +114,7 @@ def acoustic_bass(name, pattern=((0, 1.5), (1.5, 1), (2.5, 1.4))):
 # ---------- Sentez: kick, 808, hi-hat, trampet, efektler ----------
 def kick_sig():
     n = int(0.45 * FS); t = np.arange(n) / FS
-    f = 48 + 120 * np.exp(-t / 0.03); y = np.sin(2 * np.pi * np.cumsum(f) / FS) * np.exp(-t / 0.25)
+    f = 48 + 120 * np.exp(-t / 0.03); y = np.sin(2 * np.pi * np.cumsum(f) / FS) * np.exp(-t / 0.13)   # kısa kuyruk: 3-ve'deki kick 4'teki trampeti örtmesin; uzun alt ses 808'in işi
     c = int(0.003 * FS); y[:c] += sosfilt(butter(2, 6000, "lp", fs=FS, output="sos"), rng.normal(0, 0.5, c)) * np.linspace(1, 0, c)
     return np.tanh(2.0 * y)
 def hat_sig(open_=False):
@@ -310,9 +312,12 @@ stems = {
 # Bölüm dinamiği (dB): sadece gitar + vokal dinlense de her nakarata yükselmeli (referans_harman.md "susturma testi").
 # Kanal kompresöründen SONRA uygulanır, yoksa kompresör farkı yer.
 DYN = {
-    "gitarP": {"intro": -3.5, "acilis": -3.0, "verse1": -4.0, "pre1": -1.5, "verse2": -4.0, "pre2": -2.0, "bridge": -3.0, "tag": -2.0, "outro": -2.5},
+    "gitarP": {"intro": -3.5, "acilis": -3.0, "verse1": -2.5, "pre1": -1.5, "verse2": -3.0, "pre2": -2.0, "bridge": -3.0, "tag": -2.0, "outro": -2.5},
     "gitarL": {"pre1": -2.0, "chorus1": 2.0, "post1": 0.5, "verse2": -3.5, "pre2": -2.0, "chorus2": 2.0, "chorus3": 3.0, "tag": -2.0},
     "gitarR": {"pre1": -2.0, "chorus1": 2.0, "post1": 0.5, "verse2": -3.5, "pre2": -2.0, "chorus2": 2.0, "chorus3": 3.0, "tag": -2.0},
+    # kıtada alt ses ve davul geride: nakarat girince şarkı gözle görülür biçimde büyüsün (ölçü: karisim_olc.py)
+    "bas808": {"verse1": -4.0, "verse2": -3.0, "tag": -3.0},
+    "kick": {"verse1": -2.5, "verse2": -1.5, "tag": -2.0},
 }
 def dyn_env(table, ramp=0.06):
     e = np.ones(N)
@@ -340,24 +345,25 @@ stems["bas808"] *= duck_curve; stems["yayli"] *= 0.5 + 0.5 * duck_curve
 
 # ---------- Kanal işlemleri, pan, yankı ----------
 def proc(y, board): return board(y.astype(np.float32)[None, :], FS)[0]
-GTR = lambda: Pedalboard([HighpassFilter(90), LowShelfFilter(220, -2.5), PeakFilter(3500, 2.0, 1), HighShelfFilter(10000, 2.0),
+GTR = lambda: Pedalboard([HighpassFilter(90), LowShelfFilter(220, -3.5), PeakFilter(1000, 2.5, 0.8), PeakFilter(3500, 2.0, 1), HighShelfFilter(10000, 2.0),
                           Compressor(-18, 3, 10, 120)])
 CH = {   # kanal zinciri, pan (-1 sol, +1 sağ), yankı gönderimi
-    "gitarP": (GTR(), -0.15, 0.20), "gitarL": (GTR(), -0.75, 0.14), "gitarR": (GTR(), 0.75, 0.14),
+    "gitarP": (GTR(), -0.15, 0.20), "gitarL": (GTR(), -0.9, 0.14), "gitarR": (GTR(), 0.9, 0.14),
     "klarnet": (Pedalboard([HighpassFilter(200), PeakFilter(1500, 1.5, 1), Compressor(-18, 2.5, 10, 120)]), 0.25, 0.32),
     "yayli": (Pedalboard([HighpassFilter(150), LowpassFilter(9000), Chorus(rate_hz=0.4, depth=0.15, mix=0.3)]), 0.0, 0.4),
     "perk": (Pedalboard([HighpassFilter(200), Compressor(-16, 3, 3, 80)]), -0.1, 0.14),
     "akbas": (Pedalboard([HighpassFilter(35), LowpassFilter(4000), Compressor(-16, 3, 10, 150)]), 0.0, 0.0),
     "kick": (Pedalboard([HighpassFilter(30), Compressor(-10, 3, 5, 80)]), 0.0, 0.0),
     "bas808": (Pedalboard([HighpassFilter(28), Compressor(-12, 2, 10, 120)]), 0.0, 0.0),
-    "hat": (Pedalboard([HighpassFilter(6000), HighShelfFilter(10000, 2)]), 0.2, 0.05),
+    "hat": (Pedalboard([HighpassFilter(6000), HighShelfFilter(10000, 2)]), 0.3, 0.05),
     "snare": (Pedalboard([HighpassFilter(150), Compressor(-14, 3, 3, 90)]), 0.05, 0.16),
     "fx": (Pedalboard([HighpassFilter(30)]), 0.0, 0.25),
 }
 LEVEL = {"gitarP": -19, "gitarL": -20, "gitarR": -20, "klarnet": -21, "yayli": -26, "perk": -23, "akbas": -19,
          "kick": -17, "bas808": -16, "hat": -25, "snare": -25, "fx": -28}
 if DUZ:   # dinleme ölçümü: hitlerde davul önde (mix'e göre ~-5 dB), eşlik çalgıları geride (~-12,5 dB)
-    LEVEL.update({"gitarP": -21.5, "gitarL": -22.5, "gitarR": -22.5, "yayli": -28, "kick": -12.5, "bas808": -18.5, "snare": -16.5, "perk": -17.5, "hat": -26})
+    LEVEL.update({"gitarP": -20.0, "gitarL": -20.5, "gitarR": -20.5, "yayli": -28, "kick": -12.5, "bas808": -19.5, "snare": -15.0, "perk": -17.5, "hat": -26.5})
+    # 17 Aralık denetimi: gitarlar geride ve dar kalıyordu (300-2000 Hz payı 0,15-0,19; hitlerde 0,26; yan/orta -14,6 dB; hitlerde -10,3)
 ANA_DIS = ("akbas",)                                   # yalnız akustik sürümde
 AKUSTIK = ("gitarP", "gitarL", "gitarR", "yayli", "klarnet", "akbas")
 meter = pyln.Meter(FS)
@@ -414,16 +420,19 @@ ON = f"ton{TON:+d}" if TON else "orijinal"           # çıktı adlarının öne
 v, vfs = sf.read(os.path.join(TMP, os.environ.get("VOKAL", "vokal_orijinal.wav"))); v = resample_poly(v, FS, vfs)
 v = np.pad(v, (0, max(0, N - len(v))))[:N].astype(np.float32)
 if "VOKAL" in os.environ:   # sarkici.py'nin sesi: gövde (200 Hz) biraz açık, 3 kHz az; ince ve genizden duyulmasın
-    vchain = Pedalboard([HighpassFilter(80), LowShelfFilter(200, 2.0), Compressor(-20, 3, 8, 100), PeakFilter(3000, 1.5, 1), HighShelfFilter(9000, 1.5)])
+    vchain = Pedalboard([HighpassFilter(80), LowShelfFilter(220, -2.5), Compressor(-20, 3, 8, 100), PeakFilter(1400, 2.5, 0.8), PeakFilter(3000, 1.5, 1), HighShelfFilter(9000, 1.5)])
 else:
     vchain = Pedalboard([HighpassFilter(100), Compressor(-20, 3, 8, 100), PeakFilter(3000, 2.5, 1), HighShelfFilter(9000, 2)])
 v = vchain(v[None, :], FS)[0]
+# Rehber ses her bölümde aynı güçle söylüyordu; gerçek şarkıcı kıtada kısar, nakaratta açar (kompresörden sonra uygulanır)
+VDYN = {"acilis": -1.5, "verse1": -2.0, "pre1": -0.5, "verse2": -1.5, "pre2": -0.5, "bridge": -2.5, "chorus3": 0.5, "tag": -2.0}
+v = v * dyn_env(VDYN)[:len(v)]
 vst = np.stack([v, v])
 vrev = Pedalboard([HighpassFilter(250), LowpassFilter(9000), Convolution(IR_PLAKA, mix=1.0)])(vst, FS)
 vdel = Pedalboard([HighpassFilter(400), LowpassFilter(5000), Delay(delay_seconds=SPB, feedback=0.28, mix=1.0)])(vst, FS)
 vox = vst + wet_at(vrev, vst, 13) + wet_at(vdel, vst, 20)
 
-def finish(mix, path, lufs=-11.0):
+def finish(mix, path, lufs=-12.0):
     l = meter.integrated_loudness(mix.T); mix = mix * 10 ** ((lufs - l) / 20)
     lim = limit(mix)[:, :END]; l2 = meter.integrated_loudness(lim.T)
     extra = 10 ** (min(0.0, lufs - l2) / 20); mix = lim * extra
@@ -436,7 +445,7 @@ def mp3(x, name):
 
 out = os.path.join(SONG_DIR, "onizleme"); os.makedirs(out, exist_ok=True)
 li, lv = meter.integrated_loudness(inst.T), meter.integrated_loudness(vox.T)
-g, extra = finish(inst + vox * 10 ** ((li + 1.0 - lv) / 20), os.path.join(out, ON + "_rehber_vokal.mp3"))
+g, extra = finish(inst + vox * 10 ** ((li + 0.0 - lv) / 20), os.path.join(out, ON + "_rehber_vokal.mp3"))
 mp3(limit(inst * g)[:, :END] * extra, ON + "_altyapi")       # rehberli sürümle aynı kazanç: ses açıp kapatınca seviye zıplamasın
 # Akustik sürüm taslağı (gitarlar + bas + yaylı + klarnet; davulsuz)
 # akustik referans (referans_harman.md): gövde 90-300 Hz payı >= 0,5; alt bas (<90) davulsuz sürümde az olmalı

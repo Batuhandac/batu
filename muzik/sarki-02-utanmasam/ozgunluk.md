@@ -2,7 +2,7 @@
 
 Kural: beat, melodi ve söz çalıntı olmayacak. Tema ortak olabilir; ayırt edici satır, başlık ya da kanca başka bir şarkıyla aynı olamaz.
 
-Yöntem: sekiz tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46, yedinci tur 7, sekizinci turda web araması yok). Geçerli söz v8; her satır için en son tarandığı tur geçerli, öncekiler kayıt için duruyor. İlk altı turu bir ajan, yedinci ve sekizinciyi ben yaptım. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
+Yöntem: dokuz tur. Her turda web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır bakıldı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46, yedinci tur 7; sekizinci ve dokuzuncu turda web araması yok, yalnız katalog ve indirilmiş söz). Geçerli söz v9; her satır için en son tarandığı tur geçerli, öncekiler kayıt için duruyor. İlk altı turu bir ajan, sonraki üçünü ben yaptım. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
 
 ## İlk tur (v1): iki gerçek çakışma
 
@@ -141,6 +141,21 @@ Art arda iki satırımızın aynı şarkıda geçtiği bir örnek bulunamadı.
 
 Sınır: söz içi kontrol indirilmiş 229 şarkıya ve aynı adlı bir şarkıya dayanıyor; başlığı farklı olup içinde aynı cümle geçen bir şarkı bu yöntemle görünmez.
 
+## Dokuzuncu tur (v9, denetim turu): bir satır taramada elendi
+
+Beş yeni satır için 36 katalog sorgusu (9 ifade × 4 katalog; bir MusicBrainz sorgusu yanıt vermedi), bir satır kontrolü ve indirilmiş 112 liste şarkısında arama.
+
+| Satır | Bulunan | Karar |
+|---|---|---|
+| (aday) Sokağından geçemem, yolumu değiştirdim | Tan Taşçı, "Sokağından Geçmezdim" (2025; Deezer sıra değeri 203 bin, Trending 20 Turkey listesinde). Kanca satırı: "Ben bilseydim sokağından geçmezdim" | **Elendi.** Güncel ve bilinen bir şarkının kancasına fazla yakın. Yerine aşağıdaki satır yazıldı |
+| Sizin ordan geçemem, yolumu değiştirdim | "Sizin ordan" / "Sizin oradan geçemem" ve "Yolumu değiştirdim": dört katalogda başlık yok; indirilmiş sözlerde yok | Temiz |
+| Kafam güzel yine, elimde telefonum | "Kafam Güzel Yine": Miss Lissa (Deezer'da en düşük sıra değeri). "Bugün Yine Kafam Güzel": Mehmet Çağlar (sıra değeri 6 bin). "Kafam Güzel" adlı birkaç tanınmayan kayıt. "Kafam" kelimesi 112 liste şarkısının 18'inde geçiyor, "kafam güzel" hiçbirinde | Düşük not. Gündelik deyim; kanca değil, kıta içinde yarım satır. Kaldı |
+| Annem seni sordu dün, "bilmem" dedim, bilmez miyim | Değişen tek kelime "geçen" → "dün". "Bilmez Miyim" geçen 27 başlığın hepsi en düşük sıra değerinde ("Ben Kalbimi Bilmez Miyim", "Bilmez Miyim Ben"); tam başlık yok | Temiz |
+| Ben silemedim, canım yanıyor hâlâ | "Canım yanıyor hâlâ": başlık yok. "Canım yan-" 112 liste şarkısının hiçbirinde geçmiyor; "hâlâ" 11'inde | Temiz |
+| Hiç gitmemiş gibi, hiçbi' şey olmamış gibi (yalnız son nakarat) | "Hiç Gitmemiş Gibi": Mase, fvzky (ikisi de en düşük sıra değerinde); "Hiç Gitmemiş Gibisin": Bahar İrem (2021, canlı) ve tanınmayan üç kayıt; "Gel hiç gitmemiş gibi…": Adem Önal (en düşük sıra değeri) | Düşük not. Gündelik söz; bilinen bir kanca değil. Kaldı |
+
+"Sokağından geçiyorum" (v8) da bu turda çıktı: aynı şarkıya o da yakındı; sekizinci turda başlık süzgecine takılmamıştı.
+
 ## Müzik
 
 Akor yürüyüşleri (Gm F Eb D7 Endülüs inişi; Gm Dm7 Cm) ortak malzeme, telif konusu değil. Melodi bu proje için yazıldı (`tanim.json`); ilk şarkının (`../sarki-01-varinca-yaz`) altyapı motoru ve düzen fikirleri yeniden kullanıldı, başka kaynaktan nota alınmadı. Ses örneklerinin lisansları: `../LISANSLAR.md`.
@@ -166,3 +181,7 @@ Değişen satırların ezgisi yeniden yazıldı (kıta 1'in ilk satırı, kıta 
 ## v8 notu (17 Aralık)
 
 Değişen satırların ezgisi yeniden yazıldı (kıta 1'in birinci ve üçüncü satırının başı, kıta 2'nin birinci, üçüncü ve dördüncü satırı, nakaratın yedinci ölçüsü). Düzen ve akorlar aynı. Satırların ne kadar özel olacağına üç sanatçının 34 şarkısındaki sayımlara bakarak karar verildi (`research_notes/Yapanlar nasıl yapıyor/baglam.md`, son bölüm); onlardan satır, kalıp ya da ezgi alınmadı.
+
+## v9 notu (17 Aralık)
+
+Söz tarafı: dokuzuncu tur, yukarıda. Müzik tarafı: akorlar ve bölüm sırası aynı. Ezgide vurgu düzeltmeleri yapıldı ("kapına", "hiçbi' şey", "naber", "yanıyor"), kıtaların tepe notası bir yarım ses indi, köprü alçaldı; değişiklikler kelimelerin kendi vurgusuna göre yapıldı, başka bir şarkıdan nota alınmadı. Ezgi için makineyle çakışma taraması yapılamıyor (elimizde ezgi derlemi yok); yayından önce nakaratı Google'ın "mırıldanarak ara" özelliğine ve Shazam'a söyleyip çıkan şarkıları dinlemek gerekiyor (`denetim.md`, açık kalanlar).

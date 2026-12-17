@@ -1,0 +1,22 @@
+{
+ "_not": "Her satır için kelimeler: [hece sayısı, vurgulu hecenin sırası (0'dan), kelime]. Tek heceli kelimelerde ve vurgusuz eklerde (mi, de) sıra null. Vurgu elle işaretlendi: olumsuzlukta -me/-ma'dan önceki hece (geniş zamanın olumsuzu hariç: bilMEM, bilMEZ), -yor'dan önceki hece, yeterlik olumsuzunda -e/-a (geÇEmem), kişi ekinden önceki hece (yaZARsın, hakLIYdın), edat ve zarflarda (gibi, diye, belki, yine, ama, hâlâ, hiçbi') ilk hece, öteki kelimelerde son hece.",
+ "C1": [[4, 1, "utanmasam"], [3, 2, "arıycam"], [1, null, "gel"], [2, 1, "dicem"], [2, 1, "sana"]],
+ "C2": [[3, 2, "kapına"], [3, 2, "gelicem"], [2, 0, "hiçbi"], [1, null, "şey"], [3, 0, "olmamış"], [2, 0, "gibi"]],
+ "C3": [[4, 1, "utanmasam"], [3, 2, "sevicem"], [4, 3, "sarılıcam"], [2, 1, "sana"]],
+ "C4": [[1, null, "hiç"], [3, 0, "bitmemiş"], [2, 0, "gibi"], [2, 0, "hiçbi"], [1, null, "şey"], [3, 0, "olmamış"], [2, 0, "gibi"]],
+ "C4z": [[1, null, "hiç"], [3, 0, "gitmemiş"], [2, 0, "gibi"], [2, 0, "hiçbi"], [1, null, "şey"], [3, 0, "olmamış"], [2, 0, "gibi"]],
+ "PCb": [[1, null, "bi"], [4, 1, "utanmasam"]],
+ "PCz": [[1, null, "bi"], [4, 1, "utanmasam"]],
+ "V1a": [[3, 2, "engeli"], [3, 2, "kaldırdım"], [2, 0, "belki"], [3, 1, "yazarsın"], [2, 0, "diye"]],
+ "V1b": [[4, 3, "çocuklara"], [2, 1, "geçti"], [2, 1, "dedim"], [2, 0, "ama"], [1, null, "bi"], [2, 0, "türlü"], [3, 0, "geçmedi"]],
+ "V1c": [[1, null, "her"], [2, 1, "gece"], [3, 2, "özledim"], [2, 1, "yazıp"], [2, 1, "yazıp"], [4, 1, "siliyorum"]],
+ "V1d": [[2, 1, "kafam"], [2, 1, "güzel"], [2, 0, "yine"], [3, 2, "elimde"], [4, 3, "telefonum"]],
+ "P1": [[2, 1, "adın"], [3, 2, "ekranda"], [4, 1, "bakıyorum"]],
+ "P2": [[1, null, "bi"], [5, 1, "basamıyorum"], [1, null, "şu"], [2, 1, "tuşa"]],
+ "V2a": [[2, 1, "sizin"], [2, 1, "ordan"], [3, 1, "geçemem"], [3, 2, "yolumu"], [4, 3, "değiştirdim"]],
+ "V2b": [[2, 1, "annem"], [2, 1, "seni"], [2, 1, "sordu"], [1, null, "dün"], [2, 1, "bilmem"], [2, 1, "dedim"], [2, 1, "bilmez"], [2, null, "miyim"]],
+ "V2c": [[1, null, "sen"], [1, null, "de"], [3, 1, "bakıyor"], [2, null, "musun"], [2, 1, "eski"], [5, 4, "fotoğraflara"]],
+ "V2d": [[1, null, "ben"], [4, 1, "silemedim"], [2, 1, "canım"], [3, 1, "yanıyor"], [2, 0, "hâlâ"]],
+ "B1": [[2, 1, "büyük"], [3, 2, "konuştum"], [3, 1, "haklıydın"]],
+ "B2": [[1, null, "bi"], [2, 0, "naber"], [1, null, "yaz"], [2, 1, "yeter"], [2, 1, "bana"]]
+}

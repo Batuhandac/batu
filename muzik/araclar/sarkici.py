@@ -10,7 +10,11 @@ Anlaşılırlık için (konuşma tanıma ile ölçüldü): ünlüler şarkıdaki
 (æ->e, ɪ->i, ʊ->u); uzun ünlüde geçişler konuşma hızında kalır, orta kısım tek yönde
 yavaşça ilerler (ileri-geri gezinme "nınını" diye duyuluyordu); k, t, b, g gibi
 patlamalılardan önce kısa kapanma konur (yoksa "gel"in g'si eriyordu); ünlü yalnız dolu
-kısmından uzatılır (satır sonunda sönen ya da ötümsüzleşen ünlüde nota sessiz kalıyordu).
+kısmından uzatılır (satır sonunda sönen ya da ötümsüzleşen ünlüde nota sessiz kalıyordu);
+ezgide iki kelime arasında nefes varsa konuşturucuya virgül verilir (yoksa kelimeleri ulayıp
+"musun eski"yi "musu neski" diye söylüyordu). İki ünlü arasındaki tek "l" bu seste eriyor
+("siliyorum" -> "seviyorum" duyuluyordu); öyle yerlerde tanım dosyasında hece "sil[si]" diye
+yazılır: söylenen "sil-li", ekranda görünen "si-li".
 
 Kullanım: [TON=-3] python3 sarkici.py <zamanlama.json> <cikti.wav> [ses_modeli.onnx]
   TON: yarım ses kaydırma (kalın ses için -3 = Mi minör, -5 = Re minör).
@@ -30,6 +34,7 @@ DURAK_SESSIZ = {"p", "t", "k", "c", "q", "tʃ"}   # patlamalılar: önlerine kı
 DURAK_SESLI = {"b", "d", "g", "ɟ", "dʒ", "ɡ"}       # sesli patlamalılar: kapanmada kısık "ses çubuğu"
 ISTEK = "https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/dfki/medium/"
 random.seed(11)
+DURAK_VIRGUL = float(os.environ.get("DURAK_VIRGUL", "0.25"))     # sn; 0 = kapalı (bkz. soylenen_satir)
 
 def model_yolu(p=None):
     p = p or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".sesler", "tr_TR-dfki-medium.onnx")
@@ -53,7 +58,13 @@ def soylenen_satir(line):
         if k < len(line["syl"]) - 1:
             j = pos
             while j < len(text) and not low(text[j]).isalpha(): j += 1
-            out.append(" " if j > pos else "")
+            if j > pos:
+                # Ezgide iki kelime arasında nefes varsa (DURAK_VIRGUL sn ve üstü) konuşturucuya da virgül verilir:
+                # yoksa iki kelimeyi ulayarak söylüyor, öndeki ünsüz sonraki kelimenin başına yapışıyordu
+                # ("musun eski" -> "musu neski").
+                bos = line["syl"][k + 1]["n"][0][1] - sy["n"][-1][2]
+                out.append(", " if DURAK_VIRGUL and bos >= DURAK_VIRGUL else " ")
+            else: out.append("")
     return "".join(out)
 
 # Şarkıda ünlüler konuşmadakinden açık ve gergin söylenir: Piper "gel"i [ɟæl], "sin"i [sɪn] diye

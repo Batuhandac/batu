@@ -1,0 +1,183 @@
+# Utanmasam: denetim (v8 → v9)
+
+17 Aralık 2026. "Benim görmediğim yönler de olabilir; her yönden, en ufak her şeye bak" dedin. Bu dosya o bakışın kaydı: neye bakıldı, ne bulundu, ne düzeldi, ne bilerek bırakıldı, ne açık kaldı.
+
+Kısa sonuç: 21 kusur düzeltildi (6 söz, 7 ezgi, 8 müzik ve miks). Ölçülebilen her şey ya hit bandında ya da bandın dışında kaldığı yer gerekçesiyle aşağıda yazılı. Ölçülemeyen üç şey sende: sesin, hikâyen, kulağın.
+
+## 1. Neye, neyle bakıldı
+
+Üç ayrı okuyucu (ajan) çalıştı; her bulguyu uygulamadan önce kendim doğruladım. Ajanların beğenisi ölçü sayılmadı; yalnız somut, sınanabilir kusur ve kaynak arandı.
+
+| Bakış | Nasıl | Karşılaştırma |
+|---|---|---|
+| Soğuk okuma | Şarkıyı ilk kez gören bir okuyucu söz, ezgi ve nefes kâğıdına baktı: 22 bulgu | Yok; her bulgu tek tek sınandı |
+| Kural denetimi | Depodaki bütün araştırma notlarındaki ölçütler tek tek şarkıya uygulandı: 24 "tutmuyor", 11 "bilinemez", 14 "tutuyor"; notların kendi içinde çeliştiği 11 yer | Notlardaki hedefler |
+| Yayın öncesi ölçütler | Kayıt, miks, master, teslim ve kısa video için 18 ölçüt, kaynaklarıyla | `research_notes/Yapanlar nasıl yapıyor/yayin_oncesi.md` |
+| Vurgu ve ezgi | `araclar/denetim.py`: her kelimenin vurgulu hecesi ezgide de en ağır hece mi (süre, vuruş, perde) | `vurgu.json` |
+| Ezgi ve akor | Aynı betik: uzun ya da güçlü vuruştaki her nota akorun sesi mi, gamın içinde mi | Akor tablosu |
+| Nefes | Aynı betik: kesintisiz söylenen en uzun yer, en kısa nefes boşlukları | Zamanlama |
+| Ses aralığı | Aynı betik: bölüm bölüm en kalın ve en tiz nota, ortalama perde, tepede geçen süre | |
+| Kafiye | Satır sonu sesleri; 110 liste hitinde aynı sayım | 110 hit |
+| Söz ölçümü | `araclar/konusma_olc.py`: on ölçü | 4,6 milyon kelimelik yazışma, 110 hit |
+| Çakışma | Yeni gelen her satır dört katalogda ve indirilmiş sözlerde arandı (dokuzuncu tur) | `ozgunluk.md` |
+| Miks | `araclar/karisim_olc.py`: bölüm bölüm yükseklik, parlaklık, genişlik; 30 saniyelik pencerede on ölçü | 84 hit önizlemesi |
+| Kanal dengesi ve davul | Kayıt kanallarına ayrılıp ölçüldü (davul, bas, çalgı, vokal; vuruş kalıbı) | 81 hit |
+| Kendi kanallarımız | Davul ve çalgı kanalları doğrudan ölçüldü (ayırma aracının göremediği yerler için) | |
+| Perde | Rehber vokalin 385 notası tek tek | ±50 cent |
+| Anlaşılırlık | Rehber vokal konuşma tanımaya verildi, çıkan yazı sözle karşılaştırıldı | Söz |
+| Duraklar, yükseklik, tepe, süre | Her önizleme dosyasında | |
+| Kısa video kesitleri | Dokuz kesitin başı ve sonu hece zamanlarıyla karşılaştırıldı | |
+
+## 2. Bulunan ve düzeltilen
+
+### Söz
+
+| # | Kusur | Dayanak | Yapılan |
+|---|---|---|---|
+| 1 | "Saat üç, yine içtim" | 87 liste şarkısının hiçbirinde saat söylenmiyor | "Kafam güzel yine, elimde telefonum". Senin "elimde telefonum"un duruyor |
+| 2 | "Sokağından geçiyorum, 'yolum düştü' diye" nakaratla çelişiyordu: kapısına gidemeyen adam sokağından geçiyor | Soğuk okuma | "Sizin ordan geçemem, yolumu değiştirdim": artık utanan adamın yaptığı şey |
+| 3 | İlk yazdığım yedek satır ("Sokağından geçemem…") bilinen bir şarkıya fazla yakındı | Tan Taşçı, "Sokağından Geçmezdim" (2025); nakaratı aynı kalıp | Eledim; yukarıdaki satır dört katalogda başlık olarak yok |
+| 4 | Kıta 2'de kafiye yoktu (diye / miyim / fotoğraflara / yanıyor) | Hitlerde satırların %46'sı sonraki iki satırdan biriyle kafiyeli | değiştirdim / miyim / fotoğraflara / hâlâ. Bütün şarkıda üç kafiye ölçüsü de banda girdi (aşağıda) |
+| 5 | "geç-" kökü dört kez (geçti, geçmedi, geçiyorum, geçen) | Soğuk okuma | "geçen" → "dün", "geçiyorum" çıktı. Kalan üçünden ikisi senin satırındaki söz oyunu (geçti / geçmedi) |
+| 6 | Son nakarat öncekilerle birebir aynıydı | Notlardaki kural: son nakaratta tek kelime değişir | "Hiç bitmemiş gibi" → son nakaratta "Hiç gitmemiş gibi" |
+
+"Ben silemedim hiçbirini, canım yanıyor" da "Ben silemedim, canım yanıyor hâlâ" oldu (kafiye için; "hâlâ" senin v6'daki satırından).
+
+### Ezgi ve söyleyiş
+
+| # | Kusur | Önce | Sonra |
+|---|---|---|---|
+| 7 | Vurgu ezgiye ters düşüyordu: "ka-PI-na", "hiç-bi' ŞEY", "NA-ber" yerine "na-BER" | 75 çok heceli kelimenin 15'i işaretli | 4'ü işaretli (geçti, özledim, adın, bana; aşağıda) |
+| 8 | Nakaratın en tiz notasının ve "Ah…"ın önünde nefes yeri yoktu | Boşluk yok | "Ah…"tan önce 0,66 sn; kesintisiz en uzun yer 4,8 sn; en kısa nefes 0,34 sn |
+| 9 | Nakarat öncesinde "bakıyorum bi' / basamıyorum" diye bölünüyordu; heceler vuruşların arasına düşüyordu | "Bi'" ilk satırın sonunda | "Bi'" ikinci satırın başında; iki satır arasında yarım vuruş; heceler ızgarada |
+| 10 | Nakarat kıtadan yükselmiyordu: kıtalar nakaratın notasına çıkıyor, köprü en tepede uzun kalıyordu | Nakarat ortalaması kıtadan 1,65 yarım ses yukarıda; köprünün %43'ü en üst iki notada | 2,1 yarım ses; kıtanın tepesi nakaratınkinden 3 yarım ses aşağıda; köprüde %7 |
+| 11 | "gel" ile "dicem" yapışıktı | Arada boşluk yok | "gel" tek başına, ardından çeyrek vuruş |
+| 12 | Kıta satırlarının hepsi aynı yerden giriyordu | Dört satır da yarım vuruşta | Üçüncü satır (davulun sustuğu yerin ardından) yarım vuruş geç giriyor |
+| 13 | Satır sonları `gitar.md`'de "bir vuruş tutulur" yazıyordu, notada üç çeyrekti | 0,75 vuruş | 1 vuruş (nakarat öncesine bağlanan iki satır hariç). "telefonum"un son hecesi kick'le aynı yere geliyor |
+
+### Müzik ve miks
+
+| # | Kusur | Önce | Sonra | Hitler |
+|---|---|---|---|---|
+| 14 | 4. vuruştaki trampet duyulmuyordu: kick'in uzun kuyruğu örtüyordu | Ayrıştırılmış kayıtta trampet yalnız 2. vuruşta | 2 ve 4'te (nakarat ölçülerinin %80–99'unda) | 2 ve 4 |
+| 15 | Orta bant boştu (gitar geride) | 300–2000 Hz payı 0,15–0,19 | 0,23 | 0,26 (0,19–0,36) |
+| 16 | Kayıt dardı | Yan / orta −14,6 dB | −12,1 dB | −10,3 (−12,3 – −8,1) |
+| 17 | Fazla sıkıştırılmıştı | Tepe / ortalama 10,5 dB; 3 saniyelik yükseklik aralığı 0,5–0,9 LU | 11,6 dB; 1,7 LU | 12,2 (11,1–13,5); 1,5 (0,8–2,4) |
+| 18 | Nakarat girince şarkı büyümüyordu | Nakarat kıtadan +0,3 LU | +1,1 LU (Sol minörde +1,2); parlaklık 1,3 kat | Hedef sayı yok; artı olmalı |
+| 19 | Alt uç fazlaydı | 90 Hz altı pay 0,73 (kural denetiminin ölçümü) | 0,40 | 0,41 (0,31–0,55) |
+| 20 | Belge ve kod uyuşmuyordu | `uretim.py` başlığı eski şarkıyı anlatıyordu; `sozler.md` yaylıyı yalnız son nakaratta sayıyordu | İkisi de düzeltildi (yaylı nakarat öncesinde de var) | |
+| 21 | Kısa video kesitleri kelime kesiyordu | 5. kesit önceki satırın son hecesinin içinde başlıyordu | Kesitler hece zamanlarından hesaplanıyor | |
+
+Miksin 30 saniyelik penceresinde (nakarat öncesinden nakarat sonrasına) on ölçünün onu da hit bandında; iki tonda da.
+
+## 3. Bakıldı, bilerek bırakıldı
+
+| Konu | Bulgu | Neden bırakıldı |
+|---|---|---|
+| Senin satırların | Soğuk okuyucu "sevicem", "Çocuklara", "elimde telefonum", "şu tuşa"yı da sorguladı | Senin kulağın ajanın beğenisinden önce gelir. Hiçbirine dokunulmadı |
+| "gel" yerine "dön" | Soğuk okuyucunun önerisi | "Dön" ilk turda Sezen Aksu'nun "Geri Dön"üne yakınlığı yüzünden çıkmıştı |
+| Kalan dört vurgu işareti | "geçti", "özledim": tırnak içindeki sözler, konuşur gibi ilk heceden vuruluyor. "adın", "bana": son hece daha uzun ama ilk hece vuruşta | Söyleyince düzeliyor mu, senin kaydınla anlaşılır |
+| Akor dışı notalar | Süreye göre %69 akor sesi, %31 gam içi geçiş, gam dışı yok | Geçiş notaları ezgiyi yürütür; gam dışı olmaması yeterli |
+| Kick seyrek | Vuruş başına 0,5; hitlerin yarısı 0,75–1,36 | BLOK3'ün beş hitinin ve Ati242'nin "Maraton"unun kalıbı (1'de ve 3'ün "ve"sinde); v5'te bilerek seçildi |
+| Kancayla açılış | Notlar çelişiyor (aşağıda). İlk tam nakarat 0:36; bir not 0:31'i sınır sayıyor | Kanca ilk saniyede; ilk kıta 20 saniye |
+| Başlık tezahüratı yok | Notlar nakarat sonrasında başlığın üç kez söylenmesini öneriyor | "Utanmasam çok fazla, sıktı" dedin; 10 kez geçiyor |
+| Sokak yazımı | Bir not şarkı başına 0–2 bozuk yazım sayıyor; bizde 11 biçim | Seçtiğin yön: "sokak ağzı" |
+| Satırlar uzun | Notlar 8–12 hece istiyor; nakarat iki ölçüde 13,2, kıtalar 14 | Kayıtlardan ölçülen hitler iki ölçüde 12,3 (11–14) söylüyor; kıta beyitleri tek başına kesilebilsin istedin |
+| İki ayrı kıta | Söylenen 34 satırın 15'i tekrar (%44); bir not %53–73 istiyor | İkinci kıtanın her beyiti ayrı bir kısa video anı |
+| Köprü | Ersay Üner'in sekiz hitinde köprü yok | İki satır; neden utandığını söyleyen tek yer ("Büyük konuştum, haklıydın") |
+| Telefon | Beş satır telefonun etrafında; liste şarkılarında seyrek (87'nin 6'sı) | İkisi senin satırın. Fazla geldiyse bir kıta telefonsuz yazılır |
+| "Kafam güzel yine" | İçki ima ediyor | RTÜK 2025'te Spotify'a argo ve küfürlü içerik yüzünden ceza kesti; bu satır o türden değil ama radyo için sorun olursa değişir |
+
+## 4. Açık kalanlar
+
+Bunlar ölçülemiyor ya da benim elimde değil.
+
+**A. Hikâye (sende).** Kural denetiminin altı bulgusu aynı yere çıkıyor: sevgilinin bir huyu ya da ona nasıl seslendiğin yok; alıntılar genel ("gel", "geçti", "naber"); tek bir sahne yok; seyrek kelime payı %7 (hitlerde %13–23); olay uydurma. Bunları ben uydurarak kapatamam, v7'de denedim ve "fazla özel" oldu. Senin iki üç cümlen kıtaları değiştirecek; nakarat kalıyor.
+
+**B. Ses (sende).** Rehber ses yapay. Aşağıdaki ölçüler onunla hit bandına girmiyor ve senin sesinle yeniden ölçülecek:
+
+| Ölçü | Rehber ses | Hitler |
+|---|---|---|
+| Ortanca nota (vuruş) | 0,44–0,48 | 0,27 (0,23–0,30): gerçek seste süs bir heceyi birkaç kısa notaya böler |
+| Vokalin kapladığı süre | 0,74–0,83 | 0,89 (0,83–0,95): gerçek kayıtta tutulan sesin kuyruğu, çift ses ve ara sesler boşluğu doldurur |
+| Kıtada cümleler arası sus (vuruş) | 0,80–0,95 | 0,55 (0,46–0,80) |
+| Nota içi perde oynaması (cent) | 9–11 | 17 (14–19) |
+| Çarpma, kayma | Yok denecek kadar az | Var |
+
+Tanıma rehber sesin bazı kelimelerini yanlış duyuyor; kayıttan kayda değişiyor. Yeni satırların hepsi her kayıtta doğru duyuldu.
+
+**C. Prodüktör miksi.** Bu altyapı ona verilecek taslak. Eşlik çalgısının atağı kendi kanallarımızda saniyede 2,8–3,1 (hit bandında) ama ayrıştırılmış kayıtta 1,1–2,2 görünüyor: örnek gitarın vuruşu gerçek gitar kadar keskin değil. Gerçek gitar kaydı bunu kapatır. Master yüksekliği bir karar: Spotify −14 LUFS'ta çalıyor; önizlemeler −12 LUFS.
+
+**D. Ezgi benzerliği.** Söz dokuz tur tarandı; ezgi için yalnız istatistik ölçüldü, hiçbir şarkının ezgisine bakılmadı. Yayından önce nakaratı mırıldanarak arama (Google "şarkı ara", Shazam) ve bir müzisyenin kulağı gerekir.
+
+**E. Tutup tutmayacağı.** Hiçbir ölçü bunu söylemez. En yakın sınama: 10 kişiye nakaratı bir kez dinletip ertesi gün mırıldanabilen kaç kişi olduğuna bakmak; kısa videoda hangi kesitin tutulduğunu görmek.
+
+## 5. Notların birbiriyle çeliştiği yerler
+
+Kural denetimi 11 çelişki buldu. Şarkıyı etkileyenler ve hangisine uyduğumuz:
+
+| Konu | Bir not | Öteki not | Uyduğumuz |
+|---|---|---|---|
+| Açılış | İlk vokal 0:08 civarı, 0:00'da tam kanca olmasın | Kancayla aç | Kancayla açılış |
+| Satır uzunluğu ve hız | 8–12 hece, saniyede en çok 2,3–2,5 hece | Kayıtlardan ölçüm: iki ölçüde 12,3 hece, saniyede 2,9 | Ölçüm |
+| Başlık tekrarı | 2–5, 4–10, 4–18 kez (üç ayrı not) | | 10 kez; senin sözün |
+| Yazım | Ağızdan çıktığı gibi | Bozuk yazım 0–2 | Ağızdan çıktığı gibi; "-yom" hariç |
+| Ayrıntı | Tek gece, adı olan arkadaş, yüzü olan sevgili | Üç sanatçının 34 şarkısında ad yok, ayrıntı herkeste olan şey | İkincisi (v8); birincisi senin hikâyenle gelecek |
+| Köprü, yeni ikinci kıta | Var | Üner'in sekiz hitinde yok | Var |
+| Tekrar payı | %53–73 | Toplam / tekil kelime ≥ 1,8 | İkisi birlikte tutmuyor; %44 |
+| Hi-hat | On altılık | Ölçüm: seyrek (vuruş başına 1,3) | Ölçüm |
+| 90 Hz altı | En az 0,5 | 0,55–0,70 | 84 önizlemenin ölçümü: 0,41 (0,31–0,55) |
+
+## 6. Ölçüm tabloları
+
+**Kafiye** (110 hit; satır sonu sesine göre):
+
+| Ölçü | Hitler: ortanca (çeyrekler) | v8 | v9 |
+|---|---|---|---|
+| Sonraki iki satırdan biriyle kafiyeli satır % | 46 (37–61) | 36 | 45 |
+| Aynısı, son kelime farklıyken % | 39 (27–53) | 18 | 27 |
+| Hemen sonraki satırla kafiyeli % | 28 (13–44) | 15 | 21 |
+
+**Miks** (84 hit önizlemesi; bizde nakarat öncesinden başlayan 30 saniye, Mi minör):
+
+| Ölçü | Hitler: ortanca (çeyrekler) | v8 | v9 |
+|---|---|---|---|
+| 3 saniyelik yükseklik aralığı (LU) | 1,5 (0,8–2,4) | 0,5–0,9 | 1,7 |
+| Tepe / ortalama (dB) | 12,2 (11,1–13,5) | 10,5 | 11,6 |
+| 90 Hz altı pay | 0,41 (0,31–0,55) | | 0,40 |
+| 90–300 Hz pay | 0,23 (0,17–0,30) | | 0,29 |
+| 300–2000 Hz pay | 0,26 (0,19–0,36) | 0,15–0,19 | 0,23 |
+| 2–6 kHz pay | 0,04 (0,02–0,06) | | 0,05 |
+| 6–16 kHz pay | 0,02 (0,01–0,03) | | 0,03 |
+| Ağırlık merkezi (Hz) | 564 (448–764) | | 691 |
+| Yan / orta (dB) | −10,3 (−12,3 – −8,1) | −14,6 | −12,1 |
+| Mono toplamda kayıp (dB) | −0,39 (−0,62 – −0,25) | | −0,26 |
+
+**Kanal dengesi** (81 hitin bizim tempodaki 38'i; kayıt kanallarına ayrılarak; dB, karışıma göre):
+
+| Kanal | Hitler: ortanca (çeyrekler) | Kıta 1 | Kıta 2 | Nakarat 1 | Nakarat 2 |
+|---|---|---|---|---|---|
+| Davul | −4,7 (−6,6 – −4,0) | −7,1 | −6,6 | −6,4 | −5,7 |
+| Bas | −7,7 (−8,7 – −5,5) | −8,6 | −8,4 | −6,2 | −5,6 |
+| Çalgı | −12,1 (−14,1 – −10,0) | −7,0 | −9,3 | −10,1 | −10,5 |
+| Vokal | −5,3 (−7,4 – −4,1) | −3,8 | −3,3 | −4,3 | −5,2 |
+
+Hit ölçümü önizlemelerden, yani çoğunlukla nakarattan. Nakaratta dört kanal da bantta ya da kenarında. Kıtada davul ve bas bilerek geride (nakarat büyüsün diye), o yüzden gitar ve ses öne çıkıyor. Rehber vokal öğrenmek için yüksek tutuldu.
+
+**Duraklar ve dosyalar.** Müziğin sustuğu beş yerde altyapı −37 ile −60 dB arasında (nakarat −15 dB): nakarat öncesinin son sözü (iki kez), köprünün sonu, son nakaratın son yarım satırı, kapanış. Kıtalardaki iki davul durağında bas bandı −29 ile −44 dB (öncesi −16 dB). Rehberli önizlemeler −12,3 LUFS, altyapılar −13,9, akustik altyapılar −14,3; tepeler −2,5 ile −4,4 dBFS; süre 167,4 sn. Rehber vokalin 385 notasının hepsi iki tonda da ±50 cent içinde, sessiz nota yok.
+
+**Rehber sesin anlaşılırlığı** (konuşma tanıma, son kayıtlar). Bu turda rehber sese iki düzeltme yapıldı: ezgide nefes olan yerde ses de duruyor ("musun eski" artık "musu neski" diye yapışmıyor); "siliyorum" ve "silemedim"de "l" çift söyletiliyor (yoksa "seviyorum" duyuluyordu; dört denemenin dördünde düzeldi). Hâlâ kayıttan kayda yanlış duyulabilenler: "gelicem" ("gideceğim"), "bi' naber" ("bin haber"), "şu tuşa" ("şu dışa"), kimi yerde "Utanmasam" ("utansam"). Bunlar yapay sesin sınırı; sözü ekrandan takip et.
+
+**Söz ölçümü ve çakışma taraması:** `sozler.md` ve `ozgunluk.md`.
+
+## 7. Yeniden çalıştırmak için
+
+```
+cd muzik/araclar
+python3 denetim.py ../sarki-02-utanmasam -3
+python3 nota_olc.py ../sarki-02-utanmasam/tanim.json
+python3 karisim_olc.py ../sarki-02-utanmasam/onizleme/ton-3_rehber_vokal.mp3 ../sarki-02-utanmasam/tanim.json
+python3 perde_kontrol.py ../sarki-02-utanmasam/zamanlama_orijinal.json <vokal.wav> -1 0 -3
+```
+
+Hit ölçümlerinin ham verisi (indirilmiş önizlemeler, sözler) depoya girmez; betiklerde yalnız toplu sayılar durur.

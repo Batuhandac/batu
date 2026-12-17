@@ -13,9 +13,9 @@
 | [`kurulum.md`](kurulum.md) | Bilgisayara ne kurulacak: ücretsizler önce |
 | [`sarki-01-varinca-yaz/`](sarki-01-varinca-yaz/) | İlk single "VARINCA YAZ": sözler, özgünlük kontrolü, prodüksiyon planı, AI demo rehberi, MIDI, rehber vokal, önizlemeler ve prova sayfası |
 | [`kancalar/`](kancalar/) | Kanca seçimi: neden hikâye değil tek cümle, üç kancanın demosu, 25 ilk hitin ortak özellikleri, söz yazarı teknikleri |
-| [`sarki-02-utanmasam/`](sarki-02-utanmasam/) | "UTANMASAM" tam şarkı taslağı: sözler, akorlar (üç ton), özgünlük taraması, MIDI, iki tonda önizleme |
-| [`araclar/`](araclar/) | Taslak müziği, rehber vokali ve önizlemeleri üreten betikler; perde ölçer; sözü hitlerle (`soz_olc.py`) ve gerçek konuşmayla (`konusma_olc.py`) ölçen betikler; notayı kâğıt üstünde ölçen `nota_olc.py`; kayıtları kanallara ayırıp ölçen `dinle/` |
-| [`../research_notes/Yapanlar nasıl yapıyor/`](../research_notes/Yapanlar%20nas%C4%B1l%20yap%C4%B1yor/README.md) | Ersay Üner ve öteki yazarlar nasıl yazıyor, müziği kim yapıyor (künyeler, prodüktörler), hitler nasıl duyuluyor (81 şarkının ölçümü); v5 buna göre yapıldı |
+| [`sarki-02-utanmasam/`](sarki-02-utanmasam/) | "UTANMASAM" tam şarkı taslağı: sözler, akorlar (üç ton), özgünlük taraması, denetim raporu (`denetim.md`), MIDI, iki tonda önizleme |
+| [`araclar/`](araclar/) | Taslak müziği, rehber vokali ve önizlemeleri üreten betikler; perde ölçer; sözü hitlerle (`soz_olc.py`) ve gerçek konuşmayla (`konusma_olc.py`) ölçen betikler; notayı kâğıt üstünde ölçen `nota_olc.py`; vurguyu, nefesi, akoru ve ses aralığını denetleyen `denetim.py`; miksi 84 hit önizlemesiyle karşılaştıran `karisim_olc.py`; kayıtları kanallara ayırıp ölçen `dinle/` |
+| [`../research_notes/Yapanlar nasıl yapıyor/`](../research_notes/Yapanlar%20nas%C4%B1l%20yap%C4%B1yor/README.md) | Ersay Üner ve öteki yazarlar nasıl yazıyor, müziği kim yapıyor (künyeler, prodüktörler), hitler nasıl duyuluyor (81 şarkının ölçümü); v5 buna göre yapıldı. Yayından önce bakılacak 18 ölçüt ve iki yeni hit cetveli: `yayin_oncesi.md` |
 | [`../research_notes/Önce konuşma/`](../research_notes/%C3%96nce%20konu%C5%9Fma/README.md) | İnsanlar nasıl ve ne konuşuyor, hitler konuşmadan nerede ayrılıyor, hit yazanlar kelimeyi nasıl buluyor; v4 sözü buna göre yazıldı |
 | [`../research_notes/Tek şarkı analizi/`](../research_notes/Tek%20şarkı%20analizi/) | Listedeki şarkıların söz, tempo ve yapı analizi; sanatçıların çıkış hikâyeleri. Sözler bu kurallara göre yazılıyor. |
 | [`yazarlik/`](yazarlik/) | Tarihli söz taslakları, ses notları, prompt'lar. "AI mı?" sorusuna kanıt ve MESAM kaydı için |
@@ -49,10 +49,14 @@
 
 **17 Aralık, yön kararı:** "Böyle amatör çok örnek vardır, onlardan olmak istemiyorum" dedin. Saydım (`kancalar/ilk_hitler.md`, ek): 13 hit adını toplam 738 sanatçı kullanmış, 699'u dinlenmiyor. Ayıran söz değil; söyleyenin kendi sesi ve hikâyesi, arka arkaya çıkan şarkılar, ödünç kitle. Robot sesle söz üstünde daha fazla tur atmak bunu değiştirmez. İki seçim yaptın: nakaratı sen söyleyeceksin, kıtalar senin gerçek hikâyenden yazılacak.
 
+**17 Aralık, denetim (v9):** "Benim görmediğim yönler de olabilir; en ufak her şeye bak" dedin. v8 baştan sona denetlendi: üç ayrı okuyucu, on dört ölçüm (`sarki-02-utanmasam/denetim.md`). 21 kusur düzeltildi. Sözde beş yer değişti (saat söyleyen satır, nakaratla çelişen satır, kafiyesiz ikinci kıta, son nakaratta tek kelime); senin dört satırına dokunulmadı. Ezgide vurgular düzeldi ("ka-pı-NA", "HİÇ-bi' şey"), nefes yerleri açıldı, nakarat kıtanın üstüne çıktı. Mikste orta bant, genişlik ve nakaratın büyümesi hit bandına girdi; 4. vuruştaki trampet artık duyuluyor. Açık kalan üç şey sende: sesin, hikâyen, kulağın.
+
+Nakaratın ezgisi biraz değişti; kayıttan önce yeni rehberle bir iki kez dinle (`sarki-02-utanmasam/gitar.md`, "v8'den farkı").
+
 - [ ] **Nakaratı telefona söyle (20 saniye).** Prova sayfasını bilgisayarda aç, kulaklık tak, "Nakarat" bölümünü tekrara al; altyapıyla birlikte dört satırı iki üç tur söyle, kaydı sohbete ekle. `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor; güncel şarkıyla denendi (yalnız nakarat içeren deneme kaydı doğru yere oturdu). Kayıt ve ondan çıkan dosyalar depoya girmez.
 - [ ] **Hikâyeni iki üç cümleyle anlat** (aynı kayda konuşarak ya da yazarak): ne oldu, utanmasan ona ne derdin, onu hatırlatan saçma bir şey var mı? Kıtalar senin cümlelerinle yeniden yazılacak; nakarat kalıyor.
 - [ ] Prova sayfasında üç tonu da nakaratta dene, hangisi rahat söyle (Sol, Mi ya da Re minör).
-- [ ] `sarki-02-utanmasam/sozler.md`'yi oku. Batan satırı söyle; yalnız onu değiştiririm.
+- [ ] `sarki-02-utanmasam/sozler.md`'yi oku. Batan satırı söyle; yalnız onu değiştiririm. Bu turda benim yazdıklarım: "Kafam güzel yine", "Sizin ordan geçemem, yolumu değiştirdim", "canım yanıyor hâlâ", son nakarattaki "Hiç gitmemiş gibi".
 - [ ] Gitarın varsa `sarki-02-utanmasam/gitar.md`: Mi minörde kapo yok, barre yok.
 
 Aşağıdaki liste ilk şarkıya ait; "Utanmasam" tutarsa geçerliliğini yitirir.

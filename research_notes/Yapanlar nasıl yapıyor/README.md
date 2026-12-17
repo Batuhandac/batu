@@ -8,6 +8,8 @@
 2. **Müziği yapanlar** ([`muzigi_yapanlar.md`](muzigi_yapanlar.md)): 25 liste şarkısının ve referansların künyesi (kim yazmış, kim düzenlemiş, kim çalmış, kim mikslemiş); prodüktörlerin ve düzenlemecilerin kendi sözleri; Türkçe söyleyişin kuralları.
 3. **Sesin kendisi** ([`dinleme_olcumu.md`](dinleme_olcumu.md)): 81 şarkının 30 saniyelik kesiti kanallara ayrılıp ölçüldü; bizim kayıt aynı cetvelle yanına kondu.
 
+Sonradan eklenenler: bağlamın nasıl verildiği ([`baglam.md`](baglam.md)); yayından önce bakılacak 18 ölçüt ile karışım ve kafiye için iki yeni hit cetveli ([`yayin_oncesi.md`](yayin_oncesi.md)).
+
 ## Önce bir düzeltme
 
 Sorduğunda "hayır, dinlemedim" dedim; eksik söyledim. Önceki turlarda kesitlerden tempo, ton, vokalin perdesi ve ses seviyesi ölçülmüştü. Hiç bakılmamış olan şunlardı: davulun kalıbı, hangi çalgının ne kadar önde olduğu, sözün ne hızla ve hangi uzunlukta notalarla söylendiği, müziği kimin yaptığı. Utanmasam'ın sözü ve ezgisi de bunlara bakılmadan, metinden yazılmıştı. Bu tur o boşluğu kapatıyor.
@@ -103,6 +105,8 @@ Hâlâ farklı olan iki şey: gitarımız hitlerdeki eşlikten seyrek çalıyor 
 **v7 notu.** v6'da ne yaşandığı ve neden utandığı belli değildi. Poizi, BLOK3 ve Çakal'ın 34 şarkısında bağlamın nasıl verildiği sayıldı: `baglam.md`. Söz ona göre değişti.
 
 **v8 notu.** v7'de bağlam tek bir çiftin hikâyesi olarak yazılmıştı (süre, eşya, belirli bir gece). Aynı 34 şarkıda ayrıntının ne kadar kişiye özel olduğu sayıldı: sayı, ad ve yer yok denecek kadar az; ayrıntılar herkeste olan şeyler. `baglam.md`, son ek. Söz ona göre değişti.
+
+**v9 notu (denetim).** v8 baştan sona denetlendi; bu klasördeki her ölçüt şarkıya tek tek uygulandı ve notların kendi içinde çeliştiği 11 yer çıktı (`muzik/sarki-02-utanmasam/denetim.md`, bölüm 5). Dinleme ölçümüne iki düzeltme: bizim kayıtta 4. vuruştaki trampet "sayılmıyor" değil, gerçekten duyulmuyordu (kick'in uzun kuyruğu örtüyordu; kuyruk kısaldı, artık ölçümde de görünüyor). "Eşlik atağı seyrek" bulgusu da notaların azlığından değil, gitarın mikste geride ve dar durmasından geliyordu: kendi çalgı kanallarımızda atak saniyede 2,8–3,1. Karışım ve kafiye için iki yeni hit cetveli ve yayından önce bakılacak 18 ölçüt: [`yayin_oncesi.md`](yayin_oncesi.md).
 
 ## 6. Onların yolu ile bizimki arasındaki fark
 
