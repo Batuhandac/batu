@@ -21,11 +21,11 @@ Sol minör ve Mi minör aynı tutuşlarla çalınır; fark yalnız kapo. Re min�
 |---|---|---|---|
 | Açılış | 4 | Em · D · C · B7 | Parmakla arpej; son ölçüde akor bir kez vurulur, çınlar |
 | Kıta | 8 | Em · Bm7 · Am · Am (× 2) | Parmakla arpej, alçak sesle |
-| Nakarat öncesi | 2 | C · B7 | İlk ölçü tek vuruş, ikinci ölçü yarım tarama; "zaten"de sus |
+| Nakarat öncesi | 2 | C · B7 | İlk ölçü tek vuruş, ikinci ölçü yarım tarama; "ne diyeceğim ki"de sus |
 | Nakarat | 8 | Em · D · C · B7 (× 2) | Tarama: aşağı, tok, yukarı, yukarı, tok, yukarı |
 | Nakarat sonrası | 4 | Cmaj7 · Bm7 · Cmaj7 · B7 | Aynı tarama |
-| Köprü | 4 | Am · Em · Fmaj7 · B7 | İlk iki ölçü arpej, son ikisi tek vuruş; "yutkundum"da sus |
-| Son nakarat | 8 | Em · D · C · B7 (× 2) | Son satırın ikinci yarısında ("ben utandım") sus |
+| Köprü | 4 | Am · Em · Fmaj7 · B7 | İlk iki ölçü arpej, son ikisi tek vuruş; "yeter bana"da sus |
+| Son nakarat | 8 | Em · D · C · B7 (× 2) | Son satırın ikinci yarısında ("ben burda") sus |
 | Kapanış | 4 | Cmaj7 · Bm7 · (çıplak ses) · Em | Yarım tarama; son akor bir kez vurulur |
 
 Sıra: Açılış, Kıta 1, Nakarat öncesi, Nakarat, Nakarat sonrası, Kıta 2, Nakarat öncesi, Nakarat, Nakarat sonrası, Köprü, Son nakarat, Kapanış.
@@ -38,4 +38,4 @@ Sıra: Açılış, Kıta 1, Nakarat öncesi, Nakarat, Nakarat sonrası, Kıta 2,
 | Mi minör | Do (C3) | Re (D4) | Çoğu erkek sesi |
 | Re minör | Si bemol (Bb2) | Do (C4) | Kalın (bariton) ses |
 
-En tiz yerler nakarattaki "dön" ve "özledim". Bağırmadan çıkabildiğin en yüksek ton doğru tondur.
+En tiz yerler nakarattaki "dön" ve "ararım". Bağırmadan çıkabildiğin en yüksek ton doğru tondur.

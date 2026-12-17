@@ -2,7 +2,7 @@
 
 Kural: beat, melodi ve söz çalıntı olmayacak. Tema ortak olabilir; ayırt edici satır, başlık ya da kanca başka bir şarkıyla aynı olamaz.
 
-Yöntem: iki tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9). Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
+Yöntem: dört tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13). Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
 
 ## İlk tur (v1): iki gerçek çakışma
 
@@ -26,6 +26,34 @@ Yöntem: iki tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz
 | Sen giderken ben utandım | Temiz (bulunamadı) |
 
 Kalan tek temas: kanca "Utanmasam 'dön' diyeceğim" ile "Geri Dön"deki "dön demeye utanmak" fikri. Sözdizimi ve kip farklı; ortaklık tema düzeyinde.
+
+## Üçüncü tur (v3, sokak ağzı): dört yer değişti
+
+Sokak ağzı gündelik kalıplarla yazılır; aynı kalıplar eski şarkılarda da var. İlk v3 taslağında dört yer fazla yakın çıktı.
+
+| Satır | Bulunan | Karar |
+|---|---|---|
+| Gurur yapmışım, ne fayda | "Gurur" geri gelince nakarat yine Aksu "Geri Dön" ve Kurtoğlu "Utanmasam Ağlarım" ile aynı kelime kümesine ve sıraya düştü (utan- / "dön" de- / gurur). "Ne Fayda" ayrıca bilinen başlık (Gürses / Gencebay 1986, Ersoy 1987, Sagopa Kajmer 2022) | Değişti: "Yediremiyorum kendime" |
+| Bu gece de içtim, sana değil | Gülşen, "Bu Gece" (2006) nakaratı: "bu gece … değil" kurgusu ve ardından "içtim" | Değişti: "Yine içtim, kafam güzel biraz" |
+| Aramam dedim, aramam / Yemin ettim bir kere | İbrahim Tatlıses, "Aramam" (2004): nakarat "aramam" tekrarı ve "bir kere"; Kayahan, "Yemin Ettim" (1991). İki ünlü başlık art arda | Değişti: "Arasam açar mısın? / Açsan ne diyeceğim ki?" |
+| Özledim ulan, yalan yok | Fundyy, "Özledim Ulan" (2025): başlık ve kanca aynı, ardından gurur teması | Değişti: "Tamam, özledim, yalan yok" |
+| Mekânda herkes var, bir sen eksik | Düşük: Yalın, "Bir Tek Sen Eksiksin" (2009); kalıp | Kaldı |
+| Bir ses ver, yeter bana | Düşük: Emre Aydın, "Ses Ver" (2013) bir satırı aynı üç kelimeyle başlıyor; kalıp | Kaldı |
+| Çocuklar "boş ver" diyor… / Sonra bizim şarkı çalıyor… / Sabaha karşı… / Kapıyı açıyorum… / Nerdesin be, nerdesin? / Kime güldün bu gece? | Temiz (bulunamadı; "Nerdesin" yaygın başlık ama satır hâliyle yok) | Kaldı |
+
+## Dördüncü tur (v3, değişen beş satır): değiştirilmesi gereken yok
+
+7 web araması, iTunes / Deezer katalog ve lrclib ile yalnız yeni satırlara bakıldı.
+
+| Satır | Sonuç |
+|---|---|
+| Yediremiyorum kendime | Temiz. Bu adla şarkı ya da kanca bulunamadı; yalnız tanınmayan yakın başlıklar ("Yediremedim", "Gururuma Yediremedim"). "Gurur" kelimesi gidince Aksu ve Kurtoğlu ile kelime örtüşmesi dağıldı. Deyim gururu anlamca taşıdığı için tema v2'den bir adım yakın, söz örtüşmesi yok |
+| Yine içtim, kafam güzel biraz | Temiz. Gülşen kurgusu kalktı. "Kafam güzel" çok sayıda tanınmayan rap başlığında geçen kalıp; tam satır bulunamadı |
+| Arasam açar mısın? | Başlık düzeyinde aynı adla dört tanınmayan kayıt var (2024–2026; dinlenme sıralaması ve yayımlanmış sözü yok). Bilinen bir şarkının adı ya da nakaratı değil; gündelik cümle. Bizde başlık değil, nakarat öncesinin bir satırı. Kaldı |
+| Açsan ne diyeceğim ki? | Temiz. "Ne Diyeceğim" yaygın başlık; kalıp |
+| Tamam, özledim, yalan yok | Düşük. Fundyy çakışması kalktı. "Yalan Yok" yaygın başlık (30'dan fazla kayıt); "yalan yok" ile biten bilinen bir kanca bulunamadı |
+
+Kalan tek temas baştan beri aynı: "Utanmasam 'dön' derim" fikri ile "Geri Dön"deki "dön demeye utanmak". Ortaklık tema düzeyinde.
 
 ## Müzik
 

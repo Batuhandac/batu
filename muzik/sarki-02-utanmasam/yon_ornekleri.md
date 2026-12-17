@@ -74,3 +74,7 @@ Bundan sonra: ajan onayı ölçü değil. Söz onaylanmadan ses üretilmiyor. Ö
 Ölçüye göre A hitlere en yakın, C sınırda, B uzak (kök ölçüsü argo kelimeleri nadir sayıyor; B'yi olduğundan uzak gösteriyor olabilir). Sekiz satırlık örnekte sayılar oynak; karar kulakla verilecek.
 
 Bu örnekler de benden çıktı; hiçbiri özgünlük taramasından geçmedi. Yön seçilince tam söz yazılır, sonra taranır.
+
+## Sonuç (17 Aralık)
+
+Sanatçı **B · Sokak ağzı**nı seçti. "Sana en çok yapay zekâ dedirten ne?" sorusuna cevabı: fazla akıllı, duygu yok, fazla düzgün ("kelimeler yabancı"yı işaretlemedi). Tam söz bu yönde yazıldı: `sozler.md` (v3).
