@@ -41,6 +41,8 @@
 
 **17 Aralık, ikinci tur:** Yalnız söze bakılmıştı; bu kez şarkıların sesi ölçüldü ve yapanların nasıl yaptığı araştırıldı ([`../research_notes/Yapanlar nasıl yapıyor/`](../research_notes/Yapanlar%20nas%C4%B1l%20yap%C4%B1yor/README.md)). Taslak v5 oldu: davul 2 ve 4'te, nakarat iki kat sık söyleniyor, çalgılar azaldı ve geriye çekildi. Söz aynı; nakarattan yalnız "kapına" çıktı.
 
+**17 Aralık, üçüncü tur (v6):** v5'i dinleyip dört satır düzelttin ("Utanmasam sevicem", "ama bi' türlü geçmedi", "elimde telefonum", "şu tuşa") ve iki şey söyledin: "Utanmasam" çok tekrar ediyor, kıtalar TikTok için atlanmamalı. Dört satır aynen girdi, aynı mantık şarkının kalanına uygulandı: başlık 30 yerine 10 kez geçiyor, nakarat dört satır oldu, kıtalar uzadı ve her beyit tek başına kesilebiliyor. Ayrıntı: `sarki-02-utanmasam/sozler.md`.
+
 - [ ] **Nakaratı gitarla ya da çıplak sesle söyle.** Ağzına oturmayan hece ya da aceleye gelen yer varsa söyle. Hit yazanların hepsinde söz bu aşamada düzeliyor.
 - [ ] **Bir iki dakika anlat** (ses kaydı ya da düz yazı, düzeltmeden): utanmasan ne yapardın, ona tam olarak ne derdin, onu hatırlatan saçma bir şey var mı? Satırlar senin cümlelerinle değişecek. Ses kaydı depoya girmez.
 - [ ] Prova sayfasında üç tonu da nakaratta dene, hangisi rahat söyle (Sol, Mi ya da Re minör).

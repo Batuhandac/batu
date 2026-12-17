@@ -249,15 +249,41 @@ def satir_soyle(voice, line, oktav=-1, ton=0):
     y = pw.synthesize(f0o, np.ascontiguousarray(np.array(out_sp)), np.ascontiguousarray(np.array(out_ap)), FS, frame_period=FP)
     return y, t_cikis
 
+def kusur(y, t0, line, ton, oktav=-1):
+    """Satırda notasının ortasında ses olmayan ya da ±50 cent dışına düşen nota sayısı (perde_kontrol.py ölçüsü)."""
+    try: import parselmouth
+    except ImportError: return 0
+    pitch = parselmouth.Sound(y.astype(np.float64), FS).to_pitch(time_step=0.01, pitch_floor=60, pitch_ceiling=700)
+    n = 0
+    for sy in line["syl"]:
+        for m, a, b in sy["n"]:
+            lo, hi = a - t0 + 0.3 * (b - a), b - t0 - 0.3 * (b - a)
+            vals = sorted(v for v in (pitch.get_value_at_time(lo + i * (hi - lo) / 6) for i in range(7)) if v and not math.isnan(v))
+            if not vals or abs(1200 * math.log2(vals[len(vals) // 2] / hz(m + 12 * oktav + ton))) > 50: n += 1
+    return n
+
 def main():
     zam, cikti = sys.argv[1], sys.argv[2]
     from piper_tts import PiperVoice
     voice = PiperVoice.load(model_yolu(sys.argv[3] if len(sys.argv) > 3 else None), include_alignments=True)
     Z = json.load(open(zam, encoding="utf-8"))
     toplam = np.zeros(int((Z["sure"] + 3) * FS))
+    ton = int(os.environ.get("TON", "0")); yeniden = 0
     for line in Z["satirlar"]:
-        y, t0 = satir_soyle(voice, line, ton=int(os.environ.get("TON", "0")))
-        if y is None: continue
+        # Piper her seferinde biraz farklı konuşur; kimi seferinde kısa bir hece ("pı", "git") ötümsüz çıkıp
+        # notası sessiz kalıyor. Satır, perde_kontrol.py ile aynı ölçüyle denetlenir; kusurluysa yeniden
+        # söyletilir (en çok 6 kez) ve en az kusurlu olanı alınır.
+        en_iyi = None
+        for deneme in range(6):
+            y, t0 = satir_soyle(voice, line, ton=ton)
+            if y is None: break
+            k = kusur(y, t0, line, ton)
+            if en_iyi is None or k < en_iyi[0]: en_iyi = (k, y, t0)
+            if k == 0: break
+            yeniden += 1
+        if en_iyi is None: continue
+        if en_iyi[0]: print("  ! kusurlu nota kaldı:", line["key"], en_iyi[0], file=sys.stderr)
+        y, t0 = en_iyi[1], en_iyi[2]
         a = max(0, int(round(t0 * FS)))
         y = y.astype(np.float64)
         b = a + len(y)
@@ -267,7 +293,7 @@ def main():
         toplam[a:b] += y
     toplam = toplam / max(1e-6, np.abs(toplam).max()) * 0.8
     sf.write(cikti, toplam.astype(np.float32), FS)
-    print("tamam:", cikti, "%.1f sn" % (len(toplam) / FS))
+    print("tamam:", cikti, "%.1f sn" % (len(toplam) / FS), "| yeniden söyletilen satır denemesi:", yeniden)
 
 if __name__ == "__main__":
     main()

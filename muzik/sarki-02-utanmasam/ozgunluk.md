@@ -2,7 +2,7 @@
 
 Kural: beat, melodi ve söz çalıntı olmayacak. Tema ortak olabilir; ayırt edici satır, başlık ya da kanca başka bir şarkıyla aynı olamaz.
 
-Yöntem: beş tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10). Geçerli söz v4; ona ait tur beşincisi, öncekiler kayıt için duruyor. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
+Yöntem: altı tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46). Geçerli söz v6; ona ait tur altıncısı, öncekiler kayıt için duruyor. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
 
 ## İlk tur (v1): iki gerçek çakışma
 
@@ -78,6 +78,33 @@ BLOK3 ile ayrıca karşılaştırıldı: "Kusura Bakma" ile satır örtüşmesi 
 
 İsteğe bağlı iki not: "Hiç mi özlemedin" (Zakkum) ve nakaratı kapatan "Hiçbi' şey olmamış gibi" (müziğin sustuğu yer olduğu için kanca işlevi görüyor). İkisi de gündelik cümle; değiştirmek şart değil.
 
+## Altıncı tur (v6, bütün satırlar): bir satır değişti
+
+17 Aralık. 14 satır için 40 web araması, 6 sayfa okuma, yaklaşık 240 katalog başlık sorgusu (iTunes TR 54, Deezer 90 kadar, MusicBrainz 47, lrclib 48) ve aday şarkılarda 60 kadar satır kontrolü (lrclib). Değişen satırın iki yedeği için ek tur: 6 web araması, 57 başlık sorgusu, 17 satır kontrolü. Ne kadar bilindiğine Deezer sıra değeriyle bakıldı (ölçek: BLOK3 "Kusura Bakma" 642 bin, Tarkan "Kuzu Kuzu" 404 bin, Kurtoğlu "Utanmasam Ağlarım" 193 bin; 100 bin sırasız kayıtların varsayılanı). Önceki turlarda indirilen 110 liste hitinin sözünde 14 satırın hiçbir ifadesi geçmiyor.
+
+| Satır | Bulunan | Karar |
+|---|---|---|
+| "Sen bilirsin" dedim giderken, "gitme" diyemedim (ilk yazılan) | Zafer Peker, "Diyemedim" (1992) ve aynı şarkının Ayna / Sancak kaydı "Gitme Kal Diyemedim" (2017, sıra değeri 242 bin): "Bakarken ardından, gitme kal diyemedim", başlık ve nakarat kancası, 5 ve 7 kez. Durum da aynı. Ayrıca İskender Doğan, "Gitme Diyemedim" (1985) ve 2022–2026'dan 25'ten fazla tanınmayan aynı adlı kayıt | **Değişti** |
+| "Sen bilirsin" dedim giderken, öyle demicektim (yerine gelen) | "Öyle demeyecektim / demicektim" başlıkta ve nakaratta bulunamadı. Yakın başlık: Güntaç Özdemir, "Öyle Demek İstemedim" (2019). İlk yarı için: Ayna, "Kış Günü Ayrılık": "'Sen bilirsin' dedim ya, bilmiyorsun", kıtada iki kez, az dinlenen parça (10 bin) | Temiz; ilk yarı için düşük not |
+| "Sen bilirsin" dedim giderken, "gitme" dicektim (öteki yedek) | Başlık ve kanca bulunamadı; ama "gitme kal diyemedim" kancasıyla aynı kelime ve aynı fiil kalıyor | Seçilmedi |
+| Utanmasam arıycam, "gel" dicem sana | Bulunamadı. "Utanmasam" ile başlayan 2026 başlıkları ("Utanmasam Beklerim", "Utanmasam Senden") tanınmayan kayıtlar; ortak yalnız kelime | Temiz |
+| Kapına gelicem, hiçbi' şey olmamış gibi | "Kapına gelicem" bulunamadı. "Hiçbir Şey Olmamış Gibi" adlı tanınmayan 2026 kayıtları var (önceki turla aynı durum) | Temiz |
+| Utanmasam sevicem, sarılıcam sana | "Utanmasam sev-" bulunamadı. Yakın başlık: "Son Kez Sarılacağım Sana" (2025, 12 bin) | Temiz |
+| Hiç gitmemişsin gibi, hiçbi' şey olmamış gibi | Zakkum, "Eski Türk Filmleri" (2013, 38 bin): "Hiç gitmemişsin gibi" nakaratın içinde tek başına satır, üç kez. Büyük Ev Ablukada ve İbrahim Tatlıses'te yakın söyleyişler ("Hiç gitmemiş gibi ışıklar", "Hiç gitmemiş gibisin"). İki "gibi"nin aynı satırda geçtiği şarkı bulunamadı | İsteğe bağlı not. Kaldı |
+| Çocuklara "geçti" dedim ama bi' türlü geçmedi | Ozan Doğulu & Hande Ünsal, "Derdim Çok" (2017, 142 bin): nakarat öncesinde art arda "Geçer dedim…" ve "Bir türlü geçmedi". Başlık ya da kanca değil | İsteğe bağlı not. Kaldı (kullanıcının satırı) |
+| Bi' aydır "özledim" yazıp yazıp siliyorum | "Yazıp yazıp silmek" kıtalarda sıradan ifade (Tuğkan); tanınmayan başlıklar | Temiz |
+| Saat üç, yine içtim, elimde telefonum | Şehinşah, Berkay Duman & Anıl Piyancı, "TYGA" (2025, 22 bin): nakaratta "Elimde telefonum, numaralar". Bengü, "Saat 03.00": ortak yalnız "yine" ve "saat üç" | Düşük not. Kaldı (kullanıcının satırı) |
+| Adın ekranda, bakıyorum / Bi' basamıyorum şu tuşa | Bulunamadı | Temiz |
+| Sen iyi misin? İyisindir, iyi ol sen | Ferda Anıl Yarkın, "Sen İyi Ol" ve Hande Ünsal, "İyi misin?" ile yalnız birer ifade ortak | Temiz |
+| Annem sordu geçen, "bilmem" dedim, bilmez miyim | "Bilmez Miyim" başlık (Berk Baba; Kamuran Akkor'da "Ben kalbini bilmez miyim"); "annem sordu … bilmem dedim" ile birlikte bulunamadı | Temiz |
+| Hiç mi özlemedin beni, bi' kere olsun? | Zakkum, "Hiç mi Özlemedin" (önceki turla aynı). Demet Sağıroğlu, "Hiç Özlemedin Mi": "Sen hiç özlemedin mi beni?" | İsteğe bağlı not. Kaldı |
+| Ama benim canım yanıyor hâlâ | Dilara Avcı, "Ama Benim İçim Yanıyor" (2021, 26 bin): başlıkla bir kelime farklı | Düşük not. Kaldı |
+| Ah… / Bi' utanmasam | Bulunamadı | Temiz |
+
+Art arda iki satırımızın aynı şarkıda birlikte geçtiği bir örnek bulunamadı. Üç yakınlık not edildi: "Derdim Çok"ta "Geçer dedim" ile "Bir türlü geçmedi" art arda; BLOK3 "Kusura Bakma" nakaratında "özledim ama söyleyemiyorum" ile "Çok içtim" yakın, bizde kıta 1'in son iki satırında "özledim" ve "yine içtim" var; taslak iki ayrı Zakkum şarkısına birer satırla değiyor.
+
+Erişilemeyenler: genius.com (403), musixmatch, last.fm (402), YouTube izlenme sayıları. lrclib'de söz içi arama yok; söz içi eşleşmeler web aramasına ve aday şarkıların tek tek kontrolüne dayanıyor.
+
 ## Müzik
 
 Akor yürüyüşleri (Gm F Eb D7 Endülüs inişi; Gm Dm7 Cm) ortak malzeme, telif konusu değil. Melodi bu proje için yazıldı (`tanim.json`); ilk şarkının (`../sarki-01-varinca-yaz`) altyapı motoru ve düzen fikirleri yeniden kullanıldı, başka kaynaktan nota alınmadı. Ses örneklerinin lisansları: `../LISANSLAR.md`.
@@ -91,3 +118,7 @@ Bu tarama hukuki görüş değil. Yayından önce dağıtıcının içerik eşle
 v5'te yeni söz yok: nakarattan "kapına" kelimesi çıktı, satırların sırası aynı. Bu yüzden yeni tarama turu yapılmadı; beşinci turun sonucu geçerli.
 
 Müzik tarafı: yeni davul kalıbı (kick 1'de ve 3'ün "ve"sinde, trampet 2 ve 4'te) bizim tempodaki birçok hitte geçen ortak bir ritim; ritim kalıbı kimsenin kaydı değil, ses örnekleri bizim. Nakarat ezgisi hitlerin istatistiğine (nota uzunluğu, adım/atlama payı, yoğunluk) göre yeniden yazıldı; hiçbir şarkının ezgisi ölçülüp kopyalanmadı, ölçülen yalnız toplu sayılar.
+
+## v6 notu (17 Aralık)
+
+Söz tarafı: altıncı tur, yukarıda. Müzik tarafı: nakarat sekiz ölçüye çıktı ve ezgisi bu proje için yeniden yazıldı; kıta ezgileri de öyle. Nakarat sonrasındaki "Ah…" inen bir gam parçası (Re–Mi bemol–Re–Do–Si bemol–Do–La); belirli bir şarkıdan alınmadı. Sekizlik gitar vuruşu ve kıtadaki davul susları ortak düzen araçları. Hiçbir şarkının ezgisi ölçülüp kopyalanmadı; ölçülen yalnız toplu sayılar.

@@ -6,65 +6,73 @@
   "son_nakarat": 4.0
  },
  "L": {
-  "CA": [
-   "Utanmasam arıycam, utanmasam \"gel\" dicem",
-   "u Bb4 .75 1|tan D5 1 1.75|ma D5 1.75 2|sam C5 2 2.5|a Bb4 2.5 3|rıy C5 3 3.5|cam D5 3.5 4.25|u A4 4.75 5|tan C5 5 5.75|ma C5 5.75 6|sam Bb4 6 6.5|gel C5 6.5 7|di Bb4 7 7.5|cem A4 7.5 8"
+  "C1": [
+   "Utanmasam arıycam, \"gel\" dicem sana",
+   "u Bb4 .75 1|tan D5 1 1.75|ma D5 1.75 2|sam C5 2 2.5|a Bb4 2.5 3|rıy C5 3 3.5|cam D5 3.5 4.25|gel C5 5 5.75|di C5 5.75 6|cem A4 6 6.5|sa Bb4 6.5 7|na A4 7 8"
   ],
-  "CB": [
-   "Utanmasam gelicem, hiçbi' şey olmamış gibi",
-   "u Bb4 .75 1|tan Eb5 1 1.75|ma Eb5 1.75 2|sam D5 2 2.5|ge D5 2.5 3|li Eb5 3 3.5|cem F5 3.5 4.25|hiç D5 4.5 4.75|bi D5 4.75 5|şey Eb5 5 5.75|ol D5 6 6.5|ma C5 6.5 6.75|mış Bb4 6.75 7.25|gi A4 7.25 7.5|bi F#4 7.5 8"
+  "C2": [
+   "Kapına gelicem, hiçbi' şey olmamış gibi",
+   "ka Bb4 .75 1|pı Eb5 1 1.75|na Eb5 1.75 2|ge D5 2 2.5|li D5 2.5 3|cem Eb5 3 4|hiç D5 4.5 4.75|bi D5 4.75 5|şey Eb5 5 5.75|ol D5 6 6.5|ma C5 6.5 6.75|mış Bb4 6.75 7.25|gi A4 7.25 7.5|bi F#4 7.5 8"
+  ],
+  "C3": [
+   "Utanmasam sevicem, sarılıcam sana",
+   "u Bb4 .75 1|tan D5 1 1.75|ma D5 1.75 2|sam C5 2 2.5|se C5 2.5 3|vi D5 3 3.5|cem F5 3.5 4.5|sa D5 4.75 5|rı C5 5 5.5|lı Bb4 5.5 6|cam C5 6 6.5|sa Bb4 6.5 7|na A4 7 8"
+  ],
+  "C4": [
+   "Hiç gitmemişsin gibi, hiçbi' şey olmamış gibi",
+   "hiç Bb4 .5 1|git Eb5 1 1.75|me Eb5 1.75 2|miş D5 2 2.5|sin C5 2.5 3|gi D5 3 3.5|bi Bb4 3.5 4.25|hiç D5 4.5 4.75|bi D5 4.75 5|şey Eb5 5 5.75|ol D5 6 6.5|ma C5 6.5 6.75|mış Bb4 6.75 7.25|gi A4 7.25 7.5|bi F#4 7.5 8"
   ],
   "PCa": [
-   "Utanmasam, utanmasam",
-   "u Bb4 .5 1|tan D5 1 1.75|ma C5 1.75 2|sam Bb4 2 3.25|u A4 4.5 5|tan C5 5 5.75|ma Bb4 5.75 6|sam A4 6 7.5"
+   "Ah…",
+   "ah D5 .5 1.5|~ Eb5 1.5 2|~ D5 2 2.5|~ C5 2.5 3|~ Bb4 3 4|~ C5 4 4.5|~ A4 4.5 6.5"
   ],
   "PCb": [
-   "Ah, bi' utanmasam",
-   "ah D5 0 1|bi Bb4 1 1.25|u Bb4 1.25 1.5|tan D5 1.5 2.25|ma C5 2.25 2.5|sam Bb4 2.5 3.75"
+   "Bi' utanmasam",
+   "bi Bb4 1 1.25|u Bb4 1.25 1.5|tan D5 1.5 2.25|ma C5 2.25 2.5|sam Bb4 2.5 3.75"
   ],
   "PCz": [
-   "Ah, bi' utanmasam",
-   "ah D5 0 1|bi Bb4 1 1.25|u Bb4 1.25 1.5|tan D5 1.5 2.25|ma C5 2.25 2.5|sam Bb4 2.5 3.25|~ G4 3.25 4.75"
+   "Bi' utanmasam",
+   "bi Bb4 1 1.25|u Bb4 1.25 1.5|tan D5 1.5 2.25|ma C5 2.25 2.5|sam Bb4 2.5 3.25|~ G4 3.25 4.75"
   ],
   "V1a": [
-   "\"Sen bilirsin\" dedim giderken",
-   "sen G4 .5 1|bi A4 1 1.5|lir Bb4 1.5 2|sin A4 2 3|de G4 3.5 4|dim A4 4 4.5|gi Bb4 4.75 5|der C5 5 6|ken A4 6 7.25"
+   "\"Sen bilirsin\" dedim giderken, öyle demicektim",
+   "sen G4 .5 1|bi A4 1 1.25|lir Bb4 1.25 1.75|sin A4 1.75 2.25|de G4 2.5 2.75|dim A4 2.75 3.25|gi Bb4 3.25 3.5|der C5 3.5 4|ken A4 4 4.75|öy D5 5 5.5|le C5 5.5 6|de Bb4 6 6.25|mi A4 6.25 6.5|cek G4 6.5 6.75|tim A4 6.75 7.75"
   ],
   "V1b": [
-   "Çocuklara \"geçti\" dedim, geçmedi",
-   "ço G4 .5 1|cuk G4 1 1.5|la A4 1.5 1.75|ra Bb4 1.75 2.25|geç C5 2.5 3|ti Bb4 3 3.5|de G4 3.5 3.75|dim G4 3.75 4.25|geç C5 5 5.5|me Bb4 5.5 6|di G4 6 7.25"
+   "Çocuklara \"geçti\" dedim ama bi' türlü geçmedi",
+   "ço G4 .5 .75|cuk G4 .75 1.25|la A4 1.25 1.5|ra Bb4 1.5 2|geç C5 2 2.5|ti Bb4 2.5 3|de A4 3 3.25|dim G4 3.25 3.75|a A4 4 4.25|ma Bb4 4.25 4.5|bi C5 4.5 4.75|tür Eb5 4.75 5.25|lü D5 5.25 5.75|geç C5 6 6.5|me Bb4 6.5 6.75|di G4 6.75 7.75"
   ],
   "V1c": [
-   "Bi' aydır yazıp yazıp siliyorum",
-   "bi Bb4 .5 .75|ay Bb4 .75 1.25|dır A4 1.25 2|ya Bb4 2.5 2.75|zıp C5 2.75 3.25|ya Bb4 3.5 3.75|zıp C5 3.75 4.5|si C5 5 5.25|li D5 5.25 5.75|yom[yorum] A4 5.75 7"
+   "Bi' aydır \"özledim\" yazıp yazıp siliyorum",
+   "bi Bb4 .5 .75|ay Bb4 .75 1.25|dır A4 1.25 1.75|öz D5 2 2.5|le C5 2.5 2.75|dim Bb4 2.75 3.5|ya Bb4 3.75 4|zıp C5 4 4.5|ya Bb4 4.75 5|zıp C5 5 5.5|si Bb4 5.75 6|li C5 6 6.5|yom[yorum] A4 6.5 7.5"
   ],
   "V1d": [
-   "Saat üç, içtim, elimde telefon",
-   "saat G4 .5 1.25|üç Bb4 1.25 2.25|iç C5 2.75 3.25|tim Bb4 3.25 4|e G4 4.5 4.75|lim Bb4 4.75 5.25|de G4 5.25 5.75|te G4 6 6.25|le A4 6.25 6.5|fon C5 6.5 7.5"
+   "Saat üç, yine içtim, elimde telefonum",
+   "saat G4 .5 1.25|üç Bb4 1.25 2|yi C5 2.5 2.75|ne C5 2.75 3|iç Eb5 3 3.5|tim C5 3.5 4.25|e Bb4 4.75 5|lim C5 5 5.5|de Bb4 5.5 6|te G4 6 6.25|le A4 6.25 6.5|fo Bb4 6.5 6.75|num C5 6.75 7.75"
   ],
   "P1": [
    "Adın ekranda, bakıyorum",
    "a Bb4 0 .25|dın Bb4 .25 .75|ek C5 1 1.25|ran D5 1.25 1.75|da C5 1.75 2.25|ba D5 2.5 2.75|kı Eb5 2.75 3.25|yom[yorum] D5 3.25 3.9"
   ],
   "P2": [
-   "Bi' basamıyorum şuna",
-   "bi A4 0 .5|ba C5 1.5 1.75|sa C5 1.75 2.25|mı A4 2.25 2.5|yom[yorum] A4 2.5 3|şu C5 3.1 3.4|na F#4 3.4 3.9"
+   "Bi' basamıyorum şu tuşa",
+   "bi A4 0 .5|ba C5 1.25 1.5|sa C5 1.5 2|mı A4 2 2.25|yom[yorum] A4 2.25 2.75|şu C5 2.9 3.15|tu A4 3.15 3.4|şa F#4 3.4 3.9"
   ],
   "V2a": [
-   "Sen iyi misin? İyisindir",
-   "sen G4 .5 1|i A4 1 1.25|yi Bb4 1.25 1.75|mi A4 1.75 2|sin G4 2 3|i A4 4.5 4.75|yi C5 4.75 5.5|sin Bb4 5.5 6|dir A4 6 7.25"
+   "Sen iyi misin? İyisindir, iyi ol sen",
+   "sen G4 .5 1|i A4 1 1.25|yi Bb4 1.25 1.75|mi A4 1.75 2|sin G4 2 2.75|i A4 3.25 3.5|yi C5 3.5 4|sin Bb4 4 4.5|dir A4 4.5 5.25|i Bb4 5.5 5.75|yi C5 5.75 6.25|ol Bb4 6.25 6.75|sen A4 6.75 7.75"
   ],
   "V2b": [
-   "Annem sordu geçen, \"bilmem\" dedim",
-   "an G4 .5 1|nem G4 1 1.5|sor Bb4 1.5 2|du G4 2 2.5|ge A4 2.5 2.75|çen Bb4 2.75 3.5|bil C5 4.5 5.25|mem Bb4 5.25 5.75|de G4 5.75 6.25|dim G4 6.25 7.25"
+   "Annem sordu geçen, \"bilmem\" dedim, bilmez miyim",
+   "an G4 .5 .75|nem G4 .75 1.25|sor Bb4 1.25 1.75|du G4 1.75 2|ge A4 2 2.25|çen Bb4 2.25 3|bil C5 3.5 4|mem Bb4 4 4.5|de G4 4.5 4.75|dim G4 4.75 5.25|bil C5 5.5 6|mez Eb5 6 6.5|mi D5 6.5 6.75|yim C5 6.75 7.75"
   ],
   "V2c": [
-   "Hiç mi özlemedin, bi' kere?",
-   "hiç D5 .5 1.25|mi C5 1.25 1.5|öz C5 1.5 2|le D5 2 2.5|me C5 2.5 2.75|din A4 2.75 3.5|bi Bb4 4.5 5|ke C5 5 5.5|re A4 5.5 7"
+   "Hiç mi özlemedin beni, bi' kere olsun?",
+   "hiç D5 .5 1.25|mi C5 1.25 1.5|öz C5 1.5 2|le D5 2 2.25|me C5 2.25 2.5|din Bb4 2.5 3|be A4 3 3.25|ni Bb4 3.25 4|bi Bb4 4.75 5|ke C5 5 5.5|re D5 5.5 6|ol C5 6 6.5|sun D5 6.5 7.75"
   ],
   "V2d": [
-   "Benim canım yanıyor hâlâ",
-   "be G4 .5 1|nim Bb4 1 1.5|ca Bb4 1.5 2|nım C5 2 2.75|ya G4 3 3.25|nı Bb4 3.25 3.75|yo[yor] G4 3.75 4.5|hâ C5 5 5.75|lâ G4 5.75 7.25"
+   "Ama benim canım yanıyor hâlâ",
+   "a G4 .5 .75|ma G4 .75 1|be Bb4 1 1.25|nim C5 1.25 1.75|ca Eb5 2 2.5|nım D5 2.5 3.25|ya C5 3.5 3.75|nı Bb4 3.75 4.25|yo[yor] G4 4.25 5|hâ C5 5.5 6.25|lâ Bb4 6.25 7|~ G4 7 7.75"
   ],
   "B1": [
    "Çok güzeldik be, yalan mı?",
@@ -87,8 +95,8 @@
     "D7"
    ],
    [
-    "CA",
-    "CB"
+    "C1",
+    "C2"
    ],
    "none",
    8
@@ -146,10 +154,10 @@
     "D7"
    ],
    [
-    "CA",
-    "CB",
-    "CA",
-    "CB"
+    "C1",
+    "C2",
+    "C3",
+    "C4"
    ],
    "full",
    8
@@ -224,10 +232,10 @@
     "D7"
    ],
    [
-    "CA",
-    "CB",
-    "CA",
-    "CB"
+    "C1",
+    "C2",
+    "C3",
+    "C4"
    ],
    "full",
    8
@@ -281,10 +289,10 @@
     "D7"
    ],
    [
-    "CA",
-    "CB",
-    "CA",
-    "CB"
+    "C1",
+    "C2",
+    "C3",
+    "C4"
    ],
    "full",
    8

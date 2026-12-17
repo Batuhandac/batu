@@ -211,6 +211,24 @@ Davul programı (nakarat, vuruş başına): kick 0,5 · trampet 0,5 · hi-hat 1,
 
 Rehber ses yapay olduğu için çarpma, perde oynaması ve bağlı geçiş sayıları hitlerle kıyaslanamaz. Bunları senin sesin getirecek.
 
+### 7.1 v6 (kullanıcının düzeltmelerinden sonra)
+
+v6'da söz ve nakaratın yapısı değişti (`muzik/sarki-02-utanmasam/sozler.md`); nakarat gitarı sekizlik taramaya geçti. Aynı kesitler yeniden ölçüldü:
+
+| Ölçü | Hitler, bizim tempo | v5 (iki nakarat kesiti) | v6 (iki nakarat kesiti) |
+|---|---|---|---|
+| Davul (dB) | −4,7 (−6,5 … −4,1) | −5,8 / −5,2 | −5,9 / −5,0 |
+| Bas (dB) | −7,65 (−8,7 … −5,6) | −6,4 / −5,9 | −6,8 / −5,9 |
+| Öteki çalgılar (dB) | −12,1 (−13,9 … −10,2) | −12,1 / −12,9 | −11,9 / −12,0 |
+| Vokal (dB) | −5,25 (−7,3 … −4,1) | −4,1 / −4,7 | −3,9 / −5,1 |
+| Hece hızı (/sn) | 2,91 (2,54–3,25) | 2,66 / 2,75 | 2,16 / 2,28 |
+| Eşlik çalgısı atağı (/sn) | 3,4 (2,3–4,1) | 1,2 / 2,2 | 1,2 / 2,3 |
+| Kıtada bir vuruştan uzun nota | %4 (2–6) | %13 | %4 / %6 |
+
+- **Denge** aynı kaldı. Davul, bas ve öteki çalgılar hit aralığında; rehber vokal üst sınırda (ilk kesitte 0,2 dB üstünde).
+- **Hece hızı** sesten ölçümde hitlerin alt çeyreğinin altına indi. Bu sayı yapay seste oynak: aynı notalar iki ayrı söyletişte ilk kesitte 2,48 ve 2,16 ölçüldü. Kâğıt üstünde nakarat hâlâ hit ortancasının biraz üstünde (iki ölçüde 13,5 hece; hitlerde 12,3). İki ölçü ayrışıyor, çünkü sesten ölçüm hitlerde geri vokali ve süs notalarını da hece sayıyor; tek sesli yapay rehberde bunlar yok. İkinci kesit ayrıca nakarat sonrasındaki uzun "Ah"ı içeriyor.
+- **Eşlik atağı** gitar her sekizlikte vurduğu hâlde neredeyse değişmedi. Ya bu ölçü hafif tarama vuruşlarını saymıyor ya da eşliğimiz hitlerdeki gibi öne çıkan bir çalgı cümlesi taşımadığı için seyrek okunuyor. Hangisi olduğunu bu cetvelle ayıramadım; açık duruyor.
+
 ## 8. Sınırlar
 
 - 30 saniyelik kesit şarkının tamamı değil; çoğu nakarat. Kıta ile nakarat arasındaki fark bu ölçümde yok.

@@ -218,12 +218,16 @@ if "acilis" in SEC:
     na = SEC["acilis"][1]; pick("acilis", "parmak", 72, bars=range(0, na - 1)); pick("acilis", "tutus", 76, bars=[na - 1])
 # Kıta 1: parmakla gitar; 808 ve seyrek kick 3. ölçüde, hi-hat 5. ölçüden
 pick("verse1", "parmak", 74); bass("verse1", P_LONG)
-kicks("verse1", [0, 2.5], bars=range(2, 8)); claps("verse1", 66, bars=range(2, 8)); hats("verse1", "4" if DUZ else "8", bars=range(4, 8))
+kicks("verse1", [0, 2.5], bars=range(2, 8))
+if DUZ:   # ikinci beyit (5. ölçüden) tek başına kesilip paylaşılabilsin: önünde bir vuruş nefes, sonra ritim dolu girer
+    claps("verse1", 66, bars=range(2, 4)); claps("verse1", 84, bars=range(4, 8)); hats("verse1", "8s", bars=range(4, 8))
+else:
+    claps("verse1", 66, bars=range(2, 8)); hats("verse1", "8", bars=range(4, 8))
 def pre(name):
     strum(name, "tutus", 86, bars=[0]); strum(name, "yarim", 88, bars=[1])
     strings(name, 56); hats(name, "build"); riser(SEC[name][0] + 8, bars=2)
 def chorus(name, son=False):
-    strum(name, "chuck", 90 if son else 86)
+    strum(name, "chuck8" if DUZ else "chuck", 90 if son else 86)   # hitlerde eşlik daha sık vuruyor (dinleme ölçümü)
     if son: pick(name, "parmak", 62); strings(name, 66, 12)
     elif DUZ: pass                                            # az öğe: gitar + davul + bas; yaylı yalnız son nakaratta
     else: strings(name, 58)
@@ -237,6 +241,7 @@ pre("pre1"); chorus("chorus1"); post("post1")
 # Kıta 2: tek gitarla chuck'lı tarama (solda) + parmakla gitar, davul ve 808 daha dolu
 strum("verse2", "chuck", 70, tek=True); pick("verse2", "parmak", 60)
 kicks("verse2", K_V2); claps("verse2", 80); hats("verse2", "8s" if DUZ else "8"); bass("verse2", P_LONG)
+if DUZ: impact(SEC["verse2"][0] + 24, 0.3)           # soru satırında davul susar, cevap satırında geri gelir
 pre("pre2"); chorus("chorus2"); post("post2")
 # Köprü: sadece gitar ve ses; son iki ölçüde akor tutuşları (bII = Abmaj7, sonra D7)
 nbr = SEC["bridge"][1]
@@ -262,7 +267,9 @@ STOPS_FULL = [
 if "son_nakarat" in S.DURAK:      # son nakaratın son satırında söz değişiyorsa duyulsun: orada müzik susar
     STOPS_FULL.append((line_beat("chorus3", len(SEC["chorus3"][3]) - 1) + S.DURAK["son_nakarat"], SEC["tag"][0]))
 STOPS_DRUM = [(line_beat(sec, 0) + 6.0, line_beat(sec, 1)) for sec in ("chorus1", "chorus2", "chorus3")]
-if DUZ: STOPS_DRUM = []        # düz ritimde nakarat kesintisiz akar
+if DUZ:                        # düz ritimde nakarat kesintisiz akar; davul yalnız kıtalarda iki yerde susar
+    STOPS_DRUM = [(SEC["verse1"][0] + 15, SEC["verse1"][0] + 16),      # kıta 1: ikinci beyitten önce bir vuruş nefes
+                  (SEC["verse2"][0] + 16, SEC["verse2"][0] + 24)]      # kıta 2: soru satırı gitar ve sesle
 
 # ---------- MIDI kanallarını örneklerle çal ----------
 def render_events(events, sf2path, tag, program=0, gain="0.5"):

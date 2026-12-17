@@ -96,6 +96,13 @@ class Gitar:
             self.chuck(b + 1, v * .9); self.vurus(b + 1.5, akor, "U", v * .65, teller="ust3")
             self.vurus(b + 2.5, akor, "U", v * .75, teller="ust")
             self.chuck(b + 3, v * .9); self.vurus(b + 3.5, akor, "U", v * .65, teller="ust3")
+        elif kalip == "chuck8":     # D u X U d U X U  (sekizlik yürüyüş; 2 ve 4'te tok vuruş, aradaki yukarılar hafif)
+            self.vurus(b, akor, "D", v)
+            self.vurus(b + .5, akor, "U", v * .6, teller="ust3")
+            self.chuck(b + 1, v * .9); self.vurus(b + 1.5, akor, "U", v * .72, teller="ust3")
+            self.vurus(b + 2, akor, "D", v * .8, teller="ust")
+            self.vurus(b + 2.5, akor, "U", v * .78, teller="ust")
+            self.chuck(b + 3, v * .9); self.vurus(b + 3.5, akor, "U", v * .72, teller="ust3")
         elif kalip == "yarim":      # yarım zaman: 1'de uzun aşağı, 2.5'ta yukarı, 3'te chuck
             self.vurus(b, akor, "D", v, d=3)
             self.vurus(b + 2.5, akor, "U", v * .6, teller="ust3")
