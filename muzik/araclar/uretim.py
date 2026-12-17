@@ -95,11 +95,13 @@ def klarnet_cevap(name):
     for x, d, nt in S.KLARNET: note("klarnet", b + x, d * 0.95, S.p(nt) - 12, 92 if x == 0 else 80, jit=0.008)
 
 CLAP = 59
+DUZ = getattr(S, "DUZEN", "yarim") == "duz"     # düz ritim: trampet 2 ve 4'te (sarki01.py'deki nota bak)
+GERI = (1, 3) if DUZ else (2,)                  # trampet / el çırpmanın düştüğü vuruşlar (0'dan sayarak)
 def claps(name, vel=96, bars=None):
     b0, n = SEC[name][0], SEC[name][1]
     for bar in range(n):
         if bars is not None and bar not in bars: continue
-        note("perk", b0 + 4 * bar + 2, 0.4, CLAP, vel, jit=0.004)
+        for x in GERI: note("perk", b0 + 4 * bar + x, 0.4, CLAP, vel, jit=0.004)
 
 def acoustic_bass(name, pattern=((0, 1.5), (1.5, 1), (2.5, 1.4))):
     for b, ch in chords_of(name):
@@ -140,7 +142,13 @@ def hats(name, mode, bars=None):
     for bar in range(n):
         if bars is not None and bar not in bars: continue
         bb = b0 + 4 * bar
-        if mode == "8":
+        if mode == "4":                           # dörtlük + ölçü sonunda bir "ve": çok seyrek
+            for k in range(4): put("hat", HAT, bb + k, 0.7 if k % 2 == 0 else 0.55)
+            put("hat", HAT, bb + 3.5, 0.4)
+        elif mode == "8s":                        # seyrek: 1'de ve "ve"lerde (ölçüde 5 vuruş); hitlerde vuruş başına ~1,3
+            for x, g in ((0, 0.75), (0.5, 0.45), (1.5, 0.6), (2.5, 0.7), (3.5, 0.55)): put("hat", HAT, bb + x + (0.012 if x % 1 else 0), g)
+            if bar % 4 == 3: put("hat", OHAT, bb + 3.5, 0.35)
+        elif mode == "8":
             for k in range(8): put("hat", HAT, bb + 0.5 * k + (0.02 if k % 2 else 0), 0.55 if k % 2 else 0.75)
         elif mode == "16":                        # on altılık: 94'te yarım zamanın iki katı hissi (~188)
             roll = bar % 4 == 3
@@ -159,7 +167,7 @@ def snares(name, bars=None):
     b0, n = SEC[name][0], SEC[name][1]
     for bar in range(n):
         if bars is not None and bar not in bars: continue
-        put("snare", SNR, b0 + 4 * bar + 2, 0.8)
+        for x in GERI: put("snare", SNR, b0 + 4 * bar + x, 0.8)
 
 B808 = []                                            # (vuruş, süre, nota)
 def bass(name, pattern):
@@ -170,6 +178,10 @@ def bass(name, pattern):
         for x, d, iv in pattern: B808.append((b + x, d, r + iv))
 P_LONG = [(0, 3.6, 0)]
 P_CHORUS = [(0, 0.7, 0), (0.75, 1.6, 0), (2.5, 0.6, 0), (3.25, 0.7, 0)]
+K_FULL, K_V2 = [0, 0.75, 2.5, 3.25], [0, 2.5, 3.25]
+if DUZ:                                          # kick 1'de ve "3-ve"de; 808 kick'le birlikte vurur
+    K_FULL = K_V2 = [0, 2.5]
+    P_CHORUS = [(0, 2.3, 0), (2.5, 1.4, 0)]
 def render_808():
     y = np.zeros(N); prev = None
     for b, d, m in sorted(B808):
@@ -206,23 +218,25 @@ if "acilis" in SEC:
     na = SEC["acilis"][1]; pick("acilis", "parmak", 72, bars=range(0, na - 1)); pick("acilis", "tutus", 76, bars=[na - 1])
 # Kıta 1: parmakla gitar; 808 ve seyrek kick 3. ölçüde, hi-hat 5. ölçüden
 pick("verse1", "parmak", 74); bass("verse1", P_LONG)
-kicks("verse1", [0, 2.5], bars=range(2, 8)); claps("verse1", 66, bars=range(2, 8)); hats("verse1", "8", bars=range(4, 8))
+kicks("verse1", [0, 2.5], bars=range(2, 8)); claps("verse1", 66, bars=range(2, 8)); hats("verse1", "4" if DUZ else "8", bars=range(4, 8))
 def pre(name):
     strum(name, "tutus", 86, bars=[0]); strum(name, "yarim", 88, bars=[1])
     strings(name, 56); hats(name, "build"); riser(SEC[name][0] + 8, bars=2)
 def chorus(name, son=False):
     strum(name, "chuck", 90 if son else 86)
     if son: pick(name, "parmak", 62); strings(name, 66, 12)
+    elif DUZ: pass                                            # az öğe: gitar + davul + bas; yaylı yalnız son nakaratta
     else: strings(name, 58)
-    kicks(name, [0, 0.75, 2.5, 3.25]); claps(name, 104); snares(name); hats(name, "16")
+    kicks(name, K_FULL); claps(name, 104); snares(name); hats(name, "8s" if DUZ else "16")
     bass(name, P_CHORUS); impact(SEC[name][0], 0.7 if son else 0.5)
 def post(name):
-    strum(name, "pop", 84); kicks(name, [0, 0.75, 2.5, 3.25]); claps(name, 100); snares(name); hats(name, "16")
-    bass(name, P_CHORUS); strings(name, 48); klarnet_cevap(name)
+    strum(name, "pop", 84); kicks(name, K_FULL); claps(name, 100); snares(name); hats(name, "8s" if DUZ else "16")
+    bass(name, P_CHORUS); klarnet_cevap(name)
+    if not DUZ: strings(name, 48)                             # düz düzende nakarat sonrasının tek rengi klarnet
 pre("pre1"); chorus("chorus1"); post("post1")
 # Kıta 2: tek gitarla chuck'lı tarama (solda) + parmakla gitar, davul ve 808 daha dolu
 strum("verse2", "chuck", 70, tek=True); pick("verse2", "parmak", 60)
-kicks("verse2", [0, 2.5, 3.25]); claps("verse2", 80); hats("verse2", "8"); bass("verse2", P_LONG)
+kicks("verse2", K_V2); claps("verse2", 80); hats("verse2", "8s" if DUZ else "8"); bass("verse2", P_LONG)
 pre("pre2"); chorus("chorus2"); post("post2")
 # Köprü: sadece gitar ve ses; son iki ölçüde akor tutuşları (bII = Abmaj7, sonra D7)
 nbr = SEC["bridge"][1]
@@ -248,6 +262,7 @@ STOPS_FULL = [
 if "son_nakarat" in S.DURAK:      # son nakaratın son satırında söz değişiyorsa duyulsun: orada müzik susar
     STOPS_FULL.append((line_beat("chorus3", len(SEC["chorus3"][3]) - 1) + S.DURAK["son_nakarat"], SEC["tag"][0]))
 STOPS_DRUM = [(line_beat(sec, 0) + 6.0, line_beat(sec, 1)) for sec in ("chorus1", "chorus2", "chorus3")]
+if DUZ: STOPS_DRUM = []        # düz ritimde nakarat kesintisiz akar
 
 # ---------- MIDI kanallarını örneklerle çal ----------
 def render_events(events, sf2path, tag, program=0, gain="0.5"):
@@ -334,6 +349,8 @@ CH = {   # kanal zinciri, pan (-1 sol, +1 sağ), yankı gönderimi
 }
 LEVEL = {"gitarP": -19, "gitarL": -20, "gitarR": -20, "klarnet": -21, "yayli": -26, "perk": -23, "akbas": -19,
          "kick": -17, "bas808": -16, "hat": -25, "snare": -25, "fx": -28}
+if DUZ:   # dinleme ölçümü: hitlerde davul önde (mix'e göre ~-5 dB), eşlik çalgıları geride (~-12,5 dB)
+    LEVEL.update({"gitarP": -21.5, "gitarL": -22.5, "gitarR": -22.5, "yayli": -28, "kick": -12.5, "bas808": -18.5, "snare": -16.5, "perk": -17.5, "hat": -26})
 ANA_DIS = ("akbas",)                                   # yalnız akustik sürümde
 AKUSTIK = ("gitarP", "gitarL", "gitarR", "yayli", "klarnet", "akbas")
 meter = pyln.Meter(FS)

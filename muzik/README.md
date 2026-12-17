@@ -14,7 +14,8 @@
 | [`sarki-01-varinca-yaz/`](sarki-01-varinca-yaz/) | İlk single "VARINCA YAZ": sözler, özgünlük kontrolü, prodüksiyon planı, AI demo rehberi, MIDI, rehber vokal, önizlemeler ve prova sayfası |
 | [`kancalar/`](kancalar/) | Kanca seçimi: neden hikâye değil tek cümle, üç kancanın demosu, 25 ilk hitin ortak özellikleri, söz yazarı teknikleri |
 | [`sarki-02-utanmasam/`](sarki-02-utanmasam/) | "UTANMASAM" tam şarkı taslağı: sözler, akorlar (üç ton), özgünlük taraması, MIDI, üç tonda önizleme |
-| [`araclar/`](araclar/) | Taslak müziği, rehber vokali ve önizlemeleri üreten betikler; perde ölçer; sözü hitlerle (`soz_olc.py`) ve gerçek konuşmayla (`konusma_olc.py`) ölçen betikler |
+| [`araclar/`](araclar/) | Taslak müziği, rehber vokali ve önizlemeleri üreten betikler; perde ölçer; sözü hitlerle (`soz_olc.py`) ve gerçek konuşmayla (`konusma_olc.py`) ölçen betikler; notayı kâğıt üstünde ölçen `nota_olc.py`; kayıtları kanallara ayırıp ölçen `dinle/` |
+| [`../research_notes/Yapanlar nasıl yapıyor/`](../research_notes/Yapanlar%20nas%C4%B1l%20yap%C4%B1yor/README.md) | Ersay Üner ve öteki yazarlar nasıl yazıyor, müziği kim yapıyor (künyeler, prodüktörler), hitler nasıl duyuluyor (81 şarkının ölçümü); v5 buna göre yapıldı |
 | [`../research_notes/Önce konuşma/`](../research_notes/%C3%96nce%20konu%C5%9Fma/README.md) | İnsanlar nasıl ve ne konuşuyor, hitler konuşmadan nerede ayrılıyor, hit yazanlar kelimeyi nasıl buluyor; v4 sözü buna göre yazıldı |
 | [`../research_notes/Tek şarkı analizi/`](../research_notes/Tek%20şarkı%20analizi/) | Listedeki şarkıların söz, tempo ve yapı analizi; sanatçıların çıkış hikâyeleri. Sözler bu kurallara göre yazılıyor. |
 | [`yazarlik/`](yazarlik/) | Tarihli söz taslakları, ses notları, prompt'lar. "AI mı?" sorusuna kanıt ve MESAM kaydı için |
@@ -38,6 +39,9 @@
 
 **17 Aralık:** Söz dördüncü kez yazıldı (v4). Bu kez önce araştırma yapıldı: gerçek konuşma nasıl, hitler ondan nerede ayrılıyor, hit yazanlar kelimeyi nasıl buluyor ([`../research_notes/Önce konuşma/`](../research_notes/%C3%96nce%20konu%C5%9Fma/README.md)). Sonuç: söz, sanatçının konuşurken ağzından çıkan cümlelerden toplanıyor. O yüzden listenin ilk maddesi artık şu:
 
+**17 Aralık, ikinci tur:** Yalnız söze bakılmıştı; bu kez şarkıların sesi ölçüldü ve yapanların nasıl yaptığı araştırıldı ([`../research_notes/Yapanlar nasıl yapıyor/`](../research_notes/Yapanlar%20nas%C4%B1l%20yap%C4%B1yor/README.md)). Taslak v5 oldu: davul 2 ve 4'te, nakarat iki kat sık söyleniyor, çalgılar azaldı ve geriye çekildi. Söz aynı; nakarattan yalnız "kapına" çıktı.
+
+- [ ] **Nakaratı gitarla ya da çıplak sesle söyle.** Ağzına oturmayan hece ya da aceleye gelen yer varsa söyle. Hit yazanların hepsinde söz bu aşamada düzeliyor.
 - [ ] **Bir iki dakika anlat** (ses kaydı ya da düz yazı, düzeltmeden): utanmasan ne yapardın, ona tam olarak ne derdin, onu hatırlatan saçma bir şey var mı? Satırlar senin cümlelerinle değişecek. Ses kaydı depoya girmez.
 - [ ] Prova sayfasında üç tonu da nakaratta dene, hangisi rahat söyle (Sol, Mi ya da Re minör).
 - [ ] `sarki-02-utanmasam/sozler.md`'yi oku. Batan satırı söyle; yalnız onu değiştiririm.

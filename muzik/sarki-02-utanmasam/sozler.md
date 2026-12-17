@@ -1,9 +1,9 @@
-# Utanmasam: sözler (taslak v4, önce konuşma)
+# Utanmasam: sözler (taslak v5, dinleyerek)
 
 94 BPM · 64 ölçü · 2:43 · üç tonda önizleme (`onizleme/`).
 Fikir tek cümle: özlüyor, arayamıyor.
 
-v3'ten sonra yön senden geldi: önce insanların nasıl ve ne konuştuğuna, sonra sözün nasıl yazıldığına bak. Araştırma ve ölçüm: [`research_notes/Önce konuşma/`](../../research_notes/%C3%96nce%20konu%C5%9Fma/README.md). v4 o bulgularla yazıldı.
+v4'ten sonra yön yine senden geldi: yalnız söze bakılmış, şarkılar dinlenmemişti; yapanların nasıl yaptığını bilmek lazımdı. Araştırma ve ölçüm: [`research_notes/Yapanlar nasıl yapıyor/`](../../research_notes/Yapanlar%20nas%C4%B1l%20yap%C4%B1yor/README.md). v5'te sözler neredeyse aynı; değişen nakaratın hızı, davul ve çalgı dengesi.
 
 ## Söz
 
@@ -11,18 +11,16 @@ Söz ağızdan çıktığı gibi yazıldı (bi', dicem, arıycam); liste hitleri
 
 | Bölüm | Başlangıç | Satır | Hece |
 |---|---|---|---|
-| Açılış (yalnız gitar) | 0:00 | Utanmasam arıycam | 7 |
-| | | Utanmasam "gel" dicem | 7 |
+| Açılış (yalnız gitar) | 0:00 | Utanmasam arıycam, utanmasam "gel" dicem | 14 |
+| | | Utanmasam gelicem, hiçbi' şey olmamış gibi | 15 |
 | Kıta 1 | 0:10 | "Sen bilirsin" dedim giderken | 9 |
 | | | Çocuklara "geçti" dedim, geçmedi | 11 |
 | | | Bi' aydır yazıp yazıp siliyorum | 10 |
 | | | Saat üç, içtim, elimde telefon | 10 |
 | Nakarat öncesi | 0:31 | Adın ekranda, bakıyorum | 8 |
 | | | Bi' basamıyorum şuna (çıplak ses) | 7 |
-| Nakarat | 0:36 | Utanmasam arıycam | 7 |
-| | | Utanmasam "gel" dicem | 7 |
-| | | Utanmasam gelicem kapına | 10 |
-| | | Hiçbi' şey olmamış gibi | 8 |
+| Nakarat (dört ölçü, iki kez) | 0:36 | Utanmasam arıycam, utanmasam "gel" dicem | 14 |
+| | | Utanmasam gelicem, hiçbi' şey olmamış gibi | 15 |
 | Nakarat sonrası | 0:56 | Utanmasam, utanmasam | 8 |
 | | | Ah, bi' utanmasam | 6 |
 | Kıta 2 | 1:06 | Sen iyi misin? İyisindir | 9 |
@@ -32,13 +30,31 @@ Söz ağızdan çıktığı gibi yazıldı (bi', dicem, arıycam); liste hitleri
 | Nakarat öncesi, nakarat, nakarat sonrası | 1:27 | (aynı) | |
 | Köprü | 2:03 | Çok güzeldik be, yalan mı? | 8 |
 | | | Bi' "naber" yaz, yeter bana ("yeter bana" çıplak ses) | 8 |
-| Son nakarat | 2:13 | (aynı; "olmamış gibi"de müzik susar) | |
+| Son nakarat | 2:13 | (aynı; ikinci turda "hiçbi' şey olmamış gibi" çıplak ses) | |
 | Kapanış | 2:33 | Utanmasam, utanmasam | 8 |
 | | | Ah, bi' utanmasam (çıplak ses, sonra tek akor) | 6 |
 
-Söylenirken "siliyorum", "bakıyorum", "basamıyorum" sonu "-yom" diye, "yanıyor" "yanıyo" diye, "saat" tek hece çıkar; melodi buna göre yazıldı. Tekrarsız satır sayısı 18.
+Söylenirken "siliyorum", "bakıyorum", "basamıyorum" sonu "-yom" diye, "yanıyor" "yanıyo" diye, "saat" tek hece çıkar; melodi buna göre yazıldı. Tekrarsız satır sayısı 16; söylenen 34 satırın 18'i tekrar.
 
-## v3'ten ne değişti ve neden
+## v4'ten ne değişti ve neden
+
+| Bulgu (ölçüm ya da yapanların sözü) | v4'te | v5'te |
+|---|---|---|
+| Hitlerde nakarat iki ölçüde 12 hece söylüyor (bizim tempodaki 19 hitte; yarısı 11 ile 14 arasında) | İki ölçüde 7–10 hece; her satır iki ölçü | İki ölçüde 14–15 hece; her "Utanmasam…" bir ölçü |
+| Hitlerde bir vuruştan uzun nota az: notaların %4'ü (bizim tempoda çeyrekler %2–6) | Nakarat notalarının %31'i | Nakaratta yok; uzun nota yalnız nakarat sonrasında |
+| Hitlerde ezgi çoğunlukla adım adım yürüyor: aynı nota %15, adım %64, atlama %20 | Aynı nota %3, atlama %44 | Aynı nota %18, adım %60, atlama %23 |
+| Hitlerde bir ölçünün ritmi sonrakinde büyük ölçüde tekrarlanıyor | Her ölçü başka ritim | İlk üç ölçü birebir aynı ritim, dördüncü kapatıyor |
+| Ersay Üner'in sekiz hitinde söylenen satırların %53–73'ü tekrar; başlık nakaratta 4–18 kez | Tekrar %47 | Tekrar %53; "Utanmasam" şarkı boyunca 30 kez |
+| Bizim tempodaki 38 hitin 31'inde trampet 2. ve 4. vuruşta | Trampet yalnız 3. vuruşta (yarı zaman), on altılık hi-hat | Trampet 2 ve 4'te, kick 1'de ve 3'ün "ve"sinde, hi-hat seyrek |
+| Hitlerde davul önde, eşlik çalgıları geride; prodüktörlerin sözü "az element" | Çalgılar önde; nakaratta çift gitar, yaylı, davul, 808 | Nakaratta gitar, davul, 808; yaylı yalnız son nakaratta, klarnet yalnız nakarat sonrasında |
+
+Sözde değişen tek şey: nakarattan "kapına" çıktı ("Utanmasam gelicem kapına" → "Utanmasam gelicem"). Böylece üç "Utanmasam…" cümlesi aynı uzunlukta ve aynı ritimde.
+
+Yeni nakarat hit aralığının üst sınırında (iki ölçüde 14,5 hece; hitlerin dörtte üçü 14,4'ün altında). Söylerken nefes yetmiyorsa ya da aceleye geliyorsa söyle: ikinci "utanmasam"ı atıp "Utanmasam arıycam, 'gel' dicem" yaparım.
+
+Nakaratın vuruşlara nasıl oturduğu: `gitar.md`, "Nakaratın ritmi".
+
+## v3'ten v4'e ne değişmişti
 
 | Bulgu | v3'te | v4'te |
 |---|---|---|
@@ -55,7 +71,7 @@ Aynı kalan: kanca kelimesi "Utanmasam" ve nakarat sonrası tezahürat.
 
 Gerçek konuşma (4,6 milyon kelimelik yazışma) ve 110 liste hitiyle:
 
-| Ölçü | Konuşma | Hitler: ortanca (çeyrekler) | v2 | v3 | v4 |
+| Ölçü | Konuşma | Hitler: ortanca (çeyrekler) | v2 | v3 | v4 ve v5 |
 |---|---|---|---|---|---|
 | Yüklemi sonda cümle % | 45 | 42 (26–57) | 90 | 50 | **50** |
 | Soru olan cümle % | 12 | 8 (3–16) | 0 | 22 | **17** |
@@ -79,13 +95,13 @@ Beşinci tur, bütün satırlar: değiştirilmesi gereken yok (ayrıntı: `ozgun
 
 | An | Zaman |
 |---|---|
-| Açılış kancası: "Utanmasam arıycam / Utanmasam 'gel' dicem" | 0:00–0:10 |
+| Açılış: nakaratın tamamı, yalnız gitarla | 0:00–0:10 |
 | "Adın ekranda, bakıyorum / Bi' basamıyorum şuna" → nakarat | 0:30–0:46 |
-| "Utanmasam gelicem kapına / Hiçbi' şey olmamış gibi" + tezahürat | 0:46–1:04 |
+| Nakaratın ikinci turu + "Utanmasam, utanmasam / Ah, bi' utanmasam" | 0:46–1:04 |
 | "Bi' aydır yazıp yazıp siliyorum / Saat üç, içtim, elimde telefon" | 0:20–0:31 |
 | "Hiç mi özlemedin, bi' kere? / Benim canım yanıyor hâlâ" | 1:16–1:27 |
 | "Çok güzeldik be, yalan mı? / Bi' 'naber' yaz, yeter bana" | 2:02–2:13 |
-| Son: "Utanmasam gelicem kapına / Hiçbi' şey olmamış gibi" (müzik susar) + kapanış | 2:23–2:43 |
+| Son: "hiçbi' şey olmamış gibi" (müzik susar) + kapanış | 2:23–2:43 |
 
 ## Açık kalanlar
 
@@ -93,4 +109,5 @@ Beşinci tur, bütün satırlar: değiştirilmesi gereken yok (ayrıntı: `ozgun
 - Ton: Sol, Mi ya da Re minör.
 - İçki geçen satır ("Saat üç, içtim, elimde telefon") radyo ya da liste editörü için sorun olursa değişir.
 - Rehber vokal Piper sesiyle üretildi (CC BY-NC-SA 4.0, yalnız prova için; bkz. `../LISANSLAR.md`). Yayına girecek vokal senin sesin.
-- Önceki taslaklar git geçmişinde: v3 `3d40667`, v2 `067f9d3`.
+- Nakaratın hızı: hit aralığının üst sınırında. Ağzına oturmuyorsa bir "utanmasam" çıkar.
+- Önceki taslaklar git geçmişinde: v4 `74c7a64`, v3 `3d40667`, v2 `067f9d3`.

@@ -85,3 +85,9 @@ Akor yürüyüşleri (Gm F Eb D7 Endülüs inişi; Gm Dm7 Cm) ortak malzeme, tel
 ## Sınır
 
 Bu tarama hukuki görüş değil. Yayından önce dağıtıcının içerik eşleştirmesi ve bir insan kulağı (özellikle arabesk ve 90'lar pop bilen biri) ayrıca dinlemeli.
+
+## v5 notu (17 Aralık)
+
+v5'te yeni söz yok: nakarattan "kapına" kelimesi çıktı, satırların sırası aynı. Bu yüzden yeni tarama turu yapılmadı; beşinci turun sonucu geçerli.
+
+Müzik tarafı: yeni davul kalıbı (kick 1'de ve 3'ün "ve"sinde, trampet 2 ve 4'te) bizim tempodaki birçok hitte geçen ortak bir ritim; ritim kalıbı kimsenin kaydı değil, ses örnekleri bizim. Nakarat ezgisi hitlerin istatistiğine (nota uzunluğu, adım/atlama payı, yoğunluk) göre yeniden yazıldı; hiçbir şarkının ezgisi ölçülüp kopyalanmadı, ölçülen yalnız toplu sayılar.

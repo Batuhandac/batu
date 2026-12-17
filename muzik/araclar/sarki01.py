@@ -101,6 +101,10 @@ SONG = [
 # Durak yerleri (vuruş, satırın içinde): nakarat öncesinin ve köprünün son satırında müzik buradan
 # nakarata kadar susar, söz çıplak kalır.
 DURAK = {"pre": 2.5, "bridge": 4.5}
+# Davul düzeni: "yarim" = yarı zamanlı (trampet 3. vuruşta, on altılık hi-hat); "duz" = düz (trampet 2 ve 4'te,
+# kick 1'de ve 3'ün "ve"sinde, seyrek hi-hat). Dinleme ölçümünde 85-105 BPM hitlerin neredeyse hepsi "duz" çıktı
+# (research_notes/Yapanlar nasıl yapıyor/). tanim.json'da "DUZEN" ile seçilir.
+DUZEN = "yarim"
 # Başka bir şarkı aynı araçlarla üretilsin diye: SARKI=<tanim.json> verilirse söz, melodi ve bölüm
 # düzeni oradan okunur. {"L": {anahtar: [metin, melodi]}, "SONG": [[bölüm, etiket, ölçü sayısı,
 # akorlar, satırlar, davul, satır uzunluğu], ...], "DURAK": {...}}. Başlangıç ölçüleri sırayla hesaplanır.
@@ -115,6 +119,7 @@ if TANIM:
     for _name, _label, _n, _chords, _lines, _dmode, _lb in _t["SONG"]:
         SONG.append((_name, _label, _b, _n, _chords, _lines, _dmode, _lb)); _b += _n
     DURAK.update(_t.get("DURAK", {}))
+    DUZEN = _t.get("DUZEN", DUZEN)
 NBARS = SONG[-1][2] + SONG[-1][3]
 # Klarnet: nakarat sonrasının son ölçüsünde (D7) Hicaz cevabı. (vuruş, süre, nota)
 KLARNET = [(0, .5, "A5"), (.5, .25, "Bb5"), (.75, .25, "A5"), (1, .5, "G5"), (1.5, .5, "F#5"),
@@ -130,6 +135,12 @@ def drums(t, b, mode, idx, n):
     if mode == "none": return
     if mode == "build":                       # nakarat öncesi: kick yok, sadece yükselen trampet
         for x in range(16): hit(S, x * .25, 40 + 4 * x + 30 * (idx == n - 1))
+        return
+    if DUZEN == "duz":                        # trampet ve el çırpma 2 ve 4'te, kick 1 ve "3-ve", hi-hat sekizlik
+        for x in (0, 2.5): hit(K, x, 108)
+        for x in (1, 3): hit(S, x, 96 if mode == "full" else 70); hit(CL, x, 84 if mode == "full" else 56)
+        for x in ((0, .5, 1.5, 2.5, 3.5) if mode == "full" else (0, 1, 2, 3)): hit(HH, x, 70 if x % 1 == 0 else 50)
+        if idx == 0 and mode == "full": hit(CRASH, 0, 88)
         return
     for x in ([0, 2.5] if mode == "light" else [0, .75, 2.5, 3.25]): hit(K, x, 108)
     hit(S, 2, 96 if mode == "full" else 80); hit(CL, 2, 84 if mode == "full" else 60)

@@ -3,24 +3,16 @@
  "DURAK": {
   "pre": 1.2,
   "bridge": 4.5,
-  "son_nakarat": 2.8
+  "son_nakarat": 4.0
  },
  "L": {
-  "C1": [
-   "Utanmasam arıycam",
-   "u Bb4 .5 1|tan D5 1 1.75|ma C5 1.75 2|sam Bb4 2 3|a D5 3.5 4|rıy F5 4 5|cam D5 5 5.75|~ C5 5.75 7"
+  "CA": [
+   "Utanmasam arıycam, utanmasam \"gel\" dicem",
+   "u Bb4 .75 1|tan D5 1 1.75|ma D5 1.75 2|sam C5 2 2.5|a Bb4 2.5 3|rıy C5 3 3.5|cam D5 3.5 4.25|u A4 4.75 5|tan C5 5 5.75|ma C5 5.75 6|sam Bb4 6 6.5|gel C5 6.5 7|di Bb4 7 7.5|cem A4 7.5 8"
   ],
-  "C2": [
-   "Utanmasam \"gel\" dicem",
-   "u Bb4 .5 1|tan C5 1 1.75|ma Bb4 1.75 2|sam G4 2 3|gel Eb5 3.5 4.75|di D5 5 5.5|cem C5 5.5 6|~ A4 6 7.25"
-  ],
-  "C3": [
-   "Utanmasam gelicem kapına",
-   "u D5 .5 1|tan F5 1 1.75|ma Eb5 1.75 2|sam D5 2 3|ge D5 3.5 4|li F5 4 4.5|cem D5 4.5 5.25|ka A4 5.5 6|pı C5 6 6.5|na D5 6.5 7.5"
-  ],
-  "C4": [
-   "Hiçbi' şey olmamış gibi",
-   "hiç Bb4 .5 1|bi C5 1 1.5|şey D5 1.5 2.5|ol Eb5 3 3.5|ma D5 3.5 4|mış C5 4 5|gi Bb4 5.5 6|bi A4 6 7|~ F#4 7 7.75"
+  "CB": [
+   "Utanmasam gelicem, hiçbi' şey olmamış gibi",
+   "u Bb4 .75 1|tan Eb5 1 1.75|ma Eb5 1.75 2|sam D5 2 2.5|ge D5 2.5 3|li Eb5 3 3.5|cem F5 3.5 4.25|hiç D5 4.5 4.75|bi D5 4.75 5|şey Eb5 5 5.75|ol D5 6 6.5|ma C5 6.5 6.75|mış Bb4 6.75 7.25|gi A4 7.25 7.5|bi F#4 7.5 8"
   ],
   "PCa": [
    "Utanmasam, utanmasam",
@@ -95,8 +87,8 @@
     "D7"
    ],
    [
-    "C1",
-    "C2"
+    "CA",
+    "CB"
    ],
    "none",
    8
@@ -154,10 +146,10 @@
     "D7"
    ],
    [
-    "C1",
-    "C2",
-    "C3",
-    "C4"
+    "CA",
+    "CB",
+    "CA",
+    "CB"
    ],
    "full",
    8
@@ -232,10 +224,10 @@
     "D7"
    ],
    [
-    "C1",
-    "C2",
-    "C3",
-    "C4"
+    "CA",
+    "CB",
+    "CA",
+    "CB"
    ],
    "full",
    8
@@ -289,10 +281,10 @@
     "D7"
    ],
    [
-    "C1",
-    "C2",
-    "C3",
-    "C4"
+    "CA",
+    "CB",
+    "CA",
+    "CB"
    ],
    "full",
    8
@@ -314,5 +306,6 @@
    "light",
    8
   ]
- ]
+ ],
+ "DUZEN": "duz"
 }
