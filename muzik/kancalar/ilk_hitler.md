@@ -52,6 +52,34 @@ Aynı şarkı birden fazla satırda sayılabiliyor.
 - **Akustik sürümler fazladan iş yapıyor.** Zeynep Bastık'ı tanıtan şarkı akustik bir cover (YouTube'da yaklaşık 173 milyon). Dedublüman "Belki"nin akustik videosu resmi klibin yaklaşık 4 katı izlenmiş. Melike Şahin'in canlı videosu stüdyo videosunu geçmiş.
 - **TikTok'u kaynakla doğrulayamadık.** Haberler çoğu şarkı için "sosyal medyada yayıldı" diyor; TikTok adı yalnızca bir şarkıda (Sefo, "Bilmem Mi?") geçiyor. TikTok'un önemsiz olduğu anlamına gelmiyor, ama elimizde kanıt da yok.
 
+## Ek (17 Aralık): aynı adla kaç kayıt var, kaçı dinleniyor
+
+Soru şuydu: bizim yazdığımız türden sözleri kullanan dinlenmeyen çok kayıt vardır; onlardan nasıl ayrılacağız? Önce bunun doğru olup olmadığına baktım. Deezer'da 13 hit adını aradım (`../araclar/ayni_ad.py`), adı birebir aynı olan kayıtları sanatçıya göre teke indirdim.
+
+| Başlık | Aynı adla kaç sanatçı | Dinlenmeyen | Öne çıkan |
+|---|---|---|---|
+| Kusura Bakma | 193 | 188 | BLOK3 |
+| Sonbahar | 150 | 142 | Era7capone |
+| Affetmem | 114 | 110 | BLOK3 |
+| Kırgınım | 77 | 76 | BLOK3 |
+| Aşk Olsun | 56 | 52 | Bahadır Sağlam, Çakal (ikisi de orta sırada) |
+| Bir Kez Daha | 35 | 34 | Poizi (orta sırada) |
+| Belki | 23 | 20 | Dedublüman |
+| Keşke | 22 | 17 | BLOK3 |
+| Kayıp Kalp | 21 | 20 | BLOK3 |
+| Mahvettim | 18 | 17 | Çakal (orta sırada) |
+| Vur | 17 | 13 | BLOK3 |
+| Sevmeyi Denemedin | 8 | 7 | BLOK3 |
+| Ayrılıyoruz | 4 | 3 | Zeki Arkun |
+
+"Dinlenmeyen": Deezer sıra değeri 150 binin altında (ölçülebilir dinlenmesi olmayan kayıtlara 100 bin veriliyor). 13 başlıkta toplam 738 sanatçı aynı adı kullanmış; 699'u (%95) dinlenmiyor.
+
+Bizim sözdeki ifadeler için aynı sayım: "Silemedim" 26 sanatçı, "Eski Fotoğraflar" 21 sanatçı, hepsi dinlenmiyor. "Utanmasam" adıyla tek kayıt var, o da tanınmıyor.
+
+**Okuma.** Aynı sözü yüzlerce kişi kullanmış, biri öne çıkmış. Söz tek başına ayırmıyor. Ayıranlar bu dosyadaki "kimse sıfırdan gelmiyor" tablosunda ve `../../research_notes/Tek şarkı analizi/sanatci_vakalari.md`'de: söyleyenin kendi sesi ve kendi hikâyesi, arka arkaya çıkan şarkılar, başkasından ödünç alınan kitle (düet, kolektif, şirket), ilk şarkının elle yayılması.
+
+Sınırlar: başlık başına en çok 300 arama sonucu okundu; uzun listelerde sayı alt sınırdır. Dinlenmeyen kayıtların bir kısmı hitten sonra, onun adıyla yüklenmiş (kopya ve yapay zekâ kanalları); sayım hitten önce olanları ayırmıyor. Sıra değeri Deezer'ın, Spotify'ın değil.
+
 ## Bizim için ne demek
 
 1. **"Bir haftada ilk 50" planı gerçekçi değil; iki ile beş ay aynı şarkıyı itmek gerçekçi.** Rampasız üç solo şarkının üçü de böyle yükselmiş.
