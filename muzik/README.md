@@ -13,7 +13,7 @@
 | [`kurulum.md`](kurulum.md) | Bilgisayara ne kurulacak: ücretsizler önce |
 | [`sarki-01-varinca-yaz/`](sarki-01-varinca-yaz/) | İlk single "VARINCA YAZ": sözler, özgünlük kontrolü, prodüksiyon planı, AI demo rehberi, MIDI, rehber vokal, önizlemeler ve prova sayfası |
 | [`kancalar/`](kancalar/) | Kanca seçimi: neden hikâye değil tek cümle, üç kancanın demosu, 25 ilk hitin ortak özellikleri, söz yazarı teknikleri |
-| [`sarki-02-utanmasam/`](sarki-02-utanmasam/) | "UTANMASAM" tam şarkı taslağı: sözler, akorlar (üç ton), özgünlük taraması, MIDI, üç tonda önizleme |
+| [`sarki-02-utanmasam/`](sarki-02-utanmasam/) | "UTANMASAM" tam şarkı taslağı: sözler, akorlar (üç ton), özgünlük taraması, MIDI, iki tonda önizleme |
 | [`araclar/`](araclar/) | Taslak müziği, rehber vokali ve önizlemeleri üreten betikler; perde ölçer; sözü hitlerle (`soz_olc.py`) ve gerçek konuşmayla (`konusma_olc.py`) ölçen betikler; notayı kâğıt üstünde ölçen `nota_olc.py`; kayıtları kanallara ayırıp ölçen `dinle/` |
 | [`../research_notes/Yapanlar nasıl yapıyor/`](../research_notes/Yapanlar%20nas%C4%B1l%20yap%C4%B1yor/README.md) | Ersay Üner ve öteki yazarlar nasıl yazıyor, müziği kim yapıyor (künyeler, prodüktörler), hitler nasıl duyuluyor (81 şarkının ölçümü); v5 buna göre yapıldı |
 | [`../research_notes/Önce konuşma/`](../research_notes/%C3%96nce%20konu%C5%9Fma/README.md) | İnsanlar nasıl ve ne konuşuyor, hitler konuşmadan nerede ayrılıyor, hit yazanlar kelimeyi nasıl buluyor; v4 sözü buna göre yazıldı |
@@ -42,6 +42,8 @@
 **17 Aralık, ikinci tur:** Yalnız söze bakılmıştı; bu kez şarkıların sesi ölçüldü ve yapanların nasıl yaptığı araştırıldı ([`../research_notes/Yapanlar nasıl yapıyor/`](../research_notes/Yapanlar%20nas%C4%B1l%20yap%C4%B1yor/README.md)). Taslak v5 oldu: davul 2 ve 4'te, nakarat iki kat sık söyleniyor, çalgılar azaldı ve geriye çekildi. Söz aynı; nakarattan yalnız "kapına" çıktı.
 
 **17 Aralık, üçüncü tur (v6):** v5'i dinleyip dört satır düzelttin ("Utanmasam sevicem", "ama bi' türlü geçmedi", "elimde telefonum", "şu tuşa") ve iki şey söyledin: "Utanmasam" çok tekrar ediyor, kıtalar TikTok için atlanmamalı. Dört satır aynen girdi, aynı mantık şarkının kalanına uygulandı: başlık 30 yerine 10 kez geçiyor, nakarat dört satır oldu, kıtalar uzadı ve her beyit tek başına kesilebiliyor. Ayrıntı: `sarki-02-utanmasam/sozler.md`.
+
+**17 Aralık, dördüncü tur (v7):** v6 için iki şey söyledin: ne yaşadıkları ve neden utandığı belli değil; "-yom" diye söylemiyoruz. Poizi, BLOK3 ve Çakal'ın 34 ayrılık şarkısında bağlamın nasıl verildiğine baktım (`research_notes/Yapanlar nasıl yapıyor/baglam.md`): çoğu ne olduğunu tek düz cümleyle söylüyor, yanına somut bir ayrıntı koyuyor. Söze bu eklendi ("O gece 'arama' dedim, kapıyı çarpıp çıktım", "Küsünce hep sen arardın", "Tokan hâlâ bileğimde"), "-yom" söyleyişleri kalktı. Bu turda önizleme iki tonda: Sol ve Mi minör.
 
 - [ ] **Nakaratı gitarla ya da çıplak sesle söyle.** Ağzına oturmayan hece ya da aceleye gelen yer varsa söyle. Hit yazanların hepsinde söz bu aşamada düzeliyor.
 - [ ] **Bir iki dakika anlat** (ses kaydı ya da düz yazı, düzeltmeden): utanmasan ne yapardın, ona tam olarak ne derdin, onu hatırlatan saçma bir şey var mı? Satırlar senin cümlelerinle değişecek. Ses kaydı depoya girmez.

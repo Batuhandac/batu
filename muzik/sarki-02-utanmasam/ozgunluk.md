@@ -2,7 +2,7 @@
 
 Kural: beat, melodi ve söz çalıntı olmayacak. Tema ortak olabilir; ayırt edici satır, başlık ya da kanca başka bir şarkıyla aynı olamaz.
 
-Yöntem: altı tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46). Geçerli söz v6; ona ait tur altıncısı, öncekiler kayıt için duruyor. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
+Yöntem: yedi tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46, yedinci tur 7). Geçerli söz v7; değişmeyen satırlar için altıncı tur, değişenler için yedinci tur geçerli, öncekiler kayıt için duruyor. İlk altı turu bir ajan, yedinciyi ben yaptım. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
 
 ## İlk tur (v1): iki gerçek çakışma
 
@@ -105,6 +105,25 @@ Art arda iki satırımızın aynı şarkıda birlikte geçtiği bir örnek bulun
 
 Erişilemeyenler: genius.com (403), musixmatch, last.fm (402), YouTube izlenme sayıları. lrclib'de söz içi arama yok; söz içi eşleşmeler web aramasına ve aday şarkıların tek tek kontrolüne dayanıyor.
 
+## Yedinci tur (v7, değişen yedi satır): bir kelimenin yeri değişti
+
+17 Aralık. Bağlam için değişen yedi satırın ayırt edici 12 ifadesi: dört katalogda 48 başlık sorgusu (iTunes TR, Deezer, MusicBrainz, lrclib; her birinde 12), 7 web araması, aynı adlı üç şarkıda lrclib satır kontrolü, indirilmiş 225 şarkının sözünde yerel arama. Bu turu ben yaptım; altıncı turdan dar.
+
+| Satır | Bulunan | Karar |
+|---|---|---|
+| O gece "arama" dedim, kapıyı çarpıp çıktım | "Kapıyı çarpıp çıktım" başlıkta yok. "Bir Daha Arama" adlı tanınmayan kayıtlar var (Sağnak Beren, VELNORA, Semih); ilk yazdığım "bi' daha arama" bu yüzden "arama" oldu. "Kapıyı Çarptım": Selin Onay (2024), tanınmıyor | Temiz |
+| Hiç gitmemişim gibi, hiçbi' şey olmamış gibi | Tam başlık: Metin Tutmaz, "Sanki Hiç Gitmemişim Gibi" (2026), tanınmıyor. Altıncı turdaki Zakkum satırı ("Hiç gitmemişsin gibi") artık sözde yok | Temiz |
+| Küsünce hep sen arardın, bu sefer aramadın | Bulunamadı | Temiz |
+| Annem seni sordu geçen, "bilmem" dedim, bilmez miyim | "Annem seni sordu" bulunamadı; kalanı altıncı turda temizdi | Temiz |
+| İki yıl, az mı? Çok güzeldik be, yalan mı? | "İki yıl, az mı" bulunamadı. "Çok güzeldik be, yalan mı?" beşinci turda düşük notla geçmişti ("Yalan mı?" bilinen başlık; ortak yalnız soru) | Temiz |
+| Tokan hâlâ bileğimde, canım yanıyor | "Tokan", "bileğimde" başlıkta ve indirilen sözlerde yok. "Canım Yanıyor" bilinen başlık (Azer Bülbül, Çağan Şengül, Hümeyra); deyim | Düşük not. Kaldı |
+| Haklıydın, büyük konuştum (ilk yazılan) | Göksel, "Haklıydın" (2022, sıra değeri 77 bin): başlık; nakarat satırları "Haklıydın, …" diye açılıyor, altı kez, birinde "aramadığın" da geçiyor. Nilüfer / Aysun Kocatepe, "Haklıydın Aslında" (1992): "sen haklıydın aslında" | **Sıra değişti** |
+| Büyük konuştum, haklıydın (yerine gelen) | "Büyük konuştum" başlıkta ve indirilen sözlerde yok. "Haklıydın" artık satır sonunda tek kelime | İsteğe bağlı not. Kaldı |
+
+Art arda iki satırımızın aynı şarkıda geçtiği bir örnek bulunamadı. Okuduğum 40 BLOK3, Poizi ve Çakal şarkısının sözünde yeni satırların hiçbir ifadesi geçmiyor (yerel arama).
+
+Sınır: yedi web aramasının hiçbiri söz içi eşleşme için ilgili sonuç vermedi; genius ve musixmatch'e yine erişilemedi. Söz içi kontrol indirilmiş 225 şarkıya ve aynı adlı üç şarkıya dayanıyor.
+
 ## Müzik
 
 Akor yürüyüşleri (Gm F Eb D7 Endülüs inişi; Gm Dm7 Cm) ortak malzeme, telif konusu değil. Melodi bu proje için yazıldı (`tanim.json`); ilk şarkının (`../sarki-01-varinca-yaz`) altyapı motoru ve düzen fikirleri yeniden kullanıldı, başka kaynaktan nota alınmadı. Ses örneklerinin lisansları: `../LISANSLAR.md`.
@@ -122,3 +141,7 @@ Müzik tarafı: yeni davul kalıbı (kick 1'de ve 3'ün "ve"sinde, trampet 2 ve 
 ## v6 notu (17 Aralık)
 
 Söz tarafı: altıncı tur, yukarıda. Müzik tarafı: nakarat sekiz ölçüye çıktı ve ezgisi bu proje için yeniden yazıldı; kıta ezgileri de öyle. Nakarat sonrasındaki "Ah…" inen bir gam parçası (Re–Mi bemol–Re–Do–Si bemol–Do–La); belirli bir şarkıdan alınmadı. Sekizlik gitar vuruşu ve kıtadaki davul susları ortak düzen araçları. Hiçbir şarkının ezgisi ölçülüp kopyalanmadı; ölçülen yalnız toplu sayılar.
+
+## v7 notu (17 Aralık)
+
+Değişen satırların ezgisi yeniden yazıldı (kıta 1'in ilk satırı, kıta 2'nin dört satırı, köprünün ilk satırı); "-yorum" tam söylendiği için üç satır birer hece uzadı. Düzen ve akorlar v6 ile aynı. Bağlamın nasıl kurulacağına üç sanatçının 34 şarkısındaki sayılara bakarak karar verildi (`research_notes/Yapanlar nasıl yapıyor/baglam.md`); onlardan satır, kalıp ya da ezgi alınmadı.

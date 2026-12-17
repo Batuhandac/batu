@@ -52,20 +52,26 @@ Nakarat dört satır, her satır iki ölçü. Tek sayılı ölçüler aynı kal�
 | 4. ölçü (B7) | (nefes) hiç-bi' | **ŞEY** | **OL**-ma-mış | gi-bi |
 | 5. ölçü (Em) | (nefes) u- | **TAN**-ma- | **SAM** se- | **Vİ**-cem (tut) |
 | 6. ölçü (D) | sa- | **RI**-lı- | **CAM** sa- | **NA** (tut) |
-| 7. ölçü (C) | (nefes) hiç | **GİT**-me- | **MİŞ**-sin | **Gİ**-bi |
+| 7. ölçü (C) | (nefes) hiç | **GİT**-me- | **Mİ**-şim | **Gİ**-bi |
 | 8. ölçü (B7) | (nefes) hiç-bi' | **ŞEY** | **OL**-ma-mış | gi-bi |
 
 Her ölçünün ilk vuruşu boş: kick vurur, sen nefes alırsın, söz ikinci vuruşa doğru girer. 4. ve 8. ölçü aynı cümle, aynı ezgi. Kalın yazılan heceler vuruşun üstüne düşer; "(tut)" yazan heceler bir vuruş uzar.
 
 ## Kıtanın ritmi
 
-Kıta satırları konuşur gibi, sık heceyle söyleniyor (iki ölçüde 13–16 hece). Her satır ikiye bölünür: ilk yarı ilk ölçüde, "gerçeği söyleyen" ikinci yarı ikinci ölçüde; son hece bir vuruş tutulur.
+Kıta satırları konuşur gibi, sık heceyle söyleniyor (iki ölçüde 13–16 hece). Her satır ikiye bölünür: ilk yarı ilk ölçüde, ikinci yarı ikinci ölçüde; son hece bir vuruş tutulur.
 
 | Satır | 1. ölçü | 2. ölçü |
 |---|---|---|
-| Kıta 1, 1 | "Sen bilirsin" dedim giderken, | "gitme" diyeme-**dim** |
+| Kıta 1, 1 | O gece "arama" dedim, | kapıyı çarpıp çık-**tım** |
 | Kıta 1, 2 | Çocuklara "geçti" dedim ama | bi' türlü geçme-**di** |
 | Kıta 1, 3 | Bi' aydır "özledim" yazıp | yazıp siliyo-**rum** |
 | Kıta 1, 4 | Saat üç, yine içtim, | elimde telefo-**num** |
+| Kıta 2, 1 | Küsünce hep sen arardın, | bu sefer arama-**dın** |
+| Kıta 2, 2 | Annem seni sordu geçen, | "bilmem" dedim, bilmez mi-**yim** |
+| Kıta 2, 3 | İki yıl, az mı? | Çok güzeldik be, yalan **mı** |
+| Kıta 2, 4 | Tokan hâlâ bileğimde, | canım yanı-**yor** |
 
-Kıta 1'de üçüncü satırdan hemen önce davul bir vuruş susar, sonra dolu girer. Kıta 2'de üçüncü satır ("Hiç mi özlemedin beni…") yalnız gitar ve sesle; dördüncü satırda davul geri gelir.
+Kıta 1'de üçüncü satırdan hemen önce davul bir vuruş susar, sonra dolu girer. Kıta 2'de üçüncü satır ("İki yıl, az mı?…") yalnız gitar ve sesle; dördüncü satırda davul geri gelir.
+
+"Siliyorum", "bakıyorum", "basamıyorum", "yanıyor" tam söylenir; "-yom" ve "-yo" kısaltması yok.

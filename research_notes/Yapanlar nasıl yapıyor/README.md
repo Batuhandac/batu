@@ -100,6 +100,8 @@ Hâlâ farklı olan iki şey: gitarımız hitlerdeki eşlikten seyrek çalıyor 
 
 **v6 notu.** v5'i dinledikten sonra dört satır düzelttin ve iki şey istedin: başlık daha az tekrar etsin, kıtalar TikTok'a kesilebilsin. Bu, kaynakların anlattığı yolun ilk kez işlemesi: söz, söyleyecek kişinin ağzından düzeldi. Ne değiştiği: `muzik/sarki-02-utanmasam/sozler.md`; yeniden ölçüm: `dinleme_olcumu.md`, bölüm 7.1.
 
+**v7 notu.** v6'da ne yaşandığı ve neden utandığı belli değildi. Poizi, BLOK3 ve Çakal'ın 34 şarkısında bağlamın nasıl verildiği sayıldı: `baglam.md`. Söz ona göre değişti.
+
 ## 6. Onların yolu ile bizimki arasındaki fark
 
 | Onlar | Biz |
