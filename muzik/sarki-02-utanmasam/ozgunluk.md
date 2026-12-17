@@ -2,7 +2,7 @@
 
 Kural: beat, melodi ve söz çalıntı olmayacak. Tema ortak olabilir; ayırt edici satır, başlık ya da kanca başka bir şarkıyla aynı olamaz.
 
-Yöntem: dört tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13). Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
+Yöntem: beş tur. Her turda bir ajan web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır baktı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10). Geçerli söz v4; ona ait tur beşincisi, öncekiler kayıt için duruyor. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
 
 ## İlk tur (v1): iki gerçek çakışma
 
@@ -54,6 +54,29 @@ Sokak ağzı gündelik kalıplarla yazılır; aynı kalıplar eski şarkılarda 
 | Tamam, özledim, yalan yok | Düşük. Fundyy çakışması kalktı. "Yalan Yok" yaygın başlık (30'dan fazla kayıt); "yalan yok" ile biten bilinen bir kanca bulunamadı |
 
 Kalan tek temas baştan beri aynı: "Utanmasam 'dön' derim" fikri ile "Geri Dön"deki "dön demeye utanmak". Ortaklık tema düzeyinde.
+
+## Beşinci tur (v4, bütün satırlar): değiştirilmesi gereken yok
+
+10 web araması, iTunes / Deezer katalog; aynı adlı şarkıların sözünde lrclib üzerinden satır kontrolü.
+
+| Satır | Sonuç |
+|---|---|
+| Utanmasam arıycam / Utanmasam "gel" dicem / Utanmasam gelicem kapına | Temiz (bulunamadı). "Dön" kelimesi çıkınca Aksu "Geri Dön" ile söz teması kalmadı, yalnız tema (utanıp çağıramamak). Kurtoğlu ile ortak yalnız "utanmasam" kelimesi. İkisi de v2'den uzak |
+| Hiçbi' şey olmamış gibi | Başlık düzeyinde aynı: Tuna Velibaşoğlu, "Hiçbir şey olmamış gibi…" (2021) ve 2025–26'dan tanınmayan birkaç kayıt. Yaygın bilinen bir kanca değil; gündelik deyim. Risk düşük. Kaldı |
+| "Sen bilirsin" dedim giderken | Düşük. "Sen Bilirsin" yaygın başlık (Orhan Gencebay, İlhan İrem, Toygar Işıklı, Elyas & Taha); bizde alıntılanan söz olarak geçiyor, kalıp |
+| Çocuklara "geçti" dedim, geçmedi | Başlık düzeyinde aynı: Erkan Songür, "Geçti Dedim Geçmedi" (17.10.2026), tanınmıyor. Risk düşük. Kaldı |
+| Bi' aydır yazıp yazıp siliyorum | Temiz. Yalnız tanınmayan başlıklar (2018, 2025) |
+| Saat üç, içtim, elimde telefon | Temiz |
+| Adın ekranda, bakıyorum / Bi' basamıyorum şuna | Temiz (bulunamadı) |
+| Sen iyi misin? İyisindir / Annem sordu geçen, "bilmem" dedim | Temiz |
+| Hiç mi özlemedin, bi' kere? | Başlık ve kanca düzeyinde aynı: Zakkum, "Hiç mi Özlemedin" (2020; akustik 2022). Grup tanınmış, parça az dinlenmiş. Risk düşük-orta. Bizde kıtanın bir satırı, kanca değil. Kaldı; istersen değişir |
+| Benim canım yanıyor hâlâ | Düşük. "Canım Yanıyor" bilinen başlık (Azer Bülbül, Çağan Şengül, Hümeyra); deyim |
+| Çok güzeldik be, yalan mı? | Düşük. "Yalan mı?" bilinen başlık (Özcan Deniz, Yıldız Tilbe, Davut Güloğlu); ortak yalnız soru |
+| Bi' "naber" yaz, yeter bana | Temiz (Hande Yener "Naber?" ile yalnız kelime ortak) |
+
+BLOK3 ile ayrıca karşılaştırıldı: "Kusura Bakma" ile satır örtüşmesi yok, tema aynı (özleyip söyleyememek); "Napıyosun Mesela" ile örtüşme yok.
+
+İsteğe bağlı iki not: "Hiç mi özlemedin" (Zakkum) ve nakaratı kapatan "Hiçbi' şey olmamış gibi" (müziğin sustuğu yer olduğu için kanca işlevi görüyor). İkisi de gündelik cümle; değiştirmek şart değil.
 
 ## Müzik
 

@@ -1,89 +1,96 @@
-# Utanmasam: sözler (taslak v3, sokak ağzı)
+# Utanmasam: sözler (taslak v4, önce konuşma)
 
 94 BPM · 64 ölçü · 2:43 · üç tonda önizleme (`onizleme/`).
-Fikir tek cümle: gururundan "dön" diyemeyen biri.
+Fikir tek cümle: özlüyor, arayamıyor.
 
-v2'ye cevap "Hâlâ sözler çok AI" oldu. Sanatçı üç yön örneğinden B'yi (sokak ağzı) seçti ve sorunu üç maddeyle söyledi: **fazla akıllı, duygu yok, fazla düzgün** (`yon_ornekleri.md`). v3 buna göre yazıldı.
+v3'ten sonra yön senden geldi: önce insanların nasıl ve ne konuştuğuna, sonra sözün nasıl yazıldığına bak. Araştırma ve ölçüm: [`research_notes/Önce konuşma/`](../../research_notes/%C3%96nce%20konu%C5%9Fma/README.md). v4 o bulgularla yazıldı.
 
 ## Söz
 
+Söz ağızdan çıktığı gibi yazıldı (bi', dicem, arıycam); liste hitlerinin söz kâğıtları da böyle.
+
 | Bölüm | Başlangıç | Satır | Hece |
 |---|---|---|---|
-| Açılış (yalnız gitar) | 0:00 | Utanmasam "dön" derim ya | 8 |
-| | | Yediremiyorum kendime | 8 |
-| Kıta 1 | 0:10 | Yine içtim, kafam güzel biraz | 10 |
-| | | Mekânda herkes var, bir sen eksik | 10 |
-| | | Çocuklar "boş ver" diyor, boş veriyorum | 11 |
-| | | Sonra bizim şarkı çalıyor, bitiyorum | 12 |
-| Nakarat öncesi | 0:31 | Arasam açar mısın? | 7 |
-| | | Açsan ne diyeceğim ki? (çıplak ses) | 6 |
-| Nakarat | 0:36 | Utanmasam "dön" derim ya | 8 |
-| | | Yediremiyorum kendime | 8 |
-| | | Utanmasam ararım ya | 8 |
-| | | Sen çoktan unuttun, ben burda | 9 |
+| Açılış (yalnız gitar) | 0:00 | Utanmasam arıycam | 7 |
+| | | Utanmasam "gel" dicem | 7 |
+| Kıta 1 | 0:10 | "Sen bilirsin" dedim giderken | 9 |
+| | | Çocuklara "geçti" dedim, geçmedi | 11 |
+| | | Bi' aydır yazıp yazıp siliyorum | 10 |
+| | | Saat üç, içtim, elimde telefon | 10 |
+| Nakarat öncesi | 0:31 | Adın ekranda, bakıyorum | 8 |
+| | | Bi' basamıyorum şuna (çıplak ses) | 7 |
+| Nakarat | 0:36 | Utanmasam arıycam | 7 |
+| | | Utanmasam "gel" dicem | 7 |
+| | | Utanmasam gelicem kapına | 10 |
+| | | Hiçbi' şey olmamış gibi | 8 |
 | Nakarat sonrası | 0:56 | Utanmasam, utanmasam | 8 |
-| | | Ah, bir utanmasam | 6 |
-| Kıta 2 | 1:06 | Sabaha karşı eve dönüyorum | 10 |
-| | | Kapıyı açıyorum, kimse yok | 9 |
-| | | Nerdesin be, nerdesin? | 7 |
-| | | Kime güldün bu gece? | 7 |
+| | | Ah, bi' utanmasam | 6 |
+| Kıta 2 | 1:06 | Sen iyi misin? İyisindir | 9 |
+| | | Annem sordu geçen, "bilmem" dedim | 10 |
+| | | Hiç mi özlemedin, bi' kere? | 9 |
+| | | Benim canım yanıyor hâlâ | 9 |
 | Nakarat öncesi, nakarat, nakarat sonrası | 1:27 | (aynı) | |
-| Köprü | 2:03 | Tamam, özledim, yalan yok | 8 |
-| | | Bir ses ver, yeter bana | 7 |
-| Son nakarat | 2:13 | (aynı; "ben burda"da müzik susar) | |
+| Köprü | 2:03 | Çok güzeldik be, yalan mı? | 8 |
+| | | Bi' "naber" yaz, yeter bana ("yeter bana" çıplak ses) | 8 |
+| Son nakarat | 2:13 | (aynı; "olmamış gibi"de müzik susar) | |
 | Kapanış | 2:33 | Utanmasam, utanmasam | 8 |
-| | | Ah, bir utanmasam (çıplak ses, sonra tek akor) | 6 |
+| | | Ah, bi' utanmasam (çıplak ses, sonra tek akor) | 6 |
 
-Heceler ağızdan çıkan hâle göre: "yediremiyorum" → "yediremiyom", "diyeceğim" → "dicem", "veriyorum" → "veriyom", "bir" → "bi", "çalıyor" → "çalıyo". Tekrarsız satır sayısı 18.
+Söylenirken "siliyorum", "bakıyorum", "basamıyorum" sonu "-yom" diye, "yanıyor" "yanıyo" diye, "saat" tek hece çıkar; melodi buna göre yazıldı. Tekrarsız satır sayısı 18.
 
-## Üç eleştiriye karşı ne değişti
+## v3'ten ne değişti ve neden
 
-| Eleştiri | v2'de | v3'te |
+| Bulgu | v3'te | v4'te |
 |---|---|---|
-| Fazla akıllı | Her satır ayrı bir ince gözlem: yedeği duran fotoğraf, istenen hesap, bilekteki toka | Gözlem yok; gece, içki, mekân, eve dönüş. Tek kelime oyunu bile bırakılmadı ("boş ver … boş veriyorum" düz tekrar) |
-| Duygu yok | Duygunun adı bilerek söylenmiyordu | Doğrudan söyleniyor: "bitiyorum", "Nerdesin be, nerdesin?", "Tamam, özledim, yalan yok" |
-| Fazla düzgün | İki nakarat öncesi birbirinin aynası; son nakaratta tek kelime değişimi; 19 satırın 9'u "cümle, vuruş" kalıbında | Nakarat öncesi iki kez aynı; son nakarat aynı; kelime tekrarları ("nerdesin … nerdesin", "boş ver … boş veriyorum"), yarım kalan sorular ("Açsan ne diyeceğim ki?"), dolgular (ya, be), satır boyları 6–12 arası değişiyor |
+| Gerçek kullanımda "utanmasam"dan sonra hep gelecek zaman geliyor (bulduğum 31 örneğin hepsi); "derim ya / ararım ya" kalıbı hiç geçmiyor | Utanmasam "dön" derim ya · Utanmasam ararım ya | Utanmasam arıycam · Utanmasam "gel" dicem · Utanmasam gelicem kapına |
+| İnsanlar gururun adını söylemiyor, yaptığını anlatıyor | Yediremiyorum kendime | "Sen bilirsin" dedim giderken · Bi' aydır yazıp yazıp siliyorum · Adın ekranda, bakıyorum |
+| Duygu dolaylı söyleniyor: yazışmada "iyiyim" diyen "iyi değilim" diyenin yedi katı | bitiyorum · Tamam, özledim, yalan yok | Çocuklara "geçti" dedim, geçmedi · Annem sordu geçen, "bilmem" dedim |
+| Hitler "sen"e konuşuyor ve soru soruyor | Nerdesin be, nerdesin? · Kime güldün bu gece? | Sen iyi misin? İyisindir · Hiç mi özlemedin, bi' kere? · Çok güzeldik be, yalan mı? |
+| v3 gerçek konuşmadan bile düzdü (satırların %44'ü yalnız en sık kelimelerden) | Mekânda herkes var, bir sen eksik | Kıtalarda gündelik ayrıntı: saat üç, telefon, ekran, anne, "naber" |
+| Hitler dolguyu atıyor, ünlemi tutuyor | Nakaratta "ya" redifi | Dolgu yok; "be" ve "ah" birer kez |
 
-## Ölçüm (110 liste hiti ile)
+Aynı kalan: kanca kelimesi "Utanmasam" ve nakarat sonrası tezahürat.
 
-| Ölçü | Hitler (ortanca, %25–%75) | v2 | v3 |
-|---|---|---|---|
-| Yaygın kelime payı | %11,9 (8,5–17,1) | %3,2 | **%12,7** |
-| Nadir kelime payı | %28,9 (22,4–34,6) | %46,0 | **%36,4** |
-| Soru satırı | %8,0 (2,8–15,4) | %0 | **%22,2** |
-| Tekrar (toplam / tekil satır) | 1,8 (1,5–2,2) | 1,6 | 1,9 |
-| Ünlem / dolgu geçen satır | %5,0 (0–10) | %4,8 | %22,2 |
+## Ölçüm
 
-Yaygın kelime payı hitlerin ortancasında. Nadir kelime payı bandın az üstünde; nadir sayılanlar günlük fiillerin çekimleri (arasam, açsan, diyeceğim, yediremiyorum), süslü kelime yok. Soru payı bandın üstünde: nakarat öncesinin iki satırı ve ikinci kıtanın son iki satırı soru. Dolgu payı da üstte: nakarattaki "ya" redifi yüzünden; B örneğinde seçilen ağız bu.
+Gerçek konuşma (4,6 milyon kelimelik yazışma) ve 110 liste hitiyle:
 
-Bu ölçü yalnız kelimelere bakar; bir sözün tutup tutmayacağını söylemez. Yapay zekâ ajanlarına artık beğeni sorulmuyor (aynı panel gerçek hitleri en alta koymuştu); karar sanatçının kulağında.
+| Ölçü | Konuşma | Hitler: ortanca (çeyrekler) | v2 | v3 | v4 |
+|---|---|---|---|---|---|
+| Yüklemi sonda cümle % | 45 | 42 (26–57) | 90 | 50 | **50** |
+| Soru olan cümle % | 12 | 8 (3–16) | 0 | 22 | **17** |
+| "Düz" satır % (bütün kelimeleri en sık 5000 kelimeden) | 19 | 12 (5–17) | 19 | 44 | **28** |
+| Seyrek kelime % | 16 | 17 (13–23) | 16 | 6 | **6** |
+| Şarkı dili kelimesi / 1000 | 13 | 52 (29–81) | 40 | 42 | **44** |
+| Konuşma dolgusu / 1000 | 16 | 0 (0–5) | 27 | 0 | **0** |
+| Ünlem / 1000 | 14 | 11 (0–29) | 13 | 56 | **29** |
 
-## Çakışma düzeltmesi
+Yalnız hitlerle (`soz_olc.py`): yaygın kelime payı %12,3 (hitlerde %11,9), nadir kelime payı %29,8 (hitlerde %28,9), tekrar 1,9 (hitlerde 1,8).
 
-v3'ün ilk hâlinde dört yer bilinen şarkılara fazla yakın çıktı ve değişti (ayrıntı: `ozgunluk.md`). B örneğinde beğenilen iki satır da bunların içinde.
+Bandın dışında kalan iki ölçü var: düz satır payı hâlâ yüksek, seyrek kelime payı düşük. Yani söz hitlere göre biraz fazla sade. Bunu uydurma bir "özel kelime" ekleyerek kapatmadım; o kelimelerin senin ağzından gelmesi gerekiyor (aşağıda).
 
-| Çıkan | Neden | Yerine |
-|---|---|---|
-| Gurur yapmışım, ne fayda | "Utanmak + dön + gurur" üçlüsü Sezen Aksu "Geri Dön" ve Cengiz Kurtoğlu "Utanmasam Ağlarım"da aynı sırayla var | Yediremiyorum kendime |
-| Bu gece de içtim, sana değil | Gülşen "Bu Gece" nakaratıyla aynı kurgu | Yine içtim, kafam güzel biraz |
-| Aramam dedim, aramam / Yemin ettim bir kere | İbrahim Tatlıses "Aramam" nakaratı; Kayahan "Yemin Ettim" | Arasam açar mısın? / Açsan ne diyeceğim ki? |
-| Özledim ulan, yalan yok | Fundyy "Özledim Ulan" (2025) başlığı ve kancası | Tamam, özledim, yalan yok |
+Bu ölçüler bir sözün tutup tutmayacağını söylemez; yalnız yazı gibi mi, konuşma gibi mi, hit gibi mi olduğuna sayı verir. Karar senin kulağında.
+
+## Çakışma taraması
+
+Beşinci tur, bütün satırlar: değiştirilmesi gereken yok (ayrıntı: `ozgunluk.md`). İki isteğe bağlı not: "Hiç mi özlemedin" Zakkum'un az dinlenmiş bir şarkısının adı ve kancası (2020); "Hiçbir şey olmamış gibi" tanınmayan birkaç kaydın adı.
 
 ## TikTok anları
 
 | An | Zaman |
 |---|---|
-| Açılış kancası | 0:00–0:10 |
-| "Arasam açar mısın? / Açsan ne diyeceğim ki?" → nakarat | 0:30–0:46 |
-| "Utanmasam ararım ya / Sen çoktan unuttun, ben burda" + tezahürat | 0:46–1:04 |
-| "Çocuklar 'boş ver' diyor … bitiyorum" | 0:20–0:30 |
-| "Nerdesin be, nerdesin? / Kime güldün bu gece?" | 1:17–1:27 |
-| "Tamam, özledim, yalan yok" | 2:03–2:13 |
-| Son: "ben burda" + kapanış | 2:28–2:43 |
+| Açılış kancası: "Utanmasam arıycam / Utanmasam 'gel' dicem" | 0:00–0:10 |
+| "Adın ekranda, bakıyorum / Bi' basamıyorum şuna" → nakarat | 0:30–0:46 |
+| "Utanmasam gelicem kapına / Hiçbi' şey olmamış gibi" + tezahürat | 0:46–1:04 |
+| "Bi' aydır yazıp yazıp siliyorum / Saat üç, içtim, elimde telefon" | 0:20–0:31 |
+| "Hiç mi özlemedin, bi' kere? / Benim canım yanıyor hâlâ" | 1:16–1:27 |
+| "Çok güzeldik be, yalan mı? / Bi' 'naber' yaz, yeter bana" | 2:02–2:13 |
+| Son: "Utanmasam gelicem kapına / Hiçbi' şey olmamış gibi" (müzik susar) + kapanış | 2:23–2:43 |
 
 ## Açık kalanlar
 
+- **Senin cümlelerin.** Hit yazanların anlattığı ortak şey: söz, sanatçının konuşurken ağzından çıkan cümlelerden toplanıyor. v4 gerçek insanların cümle biçimlerinden kuruldu ama cümleleri ben seçtim. Bir iki dakika anlatırsan (ses kaydı ya da düz yazı: utanmasan ne yapardın, ona tam olarak ne derdin, onu hatırlatan saçma bir şey) satırlar senin cümlelerinle değişir. Ses kaydın depoya girmez.
 - Ton: Sol, Mi ya da Re minör.
-- İçki geçen satır ("Yine içtim, kafam güzel biraz") radyo ya da liste editörü için sorun olursa değişir.
+- İçki geçen satır ("Saat üç, içtim, elimde telefon") radyo ya da liste editörü için sorun olursa değişir.
 - Rehber vokal Piper sesiyle üretildi (CC BY-NC-SA 4.0, yalnız prova için; bkz. `../LISANSLAR.md`). Yayına girecek vokal senin sesin.
-- Önceki taslak (v2) git geçmişinde: `067f9d3`.
+- Önceki taslaklar git geçmişinde: v3 `3d40667`, v2 `067f9d3`.
