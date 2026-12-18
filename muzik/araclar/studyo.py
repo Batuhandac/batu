@@ -204,3 +204,37 @@ def kuyruk_kes(x, fs, ses, satirlar, derinlik=10.0, alt=12.0, bekle=0.04, en_uzu
         i = j
     g = np.convolve(g, np.ones(3) / 3, "same")
     return (x * 10 ** (np.interp(np.arange(len(x)), np.arange(n) * hop + hop / 2, g) / 20)).astype(np.float32)
+
+def sibilant(x, fs, derinlik=7.0, bant=(3000, 9000), esik=0.3):
+    """Islık kesici (de-esser): 3-9 kHz bandının o andaki payı (genlik oranı) 'esik'i geçince yalnız o bandı kısar;
+    payın iki katında tam 'derinlik' dB. Sesli harflere dokunmaz (onlarda pay 0,1 dolayında).
+    18 Aralık (4) ölçümü: BLOK3/Çakal/Poizi vokal kanalında 3-6 kHz payı 0,02 (0,01-0,04). Telefon kaydında nakaratta
+    bandın üstüne çıkıyordu; fazlalığın neredeyse tamamı "ş/ç/s" anlarındaydı ("hiçbi' şey olmamış")."""
+    if derinlik <= 0: return x
+    x64 = x.astype(np.float64); b = sosfiltfilt(butter(4, list(bant), btype="bandpass", fs=fs, output="sos"), x64)
+    n = int(0.004 * fs); k = np.ones(n) / n
+    eb = np.sqrt(np.convolve(b ** 2, k, "same") + 1e-14); et = np.sqrt(np.convolve(x64 ** 2, k, "same") + 1e-14)
+    az = np.clip(20 * np.log10(eb / et / esik + 1e-9) / 6.0, 0, 1) * derinlik
+    az = az * (et > np.percentile(et, 95) * 10 ** (-40 / 20))
+    m = int(0.003 * fs); g = np.convolve(10 ** (-az / 20), np.ones(m) / m, "same")
+    return (x64 - b * (1 - g)).astype(np.float32)
+
+def kirp(x, tavan_db=-1.0, diz=0.7):
+    """Yumuşak kırpma, 4 kat örneklemede (hype.limit ile aynı): tepeyi anında keser; sınırlayıcı gibi arkasından
+    karışımı kısmaz (her kick'te altyapının çökmesi buradan geliyordu). x: (2, n)."""
+    from scipy.signal import resample_poly
+    u = resample_poly(x.astype(np.float64), 4, 1, axis=-1)
+    c = 10 ** (tavan_db / 20); d = diz * c; a = np.abs(u)
+    u = np.sign(u) * np.where(a <= d, a, d + (c - d) * np.tanh((a - d) / (c - d)))
+    return np.clip(resample_poly(u, 1, 4, axis=-1), -1.0, 1.0).astype(np.float32)
+
+def sikistir(x, fs, kirpma_db=2.5):
+    """Vokal veriyolu sıkıştırması (kuru sese, yankıdan önce): 4:1 kompresör, ardından tepeden 'kirpma_db' yumuşak kırpma.
+    18 Aralık (4) ölçümü, BLOK3/Çakal/Poizi vokal kanalı: 0,4 sn'lik seviyenin oynaklığı 2,4 dB (1,6-2,8), tepe/ortalama
+    14,9 dB (13,8-15,4). Telefon kaydı öbür işlemlerden sonra ikisinde de bandın üstünde kalıyordu."""
+    tp = float(np.max(np.abs(x))) + 1e-9
+    y = Compressor(threshold_db=-28, ratio=4, attack_ms=5, release_ms=120)((x / tp)[None, :].astype(np.float32), fs)[0].astype(np.float64)
+    if kirpma_db > 0:
+        c = np.max(np.abs(y)) * 10 ** (-kirpma_db / 20); z = 0.6 * c; a = np.abs(y)
+        y = np.sign(y) * np.where(a <= z, a, z + (c - z) * np.tanh((a - z) / (c - z)))
+    return (y * tp).astype(np.float32)

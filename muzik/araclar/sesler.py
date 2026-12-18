@@ -30,7 +30,7 @@ def kick(fs, rng):
     60-120 Hz payı 0,17. Eski kick 0,42 sn sürüyordu (100-145 ms / 240-275 ms; 60-120 Hz payı 0): uzun alt ses 808'in işi."""
     t = _t(fs, 0.26)
     f = 53 + 116 * np.exp(-t / 0.009)
-    zarf = 0.66 * np.exp(-t / 0.012) + 0.34 * np.exp(-t / 0.042)
+    zarf = 0.68 * np.exp(-t / 0.012) + 0.32 * np.exp(-t / 0.035)      # kuyruk 42 → 35 ms: nakaratta 20 dB düşüş 104–113 ms ölçüldü (hitlerde 82; üst çeyrek 98)
     sub = np.sin(2 * np.pi * np.cumsum(f) / fs) * zarf
     govde = (np.sin(2 * np.pi * np.cumsum(95 + 95 * np.exp(-t / 0.012)) / fs)) * np.exp(-t / 0.02) * 0.3
     c = int(0.005 * fs); tik = np.zeros_like(t)
@@ -121,17 +121,21 @@ def b808(fs, notalar, n, surme=0.09, surus=2.8, tau=1.1):
 
 
 # ---------------- Telli, pad, zil ----------------
-def saz(fs, f, sure, rng, parlak=0.7, cift=True):
+def saz(fs, f, sure, rng, parlak=0.7, cift=True, carpma=0.0, titreme=0.0):
     """Toplamsal telli (saz / kanun rengi): yüksek harmonikler hızlı söner, çift tel (±4 cent), tezene gürültüsü.
-    Karplus-Strong yerine toplamsal: perde tam doğru, notalar vektörle hesaplanır."""
+    Karplus-Strong yerine toplamsal: perde tam doğru, notalar vektörle hesaplanır.
+    carpma: nota bu kadar yarım ses yukarıdan (eksi: aşağıdan) başlar, 45 ms'de yerine iner (sazdaki çarpma / kaydırma).
+    titreme: 0,12 sn'den sonra açılan perde titremesi, cent (5,5 Hz)."""
     t = _t(fs, sure); y = np.zeros_like(t)
+    egim = carpma * np.exp(-t / 0.014) + (titreme / 100.0) * np.clip((t - 0.12) / 0.15, 0, 1) * np.sin(2 * np.pi * 5.5 * t)
+    faz = 2 * np.pi * np.cumsum(2 ** (egim / 12.0)) / fs if (carpma or titreme) else 2 * np.pi * t
     K = int(min(28, 9000 / f))
     for ayar in ((-4, 4) if cift else (0,)):
         ff = f * 2 ** (ayar / 1200)
         for k in range(1, K + 1):
             fk = ff * k * (1 + 0.0004 * k * k)                        # hafif inharmoniklik: metalik tel
             amp = (1 / k ** (1.25 - 0.5 * parlak)) * (1.3 if k in (2, 3) else 1)
-            y += amp * np.sin(2 * np.pi * fk * t + rng.uniform(0, 6.28)) * np.exp(-t * (1.6 + 0.55 * k ** 1.3))
+            y += amp * np.sin(fk * faz + rng.uniform(0, 6.28)) * np.exp(-t * (1.6 + 0.55 * k ** 1.3))
     c = int(0.006 * fs); y[:c] += _f(rng.normal(0, 1, c), "hp", 2500, fs) * np.linspace(1, 0, c) * 0.8
     r = min(int(0.04 * fs), len(t)); y[-r:] *= np.linspace(1, 0, r)
     return np.tanh(0.9 * y / (np.max(np.abs(y)) + 1e-9))

@@ -327,6 +327,34 @@ Kullanıcı iki şey istedi: (1) "Aranjörlüğü ayarla: ek bir alet, daha iyi 
 - Risk: kullanıcının yapay zekâ kokusu listesindeki "fazla akıllı". Bu yüzden oyun tek yerde, en sonda ve düz söyleniyor.
 - Kapanışın deneme sürümü: `SON=arama` (altyapıda iki titreşim, çalma sesi yok).
 
+## 6h. 18 Aralık (4): ikinci bakış (vokalin genişliği, davul duruşları)
+
+Kullanıcı: "Fena fena iyi. Daha iyisi nasıl olur bir bak, ama doğru yoldayız." Aynı 19 hit önizlemesi yeni yönlerden ölçüldü; altyapı ikinci kez Gemini'ye dinletildi. Sayılar ve tablo: `research_notes/Yapanlar nasıl yapıyor/hype_olcumu.md` §6.
+
+**Vokal zinciri (`vokal_isle.py`, `studyo.py`).** Hepsi hitlerde ölçülüp kullanıcının işlenmiş kaydında farklı çıkan şeyler:
+
+- **Genişlik:** hit vokali iki yana yayılmış (yan enerjinin üçte biri vokalden). Bitmiş sesten iki yana çift ses: `--cift_nakarat`, `--cift_kita`.
+- **Islık:** 3–6 kHz payı nakaratta bandın çok üstündeydi, fazlalık "ş/ç/s" anlarındaydı. Islık kesici: `--islik`.
+- **Kıtanın altı:** alçaktan söylenen kıtada 250 Hz altı birikiyordu. `--kita_alt`.
+- **Seviye:** oynaklık ve tepe/ortalama bandın üstündeydi. Vokal veriyolunda kompresör + yumuşak kırpma: `--sik`.
+- **Üst bölge:** telefon kaydında 6 kHz üstü eksikti. `--hava`.
+- **Ana çıkış:** sınırlayıcı kalktı, yerine yumuşak kırpıcı geldi (`studyo.kirp`). Sınırlayıcı her kick'te karışımı kısıyor, davul dengesini ve eşliğin kick'le sıçramasını ölçümden gizliyordu.
+
+**Altyapı (`hype.py`, `sesler.py`).**
+
+- **Davul duruşları:** nakaratların 4. ve 8. ölçüsünün son vuruşunda davul ve 808 susar (hitlerde 30 saniyede 2,0 duruş; bizim nakaratta 0 idi).
+- **Davul 3 dB geri,** veriyolunda yumuşak kırpma; kick kuyruğu kısaldı.
+- **Kick'e yer:** gitar kick'e bağlı kısılıyor; son nakarattaki pizzicato kick'in bastığı sekizliklerde susuyor.
+- **Nakaratta gitarın 250 Hz altı** 808'e bırakıldı.
+- **Yargıyla eklenenler (ölçüm karşılığı yok):** gerçek el çırpması katmanı (FreePats, CC0); riff'in saz katmanında kaydırma, çarpma ve titreme.
+- **Yapılmayanlar (Gemini önerdi, ölçüm desteklemedi):** bendir/darbuka, 808'e üst harmonik, hi-hat'e sağ-sol hareketi.
+
+**Sonuç.** `karisim_olc.py`: 10 ölçünün 9'u bantta (dışarıda: 90–300 Hz payı 0,33; fazlalık vokal kanalından). Bantta olmayanların tam listesi `hype_olcumu.md` §6'nın sonunda.
+
+**Ölçümün yakaladığı hata.** Gerçek el çırpması katmanı davul susturma listesinde yoktu: kıta 2'nin davulsuz soru satırında tek başına çırpıyordu. "Davulun sustuğu yer" sayısı kıta 2'de beklenenin iki katı çıkınca fark edildi; düzeltildi.
+
+**Kullanıcıdan istenen yeni kayıt.** Nakaratın iki ayrı kaydı daha (prova sayfasında kayıt listesi, madde 7): iki yana açılan ses şu an tek kaydın kopyası.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
@@ -345,5 +373,14 @@ python3 vokal_isle.py <kayit> ../sarki-02-utanmasam --tmp <depo_disi> --ornekler
 - `TEPE_kick=…`, `TEPE_snare=…`, `TEPE_clap=…`, `TEPE_hat=…`: davul tepe seviyeleri (dB).
 - `SEV_<kanal>=…`: öbür kanalların seviyesi (LUFS).
 - `SON=arama`: kapanışta çalma sesi yerine titreşim (söz önerisi kabul edilirse varsayılan olacak).
+- `SUS=0`: nakaratlardaki davul duruşlarını kapatır.
+- `ELCIRP=0`: gerçek el çırpması katmanını kapatır.
+- `DAVUL_KIRP=…`: davul veriyolundaki yumuşak kırpma (dB; varsayılan 3).
+
+Kullanıcının kaydı için 18 Aralık (4) zinciri (`vokal_isle.py`'ye ek argümanlar):
+
+```
+--cift_nakarat 0.6 --cift_kita 0.4 --kita_alt 7.5 --surucu 0.5 --islik 7 --sik 2.5 --hava 3 --vokal_db -1.7
+```
 
 Hit ölçümlerinin ham verisi (indirilmiş önizlemeler, sözler) depoya girmez; betiklerde yalnız toplu sayılar durur.

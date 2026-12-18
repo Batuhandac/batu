@@ -175,3 +175,102 @@ Okuması:
 - **Vokal bilerek hitlerden önde:** kullanıcının "altyapı baskın" notu yüzünden vokal, hitlerin üst çeyreğinin 1,5–2,5 LU üstünde bırakıldı.
 
 Sınır aynı: sesler sentez ya da ücretsiz örnek. Sayılar hit bandına girdi, ama bu bir prodüktörün gerçek ses kütüphanesiyle yapacağı işin yerine geçmez. Rehber önizlemeleri (`onizleme/hype_*`) yeniden üretilmedi; eski düzeni çalıyorlar.
+
+## 6. Vokalin genişliği, ıslık, davul duruşları, kick'e bağlı eşlik (18 Aralık, dördüncü tur)
+
+Kullanıcı: "Fena fena iyi. Daha iyisi nasıl olur bir bak, ama doğru yoldayız." Aynı 19 önizleme bu kez §5'te bakılmayan yönlerden ölçüldü (araç depo dışında: `ikinci.py`). Sonra altyapı ikinci kez Gemini'ye dinletildi (yalnız çalgılar; kullanıcının sesi gönderilmedi) ve eleştiriler yine ölçümle sınandı.
+
+### Yeni ölçüler: hitlerde ne çıktı
+
+Ortanca (çeyrekler); vokal ve davul satırları Demucs kanallarında.
+
+| Ölçü | Hitler |
+|---|---|
+| Karışımın yüksekliği (LUFS) | −12,5 (−13,4 … −10,2) |
+| Tepe − LUFS (dB) | 11,5 (9,9–12,2) |
+| Karışımın yan/orta oranı (dB) | −12,1 (−13,6 … −10,0) |
+| Yan enerjinin kimden geldiği (pay) | eşlik 0,51 (0,29–0,61); vokal 0,36 (0,25–0,50); davul 0,08 |
+| Vokal kanalının yan/orta oranı (dB) | −12,1 (−13,2 … −10,2) |
+| Vokal kanalında sol-sağ ilintisi | 0,88 (0,83–0,91) |
+| Vokalin sustuğu yer (≥ 0,35 sn), 30 sn'de | 0 (0–0,7) |
+| Vokalin 0,4 sn'lik seviyesinin oynaklığı (dB) | 2,4 (1,6–2,8) |
+| Vokal tepe/ortalama (dB) | 14,9 (13,8–15,4) |
+| Vokal bant payları | 250 Hz altı 0,12 (0,08–0,27); 250–1000 0,59; 1–3 kHz 0,13; 3–6 kHz 0,02 (0,01–0,04); 6–10 kHz 0,02; 10 kHz üstü 0,01 |
+| Davulun en az bir vuruş sustuğu yer, 30 sn'de | 2,0 (1,6–3,1) |
+
+Okuması:
+- **Vokal tek noktada değil.** Yan enerjinin üçte biri vokalden geliyor; ilinti 1'in belirgin altında. Yani hit vokali iki yana yayılmış (çift kayıt ya da stereo efekt; hangisi olduğu bu ölçümden çıkmaz).
+- **Vokal hiç susmuyor ve seviyesi çok az oynuyor.** 30 saniyelik önizlemede 0,35 saniyeden uzun boşluk yok.
+- **"Ş/s" bölgesi (3–6 kHz) vokalin enerjisinin yalnızca yüzde 2'si.**
+- **Davul susup geri giriyor:** 30 saniyede iki üç kez, en az bir vuruş.
+
+### Bizde ne çıktı, ne yapıldı
+
+Kullanıcının kaydına ait sayılar depoya yazılmıyor; aşağıda yalnız yön ve sonuç var.
+
+| Bulgu | Yapılan | Sonuç |
+|---|---|---|
+| Vokal hitlerdekinden dar (tek kanal) | Bitmiş sesten iki yana çift ses: `vokal_isle.py --cift_nakarat`, `--cift_kita` | Nakaratta hit bandında; kıtada bilerek daha dar |
+| Nakaratta 3–6 kHz payı bandın çok üstünde; fazlalık "ş/ç/s" anlarında | Islık kesici: `studyo.sibilant`, `--islik` | Bantta |
+| Kıtada (alçaktan söylenen yer) 250 Hz altı pay bandın üstünde | Kıta satırlarında alt raf: `--kita_alt` | Bantta |
+| Vokalin seviyesi oynak, tepe/ortalama yüksek | Vokal veriyolunda 4:1 kompresör + yumuşak kırpma: `studyo.sikistir`, `--sik` | Nakaratta bantta; kıtada hâlâ üstünde |
+| 6 kHz üstü eksik (telefon kaydı) | Üst raf: `--hava` | Banda yaklaştı |
+| Nakaratta davul hiç susmuyor (0; hitlerde 2,0) | Nakaratların 4. ve 8. ölçüsünün son vuruşunda davul ve 808 susar (`hype.py` içinde `SUS`; `SUS=0` kapatır) | 2,9 |
+| Davul tepe/ortalama 19–21 dB | Davul veriyolunda yumuşak kırpma (`DAVUL_KIRP`, 3 dB); kick kuyruğu 42 → 35 ms | 18,2–18,9 (bandın üst ucu 17,8) |
+| Eşlik kick'ten hemen sonra 1–4 dB yüksek (hitlerde 0,06) | Gitar kick'e bağlı kısılıyor (uzun zarf); pizzicato kick'in bastığı sekizliklerde susuyor | −0,7 … +0,8 |
+| İlk nakaratta eşliğin 250 Hz altı payı 0,50 (hitlerde 0,24; 0,16–0,39) | Nakaratta ve nakarat sonrasında gitarın 250 Hz altı 6 dB kısıldı (808'e bırakıldı) | 0,37 |
+
+Karışımın bölüm bölüm hali (kıta 1 / nakarat 1 / son nakarat):
+
+| Ölçü | Hitler | Üçüncü tur | Dördüncü tur |
+|---|---|---|---|
+| Yükseklik (LUFS) | −12,5 (−13,4 … −10,2) | −12,6 / −11,2 / −11,3 | −13,4 / −11,5 / −11,6 |
+| Tepe − LUFS | 11,5 (9,9–12,2) | 12,9 / 11,4 / 11,3 | 12,4 / 11,0 / 11,5 |
+| Yan/orta (dB) | −12,1 (−13,6 … −10,0) | −13,4 / −12,8 / −12,0 | −11,9 / −12,1 / −11,2 |
+| Davulun sustuğu yer, 30 sn'de | 2,0 (1,6–3,1) | 2,9 / 0 / 1,5 | 4,4 / 2,9 / 2,9 |
+| Davul, vokalsiz toplama göre (LU) | −1,84 (−2,47 … −0,72) | −1,2 / −2,0 / −2,7 | −0,7 / −0,9 / −1,6 |
+| Davul tepe/ortalama (dB) | 17,3 (15,3–17,8) | 20,9 / 18,8 / 19,1 | 18,9 / 18,2 / 18,2 |
+| Kick T20 (ms) | 82 (55–98) | 95 / 113 / 104 | 65 / 66 / 65 |
+| Trampet − kick tepe (dB) | +0,67 (0,32–1,49) | +0,2 / −0,7 / −0,5 | −0,1 / +0,7 / +0,2 |
+| Eşlik, kick'ten sonra (dB) | 0,06 (−1,44 … 0,60) | 0,0 / −1,5 / −0,2 | −0,7 / +0,8 / +0,3 |
+| Eşlikte 250 Hz altı pay | 0,24 (0,16–0,39) | 0,12 / 0,39 / 0,09 | 0,22 / 0,37 / 0,13 |
+| Hi-hat güçlü − zayıf (dB) | 6,5 (4,5–8,9) | 8,9 / 12,1 / 7,2 | 7,2 / 10,9 / 10,7 |
+| Vokal − geri kalan (LU) | −1,78 (−2,68 … −0,08) | +2,5 / +1,6 / +1,4 | +2,0 / +1,5 / +0,7 |
+
+`karisim_olc.py` (30–60 sn penceresi): 10 ölçünün 9'u bantta. Dışarıda kalan 90–300 Hz payı (0,33; bant en çok 0,30). Üçüncü turda dışarıda olan 2–6 kHz payı (0,06 → 0,04) ve yan/orta (−12,7 → −12,0) içeri girdi.
+
+### Ölçümün kendisinden çıkan dersler
+
+- **Sınırlayıcı ölçümü de değiştiriyordu.** Üçüncü turun ana çıkışında 80 ms bırakmalı bir sınırlayıcı kalmıştı (`vokal_isle.py`). Her kick'te bütün karışımı kısıyordu: ayrılmış davul 1,2–1,5 dB düşük, eşliğin kick sonrası sıçraması 0 ölçülüyordu. Yerine yumuşak kırpıcı gelince (`studyo.kirp`) ikisi de ortaya çıktı (davul toplamın +1,2 dB üstünde, sıçrama +1,6 … +2,9). Gerçek kanallarda denge iki sürümde aynıydı. Sonuç: davul toplam 3 dB geri alındı (`TEPE`), eşlik kick'e bağlandı.
+- **Sıçramanın kaynağı gerçek kanallardan bulundu** (`KANAL=1`): gitar +3 dB (tel kick'le aynı anda çekiliyor), son nakaratta pizzicato +12 dB (kısa nota kick'le aynı sekizlikte).
+- **"Davul makinesi" etiketi (AST) bir şey ayırt etmedi.** Hitlerin ayrılmış davul kanalı 0,06 (0,03–0,10), bizimki 0,28–0,40. Ama hitlerde bütün davul etiketleri düşük ("Drum kit" 0,02; bizde 0,08) ve gerçek el çırpması katmanı gerçek kanalda etiketi değiştirmedi (0,78 → 0,78).
+- **Önizlemeler çoğunlukla nakarat.** Kıta ölçülerimizi onlarla kıyaslamak zayıf; kıtada bant dışı kalan satırlar bu yüzden daha az ağırlık taşıyor.
+- **Boşluk sayısı bir hatayı yakaladı.** Gerçek el çırpması katmanı davul susturma listesinde yoktu; kıta 2'nin davulsuz soru satırında tek başına çırpıyordu. Kıta 2'de "davulun sustuğu yer" 5,9 çıkınca (beklenen 1,5) fark edildi.
+- **Konuşma tanıma (faster-whisper) iki karışımda aynı sayıda kelimeyi tanıdı;** yeni zincir anlaşılırlığı ne bozdu ne ölçülür biçimde artırdı.
+
+### Gemini'nin ikinci tur eleştirileri ve ölçümün dediği
+
+| Eleştiri | Ölçüm | Yapılan |
+|---|---|---|
+| El çırpma ucuz, gövdesiz | Desteklenmedi (bant payları ve vuruş boyu hit bandında). Etiket ölçüsü de ayırt etmedi | Yargı: gerçek el çırpması kaydı (FreePats, CC0) alttan eklendi; `ELCIRP=0` kapatır |
+| Hi-hat mekanik; perde ve sağ-sol hareketi yok | Desteklenmedi (rulolar zaten perdede yükseliyor; hitlerin davulu dar) | Yok |
+| İlk duruş işliyor, ikincisi (iki vuruş) akışı bozuyor | Yargı | İkinci duruş bir vuruşa indi |
+| 808'de 300–700 Hz harmonik yok | Desteklenmedi (hitlerin bas kanalında da 300 Hz üstü ≈ 0) | Yok |
+| Kick ile 808 çakışıyor | Bantta (+11 … +13; hitlerde +19, çeyrekler 10,7–23,2) | Yok |
+| Bendir/darbuka gibi organik vurmalı eksik | Desteklenmedi: hitlerin davul kanalında el vurmalısı etiketi çıkmıyor | Eklenmedi |
+| Riff'in ezgisi akılda kalıyor, sesi MIDI gibi | Ölçülemedi | Yargı: saz katmanına kaydırma, çarpma ve titreme eklendi (`sesler.saz`) |
+| 250–450 Hz kalabalık | Kısmen: ilk nakaratta eşliğin altı fazlaydı | Gitarın altı nakaratta kısıldı; pad'e 380 Hz çentiği |
+| Altyapı dar | Desteklenmedi: eşlik kanalı hit bandında. Darlık tek kanallı vokalden geliyordu | Vokale çift ses |
+| Son nakarat öncekilerden büyük değil; kıta 2 tekdüze | Yargı. Kıta 2'nin 5.–6. ölçüsü zaten davulsuz (soru satırı) | Yeni katman eklenmedi |
+
+### Bantta olmayanlar (dördüncü turun sonunda)
+
+- **Hi-hat güçlü − zayıf farkı nakaratta 10,7–10,9 dB** (hitlerde en çok 8,9). Zayıf vuruşları güçlendirmek kıtayı düzeltti, nakaratı değiştirmedi; sebep bulunamadı.
+- **Davul tepe/ortalama 18,2–18,9 dB** (hitlerde en çok 17,8). Üçüncü turdaki 19–21'den indi, banda girmedi.
+- **Son nakaratta eşlik toplamın −5,6 LU'sunda** (bant −9,4 … −6,8) ve 250 Hz altı payı 0,13 (bant 0,16–0,39): son nakarat bilerek kalabalık, katmanların çoğu orta bölgede.
+- **Eşliğin 4 kHz üstü payı 0,01–0,02** (hitlerde 0,00–0,01).
+- **Karışımda 90–300 Hz payı 0,33** (bant en çok 0,30). Fazlalık altyapıdan değil vokal kanalından geliyor; daha fazla kısmak sesi inceltir, bırakıldı.
+- **Kıtalarda vokalin oynaklığı ve tepe/ortalaması** bandın üstünde; kıtada vokal bilerek dar.
+- **Vokal yine bilerek önde:** geri kalanın 0,7–2,0 LU üstünde (hitlerin üst çeyreği −0,1).
+
+İki yana açılan ses şu an tek kaydın kopyasından üretiliyor; kullanıcıdan nakaratın iki ayrı kaydı istendi. La minör rehber önizlemesi yeni altyapıyla yeniden üretildi ama depoya girmiyor; depodaki `onizleme/hype_*` dosyaları hâlâ ilk hype düzenini çalıyor.

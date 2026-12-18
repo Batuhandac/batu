@@ -84,6 +84,13 @@ ap.add_argument("--lead_kaydet", default=None, help="akortlu, şarkı zamanına 
                 "çalıştırmada --yama ile kullanılır")
 ap.add_argument("--yama", action="append", default=[], help="'DOSYA=V1c,V1d': ana kayıttaki bu satırların yerine --lead_kaydet ile "
                 "yazılmış yeni kaydı koy (ses seviyesi ana kayda eşitlenir). Birden çok verilebilir")
+ap.add_argument("--hava", type=float, default=0.0, help="6,5 kHz üstünü bu kadar dB aç (ıslık kesiciden önce; telefon kaydında 3). Kontrol: vokal kanalında 6-10 kHz payı hitlerde 0,02 (0,02-0,03), 10 kHz üstü 0,01")
+ap.add_argument("--sik", type=float, default=0.0, help="vokal veriyolu sıkıştırması: tepeden bu kadar dB yumuşak kırpma ile birlikte 4:1 kompresör (0 kapalı; 2,5 öneri; studyo.sikistir)")
+ap.add_argument("--islik", type=float, default=7.0, help="ıslık kesici derinliği, dB (0 kapalı; studyo.sibilant). Kontrol: vokal kanalında 3-6 kHz payı hitlerde 0,02 (0,01-0,04)")
+ap.add_argument("--kita_alt", type=float, default=0.0, help="kıta satırlarında 240 Hz altını bu kadar dB kıs (alçaktan söylenen kıtada 3-4). Kontrol: vokal kanalında 250 Hz altı pay hitlerde 0,12 (0,08-0,27)")
+ap.add_argument("--cift_nakarat", type=float, default=None, help="iki yana çift ses, nakarat ve nakarat sonrasında (kazanç; 0,45 öneri). Verilmezse eski davranış: yalnız son nakaratta, kanca satırları hariç. "
+                "Kontrol: vokal kanalında yan/orta hitlerde -12,1 dB (-13,2 … -10,2), sol-sağ ilintisi 0,88")
+ap.add_argument("--cift_kita", type=float, default=0.0, help="--cift_nakarat verildiğinde öbür bölümlerdeki çift ses kazancı (0,2 öneri; açılış ve kapanış tek kalır)")
 ap.add_argument("--dokum", default=None, help="perde dökümü (.npz) buraya yazılır: f0, düzeltme, hizalama; depo dışı bir yol ver")
 A = ap.parse_args()
 
@@ -317,7 +324,19 @@ if A.sesli_not:
     mn = satir_maske(ns, once=0.35, sonra=0.35)                              # sesli not baştan sona sürer (hışırtı nota aralarında da)
     lead = (lead * (1 - mn) + studyo.sesli_not(lead, FS) * mn).astype(np.float32)
     dl = dl * (1 - mn); dr = dr * (1 - mn)
-dry = np.stack([lead + 0.3 * dl, lead + 0.3 * dr])
+if A.kita_alt:                                                               # kıtalar alçaktan söyleniyor: alt bölge birikiyor (sıkıştırmadan önce: sonra kısınca kıtada tepe/ortalama büyüyordu)
+    mk = studyo.pencere([(ls - 0.1, le + 0.2) for sec, _, ls, le in lines if sec.startswith("Kıta")], len(lead), FS, 0.08)
+    lead = (lead * (1 - mk) + Pedalboard([LowShelfFilter(240, -A.kita_alt)])(lead[None, :].astype(np.float32), FS)[0] * mk).astype(np.float32)
+if A.hava: lead = Pedalboard([HighShelfFilter(6500, A.hava)])(lead[None, :].astype(np.float32), FS)[0]
+if A.sik: lead = studyo.sikistir(lead, FS, A.sik)                           # seviye oynaklığı ve tepe/ortalama hit bandına
+if A.islik: lead = studyo.sibilant(lead, FS, A.islik)                       # ıslık kesici: "ş/ç/s" (EQ ve doygunluktan sonra)
+if A.cift_nakarat is not None:                                               # çift ses bitmiş sesten (yamalar ve eşitleme dahil), iki yana
+    gn = studyo.pencere([(ls - 0.05, le + 0.15) for sec, _, ls, le in lines if sec in ("Nakarat", "Son nakarat", "Nakarat sonrası")], len(lead), FS, 0.05)
+    gk = studyo.pencere([(ls - 0.05, le + 0.15) for sec, _, ls, le in lines if sec not in ("Nakarat", "Son nakarat", "Nakarat sonrası", "Açılış", "Kapanış")], len(lead), FS, 0.05)
+    D = studyo.cift(lead, FS, [(0.0, len(lead) / FS)]) * ((A.cift_nakarat * gn + A.cift_kita * gk) * (1 - mn))[None, :]
+    dry = np.stack([lead, lead]) + D
+else:
+    dry = np.stack([lead + 0.3 * dl, lead + 0.3 * dr])
 vst = np.stack([lead * (1 - mn), lead * (1 - mn)])
 # Yankı: kısa plaka, kuru sesin --yanki_lu altında. Eski Freeverb 8 LU altındaydı; telefon kaydının odası da eklenince
 # cümle sonu kuyruğu hitlerinkinin çok üstündeydi (BLOK3/Çakal/Poizi ortancası -18,7): kullanıcı "reverb çok fazla" dedi (studyo.yanki)
@@ -342,7 +361,8 @@ vox = vox * 10 ** ((lb + 2.5 + A.vokal_db - lv) / 20)   # +2,5 LU: uretim.py'dek
 mix = back + vox
 lm = meter.integrated_loudness(mix.T)
 mix = (mix * 10 ** ((-14 - lm) / 20)).astype(np.float32)                       # önce -14 LUFS, limitleyici yalnız -1 dBFS üstünü tutar
-mix = Limiter(threshold_db=-1.0, release_ms=80)(mix, FS) * 10 ** (-1.0 / 20)   # Limiter eşiği 0 dBFS'e yükseltir; geri al. 18 Aralık (2): -12'de -3 eşik
+mix = studyo.kirp(mix * 10 ** (1.5 / 20), -1.0)                                # 18 Aralık (4): sınırlayıcı yerine yumuşak kırpma, -12,5 LUFS'ta (hit önizlemeleri -12,5; -13,4 … -10,2)
+#     eski: Limiter(threshold_db=-1.0, release_ms=80); 18 Aralık (2): -12'de -3 eşik
                                                                                # tepe/ortalamayı hit bandının (11,1-13,5) altına itiyordu
 l2 = meter.integrated_loudness(mix.T)                                          # ilk kademesi sesi 1-4 dB yükseltebiliyor
 if l2 > -12: mix = mix * 10 ** ((-12 - l2) / 20)

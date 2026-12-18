@@ -87,6 +87,14 @@ Nakaratın ezgisi biraz değişti; kayıttan önce yeni rehberle bir iki kez din
 
 **18 Aralık, sözde "taşıyan şey":** "Emir Can'ın sözlerinde bir şey var, bizde de olabilir" dedin. Onun 12 sözü ile BLOK3, Çakal ve Poizi'nin 39 şarkısı okundu (`research_notes/Yapanlar nasıl yapıyor/tasiyan_sey.md`). Bizde eksik olan tek bir nesne ve alıntılanacak tek bir görüntü. Öneri: eski sevgili rehberde "Arama" diye kayıtlı; şarkı "'Arama' arıyor" diye biter. Söze girmedi, kararını bekliyor.
 
+**18 Aralık, ikinci bakış:** "Fena fena iyi; daha iyisi nasıl olur bir bak" dedin. Aynı 19 hitte bu kez sesin genişliğini, "ş/s" sertliğini, sesin iniş çıkışını ve davulun susup girdiği yerleri ölçtüm.
+- Sesin: nakaratta iki yana açıldı, "ş/s" yumuşadı, seviyesi sıkıştırıldı, kıtalarda altı kısıldı, üstü biraz açıldı.
+- Altyapı: nakaratlarda davul ve 808 iki yerde bir vuruş susuyor; davul 3 dB geri; gitar ve pizzicato kick'e yer açıyor; nakaratta gitarın altı 808'e bırakıldı.
+- Ölçüm karşılığı olmadan denenenler: gerçek el çırpması katmanı, riff'in sazında süslemeler. Kulağına bırakıldı.
+- Karışımın 10 hit ölçüsünden 9'u bantta.
+- Senden istenen: nakaratın iki ayrı kaydı daha (iki yana açılan ses şu an tek kaydının kopyası).
+- Ayrıntı: `research_notes/Yapanlar nasıl yapıyor/hype_olcumu.md` §6, `sarki-02-utanmasam/denetim.md` §6h.
+
 - [x] **Gemini bağlandı** (18 Aralık; AI Studio anahtarı, oturum ortamında ağ sırrı). İlk iş: rehberi dinletip sözü okuttum; bulgular ve ölçümle sonucu `sarki-02-utanmasam/denetim.md` §6b. Bir bulgu doğru çıktı ve düzeltildi (rehber vokal söz bandında altyapının altındaydı). Ücretsiz katmanda yalnız hızlı modeller açık; gönderilen içerik Google'ın ürün geliştirmesine girebiliyor, bu yüzden ses kaydın ve hikâyen sen demeden gönderilmez.
 - [ ] **İkinci kayıt:** Do minör ve La minörü nakaratta dene, rahat olanında dört satırı açık sesle (mırıldanmadan) iki üç tur söyle, sayfadan gönder. `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor. Kayıt ve ondan çıkan dosyalar depoya girmez.
 - [x] ~~Nakaratı telefona söyle (20 saniye).~~ İlk kayıt geldi.
