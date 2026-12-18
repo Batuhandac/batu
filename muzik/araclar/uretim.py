@@ -420,7 +420,9 @@ ON = f"ton{TON:+d}" if TON else "orijinal"           # çıktı adlarının öne
 v, vfs = sf.read(os.path.join(TMP, os.environ.get("VOKAL", "vokal_orijinal.wav"))); v = resample_poly(v, FS, vfs)
 v = np.pad(v, (0, max(0, N - len(v))))[:N].astype(np.float32)
 if "VOKAL" in os.environ:   # sarkici.py'nin sesi: gövde (200 Hz) biraz açık, 3 kHz az; ince ve genizden duyulmasın
-    vchain = Pedalboard([HighpassFilter(80), LowShelfFilter(220, -2.5), Compressor(-20, 3, 8, 100), PeakFilter(1400, 2.5, 0.8), PeakFilter(3000, 1.5, 1), HighShelfFilter(9000, 1.5)])
+    # 18 Aralık: 117 hitte (kanallara ayrılmış) vokal 1-4 kHz'de geri kalanın ortanca +3,6 dB üstünde (çeyrekler +0,8 … +7,0);
+    # rehberde -1,8 dB'di ve karışımda sözler seçilmiyordu (Gemini ve konuşma tanıma). 3 kHz +1,5 → +3,5 dB.
+    vchain = Pedalboard([HighpassFilter(80), LowShelfFilter(220, -2.5), Compressor(-20, 3, 8, 100), PeakFilter(1400, 2.5, 0.8), PeakFilter(3000, 3.5, 0.9), HighShelfFilter(9000, 1.5)])
 else:
     vchain = Pedalboard([HighpassFilter(100), Compressor(-20, 3, 8, 100), PeakFilter(3000, 2.5, 1), HighShelfFilter(9000, 2)])
 v = vchain(v[None, :], FS)[0]
@@ -431,6 +433,23 @@ vst = np.stack([v, v])
 vrev = Pedalboard([HighpassFilter(250), LowpassFilter(9000), Convolution(IR_PLAKA, mix=1.0)])(vst, FS)
 vdel = Pedalboard([HighpassFilter(400), LowpassFilter(5000), Delay(delay_seconds=SPB, feedback=0.28, mix=1.0)])(vst, FS)
 vox = vst + wet_at(vrev, vst, 13) + wet_at(vdel, vst, 20)
+
+# Söz bandını vokale aç: ses varken altyapının ortasında (L+R) 1-4 kHz bandı OYUK_DB kadar iner (vokale bağlı dinamik eş., kanal kaydırma yok).
+# Altyapı dosyası da aynı oyukla yazılır: rehberi açıp kapatınca altyapı değişmesin, kullanıcının sesi de aynı yere oturur.
+OYUK_DB = float(os.environ.get("OYUK_DB", "5"))
+if OYUK_DB > 0:
+    from scipy.signal import butter, sosfiltfilt
+    sos = butter(4, [1000, 4000], btype="bandpass", fs=FS, output="sos")
+    env = np.abs(v).astype(np.float64); a_at, a_bir = np.exp(-1 / (0.005 * FS)), np.exp(-1 / (0.15 * FS))
+    zarf = np.zeros_like(env); z = 0.0
+    for i in range(0, len(env), 32):                       # 32 örnekte bir (hız için), sonra ara değer
+        e = env[i:i + 32].max(); z = (a_at ** 32) * z + (1 - a_at ** 32) * e if e > z else (a_bir ** 32) * z + (1 - a_bir ** 32) * e
+        zarf[i:i + 32] = z
+    esik = np.percentile(zarf[zarf > 0], 60) * 10 ** (-20 / 20) if np.any(zarf > 0) else 1.0
+    var = np.clip((20 * np.log10(zarf + 1e-9) - 20 * np.log10(esik)) / 10.0, 0, 1)   # eşikten 10 dB yukarıda tam oyuk
+    # yalnız ortadan (vokal ortada): iki yana açılmış gitarlar ve genişlik yerinde kalsın
+    orta = inst.mean(0).astype(np.float64); band = sosfiltfilt(sos, orta)
+    inst = (inst - (band * (1 - 10 ** (-OYUK_DB / 20)) * var[:len(orta)])[None, :]).astype(np.float32)
 
 def finish(mix, path, lufs=-12.0):
     l = meter.integrated_loudness(mix.T); mix = mix * 10 ** ((lufs - l) / 20)

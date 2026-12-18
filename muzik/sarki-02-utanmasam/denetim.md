@@ -172,6 +172,24 @@ Hit ölçümü önizlemelerden, yani çoğunlukla nakarattan. Nakaratta dört ka
 
 **Söz ölçümü ve çakışma taraması:** `sozler.md` ve `ozgunluk.md`.
 
+## 6b. 18 Aralık: Gemini ile ikinci okuma
+
+Kullanıcı Gemini'yi bağladı (`araclar/gemini_sor.py`). İki soru gönderildi: nakaratın 31 saniyelik rehber kaydını dinle; sözü oku. Kullanıcının sesi ve hikâyesi gönderilmedi. Her bulgu uygulanmadan önce ölçüldü; aşağıda sonucu.
+
+| Gemini'nin dediği | Ölçüm / kontrol | Sonuç |
+|---|---|---|
+| Rehberin sözleri büyük ölçüde başka duyuluyor ("Utanmasam" → "Uzanmasam" iki dinleyişte de) | Konuşma tanıma (Whisper) karışımda nakaratı hiç okuyamadı (0 doğru kelime); tek başına vokalde okudu. 6 hit kesitinin 5'inde aynı araç sözü okudu. Vokali ayırıp bant bant ölçünce: 1–4 kHz'de rehber vokal altyapının 1,8 dB altında; 117 hitte (kanallara ayrılmış) ortanca +3,6 dB, çeyrekler +0,8 … +7,0 | **Doğru, düzeltildi.** Rehber vokalde 3 kHz +2 dB; ses varken altyapının ortasında (L+R) 1–4 kHz 5 dB iner (`uretim.py`, `OYUK_DB`). Nakaratta vokal 1–4 kHz'de artık dört tonda +1,9 … +3,5 dB; Whisper nakaratı okuyor (24 kelime). Tüm karışım ölçüleri önceki gibi (Mi minörde 10'un 9'u bantta; yan/orta −11,9 dB). "Uzanmasam" yapay sesin t'si; kullanıcıya t'yi net basması söylendi |
+| Vokal altyapının fazla önünde (ilk dinleyiş); vokal nakaratta gömülüyor (ikinci dinleyiş) | İki dinleyiş birbirini tutmuyor; ölçüm ikincisini destekledi | Gemini'nin denge yargısı tutarsız; yalnız ölçümle birlikte kullanılır |
+| "Utanmasam sevicem": sevmek bir eylem gibi gelecek zamanla söylenmez; "sevmek" okşamak anlamına da kayar | Sohbet derleminde "sevicem" 60 bin kelimelik sıralamada 52 624., "seveceğim" 35 796. ("seviyorum" 194.). İndirilmiş 363 söz kaydının hiçbirinde "seveceğim / sevicem" yok. "Sevmek = okşamak" anlamı Türkçede var | Kullanıcının cümlesi; kalıyor. Seyrek oluşu kusur da olabilir, ayırt edici de: kararı kullanıcıya bırakıldı. Gemini'nin önerisi: "Utanmasam sarılcam sana eskisi gibi" |
+| "'bilmem' dedim" doğal değil; "haberim yok" denirdi | Soru "annem seni sordu" (nasıl, ne yapıyor); "bilmem" tam bu soruya verilen cevap ve satırın anlamı "bilmem / bilmez miyim" karşıtlığında | Katılmadım; kaldı |
+| "Hiç gitmemiş gibi": kimin gittiği belli değil | Bilerek böyle (v8'de "Hiç gitmemişim gibi"den çıkarıldı: dinleyen kendi hikâyesini koysun) | Kaldı |
+| Utanan, hatalı taraf neden engel koydu, neden ondan "naber" bekliyor? Ne olduğu belli değil | `sozler.md`'deki açık madde ile aynı: kullanıcının "ne oldu" kısmı | Kullanıcının hikâyesi bekleniyor |
+| Bilinen bir şarkıya benzeyen satır: bulamadım | Onuncu turda "eskisi gibi" BLOK3 nakaratında bulundu | Benzerlik taramasında Gemini'ye güvenilmez |
+
+Kullanılan modeller ücretsiz katmanın verdiği hızlı modeller (gemini-flash-latest, gemini-3.8-flash); üst modeller ücretsiz katmanda kapalı (429, sınır 0). Ücretsiz katmanda Google gönderileni ürünlerini geliştirmek için kullanıyor.
+
+Not: `vokal_isle.py` kullanıcının sesini oyuksuz altyapıyla karıştırıyor (o altyapı rehber sesten önce yazılıyor); orada `--vokal_db` kullanılıyor.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
