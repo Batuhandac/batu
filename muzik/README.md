@@ -76,6 +76,17 @@ Nakaratın ezgisi biraz değişti; kayıttan önce yeni rehberle bir iki kez din
 - Ne kaydedeceğin prova sayfasındaki "Kayıt listesi"nde.
 - Ayrıntılar `sarki-02-utanmasam/denetim.md` §6f. Rehber önizlemeleri bu turda yeniden üretilmedi.
 
+**18 Aralık, aranjman:** "Aranjörlüğü ayarla; ek alet, daha iyi beat, çıkarılacak bir şey var mı" dedin. Altyapıyı Gemini'ye dinlettim, her eleştirisini 19 hit önizlemesinin kanallarında ölçtüm.
+- Eklenen: nakaratın kancasından türeyen bir riff (nakarat sonralarında ve kapanışta).
+- Çıkarılan: klarnet, koro, saz tremolosu, zil arpeji, drill kalıbı.
+- Baştan yapılan: kick, trampet, el çırpma, hi-hat. Hitlerde kick 20–40 ms'de sönüyor; bizimki 100 ms'den uzundu.
+- 808 yukarı alındı: nakarat kökleri telefon hoparlörünün vermediği bölgedeydi.
+- Davul 4–5 LU gerideydi, hit bandına geldi. Limitleyici her kick'te altyapıyı çökertiyordu; kalktı.
+- Riff ölçümle doğrulanamadı; kalıp kalmayacağına sen karar vereceksin.
+- Ayrıntı ve sayılar: `research_notes/Yapanlar nasıl yapıyor/hype_olcumu.md` §5, `sarki-02-utanmasam/denetim.md` §6g.
+
+**18 Aralık, sözde "taşıyan şey":** "Emir Can'ın sözlerinde bir şey var, bizde de olabilir" dedin. Onun 12 sözü ile BLOK3, Çakal ve Poizi'nin 39 şarkısı okundu (`research_notes/Yapanlar nasıl yapıyor/tasiyan_sey.md`). Bizde eksik olan tek bir nesne ve alıntılanacak tek bir görüntü. Öneri: eski sevgili rehberde "Arama" diye kayıtlı; şarkı "'Arama' arıyor" diye biter. Söze girmedi, kararını bekliyor.
+
 - [x] **Gemini bağlandı** (18 Aralık; AI Studio anahtarı, oturum ortamında ağ sırrı). İlk iş: rehberi dinletip sözü okuttum; bulgular ve ölçümle sonucu `sarki-02-utanmasam/denetim.md` §6b. Bir bulgu doğru çıktı ve düzeltildi (rehber vokal söz bandında altyapının altındaydı). Ücretsiz katmanda yalnız hızlı modeller açık; gönderilen içerik Google'ın ürün geliştirmesine girebiliyor, bu yüzden ses kaydın ve hikâyen sen demeden gönderilmez.
 - [ ] **İkinci kayıt:** Do minör ve La minörü nakaratta dene, rahat olanında dört satırı açık sesle (mırıldanmadan) iki üç tur söyle, sayfadan gönder. `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor. Kayıt ve ondan çıkan dosyalar depoya girmez.
 - [x] ~~Nakaratı telefona söyle (20 saniye).~~ İlk kayıt geldi.

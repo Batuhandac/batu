@@ -25,43 +25,52 @@ def hz(m): return 440.0 * 2 ** ((m - 69) / 12)
 
 # ---------------- Davul ----------------
 def kick(fs, rng):
-    """Üç katman: alt (sinüs, 160 → 46 Hz perde düşüşü), gövde (110 Hz, kısa), tık (gürültü, 3 kHz üstü). Kuyruk kısa: uzun alt ses 808'in işi."""
-    t = _t(fs, 0.42)
-    f = 46 + 114 * np.exp(-t / 0.035)
-    sub = np.sin(2 * np.pi * np.cumsum(f) / fs) * np.exp(-t / 0.16)
-    govde = np.sin(2 * np.pi * 110 * t) * np.exp(-t / 0.03) * 0.5
-    c = int(0.004 * fs); tik = np.zeros_like(t)
-    tik[:c] = _f(rng.normal(0, 1, c), "hp", 3000, fs) * np.linspace(1, 0, c) * 0.6
-    return np.tanh(2.2 * (sub + govde + tik)) / np.tanh(2.2)
+    """Kısa ve tok: alt (perde 170 → 53 Hz, hızla iner), iki aşamalı sönüm (hızlı vuruş + kısa kuyruk), gövde (95-190 Hz) ve tık.
+    18 Aralık (3) ölçümü (BLOK3 / Çakal / Poizi, davul kanalı): alt bölge 23 ms'de 10 dB, 82 ms'de 20 dB düşüyor ve vuruşun
+    60-120 Hz payı 0,17. Eski kick 0,42 sn sürüyordu (100-145 ms / 240-275 ms; 60-120 Hz payı 0): uzun alt ses 808'in işi."""
+    t = _t(fs, 0.26)
+    f = 53 + 116 * np.exp(-t / 0.009)
+    zarf = 0.66 * np.exp(-t / 0.012) + 0.34 * np.exp(-t / 0.042)
+    sub = np.sin(2 * np.pi * np.cumsum(f) / fs) * zarf
+    govde = (np.sin(2 * np.pi * np.cumsum(95 + 95 * np.exp(-t / 0.012)) / fs)) * np.exp(-t / 0.02) * 0.3
+    c = int(0.005 * fs); tik = np.zeros_like(t)
+    tik[:c] = _f(rng.normal(0, 1, c), "bp", [1800, 7000], fs) * np.linspace(1, 0, c) ** 2 * 0.8
+    y = np.tanh(2.6 * (sub + govde + tik)) / np.tanh(2.6)
+    k = int(0.03 * fs); y[-k:] *= np.linspace(1, 0, k)
+    return y
 
 
 def snare(fs, rng):
-    """Gövde (iki sinüs, perde hafif düşer) + tel gürültüsü (1-9 kHz)."""
-    t = _t(fs, 0.3)
-    g = (np.sin(2 * np.pi * np.cumsum(185 + 40 * np.exp(-t / 0.01)) / fs) + 0.5 * np.sin(2 * np.pi * 330 * t)) * np.exp(-t / 0.045)
-    nz = _f(rng.normal(0, 1, len(t)), "bp", [1000, 9000], fs) * np.exp(-t / 0.085)
-    return np.tanh(1.5 * (0.55 * g + 0.9 * nz))
+    """Sıkı trap trampeti: gövde (200 Hz, perde hafif düşer, 30 ms) + tel gürültüsü iki aşamalı (çıtırtı 3 ms, kuyruk 22 ms).
+    Hitlerde 1-5 kHz bandı 7 ms'de 10 dB, 34 ms'de 20 dB düşüyor; bütün bantta 20 dB 78 ms (eski trampet: 150-190 / 280 ms)."""
+    t = _t(fs, 0.2)
+    g = (np.sin(2 * np.pi * np.cumsum(200 + 70 * np.exp(-t / 0.008)) / fs) + 0.4 * np.sin(2 * np.pi * 345 * t)) * np.exp(-t / 0.032)
+    nz = _f(rng.normal(0, 1, len(t)), "bp", [900, 8000], fs) * (0.9 * np.exp(-t / 0.003) + 0.10 * np.exp(-t / 0.022))
+    y = np.tanh(1.8 * (0.4 * g + 1.0 * nz))
+    k = int(0.02 * fs); y[-k:] *= np.linspace(1, 0, k)
+    return y
 
 
 def clap(fs, rng):
-    """Üç kısa patlama (10 ms arayla) ve kuyruk; 800 Hz-6 kHz."""
-    t = _t(fs, 0.35); env = np.zeros_like(t)
-    for k, d in enumerate((0.0, 0.011, 0.021)):
-        i = int(d * fs); n = int(0.009 * fs)
-        env[i:i + n] = np.maximum(env[i:i + n], np.exp(-np.arange(n) / (0.003 * fs)) * (0.8 + 0.1 * k))
-    i = int(0.028 * fs); env[i:] = np.maximum(env[i:], np.exp(-(t[i:] - t[i]) / 0.07))
-    return _f(rng.normal(0, 1, len(t)), "bp", [800, 6000], fs) * env
+    """Üç kısa patlama (9 ms arayla, ilki baskın: hitlerde ilk 7 ms'de 10 dB düşüyor) ve kısa kuyruk; 700 Hz-5 kHz."""
+    t = _t(fs, 0.18); env = np.zeros_like(t)
+    for k, d in enumerate((0.0, 0.009, 0.018)):
+        i = int(d * fs); n = int(0.008 * fs)
+        env[i:i + n] = np.maximum(env[i:i + n], np.exp(-np.arange(n) / (0.002 * fs)) * (1.0, 0.4, 0.25)[k])
+    i = int(0.024 * fs); env[i:] = np.maximum(env[i:], 0.14 * np.exp(-(t[i:] - t[i]) / 0.018))
+    return _f(rng.normal(0, 1, len(t)), "bp", [700, 5000], fs) * env
 
 
 def hat(fs, rng, acik=False, ton=1.0):
-    """Altı kare dalga (metalik oranlar) + gürültü, 7-13 kHz. ton: perdeyi çarpar (rulolarda hafif yükseltmek için)."""
-    sure = 0.32 if acik else 0.06; t = _t(fs, sure)
+    """Altı kare dalga (metalik oranlar) + gürültü, 6,5-14 kHz. ton: perdeyi çarpar (rulolarda hafif yükseltmek için).
+    Kapalı hi-hat hitlerde 44 ms'de 10 dB düşüyor (eskisi 16 ms: fazla kuru ve tık gibi)."""
+    sure = 0.32 if acik else 0.14; t = _t(fs, sure)
     up = 4; tu = np.arange(len(t) * up) / (fs * up)
     met = sum(np.sign(np.sin(2 * np.pi * f * ton * tu)) for f in (205.3, 304.4, 369.6, 522.7, 540.0, 800.0))
     met = resample_poly(met, 1, up)[:len(t)] / 6
     x = 0.6 * met + 0.5 * rng.normal(0, 1, len(t))
-    x = _f(x, "bp", [7000, 13000], fs, 4)
-    return x * np.exp(-t / (0.11 if acik else 0.016))
+    x = _f(x, "bp", [6500, 14000], fs, 4)
+    return x * np.exp(-t / (0.11 if acik else 0.036))
 
 
 def rim(fs):

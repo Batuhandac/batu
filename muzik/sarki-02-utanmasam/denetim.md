@@ -288,6 +288,45 @@ Kullanıcı hype sürümünü kendi sesiyle dinleyip altı not verdi. Ardından 
   - Kendi kaydından kesilen bir parçayla uçtan uca denendi: satırlar yerlerine aynı seviyede oturdu (0,1 dB fark).
 - **Kalan:** karışım hit ölçülerinin 10'undan 9'unda bantta. 2–6 kHz payı 0,07 (hitlerde en çok 0,06); kaynak vokalin parlaklığı. Altyapının payı 0,02.
 
+## 6g. 18 Aralık (3): aranjman ve "taşıyan şey"
+
+Kullanıcı iki şey istedi: (1) "Aranjörlüğü ayarla: ek bir alet, daha iyi bir beat, çıkarılacak bir şey var mı; ilk 50 için ne gerekiyorsa." (2) "Emir Can'ın sözlerinde bir şey var; bizde de olabilir, sözde değişikliğe gidebiliriz."
+
+**Aranjman.** Altyapı Gemini'ye dinletildi, her eleştiri 19 hit önizlemesinin kanallarında ölçülerek sınandı (`research_notes/Yapanlar nasıl yapıyor/hype_olcumu.md` §5). Özeti:
+
+- **Eklenen:** imza riff (nakaratın kancasından; naylon gitar + saz benzeri sentez). Nakarat sonralarında ve kapanışta.
+- **Çıkarılan:** klarnet cevabı, koro, saz tremolosu, zil arpeji, ilk nakarattaki pizzicato, drill kalıbı.
+- **Baştan yapılan:** kick, trampet, el çırpma, hi-hat (hitlerin vuruş boylarına göre).
+- **808:** bir pencere yukarı; nakarat kökleri artık telefon hoparlörünün verdiği bölgede.
+- **Denge:** davul 4–5 LU geriden hit bandına geldi; öbür çalgılar daraldı.
+- **Ana çıkış:** kompresör kalktı, limitleyici yerine yumuşak kırpıcı. Öbür çalgılar artık kick'le çökmüyor.
+
+| Ölçü (kullanıcının kaydıyla, La minör) | Hitler | Önce | Sonra |
+|---|---|---|---|
+| `karisim_olc.py` bantta | — | 9/10 | 8/10 |
+| Nakarat kıtadan yüksek | artı olmalı | +0,9 LU | +1,6 LU |
+| Davul, vokalsiz toplama göre (nakarat 1) | −1,8 (−2,5 … −0,7) | −4,6 | −2,0 |
+| Öbür çalgılar kick'le pompalanıyor mu (kıta 1) | 0,1 (−1,4 … +0,6) | −2,3 | 0,0 |
+
+`karisim_olc.py` bant dışı iki ölçü:
+- 2–6 kHz payı 0,06 (sınırın tam üstünde; kaynak vokalin parlaklığı).
+- Yan/orta −12,7 dB (sınır −12,3). Davul ve bas hitlerdeki gibi ortada; öbür çalgılar eskisinden dar.
+
+**Riff ölçümle doğrulanamadı.** Hitlerin kanallarında baskın tek sesli bir üst ezgi çıkmıyor. Riff'in kalıp kalmayacağı kullanıcının kulağına bağlı.
+
+**Söz.** Emir Can İğrek'in 12 sözü ile BLOK3, Çakal ve Poizi'nin 39 şarkısı okundu (`research_notes/Yapanlar nasıl yapıyor/tasiyan_sey.md`). Bizde eksik olan: şarkıyı taşıyan tek bir nesne ve alıntılanacak tek bir görüntü. Öneri üç yerde aynı nesneyi kullanıyor (rehberdeki ad). Söze girmedi; kullanıcının kararı bekleniyor:
+
+| Yer | Şimdi | Öneri |
+|---|---|---|
+| Nakarat öncesi, ilk satır | Adın ekranda, bakıyorum | Seni "Arama" diye kaydettim |
+| Kıta 2, son satır | Ben silemedim, canım yanıyor hâlâ | Ben silemedim, bi' adını değiştirdim |
+| Kapanış | Ekrana dokunma, çalan telefon | Telefon titrer; son söz: "Arama" arıyor |
+
+- `denetim.py` farkı (deneme kopyasında): "seni"de vurgu uyarısı (eski satırdaki "adın" uyarısıyla aynı sınıf) ve "nı" hecesi Do minör üstünde güçlü vuruşta Re. Başka yeni bulgu yok.
+- Özgünlük taraması: `ozgunluk.md` on birinci tur.
+- Risk: kullanıcının yapay zekâ kokusu listesindeki "fazla akıllı". Bu yüzden oyun tek yerde, en sonda ve düz söyleniyor.
+- Kapanışın deneme sürümü: `SON=arama` (altyapıda iki titreşim, çalma sesi yok).
+
 ## 7. Yeniden çalıştırmak için
 
 ```
@@ -300,5 +339,11 @@ python3 perde_kontrol.py ../sarki-02-utanmasam/zamanlama_orijinal.json <vokal.wa
 python3 vokal_isle.py <kayit> ../sarki-02-utanmasam --tmp <depo_disi> --ornekler <ornekler> --ton 2 --altyapi <gecici>/hype_altyapi_ton+2.wav \
   --sertlik_nakarat 1.0 --satir_esitle 0.9 --hece_esitle 0.8 --telefon P1 [--sesli_not 'Açılış/C1,Açılış/C2'] [--yama <yama.wav>=V1c,V1d]
 ```
+
+`hype.py` için ortam değişkenleri:
+- `KANAL=1`: her kanalı ayrı dosyaya yazar (`<gecici>/hype_kanal/`, kayan noktalı).
+- `TEPE_kick=…`, `TEPE_snare=…`, `TEPE_clap=…`, `TEPE_hat=…`: davul tepe seviyeleri (dB).
+- `SEV_<kanal>=…`: öbür kanalların seviyesi (LUFS).
+- `SON=arama`: kapanışta çalma sesi yerine titreşim (söz önerisi kabul edilirse varsayılan olacak).
 
 Hit ölçümlerinin ham verisi (indirilmiş önizlemeler, sözler) depoya girmez; betiklerde yalnız toplu sayılar durur.

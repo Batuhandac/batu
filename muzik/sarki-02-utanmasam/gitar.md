@@ -97,3 +97,16 @@ Kıta satırları konuşur gibi, sık heceyle söyleniyor (iki ölçüde 12–16
 Kıta 1'de üçüncü satırdan hemen önce davul bir vuruş susar, sonra dolu girer; o satıra yarım vuruş geç girilir. "yazıp, yazıp, siliyorum"da her kelimenin ikinci hecesi vuruşa düşer (ya-**ZIP**, ya-**ZIP**, si-**Lİ**-yo-rum). Kıta 2'de üçüncü satır ("Sen de bakıyor musun eski fotoğraflara?") yalnız gitar ve sesle; dördüncü satırda davul geri gelir. Her kıtanın dördüncü satırı nakarat öncesine yarım vuruş nefesle bağlanır; orada son hece uzatılmaz.
 
 "Siliyorum", "bakıyorum", "basamıyorum", "yanıyor" tam söylenir; "-yom" ve "-yo" kısaltması yok.
+
+## Riff (18 Aralık, hype düzeni)
+
+Nakarat sonrasının dört ölçüsünde ve kapanışın ilk iki ölçüsünde çalar. Nakaratın "-tanmasam arıycam" hecelerinin ezgisinden türedi; her ölçüde bir basamak iner. Ritim her ölçüde aynı: altı nota, vuruşlar 1 · 1-ve'nin sonu (1,75) · 2-ve · 3 · 3,75 · 4-ve (3-3-2 hissi).
+
+| Ölçü | Akor (Mi minör tutuşu) | Mi minör | Sol minör (kapo 3, duyulan) |
+|---|---|---|---|
+| 1 | Cmaj7 | Si Si La Sol La Si | Re Re Do Si♭ Do Re |
+| 2 | Bm7 | La La Sol Fa♯ Sol La | Do Do Si♭ La Si♭ Do |
+| 3 | Cmaj7 | Sol Sol Fa♯ Mi Fa♯ Sol | Si♭ Si♭ La Sol La Si♭ |
+| 4 | B7 | Fa♯ Fa♯ Mi Re♯ Fa♯ La | La La Sol Fa♯ La Do |
+
+Mi minör tutuşunda yazıldığı yükseklikte birinci telde çalınır (Si 7. perde, La 5, Sol 3, Fa♯ 2, Mi boş); Re♯ ikinci telde 4. perde. Riff'in kalıp kalmayacağı henüz belli değil (`denetim.md` §6g).

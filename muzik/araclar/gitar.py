@@ -86,7 +86,7 @@ class Gitar:
         self._nota(tel, b + self.rng.normal(0, self.zj), d, m, v + self.rng.normal(0, 5))
 
     # ---------- Ritim kalıpları (1 ölçü = 4 vuruş) ----------
-    def olcu(self, b, akor, kalip, v=80, sonraki=None):
+    def olcu(self, b, akor, kalip, v=80, sonraki=None, tur=0):
         if kalip == "pop":          # D . D U . U D U  (en yaygın pop/akustik tarama)
             for x, y, w, t in ((0, "D", 1.0, None), (1, "D", .85, None), (1.5, "U", .7, "ust"),
                                (2.5, "U", .75, "ust"), (3, "D", .85, None), (3.5, "U", .7, "ust")):
@@ -111,8 +111,19 @@ class Gitar:
             self.vurus(b, akor, "D", v, d=4, yayilma_ms=28)
         elif kalip == "parmak":     # arpej: bas 1 ve 3'te, parmaklar arada (p i m a m i)
             sira = [(0, 0), (.5, 2), (1, 3), (1.5, 4), (2, 1), (2.5, 3), (3, 4), (3.5, 2)]
+            if tur % 2 == 1:        # çift ölçüler 3-3-2 kurulur: her yarım ölçüde aynı kalıp dönmesin (hitlerde eşlik ritmi bu kadar düzenli değil)
+                sira = [(0, 0), (.75, 3), (1.5, 4), (2, 1), (2.75, 2), (3.5, 4)] if tur % 4 == 1 else [(0, 0), (.5, 2), (1.5, 4), (2, 1), (2.75, 3), (3.25, 4)]
             for x, s in sira:
                 self.tek(b + x, akor, s if s < len(notalar(akor)) else -1, v * (1.0 if x in (0, 2) else .8), d=2.5 if x in (0, 2) else 1.2)
+        elif kalip == "blok":       # 3-3-2 akor vuruşları: bas 1'de ve 3'te, üst üç tel birlikte çekilir (tek tek arpej değil)
+            def ust(x, w, d=1.0):
+                for tel, m in notalar(akor, self.kapo)[-3:]:
+                    self._nota(tel, b + x + self.rng.normal(0, self.zj * 0.5), d, m, v * w + self.rng.normal(0, 4))
+            self.tek(b, akor, 0, v, d=2.0); ust(0, .85, 0.7)
+            ust(.75, .7, 0.7); ust(1.5, .6, 0.45)
+            self.tek(b + 2, akor, 1, v * .9, d=1.8)
+            if tur % 2 == 0: ust(2.75, .75, 0.7); ust(3.5, .6, 0.45)
+            else: ust(2.5, .72, 0.9); ust(3.5, .65, 0.45)
         elif kalip == "travis":     # alternatif bas (başparmak 1-2-3-4), parmaklar sekizlik aralarda
             for x in range(4):
                 self.tek(b + x, akor, 0 if x % 2 == 0 else 1, v * .95, d=1.0)

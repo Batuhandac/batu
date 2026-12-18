@@ -121,7 +121,7 @@ def davul(name, mod, bars=None):
             tr(b + 2)
             for k in range(8):
                 if i % 4 == 3 and k == 7: put("hat", OHAT, b + 3.5, 0.4); continue
-                hh(b + 0.5 * k, 0.7 if k % 2 == 0 else 0.42)
+                hh(b + 0.5 * k, 0.7 if k % 2 == 0 else 0.52)
         elif mod == "duz":            # BLOK3: kick 0 ve 10. adım, trampet 4 ve 12
             kk(b); kk(b + 2.5, 0.85)
             if i % 4 == 3: kk(b + 3.75, 0.6)
@@ -130,13 +130,25 @@ def davul(name, mod, bars=None):
                 x = 0.5 * k
                 if i % 2 == 1 and x >= 3: break
                 if i % 4 == 2 and k == 7: continue                       # yerine açık hi-hat
-                hh(b + x, 0.72 if k % 2 == 0 else 0.45)
-            if i % 2 == 0: hh(b + 2.75, 0.3)                          # tek on altılık (referans: sekizlik payı 0,54, on altılık 0,18)
+                hh(b + x, 0.72 if k % 2 == 0 else 0.55)
+            if i % 2 == 0: hh(b + 2.75, 0.4)                          # tek on altılık (referans: sekizlik payı 0,54, on altılık 0,18)
             if i % 2 == 1:
                 if i % 4 == 1: rulo(b + 3, 1, 6, 0.3, 0.7)                 # triole
                 else: rulo(b + 3, 1, 8, 0.25, 0.75, yuksel=0.25)           # otuz ikilik, perdesi yükselen
             if i % 4 == 2: put("hat", OHAT, b + 3.5, 0.35)
-        elif mod == "drill":          # kıta 2: trampet 3'te, triole hi-hat
+        elif mod == "sek":            # kıta 2: BLOK3'ün sık kick'li kalıbı (ölçülen adımlar: kick 0, 3, 10 ve arada 13; trampet 4 ve 12)
+            kk(b); kk(b + 0.75, 0.62); kk(b + 2.5, 0.85)
+            if i % 2 == 1: kk(b + 3.25, 0.6)
+            tr(b + 1); tr(b + 3)
+            if i % 4 == 1: put("snare", RIM, b + 1.75, 0.35)
+            for k in range(8):
+                if i % 4 == 3 and k >= 6: break
+                hh(b + 0.5 * k, 0.72 if k % 2 == 0 else 0.55)
+            hh(b + 0.75, 0.4)
+            if i % 2 == 1: hh(b + 2.75, 0.4)
+            if i % 4 == 3: rulo(b + 3, 1, 8, 0.25, 0.75, yuksel=0.25)
+            if i % 4 == 1: put("hat", OHAT, b + 3.5, 0.35)
+        elif mod == "drill":          # (kullanılmıyor) trampet 3'te, triole hi-hat
             kk(b)
             if i % 2 == 0: kk(b + 1.5, 0.7)
             else: kk(b + 2.75, 0.75)
@@ -157,8 +169,8 @@ def trampet_rulo(b, uz, v0=0.2, v1=0.8):
 B8 = []                     # (vuruş, süre, midi, kayma)
 def kok(ch):
     r = S.p(S.ROOT[ch]) - 12
-    while r < 28: r += 12
-    while r > 39: r -= 12
+    while r < 31: r += 12            # 49-92 Hz: nakaratta köklerin hepsi 60 Hz altındaydı (bas kanalında 60-120 Hz payı 0,02; hitlerde 0,42)
+    while r > 42: r -= 12
     return r
 def bas(name, mod, bars=None, kaymali=()):
     cs = chords_of(name)
@@ -170,11 +182,15 @@ def bas(name, mod, bars=None, kaymali=()):
             else: B8.append((b, 2.7, r, False))
             B8.append((b + 2.75, 1.2, r, False))
         elif mod == "duz":
-            B8.append((b, 2.4, r, False))
+            B8.append((b, 2.2, r, False))
             if kay:                                    # oktav yukarı kayar, sonraki ölçünün başına geri iner
                 B8.extend([(b + 2.5, 1.0, r, False), (b + 3.5, 0.5, r + 12, True)])
                 KAYAN.add(round(b + 4, 3))
-            else: B8.append((b + 2.5, 1.45, r, False))
+            else: B8.append((b + 2.5, 1.3, r, False))
+        elif mod == "sek":
+            B8.extend([(b, 0.7, r, False), (b + 0.75, 1.5, r, False)])
+            if kay: B8.extend([(b + 2.5, 0.7, r, False), (b + 3.25, 0.7, r + 12, True)]); KAYAN.add(round(b + 4, 3))
+            else: B8.append((b + 2.5, 1.25, r, False))
         elif mod == "drill":
             B8.append((b, 1.45 if i % 2 == 0 else 2.7, r, False))
             if i % 2 == 0: B8.append((b + 1.5, 1.2, r, False))
@@ -191,7 +207,7 @@ GN2 = G.Gitar(seed=33, kapo=KAPO, spb=SPB, zaman_ms=12)
 def naylon(name, kalip="parmak", v=70, bars=None):
     for i, (b, ch) in enumerate(chords_of(name)):
         if bars is not None and i not in bars: continue
-        GN.olcu(b, S.SEKIL[ch], kalip, v=v); GN2.olcu(b, S.SEKIL[ch], kalip, v=v * 0.95)
+        GN.olcu(b, S.SEKIL[ch], kalip, v=v, tur=i); GN2.olcu(b, S.SEKIL[ch], kalip, v=v * 0.95, tur=i)
 
 SAZ = []                    # (vuruş, süre, midi, kazanç, tremolo)
 def saz_cal(notalar, g=0.8, oktav=0, trem=True):
@@ -233,13 +249,25 @@ def klarnet_cevap(name):
     for x, d, nt in S.KLARNET: note("klarnet", b + x, d * 0.95, S.p(nt) - 12, 92 if x == 0 else 80, jit=0.008)
 
 ZIL = []                    # (vuruş, midi, kazanç)
-def zil_ostinato(name, bars=None):
-    for i, (b, ch) in enumerate(chords_of(name)):
-        if bars is not None and i not in bars: continue
-        c = [S.p(x) + 12 for x in S.CH[ch]]
-        for k, j in enumerate((0, 2, 3, 2, 1, 2, 3, 2)):
-            if k in (3, 7) and i % 2 == 0: continue
-            ZIL.append((b + 0.5 * k, c[j], 0.55 if k % 2 == 0 else 0.38))
+# İmza riff (18 Aralık (3)): nakaratın kendi kancası ("-tanmasam arıycam": Re Re Do Si♭ Do Re) 3-3-2 ritminde, her ölçüde bir basamak
+# iner (Sol minörde Re → Do → Si♭ → La), son ölçü Hicaz'ın Fa diyezine uğrar. Kendi ezgimizden türedi; kimsenin riff'i değil.
+# Vokalin sustuğu yerde çalar (nakarat sonrası, kapanış); nakaratta çalmaz, çünkü aynı notaları başka ritimle söyleyen vokale takılır.
+RIFF_ADIM = (0, 0.75, 1.5, 2, 2.75, 3.5)
+RIFF_NOTA = (("D5", "D5", "C5", "Bb4", "C5", "D5"), ("C5", "C5", "Bb4", "A4", "Bb4", "C5"),
+             ("Bb4", "Bb4", "A4", "G4", "A4", "Bb4"), ("A4", "A4", "G4", "F#4", "A4", "C5"))
+EV["riff"] = []; RIFF_SAZ = []
+def riff(b0, olculer=(0, 1, 2, 3), v=88, saz_g=0.5, okt=0):
+    for k in olculer:
+        for j, (x, nt) in enumerate(zip(RIFF_ADIM, RIFF_NOTA[k % 4])):
+            sure = (RIFF_ADIM[j + 1] if j < 5 else 4.0) - x
+            vv = v * (1.0 if j in (0, 3) else 0.86 if j in (1, 4) else 0.78)
+            note("riff", b0 + 4 * k + x, sure * 0.96, S.p(nt) + 12 * okt, vv, jit=0.007)
+            RIFF_SAZ.append((b0 + 4 * k + x, min(sure, 1.0), S.p(nt) + 12 * okt, saz_g * (1.0 if j in (0, 3) else 0.8)))
+def zil_riff(name, bars=(0, 4)):
+    """Kıta 2: riff'in ilk hücresi zil sesiyle, seyrek (eski sekizlik arpej yerine): riff'i hatırlatır, vokale yer bırakır."""
+    b0 = SEC[name][0]
+    for i in bars:
+        for j, (x, nt) in enumerate(zip(RIFF_ADIM, RIFF_NOTA[0])): ZIL.append((b0 + 4 * i + x, S.p(nt), 0.55 if j in (0, 3) else 0.4))
 
 FX = []                     # (vuruş, sinyal, kazanç)
 def riser_to(b_end, uz_vurus, g=0.5): FX.append((b_end - uz_vurus, SS.riser(FS, rng, uz_vurus * SPB), g))
@@ -269,7 +297,7 @@ put_sn("tel", SS.titresim(FS, rng, 1), 0.0, 1.0)
 naylon("acilis", "parmak", 66); pad_bolum("acilis", 1200, 0.8)
 ters_crash(SEC["verse1"][0], 0.3)
 # Kıta 1: yarım zaman; 808 baştan, davul 3. ölçüden, hi-hat 3. ölçüden
-naylon("verse1", "parmak", 70); pad_bolum("verse1", 1600, 0.7)
+naylon("verse1", "blok", 70); pad_bolum("verse1", 2000, 0.7)        # kıtada arpej yerine akor vuruşu: hitlerde eşlikte tek başına yürüyen ezgi yok
 bas("verse1", "yarim")
 davul("verse1", "yarim", bars=range(2, 8)); kk(SEC["verse1"][0], 0.85); kk(SEC["verse1"][0] + 4, 0.7)
 _yz = hece_zaman("verse1", "V1c", [6, 9])                 # "yazıp yazıp": klavye
@@ -284,33 +312,37 @@ def pre(name):
 def chorus(name, n=1):
     b0 = SEC[name][0]
     davul(name, "duz"); bas(name, "duz", kaymali=(7,))
-    pad_bolum(name, 2200 if n < 3 else 3000, 1.0); pizz(name, 70 if n == 1 else 76)
-    naylon(name, "parmak", 60)
+    pad_bolum(name, 2600 if n < 3 else 3200, 1.0)
+    if n >= 2: pizz(name, 70)                                                  # ilk nakarat sade: gitar, pad, davul, 808
+    naylon(name, "parmak", 64)
     if n >= 2: yayli(name, 62 if n == 2 else 70, 12)
     if n >= 3:
-        koro(name, 64)
-        for key in SEC[name][3]: saz_cal(satir(name, key), g=0.45)            # saz ezgiyi yazılı perdeden (vokalin oktav üstü)
+        for key in SEC[name][3]: saz_cal(satir(name, key), g=0.45, trem=False)   # saz ezgiyi yazılı perdeden ikiler; tremolosuz (titrek hâli plastik duruyordu)
     impact(b0, 0.5 + 0.1 * n); crash(b0, 0.3)
     if n > 1: ters_crash(b0, 0.35)
 def post(name):
     davul(name, "duz"); bas(name, "duz", kaymali=(3,)); pad_bolum(name, 1800, 0.9); naylon(name, "parmak", 62)
-    saz_cal(satir(name, "PCa"), g=0.7)                                         # "Ah"ı saz oktav üstten ikiler
-    klarnet_cevap(name); dusus(SEC[name][0] + 4 * SEC[name][1] - 4, 0.3)
+    riff(SEC[name][0])                                                         # nakarat sonrası = riff'in yeri ("Ah…" uzun nota, riff altında yürür)
+    dusus(SEC[name][0] + 4 * SEC[name][1] - 4, 0.3)
 pre("pre1"); chorus("chorus1", 1); post("post1")
 # Kıta 2: drill
-naylon("verse2", "parmak", 62); pad_bolum("verse2", 1800, 0.7); zil_ostinato("verse2")
-davul("verse2", "drill"); bas("verse2", "drill", kaymali=(1, 7)); impact(SEC["verse2"][0] + 24, 0.3)
+naylon("verse2", "blok", 64); pad_bolum("verse2", 2000, 0.7); zil_riff("verse2")
+davul("verse2", "sek"); bas("verse2", "sek", kaymali=(3, 7)); impact(SEC["verse2"][0] + 24, 0.3)
 pre("pre2"); chorus("chorus2", 2); post("post2")
 # Köprü: davulsuz; piyano, pad, yaylı; sonda teyp durması (aşağıda bus üzerinde)
-piyano("bridge", 64); pad_bolum("bridge", 1400, 1.0); yayli("bridge", 56); koro("bridge", 52, bars=[2, 3])
+piyano("bridge", 64); pad_bolum("bridge", 1400, 1.0); yayli("bridge", 56)
 bas("bridge", "uzun", bars=[2, 3]); dusus(SEC["bridge"][0], 0.3)
 chorus("chorus3", 3)
 # Kapanış: yarım zaman, süzgeç kapanır (bus üzerinde); son satır çıplak; dokunma ve çalan telefon
 davul("tag", "yarim", bars=[0, 1]); bas("tag", "yarim", bars=[0, 1]); naylon("tag", "parmak", 60, bars=[0, 1]); pad_bolum("tag", 1400, 0.8, bars=[0, 1])
+riff(SEC["tag"][0], olculer=(0, 1), v=80, saz_g=0.4)
 _son = satir("tag", "PCz")
 _t_son = (_son[-1][0] + _son[-1][1]) * SPB if _son else (SEC["tag"][0] + 16) * SPB
-put_sn("tel", SS.dokunma(FS, rng), _t_son + 0.55, 1.0)
-put_sn("tel", SS.calma(FS, 1), _t_son + 1.0, 0.55)
+if os.environ.get("SON", "cal") == "arama":        # öneri: şarkı başladığı gibi biter, telefon titrer (o arıyor); son söz "'Arama' arıyor"
+    put_sn("tel", SS.titresim(FS, rng, 2), _t_son + 0.7, 1.0)
+else:                                             # tuşa basar, telefon çalar
+    put_sn("tel", SS.dokunma(FS, rng), _t_son + 0.55, 1.0)
+    put_sn("tel", SS.calma(FS, 1), _t_son + 1.0, 0.55)
 
 # ---------- Çal ----------
 def render_events(events, sf2path, tag, program=0, gain="0.5"):
@@ -342,6 +374,12 @@ def render_saz():
             sig = SS.saz(FS, f, d * SPB + 0.35, rng); i = smp(b)
             if i < N: jj = min(N, i + len(sig)); y[i:jj] += sig[:jj - i] * g
     return y
+def render_riff_saz():
+    y = np.zeros(N)
+    for b, d, m, g in RIFF_SAZ:
+        sig = SS.saz(FS, SS.hz(m), d * SPB + 0.3, rng, parlak=0.75); i = smp(b)
+        if i < N: jj = min(N, i + len(sig)); y[i:jj] += sig[:jj - i] * g
+    return y
 def render_pad():
     y = np.zeros((2, N))
     for b, d, nts, kesim, g in PAD:
@@ -359,11 +397,11 @@ for b, sig, g in FX: put("fx", sig, b, g)
 b808 = SS.b808(FS, [(b * SPB, d * SPB, m, k or round(b, 3) in KAYAN) for b, d, m, k in B8], N)   # KAYAN: oktavdan geri inen ölçü başları
 
 stems = {k: ST[k] for k in ("kick", "snare", "hat", "fx", "tel")}
-_c = ST["clap"]; _d = int(0.013 * FS)
+_c = ST["clap"]; _d = int(0.009 * FS)
 stems["clap"] = np.stack([_c, np.concatenate([np.zeros(_d), _c[:-_d]])])
 stems.update({
     "bas808": b808,
-    "nylon": (lambda a, b: np.stack([a + 0.06 * b, 0.06 * a + b]))(render_events(GN.olaylar(), P_NYLON, "nylon", gain="0.6"),
+    "nylon": (lambda a, b: np.stack([a + 0.12 * b, 0.12 * a + b]))(render_events(GN.olaylar(), P_NYLON, "nylon", gain="0.6"),
                                                                            render_events(GN2.olaylar(), P_NYLON, "nylon2", gain="0.6")),
     "pizz": render_events(EV["pizz"], P_GM, "pizz", program=45),
     "yayli": render_events(EV["yayli"], P_GM, "yayli", program=48),
@@ -372,6 +410,15 @@ stems.update({
     "klarnet": render_events(EV["klarnet"], P_CLAR, "klarnet"),
     "saz": render_saz(), "pad": render_pad(), "zil": render_zil(),
 })
+def parlat(x, oran=0.8, surus=6.0):
+    """Üst harmonik üretici: 500 Hz üstünü doyurur, çıkanın 1,5 kHz üstünü geri katar. Naylon gitar örneği koyu
+    (1-4 kHz payı 0,02; hitlerin eşliğinde 0,12): süzgeçle açmak yetmiyor, harmonik eklemek gerekiyor."""
+    h = sosfilt(butter(2, 500, "hp", fs=FS, output="sos"), x, axis=-1); pk = np.max(np.abs(h)) + 1e-9
+    e = sosfilt(butter(2, 1500, "hp", fs=FS, output="sos"), np.tanh(surus * h / pk) * pk / surus * 3.0, axis=-1)
+    return x + oran * sosfilt(butter(2, 7000, "lp", fs=FS, output="sos"), e, axis=-1)
+stems["nylon"] = parlat(stems["nylon"])
+_rg = render_events(EV["riff"], P_NYLON, "riff", gain="0.6"); _rs = render_riff_saz()
+stems["riff"] = _rg / (np.max(np.abs(_rg)) + 1e-9) + 0.45 * _rs / (np.max(np.abs(_rs)) + 1e-9)      # naylon tel + saz tınısı tek ses gibi
 
 # ---------- Susmalar, sidechain ----------
 def mute_env(windows, fade=0.012):
@@ -388,10 +435,10 @@ for k in stems:
     stems[k] = stems[k] * (E_DRUM if k in DAVUL else E_FULL)
 kenv = np.convolve(np.abs(stems["kick"]) > 0.05, np.ones(int(0.01 * FS)), "same") > 0
 duck = np.ones(N); idx = np.flatnonzero(np.diff(kenv.astype(int)) == 1)
-dl = int(0.16 * FS); dshape = 1 - 0.6 * np.exp(-np.arange(dl) / (0.06 * FS))
+dl = int(0.24 * FS); dshape = 1 - 0.9 * np.exp(-np.arange(dl) / (0.05 * FS))
 for i in idx: duck[i:i + dl] = np.minimum(duck[i:i + dl], dshape[:len(duck[i:i + dl])])
-stems["bas808"] *= 0.35 + 0.65 * duck
-for k in ("pad", "pizz", "yayli", "koro"): stems[k] = stems[k] * (0.55 + 0.45 * duck)
+stems["bas808"] *= duck                       # kick anında alt bölge kick'in (hitlerde kick, bastan 19 dB önde; bizde 4-7 dB idi)
+for k in ("pad", "pizz", "yayli", "koro"): stems[k] = stems[k] * (0.8 + 0.2 * duck)
 
 # ---------- Kanal işlemleri ----------
 def proc(y, board):
@@ -399,15 +446,16 @@ def proc(y, board):
     return board(y.astype(np.float32), FS)
 CH = {   # zincir, pan, yankı gönderimi
     "kick": (Pedalboard([HighpassFilter(30), Compressor(-10, 3, 5, 80)]), 0.0, 0.0),
-    "snare": (Pedalboard([HighpassFilter(150), Compressor(-14, 3, 3, 90), PeakFilter(4000, -2.0, 1.0), HighShelfFilter(7000, -2.0)]), 0.0, 0.14),
-    "clap": (Pedalboard([HighpassFilter(400), PeakFilter(3500, -2.0, 1.0), Compressor(-16, 3, 2, 80)]), None, 0.2),
+    "snare": (Pedalboard([HighpassFilter(120), PeakFilter(4000, -2.0, 1.0), HighShelfFilter(7000, -2.0)]), 0.0, 0.05),
+    "clap": (Pedalboard([HighpassFilter(400), PeakFilter(3500, -2.0, 1.0)]), None, 0.07),
     "hat": (Pedalboard([HighpassFilter(6000), HighShelfFilter(10000, 1.0)]), 0.35, 0.04),
     "bas808": (Pedalboard([HighpassFilter(28), Compressor(-12, 2, 10, 120)]), 0.0, 0.0),
     "fx": (Pedalboard([HighpassFilter(30)]), 0.0, 0.25),
     "tel": (Pedalboard([HighpassFilter(100), Compressor(-18, 2, 5, 100)]), 0.0, 0.10),
-    "nylon": (Pedalboard([HighpassFilter(110), LowShelfFilter(250, -3.0), PeakFilter(2500, 2.0, 1), Compressor(-18, 3, 10, 120)]), -0.45, 0.16),
+    "nylon": (Pedalboard([HighpassFilter(90), PeakFilter(550, -2.5, 0.9), HighShelfFilter(1300, 5.5), Compressor(-18, 3, 10, 120)]), -0.45, 0.16),
+    "riff": (Pedalboard([HighpassFilter(200), PeakFilter(2200, 2.0, 1), Compressor(-16, 3, 5, 100), Delay(delay_seconds=SPB * 0.75, feedback=0.2, mix=0.14)]), 0.12, 0.2),
     "saz": (Pedalboard([HighpassFilter(250), PeakFilter(1800, 2.0, 1), Compressor(-16, 3, 5, 100)]), 0.65, 0.22),
-    "pad": (Pedalboard([HighpassFilter(180), LowShelfFilter(300, -3.0)]), None, 0.35),
+    "pad": (Pedalboard([HighpassFilter(120), PeakFilter(600, -3.0, 0.8), HighShelfFilter(1600, 4.0)]), None, 0.35),
     "pizz": (Pedalboard([HighpassFilter(200), Compressor(-18, 2, 10, 100)]), -0.8, 0.22),
     "yayli": (Pedalboard([HighpassFilter(180), LowpassFilter(9000), Chorus(rate_hz=0.4, depth=0.2, mix=0.4)]), -0.2, 0.35),
     "koro": (Pedalboard([HighpassFilter(220), Chorus(rate_hz=0.3, depth=0.25, mix=0.5)]), 0.2, 0.4),
@@ -415,18 +463,27 @@ CH = {   # zincir, pan, yankı gönderimi
     "klarnet": (Pedalboard([HighpassFilter(200), PeakFilter(1500, 1.5, 1), Compressor(-18, 2.5, 10, 120)]), 0.25, 0.3),
     "zil": (Pedalboard([HighpassFilter(400), Delay(delay_seconds=SPB * 0.75, feedback=0.25, mix=0.25)]), -0.4, 0.25),
 }
-LEVEL = {"kick": -11.0, "snare": -15.5, "clap": -19.0, "hat": -27.5, "bas808": -16.5, "fx": -26.0, "tel": -25.0,
-         "nylon": -20.0, "saz": -21.0, "pad": -23.0, "pizz": -22.5, "yayli": -26.0, "koro": -27.0,
-         "piyano": -21.0, "klarnet": -21.5, "zil": -27.0}
+# 18 Aralık (3): hitlerde davul altyapının baskın kanalı (toplamın 1,8 LU altı; bas 6,0, eşlik 7,8 altı). Bizde davul 4-8 LU altta, bas en üstteydi.
+# Davul artık tepe değerine göre ayarlanır (TEPE, dB): kısa bir vuruşun LUFS'u düşük çıkar; LUFS'a göre açınca kick'in tepesi +13 dB'ye
+# çıkıyor, son kattaki sınırlayıcı her vuruşta bütün miksi eziyordu (davul yükselmiyor, eşlik pompalıyordu).
+TEPE = {"kick": 7.2, "snare": 5.2, "clap": 1.9, "hat": -6.9}
+LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0,
+         "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
+         "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0}
+for _k in list(TEPE):
+    if os.environ.get("TEPE_" + _k): TEPE[_k] = float(os.environ["TEPE_" + _k])
+for _k in list(LEVEL):                       # deneme sırasında tek tek oynatmak için: SEV_kick=-9 gibi
+    if os.environ.get("SEV_" + _k): LEVEL[_k] = float(os.environ["SEV_" + _k])
 # bölüm dinamiği (dB, kompresörden sonra)
 DYN = {
-    "bas808": {"verse1": -6.0, "verse2": -3.0, "bridge": -4.0, "tag": -3.0},
-    "kick": {"verse1": -4.0, "verse2": -2.0, "tag": -2.0},
-    "snare": {"verse1": -3.0, "verse2": -1.0},
-    "clap": {"verse1": -3.0, "verse2": -1.0},
-    "pad": {"acilis": -2.0, "verse1": -2.5, "verse2": -3.0, "chorus1": 0.0, "chorus2": 0.0, "chorus3": 1.0},
-    "nylon": {"chorus1": 1.0, "chorus2": 0.5, "chorus3": 0.0},
-    "pizz": {"chorus1": 1.5, "chorus2": 1.5, "chorus3": 1.0},
+    "bas808": {"verse1": -3.0, "verse2": -3.0, "bridge": -4.0, "tag": -3.0},
+    "kick": {"verse1": -2.0, "verse2": -3.0, "tag": -2.0},
+    "snare": {"verse1": -1.5, "verse2": -2.0},
+    "clap": {"verse1": -1.5, "verse2": -2.0},
+    "pad": {"acilis": -2.0, "verse1": -4.0, "verse2": -4.0, "chorus1": 0.0, "chorus2": 0.0, "chorus3": -2.0},
+    "nylon": {"verse1": -2.5, "verse2": -2.0, "chorus1": 1.0, "chorus2": 0.5, "chorus3": -2.5},
+    "pizz": {"chorus2": 0.0, "chorus3": -2.0},
+    "yayli": {"chorus3": -4.5}, "saz": {"chorus3": -2.0},
 }
 def dyn_env(table, ramp=0.06):
     e = np.ones(N)
@@ -434,7 +491,8 @@ def dyn_env(table, ramp=0.06):
         if name not in SEC: continue
         b0, n = SEC[name][0], SEC[name][1]; e[smp(b0):smp(b0 + 4 * n)] = 10 ** (db / 20)
     k = int(ramp * FS); return np.convolve(e, np.ones(k) / k, "same")
-GENIS = {"nylon": 1.4, "pad": 1.6, "pizz": 1.3, "saz": 1.3, "yayli": 1.5, "koro": 1.5, "zil": 1.3, "piyano": 1.3}
+# 18 Aralık (3): eşlik kanalında yan/orta hitlerde -2,2 dB (-5,0…-0,5), bizde +1,3…+3,6 çıktı (fazla geniş): açma kaldırıldı, pad daraltıldı
+GENIS = {"pad": 1.0, "yayli": 1.4, "koro": 1.4, "pizz": 1.2}
 def pan2(y, pan): return np.stack([y * np.sqrt(0.5 - pan / 2) * 1.414, y * np.sqrt(0.5 + pan / 2) * 1.414])
 meter = pyln.Meter(FS)
 IR_ODA = oda.ir_uret(os.path.join(TMP, "ir_oda_kisa.wav"), rt60=1.1)                  # 18 Aralık (2): yankı kısaldı ve azaldı
@@ -449,8 +507,13 @@ for k, y in stems.items():
     board, pan, rs = CH[k]
     y = proc(y, board)
     if k in DYN: y = y * dyn_env(DYN[k])
-    l = meter.integrated_loudness(y.T if y.ndim == 2 else y)
-    gain = 10 ** ((LEVEL[k] - l) / 20) if np.isfinite(l) else 1.0
+    if k in TEPE:                                    # davul: tepeye göre; kick'te önce yumuşak kırpma
+        y = y / (np.max(np.abs(y)) + 1e-9)
+        if k == "kick": y = np.tanh(y / 0.55) * 0.55      # trampet ve alkış kırpılmaz: kırpınca ilk çıtırtı ezilip kuyruk uzun ölçülüyordu
+        gain = 10 ** (TEPE[k] / 20) / (np.max(np.abs(y)) + 1e-9)
+    else:
+        l = meter.integrated_loudness(y.T if y.ndim == 2 else y)
+        gain = 10 ** ((LEVEL[k] - l) / 20) if np.isfinite(l) else 1.0
     st = y * gain if y.ndim == 2 else pan2(y * gain, pan)
     if k in GENIS:                                   # eşlikte yan sinyali aç (hitlerde yan/orta -10,3 dB; mono kaybı payımız vardı)
         m_, s_ = (st[0] + st[1]) / 2, (st[0] - st[1]) / 2 * GENIS[k]; st = np.stack([m_ + s_, m_ - s_])
@@ -472,21 +535,23 @@ for k in range(t0, N, blk):                    # süzgeç durumu bloktan bloğa 
 j1 = smp(BRIDGE_DUR); j0 = j1 - int(0.7 * FS)
 for c in range(2): bus[c, j0:j1] = SS.bant_durdur(bus[c, j0:j1], FS, 0.7)
 
-def limit(x, lufs=None):
-    u = resample_poly(x.astype(np.float64), 4, 1, axis=-1).astype(np.float32)
-    u = Limiter(threshold_db=-2.0, release_ms=80)(u, FS * 4) * 10 ** (-2.0 / 20)
-    y = resample_poly(u, 1, 4, axis=-1).astype(np.float32)
+def limit(x, lufs=None, tavan_db=-1.0):
+    """Yumuşak kırpma (4 kat örneklemede): tepeyi anında keser, sınırlayıcı gibi arkasından miksi kısmaz (pompalamaz)."""
+    u = resample_poly(x.astype(np.float64), 4, 1, axis=-1)
+    c = 10 ** (tavan_db / 20); diz = 0.7 * c; a = np.abs(u)
+    u = np.sign(u) * np.where(a <= diz, a, diz + (c - diz) * np.tanh((a - diz) / (c - diz)))
+    y = np.clip(resample_poly(u, 1, 4, axis=-1), -1.0, 1.0).astype(np.float32)
     if lufs is not None:
         l = meter.integrated_loudness(y.T)
         if l > lufs: y = y * 10 ** ((lufs - l) / 20)
     return y
-master = Pedalboard([Compressor(-12, 1.6, 30, 200), LowShelfFilter(80, 1.0), HighShelfFilter(6000, 1.0)])   # hafif: bölümler arası fark ezilmesin
+master = Pedalboard([LowShelfFilter(80, 1.0), HighShelfFilter(6000, 1.0)])   # kompresör yok: kick'e tepki verip miksi pompalıyordu
 inst = master(bus.astype(np.float32), FS)
 l = meter.integrated_loudness(inst.T); alt = limit(inst * 10 ** ((-12 - l) / 20), -12)
 sf.write(os.path.join(TMP, f"hype_altyapi_ton{TON:+d}.wav"), alt[:, :END].T, FS)
 if os.environ.get("KANAL"):
     d = os.path.join(TMP, "hype_kanal"); os.makedirs(d, exist_ok=True)
-    for k, y in grup.items(): sf.write(os.path.join(d, k + ".wav"), y[:, :END].T.astype(np.float32), FS)   # k_<kanal>: tek tek
+    for k, y in grup.items(): sf.write(os.path.join(d, k + ".wav"), y[:, :END].T.astype(np.float32), FS, subtype="FLOAT")   # k_<kanal>: tek tek; kayan nokta (16 bit yazınca 0 dB üstü kırpılıyordu)
 print("altyapı:", os.path.join(TMP, f"hype_altyapi_ton{TON:+d}.wav"))
 if "VOKAL" not in os.environ: sys.exit(0)
 ON = "hype_" + (f"ton{TON:+d}" if TON else "orijinal")

@@ -2,7 +2,7 @@
 
 Kural: beat, melodi ve söz çalıntı olmayacak. Tema ortak olabilir; ayırt edici satır, başlık ya da kanca başka bir şarkıyla aynı olamaz.
 
-Yöntem: dokuz tur. Her turda web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır bakıldı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46, yedinci tur 7; sekizinci ve dokuzuncu turda web araması yok, yalnız katalog ve indirilmiş söz). Geçerli söz v9; her satır için en son tarandığı tur geçerli, öncekiler kayıt için duruyor. İlk altı turu bir ajan, sonraki üçünü ben yaptım. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
+Yöntem: on bir tur (son ikisi aşağıda ayrı başlıkta). Her turda web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır bakıldı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46, yedinci tur 7; sekizinci ve dokuzuncu turda web araması yok, yalnız katalog ve indirilmiş söz). Geçerli söz v9; her satır için en son tarandığı tur geçerli, öncekiler kayıt için duruyor. İlk altı turu bir ajan, sonraki üçünü ben yaptım. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
 
 ## İlk tur (v1): iki gerçek çakışma
 
@@ -168,6 +168,24 @@ Beş yeni satır için 36 katalog sorgusu (9 ifade × 4 katalog; bir MusicBrainz
 Art arda iki satırımızın aynı şarkıda geçtiği bir örnek bulunamadı.
 
 Sınır: söz içi kontrol indirilmiş sözlere ve aynı adlı üç şarkıya dayanıyor; başlığı farklı olup içinde aynı cümle geçen bir şarkı bu yöntemle görünmez.
+
+## On birinci tur (öneri; henüz söze girmedi): rehberdeki ad
+
+18 Aralık. Üç satırlık öneri (`research_notes/Yapanlar nasıl yapıyor/tasiyan_sey.md` §4) için bakıldı. Kullanıcı kabul ederse söze girer.
+
+- Web araması 3 (ikisi tırnaklı ifadeyle: "Arama diye kaydettim", "Arama arıyor"; biri eski sevgiliyi rehbere "Arama" diye kaydetme üstüne). Hiçbirinde bu satırları taşıyan bir şarkı çıkmadı. Çıkan sayfalar genel forum başlıkları ve başka şarkılar.
+- Katalog başlık sorgusu: Deezer (5 ifade), iTunes TR ve lrclib (3'er ifade).
+- İndirilmiş 304 tekil şarkı sözünde yerel arama.
+
+| Satır | Bulunan | Karar |
+|---|---|---|
+| Seni "Arama" diye kaydettim | Bu başlıkta şarkı yok (Deezer, iTunes TR, lrclib). İndirilmiş sözlerde "kaydet", "kayıtlı", "rehber" hiç geçmiyor | Temiz (bulunamadı) |
+| "Arama" arıyor | "Arama Arıyor" adlı şarkı yok. İndirilmiş sözlerde yok | Temiz (bulunamadı) |
+| Ben silemedim, bi' adını değiştirdim | İndirilmiş sözlerde "adını değiştir" yok. Başlık sorgusu yapılmadı (başlık olacak bir ifade değil) | Temiz (bulunamadı) |
+
+Not: yalnız "Arama" adlı dört küçük kayıt var (Deezer; en bilineni sıra değeri 124 bin, yani taban düzeyi). Bizde başlık değil, rehberdeki ad. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil.
+
+İmza riff: nakaratın kendi kancasından türedi (Re Re Do Si♭ Do Re, 3-3-2 ritminde, her ölçüde bir basamak iner). Başka bir şarkıyla karşılaştırılmadı; inen dizi ve bu akor yürüyüşü çok yaygın malzeme. Yayından önce mırıldanarak aramaya riff de girmeli.
 
 ## Müzik
 

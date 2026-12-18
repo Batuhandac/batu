@@ -14,7 +14,7 @@ Altyapıdaki her ses ya tarafımızdan sentezlendi ya da ticari şarkıda kullan
 | **Hype düzeni (`araclar/hype.py`):** naylon gitar | FreePats "Spanish Classical Guitar" ([dosya](https://freepats.zenvoid.org/Guitar/SpanishClassicalGuitar/SpanishClassicalGuitar-SF2-20190618.7z)) | CC0 1.0 |
 | Hype: piyano (köprü) | FreePats "Upright Piano KW" ([dosya](https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-SF2-20220221.7z)) | CC0 1.0 |
 | Hype: pizzicato, yaylı, koro | FluidR3 GM SoundFont (program 45, 48, 52) | MIT |
-| Hype: kick, trampet, el çırpma, hi-hat ve rulolar, kaymalı 808, saz/kanun benzeri telli, pad (supersaw), zil, riser, downlifter, darbe, ters zil, teyp durması | `araclar/sesler.py` içinde sıfırdan sentezlendi | bizim |
+| Hype: kick, trampet, el çırpma, hi-hat ve rulolar, kaymalı 808, saz/kanun benzeri telli (riff'in ikinci katmanı dahil), pad (supersaw), zil, riser, downlifter, darbe, ters zil, teyp durması | `araclar/sesler.py` içinde sıfırdan sentezlendi | bizim |
 | Hype: telefon sesleri (titreşim, ekrana dokunma, klavye, çalma sesi) | `araclar/sesler.py` içinde sinüs ve gürültüden sentezlendi; hiçbir uygulamanın ya da telefon markasının sesi kopyalanmadı. Çalma sesi telekom standardı tonu (425 Hz, 1 sn açık / 4 sn kapalı) | bizim |
 | Yankı (oda ve plaka) | `araclar/oda.py` içinde üretilen dürtü tepkisi | bizim |
 | Rehber vokal (eski) | MBROLA tr1 sesiyle sentez (sadece prova için, yayında kullanılmayacak) | MBROLA veritabanı lisansı: ticari olmayan kullanım |
