@@ -55,6 +55,8 @@ Nakaratın ezgisi biraz değişti; kayıttan önce yeni rehberle bir iki kez din
 
 **18 Aralık, ilk kayıt:** Prova sayfasındaki "Sesini gönder" kutusundan ilk kayıt geldi (nakaratın ilk iki satırı). Tempo yerinde; melodi Mi minörün bir oktav altından söylenmiş, o yükseklik fazla kalın. Arası için sayfaya iki kalın ton eklendi (Do minör, La minör; `araclar/prova_sayfasi/README.md`). Kayıt, demo ve ölçümleri depoda değil, prova sayfasında.
 
+**18 Aralık, v10:** Sayfadan yazdığın cümleyle nakaratın son iki satırı değişti: "Utanmasam sevicem seni eskisi gibi / Gözlerine bakıcam, hiçbi' şey olmamış gibi". İki satıra birer nota eklendi; rehber vokal dört tonda yeniden söylendi (390/390 nota). "Eskisi gibi" BLOK3'ün "Çok Güzel Gülüyorsun" nakaratında da geçiyor; gündelik söz olduğu için kaldı, yedeği `sarki-02-utanmasam/ozgunluk.md` onuncu turda.
+
 - [ ] **İkinci kayıt:** Do minör ve La minörü nakaratta dene, rahat olanında dört satırı açık sesle (mırıldanmadan) iki üç tur söyle, sayfadan gönder. `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor. Kayıt ve ondan çıkan dosyalar depoya girmez.
 - [x] ~~Nakaratı telefona söyle (20 saniye).~~ İlk kayıt geldi.
 - [ ] **Hikâyeni iki üç cümleyle anlat** (prova sayfasındaki "Hikâyeni yaz" kutusundan; metin depoya girmez): ne oldu, utanmasan ona ne derdin, onu hatırlatan saçma bir şey var mı? Kıtalar senin cümlelerinle yeniden yazılacak; nakarat kalıyor.

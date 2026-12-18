@@ -2,6 +2,8 @@
 
 17 Aralık 2026. "Benim görmediğim yönler de olabilir; her yönden, en ufak her şeye bak" dedin. Bu dosya o bakışın kaydı: neye bakıldı, ne bulundu, ne düzeldi, ne bilerek bırakıldı, ne açık kaldı.
 
+**18 Aralık eki (v10).** Nakaratın son iki satırı kullanıcının cümlesiyle değişti (`sozler.md`, "v9'dan v10'a"). Bu dosyadaki ölçümler v9'a ait; değişenler: rehber vokal artık 390 nota (385'ti; dört tonda 390/390, ±50 cent), nakarat iki ölçüde 13,8 hece (13,2), vurgu işareti yine 4 kelime (76 kelimede), hemen sonraki satırla kafiye %39 (%21). Düzeltme 6'daki "tek kelime" kuralı artık geçerli değil: son nakaratın son satırının ilk yarısı farklı. Rehberin nakaratı yazıya döküldü (Mi minör ve Do minör): yeni iki satır ikisinde de doğru çıktı; eski satırlardan "gelicem" ikisinde de yanlış okundu ("gideceğim", "yiyeceğim"), bu yapay rehber sesin sınırı.
+
 Kısa sonuç: 21 kusur düzeltildi (6 söz, 7 ezgi, 8 müzik ve miks). Ölçülebilen her şey ya hit bandında ya da bandın dışında kaldığı yer gerekçesiyle aşağıda yazılı. Ölçülemeyen üç şey sende: sesin, hikâyen, kulağın.
 
 ## 1. Neye, neyle bakıldı

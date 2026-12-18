@@ -44,5 +44,5 @@ altyapı yukarı kaydırılıyor, rehber ses bir oktav aşağıdan söylüyor.
 | La minör | +2 (kapo 5) | −10 | Sol♯2–Sol3 |
 | Do minör | +5 (kapo 8) | −7 | Si2–Si♭3 |
 
-`perde_kontrol.py <zamanlama> <vokal> -1 0 <TON>` ikisinde de 385/385 nota verdi. Dosyalar yalnız prova sayfasında;
+`perde_kontrol.py <zamanlama> <vokal> -1 0 <TON>` ikisinde de bütün notaları verdi (v9'da 385/385; nakaratın son iki satırı değişince v10'da 390/390). Dosyalar yalnız prova sayfasında;
 ton seçilince `onizleme/` altına işlenecek.

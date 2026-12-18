@@ -51,11 +51,17 @@ Nakarat dört satır, her satır iki ölçü. Vuruşları say, söz şöyle otur
 | 3. ölçü (C) | (nefes) ka-pı- | **NA** (tut) | **GE**-li- | **CEM** (tut) |
 | 4. ölçü (B7) | (nefes) **hiç**- | bi' şey | **OL**-ma-mış | gi-bi |
 | 5. ölçü (Em) | (nefes) u- | **TAN**-ma- | **SAM** se- | **Vİ**-cem (tut) |
-| 6. ölçü (D) | (nefes) | sa-rı-lı- | **CAM** sa- | **NA** (tut) |
-| 7. ölçü (C) | (nefes) hiç | **BİT**-me- | **MİŞ** (tut) | **Gİ**-bi |
+| 6. ölçü (D) | (nefes) se- | **Nİ** es-ki- | **Sİ** gi- | **Bİ** |
+| 7. ölçü (C) | (nefes) göz-le-ri- | **NE** (tut) | **BA**-kı- | **CAM** (tut) |
 | 8. ölçü (B7) | (nefes) **hiç**- | bi' şey | **OL**-ma-mış | gi-bi |
 
-Her ölçünün ilk vuruşu boş: kick vurur, sen nefes alırsın, söz ikinci vuruşa doğru girer. 4. ve 8. ölçü aynı cümle, aynı ezgi. Kalın yazılan heceler vuruşun üstüne düşer; "(tut)" yazan heceler uzar.
+Her ölçünün ilk vuruşu boş: kick vurur, sen nefes alırsın, söz ikinci vuruşa doğru girer. 4. ve 8. ölçü aynı cümle, aynı ezgi; 3. ve 7. ölçü aynı çıkışla başlar (kısa notalar, sonra uzun "NA" / "NE"). Kalın yazılan heceler vuruşun üstüne düşer; "(tut)" yazan heceler uzar.
+
+v9'dan farkı (18 Aralık; nakaratın son iki satırı senin cümlenle değişti):
+
+- **6. ölçü, "se-Nİ es-ki-Sİ gi-bi":** "sevicem"in uzun notasından sonra çeyrek vuruş nefes; "se" vuruştan hemen önce girer, "Nİ" ve "Sİ" vuruşun üstünde. İniş eski "sarılıcam sana"nınkiyle aynı.
+- **7. ölçü, "göz-le-ri-NE":** üç kısa nota aynı perdede, "NE" dördüncü aralık yukarıda ve uzun; 3. ölçüdeki "ka-pı-NA" ile aynı hareket. "ba-kı-CAM" adım adım aşağı iner; "CAM" bir vuruş tutulur, ardından yarım vuruş nefes.
+- Son nakaratta 7. ölçü eski ezgiyle kalıyor: "hiç **GİT**-me-**MİŞ** gi-bi".
 
 v8'den farkı (eski rehberle öğrendiysen):
 
@@ -63,7 +69,6 @@ v8'den farkı (eski rehberle öğrendiysen):
 - **"HİÇ-bi' şey":** "hiç" vuruştan yarım vuruş önce, tiz notada girer; "şey" artık vurgu almıyor.
 - **"gel":** tek başına söylenir, ardından çeyrek vuruş durup "dicem" gelir.
 - **"sevicem"** en tiz nota ve bir vuruş tutulur; ardından yarım vuruş nefes var.
-- Son nakaratta 7. ölçü "hiç **GİT**-me-**MİŞ** gi-bi".
 
 ## Nakarat öncesinin ritmi
 

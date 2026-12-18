@@ -156,6 +156,19 @@ Beş yeni satır için 36 katalog sorgusu (9 ifade × 4 katalog; bir MusicBrainz
 
 "Sokağından geçiyorum" (v8) da bu turda çıktı: aynı şarkıya o da yakındı; sekizinci turda başlık süzgecine takılmamıştı.
 
+## Onuncu tur (v10, nakaratın iki yeni satırı): değiştirilmesi gereken yok, bir yakınlık not edildi
+
+18 Aralık. Nakaratın son iki satırı kullanıcının yazdığı cümleden kuruldu. Dokuz ifade için dört katalogda 36 başlık sorgusu (iTunes TR, Deezer, MusicBrainz, lrclib; her birinde 9), üç şarkıda lrclib satır kontrolü, indirilmiş 363 söz kaydında yerel arama. Web araması yapılmadı. Bu turu ben yaptım.
+
+| Satır | Bulunan | Karar |
+|---|---|---|
+| Utanmasam sevicem seni eskisi gibi | BLOK3 ve Poizi, "Çok Güzel Gülüyorsun" (Deezer sıra değeri 670 bin; ölçeğimizdeki en yüksek değer): nakaratta altı kez "Olamayız sen'le eskisi gibi artık". Lil Zey, "Eskisi Gibi" (267 bin): dört kez "Hâlâ eskisi gibi miyiz?". Mircan Kaya, "Sevemem Seni Eskisi Gibi" (2019; yalnız iTunes'ta, lrclib'de sözü yok). "Eskisi gibi" 92 başlıkta geçiyor. "Utanmasam sev-" hiçbir başlıkta yok; "sevicem / seveceğim / severim seni" indirilmiş sözlerde yok | İsteğe bağlı not. Ortak olan iki kelimelik gündelik bir söz ve önündeki "sen"; hiçbirinde kanca bizim cümlemiz değil, fiil ve anlam farklı (onlarda "olamayız", "sevemem", soru; bizde "sevicem"). BLOK3 satırı güncel ve çok dinlenen bir nakaratta olduğu için kullanıcıya ayrıca söylendi. Kaldı; yedeği "Utanmasam sevicem yine eskisi gibi" |
+| Gözlerine bakıcam, hiçbi' şey olmamış gibi | "Gözlerine Bakamam" (SVB, Mozz), "Gözlerine Bakınca" (Abdulkerim Çuha), "Bakınca Gözlerine" (Sibel Sezal): hepsi sıra değeri 31 binin altında ya da en düşük değerde. "Gözlerine bakacağım" hiçbir başlıkta yok; "gözlerine bak-" indirilmiş sözlerde yok. İkinci yarı önceki turlarda temizdi | Temiz |
+
+Art arda iki satırımızın aynı şarkıda geçtiği bir örnek bulunamadı.
+
+Sınır: söz içi kontrol indirilmiş sözlere ve aynı adlı üç şarkıya dayanıyor; başlığı farklı olup içinde aynı cümle geçen bir şarkı bu yöntemle görünmez.
+
 ## Müzik
 
 Akor yürüyüşleri (Gm F Eb D7 Endülüs inişi; Gm Dm7 Cm) ortak malzeme, telif konusu değil. Melodi bu proje için yazıldı (`tanim.json`); ilk şarkının (`../sarki-01-varinca-yaz`) altyapı motoru ve düzen fikirleri yeniden kullanıldı, başka kaynaktan nota alınmadı. Ses örneklerinin lisansları: `../LISANSLAR.md`.

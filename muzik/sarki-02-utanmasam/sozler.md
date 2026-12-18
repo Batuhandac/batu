@@ -1,9 +1,9 @@
-# Utanmasam: sözler (taslak v9, denetimden geçmiş hâli)
+# Utanmasam: sözler (taslak v10)
 
-94 BPM · 64 ölçü · 2:43 · iki tonda önizleme: Sol ve Mi minör (`onizleme/`).
+94 BPM · 64 ölçü · 2:43 · iki tonda önizleme: Sol ve Mi minör (`onizleme/`); prova sayfasında iki kalın ton daha var.
 Fikir tek cümle: engeli kendisi koymuş, büyük konuşmuş; özlüyor, yazmaya utanıyor.
 
-"Benim görmediğim yönler de olabilir; en ufak her şeye bak" dedin. v8 baştan sona denetlendi: söz, ezgi, nefes, vurgu, kafiye, miks, davul, anlaşılırlık. Ne bulundu, ne düzeldi, ne açık kaldı: [`denetim.md`](denetim.md). Sözde değişen yerler aşağıda eğik yazıldı.
+18 Aralık: nakaratın son iki satırı senin yazdığın cümleyle değişti (aşağıda eğik). Kalan her şey v9'daki gibi; v9'un denetimi: [`denetim.md`](denetim.md).
 
 ## Söz
 
@@ -16,23 +16,23 @@ Kalın yazılanlar senin satırların, eğik yazılanlar bu turda değişenler.
 | Kıta 1 | 0:10 | Engeli kaldırdım, belki yazarsın diye | 13 |
 | | | **Çocuklara "geçti" dedim ama bi' türlü geçmedi** | 16 |
 | | | Her gece "özledim" yazıp yazıp siliyorum | 14 |
-| | | *Kafam güzel yine*, **elimde telefonum** | 13 |
+| | | Kafam güzel yine, **elimde telefonum** | 13 |
 | Nakarat öncesi | 0:31 | Adın ekranda, bakıyorum | 9 |
 | | | Bi' basamıyorum **şu tuşa** (çıplak ses) | 9 |
 | Nakarat | 0:36 | Utanmasam arıycam, "gel" dicem sana | 12 |
 | | | Kapına gelicem, hiçbi' şey olmamış gibi | 14 |
-| | | **Utanmasam sevicem**, sarılıcam sana | 13 |
-| | | Hiç bitmemiş gibi, hiçbi' şey olmamış gibi | 14 |
+| | | ***Utanmasam sevicem seni eskisi gibi*** | 14 |
+| | | ***Gözlerine bakıcam, hiçbi' şey olmamış gibi*** | 15 |
 | Nakarat sonrası | 0:56 | Ah… (uzun, nağmeli) | |
 | | | Bi' utanmasam | 5 |
-| Kıta 2 | 1:06 | *Sizin ordan geçemem, yolumu değiştirdim* | 14 |
-| | | Annem seni sordu *dün*, "bilmem" dedim, bilmez miyim | 15 |
+| Kıta 2 | 1:06 | Sizin ordan geçemem, yolumu değiştirdim | 14 |
+| | | Annem seni sordu dün, "bilmem" dedim, bilmez miyim | 15 |
 | | | Sen de bakıyor musun eski fotoğraflara? (yalnız gitar) | 14 |
-| | | Ben silemedim, *canım yanıyor hâlâ* | 12 |
+| | | Ben silemedim, canım yanıyor hâlâ | 12 |
 | Nakarat öncesi, nakarat, nakarat sonrası | 1:27 | (aynı) | |
 | Köprü | 2:03 | Büyük konuştum, haklıydın | 8 |
 | | | Bi' "naber" yaz, yeter bana ("yeter bana" çıplak ses) | 8 |
-| Son nakarat | 2:13 | (aynı; son satır: *Hiç gitmemiş gibi*, hiçbi' şey olmamış gibi; ikinci yarısı çıplak ses) | |
+| Son nakarat | 2:13 | (ilk üç satır aynı; son satır: Hiç gitmemiş gibi, hiçbi' şey olmamış gibi; ikinci yarısı çıplak ses) | |
 | Kapanış | 2:33 | Ah… | |
 | | | Bi' utanmasam (çıplak ses, sonra tek akor) | 5 |
 
@@ -40,7 +40,26 @@ Söz ağızdan çıktığı gibi yazıldı (bi', dicem, arıycam, ordan). "-yoru
 
 Çalgılar: kıtada parmakla gitar, bas ve seyrek davul; nakarat öncesinde tek tarama ve yaylı; nakaratta iki yana açılmış gitar, davul ve bas; yaylı ayrıca yalnız son nakaratta; klarnet yalnız nakarat sonrasında.
 
-## v8'den ne değişti ve neden
+## v9'dan v10'a ne değişti
+
+Prova sayfasından yazdığın cümle: "Utanmasam sevicem seni tekrar eskisi gibi, gözlerine baktığımda hiçbi' şey olmamış gibi." Nakaratın son iki satırı bu cümleden kuruldu.
+
+| Çıkan (v9) | Gelen (v10) | Ne yapıldı |
+|---|---|---|
+| Utanmasam sevicem, sarılıcam sana | Utanmasam sevicem seni eskisi gibi | "tekrar" çıktı: onunla satır 16 hece oluyor, ikinci yarıda 3,5 vuruşa 9 hece düşüyor. "eskisi gibi" zaten "tekrar"ı söylüyor |
+| Hiç bitmemiş gibi, hiçbi' şey olmamış gibi | Gözlerine bakıcam, hiçbi' şey olmamış gibi | "baktığımda" → "bakıcam": nakaratın öteki fiilleriyle aynı kalıp (arıycam, gelicem, sevicem, bakıcam) |
+
+Son nakaratın son satırı aynı kaldı ("Hiç gitmemiş gibi, hiçbi' şey olmamış gibi"); artık yalnız bir kelimesi değil, ilk yarısı farklı.
+
+Ezgi: iki satıra birer nota eklendi. "se-Nİ es-ki-Sİ Gİ-bi" eski "sarılıcam sana"nın inişini izliyor, "sevicem"in tepe notası yerinde. "göz-le-ri-NE" ikinci satırdaki "ka-pı-NA" ile aynı çıkış (üç kısa nota, sonra uzun); "ba-kı-CAM" aşağı iniyor, öteki üç "-cem/-cam" yukarı çıkıyordu. "bakıcam"dan sonra ikinci satırdakiyle aynı yerde yarım vuruş nefes var. Vurgu denetiminde yeni işaret çıkmadı.
+
+Ölçülerde değişen: nakaratta art arda üç satır "gibi" ile bitiyor (eskiden sana / gibi / sana / gibi); hemen sonraki satırla kafiyeli satır payı %21'den %39'a çıktı (hitlerde ortanca %28, çeyrekler %13–44). Şarkı dili kelimesi binde 43'ten 53'e çıktı (hitlerde ortanca 52). Nakarat iki ölçüde 13,8 hece (eskiden 13,2; hitlerin yarısı 11 ile 14 arasında).
+
+Bilmen gereken bir yakınlık: "eskisi gibi" BLOK3 ve Poizi'nin "Çok Güzel Gülüyorsun" nakaratında da geçiyor ("Olamayız sen'le eskisi gibi artık", altı kez). Gündelik bir söz, şarkının adı ya da kancası değil, fiil ve anlam ters; bu yüzden bıraktım. Rahatsız ederse "seni" yerine "yine" yakınlığı azaltır: "Utanmasam sevicem yine eskisi gibi". Ayrıntı: `ozgunluk.md`, onuncu tur.
+
+## v8'den v9'a ne değişmişti
+
+Bu bölüm v9'un kaydı; nakaratın son iki satırı v10'da değişti.
 
 | Çıkan (v8) | Gelen (v9) | Neden |
 |---|---|---|
@@ -79,6 +98,7 @@ Ezgide değişenler (söz aynı, söyleyiş değişti): "ka-pı-NA" (eskiden "ka
 Story'ye, Reels yazısına ya da video üstüne olduğu gibi yazılabilecekler:
 
 - Utanmasam arıycam, "gel" dicem sana
+- Utanmasam sevicem seni eskisi gibi
 - Engeli kaldırdım, belki yazarsın diye
 - Çocuklara "geçti" dedim ama bi' türlü geçmedi
 - Her gece "özledim" yazıp yazıp siliyorum
@@ -164,39 +184,41 @@ Nakaratın ve kıtanın vuruşlara nasıl oturduğu: `gitar.md`.
 
 Gerçek konuşma (4,6 milyon kelimelik yazışma) ve 110 liste hitiyle:
 
-| Ölçü | Konuşma | Hitler: ortanca (çeyrekler) | v4 ve v5 | v6 | v7 | v8 | v9 |
-|---|---|---|---|---|---|---|---|
-| Sözce başına kelime | 5 | 5 (4–5) | 4 | 5,5 | 5,5 | 5 | **5** |
-| Yüklemi sonda cümle % | 45 | 42 (26–57) | 50 | 44 | 50 | 31 | **29** |
-| Soru olan cümle % | 12 | 8 (3–16) | 17 | 17 | 6 | 6 | **5** |
-| "Düz" satır % (bütün kelimeleri en sık 5000 kelimeden) | 19 | 12 (5–17) | 28 | 17 | 11 | 11 | **11** |
-| Seyrek kelime % | 16 | 17 (13–23) | 6 | 9 | 13 | 8 | **7** |
-| Şarkı dili kelimesi / 1000 | 13 | 52 (29–81) | 44 | 43 | 42 | 46 | **43** |
-| Konuşma dolgusu / 1000 | 16 | 0 (0–5) | 0 | 0 | 0 | 0 | **0** |
-| Ünlem / 1000 | 14 | 11 (0–29) | 29 | 22 | 21 | 11 | **11** |
-| "Sen" / 1000 | 7 | 26 (15–46) | 29 | 54 | 42 | 46 | **43** |
-| "Ben" / 1000 | 20 | 29 (14–39) | | 32 | 11 | 23 | **21** |
+| Ölçü | Konuşma | Hitler: ortanca (çeyrekler) | v4 ve v5 | v6 | v7 | v8 | v9 | v10 |
+|---|---|---|---|---|---|---|---|---|
+| Sözce başına kelime | 5 | 5 (4–5) | 4 | 5,5 | 5,5 | 5 | 5 | **5** |
+| Yüklemi sonda cümle % | 45 | 42 (26–57) | 50 | 44 | 50 | 31 | 29 | **29** |
+| Soru olan cümle % | 12 | 8 (3–16) | 17 | 17 | 6 | 6 | 5 | **5** |
+| "Düz" satır % (bütün kelimeleri en sık 5000 kelimeden) | 19 | 12 (5–17) | 28 | 17 | 11 | 11 | 11 | **11** |
+| Seyrek kelime % | 16 | 17 (13–23) | 6 | 9 | 13 | 8 | 7 | **6** |
+| Şarkı dili kelimesi / 1000 | 13 | 52 (29–81) | 44 | 43 | 42 | 46 | 43 | **53** |
+| Konuşma dolgusu / 1000 | 16 | 0 (0–5) | 0 | 0 | 0 | 0 | 0 | **0** |
+| Ünlem / 1000 | 14 | 11 (0–29) | 29 | 22 | 21 | 11 | 11 | **11** |
+| "Sen" / 1000 | 7 | 26 (15–46) | 29 | 54 | 42 | 46 | 43 | **43** |
+| "Ben" / 1000 | 20 | 29 (14–39) | | 32 | 11 | 23 | 21 | **21** |
 
-On ölçünün dokuzu hit bandında. Bant dışı kalan seyrek kelime payı (%7; hitlerde %13–23): satırlar herkesin kullandığı kelimelerle kurulunca böyle oluyor. Bunu senin hikâyenden gelecek kelimeler kapatır; uydurarak kapatmadım.
+On ölçünün dokuzu hit bandında. Bant dışı kalan seyrek kelime payı (%6; hitlerde %13–23): satırlar herkesin kullandığı kelimelerle kurulunca böyle oluyor. Bunu senin hikâyenden gelecek kelimeler kapatır; uydurarak kapatmadım.
 
-Kafiye (110 hit; bu turda ilk kez ölçüldü):
+Kafiye (110 hit):
 
-| Ölçü | Hitler: ortanca (çeyrekler) | v8 | v9 |
-|---|---|---|---|
-| Sonraki iki satırdan biriyle kafiyeli satır % | 46 (37–61) | 36 | **45** |
-| Aynısı, son kelime farklıyken % | 39 (27–53) | 18 | **27** |
-| Hemen sonraki satırla kafiyeli % | 28 (13–44) | 15 | **21** |
+| Ölçü | Hitler: ortanca (çeyrekler) | v8 | v9 | v10 |
+|---|---|---|---|---|
+| Sonraki iki satırdan biriyle kafiyeli satır % | 46 (37–61) | 36 | 45 | **45** |
+| Aynısı, son kelime farklıyken % | 39 (27–53) | 18 | 27 | **27** |
+| Hemen sonraki satırla kafiyeli % | 28 (13–44) | 15 | 21 | **39** |
 
-Kâğıt üstünde ezgi: nakarat iki ölçüde 13,2 hece (hitlerin yarısı 11 ile 14 arasında); kıta 1 14,0, kıta 2 13,8. Aynı nota / komşu nota / atlama: nakarat %25 / %56 / %19, kıta 1 %16 / %65 / %18, kıta 2 %20 / %57 / %22 (hitlerde %15 / %65 / %20). Vurgusu ezgiye ters düşen kelime: 75 çok heceli kelimenin 4'ü (v8'de 15'i).
+Kâğıt üstünde ezgi: nakarat iki ölçüde 13,8 hece (hitlerin yarısı 11 ile 14 arasında); kıta 1 14,0, kıta 2 13,8. Aynı nota / komşu nota / atlama: nakarat %28 / %54 / %19, kıta 1 %16 / %65 / %18, kıta 2 %20 / %57 / %22 (hitlerde %15 / %65 / %20). Vurgusu ezgiye ters düşen kelime: 76 çok heceli kelimenin 4'ü (v8'de 15'i).
 
 Bu ölçüler bir sözün tutup tutmayacağını söylemez; yalnız yazı gibi mi, konuşma gibi mi, hit gibi mi olduğuna sayı verir. Karar senin kulağında.
 
 ## Çakışma taraması
 
-Dokuzuncu tur, 17 Aralık: bu turda gelen satırların ayırt edici ifadeleri tarandı (dört katalogda 36 başlık sorgusu, bir şarkıda satır kontrolü, indirilmiş sözlerde yerel sayım). Satır satır sonuç ve önceki sekiz tur: `ozgunluk.md`.
+Onuncu tur, 18 Aralık: nakaratın iki yeni satırı tarandı (dört katalogda 36 başlık sorgusu, üç şarkıda satır kontrolü, indirilmiş 363 söz kaydında yerel arama). Dokuzuncu turun satırları tabloda duruyor. Satır satır sonuç ve önceki turlar: `ozgunluk.md`.
 
 | Bizdeki söz | Bulunan | Not |
 |---|---|---|
+| Utanmasam sevicem seni eskisi gibi | BLOK3 ve Poizi, "Çok Güzel Gülüyorsun" (Deezer sıra değeri 670 bin): nakaratta altı kez "Olamayız sen'le eskisi gibi artık". Lil Zey, "Eskisi Gibi" (267 bin): "Hâlâ eskisi gibi miyiz?". Mircan Kaya, "Sevemem Seni Eskisi Gibi" (2019), az dinlenen kayıt. "Eskisi gibi" 92 başlıkta geçiyor | İsteğe bağlı not. Gündelik söz; hiçbirinde şarkının kancası bizim cümlemiz değil, fiil ve anlam farklı. Senin cümlen olduğu için kaldı; yedeği "sevicem yine eskisi gibi" |
+| Gözlerine bakıcam | "Gözlerine Bakamam", "Gözlerine Bakınca" adlı az dinlenen kayıtlar; "gözlerine bak-" indirilmiş sözlerde yok | Temiz |
 | (aday) Sokağından geçemem | Tan Taşçı, "Sokağından Geçmezdim" (2025): nakaratı "Ben bilseydim sokağından geçmezdim" | **Elendi.** Yerine "Sizin ordan geçemem" geldi; v8'deki "Sokağından geçiyorum" da aynı nedenle çıktı |
 | Sizin ordan geçemem, yolumu değiştirdim | Dört katalogda başlık yok; indirilmiş sözlerde yok | |
 | Kafam güzel yine | "Kafam Güzel Yine" adlı, dinlenmesi ölçülemeyecek kadar az bir kayıt; "kafam güzel" 112 hit sözünün hiçbirinde geçmiyor ("kafam" 18'inde) | Gündelik söz |
@@ -216,7 +238,7 @@ Kesitlerin başı ve sonu hece zamanlarından hesaplandı; hiçbiri bir kelimeni
 | Kıta: "Engeli kaldırdım, belki yazarsın diye / Çocuklara 'geçti' dedim ama bi' türlü geçmedi" | 0:10–0:20 |
 | Kıta: "Her gece 'özledim' yazıp yazıp siliyorum / Kafam güzel yine, elimde telefonum" (davul burada dolu girer) | 0:21–0:31 |
 | "Adın ekranda, bakıyorum / Bi' basamıyorum şu tuşa" → nakaratın ilk yarısı | 0:30–0:46 |
-| "Utanmasam sevicem, sarılıcam sana / Hiç bitmemiş gibi, hiçbi' şey olmamış gibi" + "Ah…" | 0:46–1:01 |
+| "Utanmasam sevicem seni eskisi gibi / Gözlerine bakıcam, hiçbi' şey olmamış gibi" + "Ah…" | 0:46–1:01 |
 | Kıta: "Sizin ordan geçemem, yolumu değiştirdim / Annem seni sordu dün, 'bilmem' dedim, bilmez miyim" | 1:06–1:17 |
 | Kıta: "Sen de bakıyor musun eski fotoğraflara? / Ben silemedim, canım yanıyor hâlâ" (soru yalnız gitarla) | 1:17–1:27 |
 | "Büyük konuştum, haklıydın / Bi' 'naber' yaz, yeter bana" | 2:03–2:13 |
