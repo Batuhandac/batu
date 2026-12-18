@@ -18,6 +18,15 @@ Ne yapar:
      nakaratta ve kanca satırlarının ("Utanmasam ...") altında değil. Gürültü azaltma hafif: nefes ve hırıltı kalır.
      Altyapı uretim.py'nin gerçek enstrümanlı altyapısıdır; farklı tonda söylediysen o tonda yeniden üretilir.
   6. Satır satır rapor yazar: hangi satırda geç kaldın, hangi notalarda detone oldun.
+  18 Aralık (2), kullanıcının notlarından: yankı hitlerin seviyesine indi (kısa plaka; sürekli eko kapalı; telefonun oda
+  kuyruğu cümle sonlarında kısılır: --oda_kes). --satir_esitle / --hece_esitle satırları kendi bölümü içinde eşitler, kısık
+  başlayan ve sonu erken sönen heceleri açar. --satir 'V2c:sert=0.75,ust=800,db=1.5' tek satıra özel akort ve ses.
+  --telefon 'P1' satırı telefon hattından duyurur; --sesli_not 'Açılış/C1,Açılış/C2' telefona alınmış sesli not gibi.
+Yeniden kayıt (yalnız birkaç satır):
+  1. python3 vokal_isle.py yeni.m4a <sarki> ... --sadece V1c,V1d --lead_kaydet <depo_disi>/yama1.wav
+     (kaydı ne zaman başlattığın önemli değil: hizalama yalnız bu satırlara bakar)
+  2. ana kaydı yeniden işle: ... --yama <depo_disi>/yama1.wav=V1c,V1d  (ses seviyesi yerine geçtiği satırlara eşitlenir)
+  Melodi sonradan değiştiyse eski kayıt --zamanlama <eski zamanlama.json> ile işlenir.
 Çıktı: <cikti>/<ad>.mp3 ve <cikti>/<ad>_rapor.md. --cikti verilmezse --tmp klasörüne yazılır: ses kaydı ve ondan
        üretilen her şey depo dışında kalmalı (depo herkese açık). --klip yalnız söylediğin yeri verir (ör. tek nakarat).
 Gerekenler: pip install pyworld pedalboard noisereduce pyloudnorm mido soundfile scipy; apt install ffmpeg fluidsynth
@@ -29,9 +38,9 @@ import numpy as np
 import pyworld as pw, pyloudnorm as pyln, noisereduce as nr, soundfile as sf
 from scipy.signal import correlate, resample_poly, find_peaks
 from scipy.ndimage import uniform_filter1d
-import studyo   # rehber sesle aynı stüdyo işlemleri (vokal sürme, doygunluk, çift kayıt, yankı atışları, oyuk)
-from pedalboard import (Pedalboard, HighpassFilter, Compressor, PeakFilter, HighShelfFilter,
-                        LowShelfFilter, Reverb, Delay, Limiter)
+import oda, studyo   # rehber sesle aynı stüdyo işlemleri (vokal sürme, doygunluk, çift kayıt, yankı atışları, oyuk)
+from pedalboard import (Pedalboard, HighpassFilter, LowpassFilter, Compressor, PeakFilter, HighShelfFilter,
+                        LowShelfFilter, Delay, Limiter, Distortion)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("kayit"); ap.add_argument("sarki")
@@ -41,6 +50,9 @@ ap.add_argument("--esik", type=float, default=25, help="bu kadar centten az kaym
 ap.add_argument("--kalan", type=float, default=8, help="düzeltilen notayı ortadan bu kadar cent uzakta bırak")
 ap.add_argument("--sertlik", type=float, default=0.0, help="0 doğal; 1 tam autotune efekti (her notaya uygulanır)")
 ap.add_argument("--sertlik_nakarat", type=float, default=None, help="yalnız nakaratlarda bu sertlik (ör. 0,9: Çakal'daki gibi belirgin autotune; kıtalar --sertlik ile doğal kalır)")
+ap.add_argument("--yanki_lu", type=float, default=15.0, help="plaka yankısı kuru sesin kaç LU altında (telefon kaydı zaten odalı)")
+ap.add_argument("--gecikme_lu", type=float, default=None, help="sürekli dörtlük gecikme kaç LU altında (verilmezse kapalı: önceki hecelerin ekosu cümle sonlarını ıslatıyordu)")
+ap.add_argument("--atis_lu", type=float, default=18.0, help="satır sonu yankı atışları kuru sesin kaç LU altında (eskiden 12)")
 ap.add_argument("--altyapi", default=None, help="hazır altyapı wav'ı (ör. hype.py'nin <gecici>/hype_altyapi_ton+2.wav'ı); verilmezse uretim.py'ninki")
 ap.add_argument("--zaman", action="store_true")
 ap.add_argument("--ton", type=int, default=None)
@@ -55,11 +67,29 @@ ap.add_argument("--surucu", type=float, default=0.0, help="vokal sürme gücü (
 ap.add_argument("--soz_db", type=float, default=0.0, help="söz bandını (1,4 ve 3,2 kHz) bu kadar dB aç, 250 Hz altını o kadar kıs (kalın, alçak kayıtta 2-3; kontrol: söz bandında vokal hitlerde altyapının ortanca 3,6 dB üstünde)")
 ap.add_argument("--oyuk", type=float, default=3.0, help="ses varken altyapının ortasında 1-4 kHz'i bu kadar dB indir")
 ap.add_argument("--vokal_db", type=float, default=0.0, help="vokali bu kadar dB aç (eksi: kıs). Temel: altyapının 2,5 LU üstü, rehberle aynı. Kontrol: vokal − geri kalan hitlerde -4,8 … -0,9 dB (araclar/dinle/vokal_olc.py)")
+ap.add_argument("--satir", default="", help="satıra özel ayar: 'V2c:sert=0.75,ust=800,db=1.5;V2d:...'. Anahtar satırın kodu "
+                "(V2c) ya da 'Bölüm/kod' (Açılış/C1). sert: o satırda autotune sertliği, ust: dokunulmayan sapma sınırı (cent), "
+                "db: o satırın sesi. Ör. kıtada melodiyi düz söylediğin satırlar yazılı melodiye çekilir")
+ap.add_argument("--satir_esitle", type=float, default=0.0, help="satırların seviyesini birbirine bu oranda yaklaştır (0 kapalı, 0,7 öneri; en çok ±4 dB)")
+ap.add_argument("--oda_kes", type=float, default=10.0, help="cümle sonlarında kaydın kendi oda yankısını bu kadar dB kıs (telefon kaydı için 10; stüdyo kaydında 0; studyo.kuyruk_kes)")
+ap.add_argument("--hece_esitle", type=float, default=0.0, help="satır içinde zayıf başlayan/erken sönen heceleri bu oranda aç (0 kapalı, 0,8 öneri; en çok +8 dB)")
+ap.add_argument("--telefon", default="", help="telefon hattından duyulan satırlar (dar bant), virgülle: ör. 'P1' (rehberdeki 'Adın ekranda')")
+ap.add_argument("--sesli_not", default="", help="telefonla alınmış sesli not gibi duyulan satırlar, virgülle: ör. 'Açılış/C1' ya da 'Açılış/C1,Açılış/C2'. "
+                "Yankı almaz; altında kaydın kendi hışırtısı")
+ap.add_argument("--zamanlama", default=None, help="hece zamanlaması (verilmezse <sarki>/zamanlama_orijinal.json). Melodi sonradan "
+                "değiştiyse eski kayıt eski zamanlamayla işlenir")
+ap.add_argument("--sadece", default="", help="kayıtta yalnız bu satırlar var (yeniden kayıt / yama): 'V1c,V1d'. Hizalama ve akort "
+                "yalnız bunlara bakar, geri kalan sessiz bırakılır. --lead_kaydet ile birlikte kullan")
+ap.add_argument("--lead_kaydet", default=None, help="akortlu, şarkı zamanına yerleşmiş ham vokali (efektsiz) bu wav'a yaz: başka bir "
+                "çalıştırmada --yama ile kullanılır")
+ap.add_argument("--yama", action="append", default=[], help="'DOSYA=V1c,V1d': ana kayıttaki bu satırların yerine --lead_kaydet ile "
+                "yazılmış yeni kaydı koy (ses seviyesi ana kayda eşitlenir). Birden çok verilebilir")
+ap.add_argument("--dokum", default=None, help="perde dökümü (.npz) buraya yazılır: f0, düzeltme, hizalama; depo dışı bir yol ver")
 A = ap.parse_args()
 
 FS, FP, HOP = 44100, 5.0, 0.01           # örnekleme, WORLD çerçevesi (ms), hizalama çerçevesi (sn)
 HERE = os.path.dirname(os.path.abspath(__file__))
-Z = json.load(open(os.path.join(A.sarki, "zamanlama_orijinal.json"), encoding="utf-8"))
+Z = json.load(open(A.zamanlama or os.path.join(A.sarki, "zamanlama_orijinal.json"), encoding="utf-8"))
 BEAT = 60 / Z["bpm"]
 
 def load(path):
@@ -79,6 +109,21 @@ st = np.where(f0 > 0, 12 * np.log2(np.maximum(f0, 1) / 440) + 69, np.nan)   # ya
 k = int(round(HOP * 1000 / FP))
 su = st[::k]; vu = (~np.isnan(su)).astype(float)                            # 10 ms çerçeve
 
+def _eslesir(spec, sec, key):
+    return spec == key or spec == f"{sec}/{key}"
+SATIR = {}                                                                   # --satir: kod -> {sert, ust, db}
+for parca in filter(None, (t.strip() for t in A.satir.split(";"))):
+    k, _, v = parca.partition(":")
+    SATIR[k.strip()] = {a.strip(): float(b) for a, b in (kv.split("=") for kv in v.split(",") if "=" in kv)}
+def satir_ayar(li, ad, varsayilan):
+    l = Z["satirlar"][li]
+    for k, d in SATIR.items():
+        if _eslesir(k, l["sec"], l["key"]) and ad in d: return d[ad]
+    return varsayilan
+def secili(liste):
+    specs = [t.strip() for t in liste.split(",") if t.strip()]
+    return [i for i, l in enumerate(Z["satirlar"]) if any(_eslesir(t, l["sec"], l["key"]) for t in specs)]
+
 # ---------- 2. Beklenen melodi (şarkı zamanında) ----------
 notes, lines = [], []
 for li, ln in enumerate(Z["satirlar"]):
@@ -87,7 +132,9 @@ for li, ln in enumerate(Z["satirlar"]):
     lines.append((ln["sec"], ln["text"], ns[0][1], ns[-1][2]))
 NE = int((Z["sure"] + 10) / HOP)
 se = np.full(NE, np.nan)
-for m, a, b, _ in notes: se[int(a / HOP):int(b / HOP)] = m
+SADECE = set(secili(A.sadece)) if A.sadece else None                       # --sadece: yalnız bu satırlar söylendi
+for m, a, b, li in notes:
+    if SADECE is None or li in SADECE: se[int(a / HOP):int(b / HOP)] = m
 ne = (~np.isnan(se)).astype(float)
 
 def score(o, T, i0=0, i1=None, weight_miss=0.5):
@@ -137,6 +184,7 @@ corr = np.full(len(f0), np.nan)
 GAM = {(7 + TON + d) % 12 for d in (0, 2, 3, 5, 7, 8, 10, 11)}            # şarkının gamı (Sol minör + yeden), senin tonunda
 acc_before, touched, skipped = [], 0, 0
 for m, a, b, li in notes:
+    if SADECE is not None and li not in SADECE: continue
     ua, ub = a - O * HOP - shift[li], b - O * HOP - shift[li]                # notayı gerçekte söylediğin an
     i0, i1 = int((ua + 0.02) / (FP / 1000)), int((ub - 0.01) / (FP / 1000))
     if i1 <= i0 or i0 < 0 or i1 > len(f0): continue
@@ -147,7 +195,8 @@ for m, a, b, li in notes:
     med = np.nanmedian(mid) if np.any(~np.isnan(mid)) else np.nanmedian(seg)
     dev = 100 * (med - tgt); acc_before.append((li, dev))
     sert = A.sertlik_nakarat if A.sertlik_nakarat is not None and lines[li][0] in ("Nakarat", "Son nakarat") else A.sertlik
-    if abs(dev) > A.ust:                     # büyük olasılıkla perde izleme hatası ya da bilerek başka nota
+    sert = satir_ayar(li, "sert", sert); ust = satir_ayar(li, "ust", A.ust)
+    if abs(dev) > ust:                     # büyük olasılıkla perde izleme hatası ya da bilerek başka nota
         if sert >= 0.5 and abs(dev) < 700:   # autotune gibi: yazılı notaya değil, gamdaki en yakın notaya çek
             q = int(round(med)); hedef = min((c for c in (q - 1, q, q + 1) if c % 12 in GAM), key=lambda c: abs(c - med))
             corr[i0:i1][v] = sert * (hedef - seg[v]); touched += 1; continue
@@ -180,6 +229,9 @@ lead_u = x * (1 - wt) + synth(f0n) * wt
 def grid_stats(f):
     c = 1200 * np.log2(f[f > 0] / 440.0); c = (c + 50) % 100 - 50
     return 100 * np.mean(np.abs(c) <= 15)
+if A.dokum:                                                                  # inceleme için perde dökümü (depo dışı yazılmalı)
+    np.savez(A.dokum, f0=f0, f0n=f0n, tpos=tpos, corr=corr, O=O * HOP, shift=np.array(shift), ton=TON, okt=OKT,
+             notes=np.array([(m, a, b, li) for m, a, b, li in notes]), keys=np.array([l["key"] for l in Z["satirlar"]]))
 grid_before, grid_after = grid_stats(f0), grid_stats(f0n)
 print(f"akort: {touched} nota düzeltildi, {skipped} nota atlandı | ızgarada (±15 c): {grid_before:.0f}% -> {grid_after:.0f}%")
 
@@ -205,7 +257,38 @@ def place(sig_u):
         w = np.ones(len(seg)); w[:fade] = np.linspace(0, 1, fade); w[-fade:] = np.linspace(1, 0, fade)
         out[a0:a1] += seg * w
     return out
-lead = studyo.surucu(place(lead_u).astype(np.float32), FS, guc=A.surucu)   # fader'la vokal sürme: satırlar arasında seviye zıplamasın
+lead = place(lead_u).astype(np.float32)
+ses_u = np.interp(np.arange(len(x)) / FS, tpos, voiced.astype(float))       # perdeli (sesli) yerler, kayıt zamanında
+ses_s = place(ses_u)                                                          # şarkı zamanında
+if SADECE is not None:                                                        # yalnız söylenen satırlar; aradaki sesler (konuşma, gürültü) gitsin
+    ms = studyo.pencere([(lines[i][2] - 0.3, lines[i][3] + 0.5) for i in SADECE], N, FS, 0.05)
+    lead = (lead * ms).astype(np.float32); ses_s = ses_s * ms
+if A.lead_kaydet:
+    sf.write(A.lead_kaydet, np.stack([lead, ses_s]).T.astype(np.float32), FS)
+for yama in A.yama:                                                          # yeniden kaydedilen satırları ana kayda yerleştir
+    yol, _, hangi = yama.partition("=")
+    yl, yfs = sf.read(yol, always_2d=True); yl = yl.T
+    if yfs != FS: yl = resample_poly(yl, FS, yfs, axis=1)
+    yl = np.pad(yl, ((0, 0), (0, max(0, N - yl.shape[1]))))[:, :N]
+    idx = secili(hangi)
+    my = studyo.pencere([(lines[i][2] - 0.15, lines[i][3] + 0.35) for i in idx], N, FS, 0.04)
+    mt = pyln.Meter(FS); gur = lambda y, i: mt.integrated_loudness(y[int(lines[i][2] * FS):int(lines[i][3] * FS)])
+    yen = [v for v in (gur(yl[0], i) for i in idx) if np.isfinite(v)]
+    ana = [v for v in (gur(lead, i) for i in idx) if np.isfinite(v)]           # önce yerine geçtiği eski satırlar
+    if not ana:                                                                # ana kayıtta söylenmemişse aynı bölümün öbür satırları
+        bol = {lines[i][0] for i in idx}
+        ana = [v for v in (gur(lead, i) for i in range(len(lines)) if lines[i][0] in bol and i not in idx) if np.isfinite(v)]
+    g = 10 ** ((np.median(ana) - np.median(yen)) / 20) if ana and yen else 1.0
+    lead = (lead * (1 - my) + yl[0] * g * my).astype(np.float32); ses_s = ses_s * (1 - my) + yl[1] * my
+    print(f"yama: {os.path.basename(yol)} -> {', '.join(lines[i][1][:24] for i in idx)} ({20 * np.log10(g):+.1f} dB)")
+if A.oda_kes:                                                                 # cümle sonu oda kuyruğu (studyo.kuyruk_kes)
+    lead = studyo.kuyruk_kes(lead, FS, ses_s, [(ls, le) for _, _, ls, le in lines], A.oda_kes)
+if A.satir_esitle or A.hece_esitle:                                          # satır ve hece seviyesi (studyo.esitle)
+    lead = studyo.esitle(lead, FS, [(ls, le, sec) for sec, _, ls, le in lines], A.satir_esitle, A.hece_esitle, ses=ses_s)
+for li in range(len(lines)):                                                 # --satir ... db=
+    db = satir_ayar(li, "db", 0.0)
+    if db: lead = lead * (1 + (10 ** (db / 20) - 1) * studyo.pencere([(lines[li][2] - 0.1, lines[li][3] + 0.3)], len(lead), FS, 0.05))
+lead = studyo.surucu(lead.astype(np.float32), FS, guc=A.surucu)               # fader'la vokal sürme: satırlar arasında seviye zıplamasın
 
 # Çift ses (±8 cent, 12/20 ms gecikme) yalnızca son nakaratta, kanca satırlarının ("Utanmasam ...") altında değil
 # (research_notes/Tek şarkı analizi/tiktok.md §9 madde 4; studyo.cift_araliklari)
@@ -219,13 +302,28 @@ chain = Pedalboard([HighpassFilter(90), Compressor(threshold_db=-22, ratio=3.5, 
                     Compressor(threshold_db=-12, ratio=2, attack_ms=2, release_ms=60)])
 lead = studyo.doygunluk(chain(lead.astype(np.float32), FS), FS)   # paralel doygunluk: gövdeli ve önde
 dl = chain(dl.astype(np.float32), FS); dr = chain(dr.astype(np.float32), FS)
+# "Adın ekranda": telefon hattından (rehberdeki gibi, %80 ıslak); --sesli_not satırları: telefonla alınmış sesli not, yankısız
+def satir_maske(idx, once=0.05, sonra=0.25):
+    return studyo.pencere([(lines[i][2] - once, lines[i][3] + sonra) for i in idx], len(lead), FS, 0.03)
+if A.telefon:
+    tel = Pedalboard([HighpassFilter(500), LowpassFilter(3200), Distortion(10), PeakFilter(1500, 4.0, 1.0)])(lead[None, :].astype(np.float32), FS)[0]
+    mt = satir_maske(secili(A.telefon))
+    lt, lv0 = pyln.Meter(FS).integrated_loudness(tel[mt > 0.5]), pyln.Meter(FS).integrated_loudness(lead[mt > 0.5])
+    if np.any(mt > 0.5) and np.isfinite(lt) and np.isfinite(lv0): tel = tel * 10 ** ((lv0 - lt) / 20)
+    lead = (lead * (1 - 0.8 * mt) + tel * 0.8 * mt).astype(np.float32)
+mn = np.zeros(len(lead))
+if A.sesli_not:
+    ns = secili(A.sesli_not)
+    mn = satir_maske(ns, once=0.35, sonra=0.35)                              # sesli not baştan sona sürer (hışırtı nota aralarında da)
+    lead = (lead * (1 - mn) + studyo.sesli_not(lead, FS) * mn).astype(np.float32)
+    dl = dl * (1 - mn); dr = dr * (1 - mn)
 dry = np.stack([lead + 0.3 * dl, lead + 0.3 * dr])
-send = np.stack([lead, lead]).astype(np.float32)
-rev = Pedalboard([HighpassFilter(200), Reverb(room_size=0.6, damping=0.5, wet_level=1.0, dry_level=0.0, width=1.0)])(send, FS)
-dly = Pedalboard([HighpassFilter(300), Delay(delay_seconds=BEAT, feedback=0.3, mix=1.0)])(send, FS)
-vox = dry + 0.22 * rev + 0.10 * dly
-vst = np.stack([lead, lead])
-vox = vox + studyo.wet_at(studyo.atislar(vst, FS, BEAT, studyo.son_heceler(Z)), vst, 12, FS)   # satır sonu yankı atışları
+vst = np.stack([lead * (1 - mn), lead * (1 - mn)])
+# Yankı: kısa plaka, kuru sesin --yanki_lu altında. Eski Freeverb 8 LU altındaydı; telefon kaydının odası da eklenince
+# cümle sonu kuyruğu hitlerinkinin çok üstündeydi (BLOK3/Çakal/Poizi ortancası -18,7): kullanıcı "reverb çok fazla" dedi (studyo.yanki)
+IR_PL = oda.ir_uret(os.path.join(A.tmp, "ir_plaka_kisa.wav"), rt60=1.4, on_gecikme_ms=28, parlaklik=0.85, erken=False)
+vox = dry + studyo.yanki(vst, FS, BEAT, IR_PL, A.yanki_lu, A.gecikme_lu)
+vox = vox + studyo.wet_at(studyo.atislar(vst, FS, BEAT, studyo.son_heceler(Z)), np.stack([lead, lead]), A.atis_lu, FS)   # satır sonu yankı atışları
 
 # ---------- 6. Altyapı: uretim.py'nin gerçek enstrümanlı altyapısı, senin tonunda ----------
 bw = A.altyapi or os.path.join(A.tmp, "orijinal_altyapi.wav" if TON == 0 else f"altyapi_ton{TON:+d}.wav")
@@ -243,8 +341,9 @@ lb = meter.integrated_loudness(back.T); lv = meter.integrated_loudness(vox.T)
 vox = vox * 10 ** ((lb + 2.5 + A.vokal_db - lv) / 20)   # +2,5 LU: uretim.py'deki rehber vokal dengesiyle aynı (VOKAL_DB)
 mix = back + vox
 lm = meter.integrated_loudness(mix.T)
-mix = (mix * 10 ** ((-12 - lm) / 20)).astype(np.float32)                       # önizlemelerle aynı ses seviyesi (rehber -12 LUFS; -11 tepe/ortalamayı hit bandının altına itiyordu)
-mix = Limiter(threshold_db=-3.0, release_ms=80)(mix, FS) * 10 ** (-3.0 / 20)   # Limiter eşiği 0 dBFS'e yükseltir; geri al
+mix = (mix * 10 ** ((-14 - lm) / 20)).astype(np.float32)                       # önce -14 LUFS, limitleyici yalnız -1 dBFS üstünü tutar
+mix = Limiter(threshold_db=-1.0, release_ms=80)(mix, FS) * 10 ** (-1.0 / 20)   # Limiter eşiği 0 dBFS'e yükseltir; geri al. 18 Aralık (2): -12'de -3 eşik
+                                                                               # tepe/ortalamayı hit bandının (11,1-13,5) altına itiyordu
 l2 = meter.integrated_loudness(mix.T)                                          # ilk kademesi sesi 1-4 dB yükseltebiliyor
 if l2 > -12: mix = mix * 10 ** ((-12 - l2) / 20)
 end = int(min(N, (Z["sure"] + 4) * FS)); mix = mix[:, :end]

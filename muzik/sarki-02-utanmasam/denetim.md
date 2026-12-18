@@ -259,6 +259,35 @@ Kullanıcı gitar düzenini "fena değil ama istediğimiz hype bu değil; bazı 
 
 **Sınır:** Sesler kodla sentezlendi ya da ücretsiz örneklerden geliyor. Ölçüler hit bandında, ama bu bir prodüktörün DAW'da gerçek ses kütüphaneleriyle yapacağı işin yerine geçmez. Hype düzeni yönü gösteriyor; yayın sürümü bu düzenden yola çıkılarak bir prodüktörle bitirilmeli.
 
+## 6f. 18 Aralık (2): kullanıcının kaydı üstünden düzeltmeler
+
+Kullanıcı hype sürümünü kendi sesiyle dinleyip altı not verdi. Ardından "bundan sonra full benim kaydım üstünden gidelim, beni yönlendir: şu kaydı al, sadece şurayı söyle" dedi. Bu yüzden rehber önizlemeleri bu turda yeniden üretilmedi; değişiklikler kaydın işlenişinde ve ezgide. Kayda ait sayılar (seviye, perde, zaman) prova sayfasında, depoda değil.
+
+- **Yankı fazlaydı.** Hitlerle ölçüldü ve hit aralığına indirildi (`research_notes/Yapanlar nasıl yapıyor/hype_olcumu.md` §4).
+- **"Her gece özledim" kısık başlıyordu.** Satır öbür kıta satırlarından kısıktı. `studyo.esitle` satırları kendi bölümü içinde eşitliyor (LUFS ile). Bütün satırları tek ortancaya çekmek nakarat ile kıta arasındaki farkı yarıya indirmişti; bölüm içinde eşitleme bu farkı koruyor. Satır içinde kısık başlayan ya da sonu erken sönen heceler en çok 8 dB açılıyor, yalnız perdeli yerde; oda kuyruğu açılmıyor.
+- **"Gel dicem sana"nın sonu düşüyordu.** Ölçünce perdenin değil sesin düştüğü çıktı: son hece erken sönüyor. Hece açma bunu kısmen topluyor. Asıl çözüm yeniden kayıt.
+- **"Sen de bakıyor musun… / Ben silemedim…" sönüktü.** Kullanıcı iki satırı yazılı ezgiden çok daha dar söylemiş. `--satir 'V2c:sert=0.75,ust=800,db=1.5;V2d:…'` notaları yazılı ezgiye çekiyor ve satırları açıyor. Yine de yeniden kayıt istendi.
+- **V1d ezgisi değişti** (kullanıcının önerisi). "Kafam güzel yine, elimde telefonum" eskiden virgülde 0,75 vuruş duruyordu ve 7 vuruş sürüyordu. Artık tek nefes, on altılık ağırlıklı ve 5,5 vuruş: ka-FAM gü-ZEL Yİ-ne e-lim-DE te-le-fo-NUM, "num" 1,5 vuruş. `denetim.py` farkı:
+  - "yi" Re, Do minör üstünde ve güçlü vuruşta; adımla akor sesine çözülüyor.
+  - Satırdan sonraki nefes payı arttı.
+  - Vurgu uyarısı yok.
+  - `zamanlama_orijinal.json` ve MIDI yeniden üretildi. Eski kayıt eski zamanlamayla işleniyor (`vokal_isle.py --zamanlama`).
+- **Giriş "telefonla kaydedilmiş" gibi olsun mu? (kullanıcının fikri, araştırıldı)**
+  - Türkçe hitlerde bunun bir akım olduğunu gösteren kaynak bulunamadı.
+  - Lehine:
+    - Dar bantlı "telefon sesi"nin kontrastı bilinen bir yöntem ([BMI, The Lo-Fi Effect](https://bmi.com/news/entry/the-lo-fi-effect)).
+    - Sesli notla başlayan hitler var ([Loopcloud: Charlie Puth "Attention"](https://www.loopcloud.com/cloud/blog/5178-3-Artists-Who-Used-Voice-Memos-to-Make-Hit-Tracks)).
+  - Aleyhine: dinlemelerin %24'ü ilk 5 saniyede geçiliyor ([Lamere 2014](https://musicmachinery.com/2014/05/02/the-skip/)). Girişler ortalama ~5 saniyeye inmiş ([Ohio State](https://news.osu.edu/has-music-streaming-killed-the-instrumental-intro/)). Kanca tam orada.
+  - Denendi: `studyo.sesli_not` (220 Hz–6,5 kHz, 2,5 kHz önde, sıkı kompresör, hafif hışırtı, yankısız). Üç sürüm yapıldı: normal, yalnız ilk satır, iki açılış satırı. Konuşma tanıma üç sürümde aynı sonucu verdi; sesli not kancayı anlaşılmaz yapmıyor.
+  - Öneri iki satır: altyapı girişte zaten süzgeçli. Karar kullanıcının kulağında.
+- **"Adın ekranda" kullanıcının kaydında da telefondan** (`--telefon P1`), rehberdeki gibi.
+- **Limitleyici gevşetildi.** Önce −14 LUFS, eşik −1 dBFS. Eski ayar tepe/ortalamayı hit bandının altına itiyordu.
+- **Yeniden kayıt için yama:**
+  - `--sadece V1c,V1d --lead_kaydet yama.wav`: yalnız birkaç satırın söylendiği kaydı kendi yerine hizalar. Kaydın ne zaman başlatıldığı önemli değil.
+  - `--yama yama.wav=V1c,V1d`: o satırları ana kayda koyar. Ses seviyesi yerine geçtiği satırlara eşitlenir.
+  - Kendi kaydından kesilen bir parçayla uçtan uca denendi: satırlar yerlerine aynı seviyede oturdu (0,1 dB fark).
+- **Kalan:** karışım hit ölçülerinin 10'undan 9'unda bantta. 2–6 kHz payı 0,07 (hitlerde en çok 0,06); kaynak vokalin parlaklığı. Altyapının payı 0,02.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
@@ -268,6 +297,8 @@ python3 nota_olc.py ../sarki-02-utanmasam/tanim.json
 python3 karisim_olc.py ../sarki-02-utanmasam/onizleme/ton-3_rehber_vokal.mp3 ../sarki-02-utanmasam/tanim.json
 SARKI=../sarki-02-utanmasam/tanim.json VOKAL=vokal_insan_ton-3.wav python3 hype.py ../sarki-02-utanmasam <gecici> <ornekler> -3
 python3 perde_kontrol.py ../sarki-02-utanmasam/zamanlama_orijinal.json <vokal.wav> -1 0 -3
+python3 vokal_isle.py <kayit> ../sarki-02-utanmasam --tmp <depo_disi> --ornekler <ornekler> --ton 2 --altyapi <gecici>/hype_altyapi_ton+2.wav \
+  --sertlik_nakarat 1.0 --satir_esitle 0.9 --hece_esitle 0.8 --telefon P1 [--sesli_not 'Açılış/C1,Açılış/C2'] [--yama <yama.wav>=V1c,V1d]
 ```
 
 Hit ölçümlerinin ham verisi (indirilmiş önizlemeler, sözler) depoya girmez; betiklerde yalnız toplu sayılar durur.

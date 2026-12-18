@@ -56,3 +56,21 @@
 
 - **İlk denemede 808 kayması 10 saniyede 3,9 çıktı** (referans 0,5). Sebep: her 808 notasının başındaki uzun perde düşüşü kayma gibi ölçülüyordu. Düşüş kısaltıldı, kayma bölüm sonlarına indi.
 - **Eşlik atağı nakaratta 1,6 ölçüldü** (referans 3,5). Sebep ölçümün kendisi: nakarat başındaki darbe sesi atak bulucunun eşiğini yükseltiyor. Darbesiz ölçülünce 2,8 (bantta).
+
+## 4. Vokal yankısı (18 Aralık, ikinci tur)
+
+Kullanıcı "reverb çok fazla; dediğim sanatçılarda bu kadar yok" dedi. Aynı 19 önizlemenin Demucs ile ayrılmış vokal kanalında ölçüldü (araç: yanki/yanki2.py, depo dışında):
+
+- **Ölçü:** sert bir cümle sonundan (60 ms içinde 10 dB'den fazla düşüş, ardından 300 ms yeni ses yok) 80–250 ms sonraki seviye, kesilişten önceki seviyeye göre (dB). Yankı ne kadar uzun ve yüksekse sayı sıfıra o kadar yaklaşır.
+- **Hitler:** şarkı ortancalarının ortancası −18,7 dB; çeyrekler −20,6 … −16,4.
+- **Rehberimiz (Demucs ile, aynı ölçü):** gitar düzeni −16,6, hype düzeni −16,2. Hitlerin ıslak ucunda.
+- **Kalibrasyon (rehber vokal, Demucs'suz, kuru ölçü):** kuru −101,9. Plaka 2,0 sn, 13 LU altında −20,6; 16 LU'da −23,7. Plaka 1,4 sn, 13 LU'da −22,8; 16 LU'da −25,8. Plaka 1,0 sn, 13 LU'da −26,7. Demucs ayrımı aynı karışımda kuyruğu 4–5 dB büyük gösteriyor; hit sayıları ancak Demucs'lu ölçüyle karşılaştırılabilir.
+- **Kullanıcının telefon kaydı:** odanın kendi yankısı tek başına hitlerin kuyruğundan ıslak. Kompresör bunu büyütüyor. Eski işlemde (Freeverb, kuru sesin 8 LU altı) kuyruk hitlerin çok üstündeydi. Kayda ait sayılar depo dışında.
+- **Asıl kaynak sürekli gecikmeydi.** Aşama aşama ölçülünce dörtlük gecikme (24 LU altı) önceki hecelerin ekosunu cümle sonu boşluğuna taşıyordu; plakanın payı ondan küçüktü.
+- **Seçilen ayar** (`studyo.yanki`, `vokal_isle.py` varsayılanı):
+  - plaka 1,4 sn, 15 LU altı
+  - sürekli gecikme yok
+  - satır sonu atışları 18 LU altı (eskiden 12)
+  - cümle sonlarında oda kuyruğu kesici 10 dB (`studyo.kuyruk_kes`; yalnız perdesiz ve alçak yerde, nefese dokunmaz)
+- **Sonuç:** Demucs'lu ölçüde hitlerin çeyrek aralığının kuru ucuna düştü. Daha kuru bir deneme (atış 22, kesici 14 dB) aralığın dışında kaldı, o yüzden seçilmedi. `hype.py` rehberinin yankısı da aynı ayara çekildi. Rehber önizlemeleri yeniden üretilmedi, eski yankıyla duruyor.
+

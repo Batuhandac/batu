@@ -437,8 +437,8 @@ def dyn_env(table, ramp=0.06):
 GENIS = {"nylon": 1.4, "pad": 1.6, "pizz": 1.3, "saz": 1.3, "yayli": 1.5, "koro": 1.5, "zil": 1.3, "piyano": 1.3}
 def pan2(y, pan): return np.stack([y * np.sqrt(0.5 - pan / 2) * 1.414, y * np.sqrt(0.5 + pan / 2) * 1.414])
 meter = pyln.Meter(FS)
-IR_ODA = oda.ir_uret(os.path.join(TMP, "ir_oda.wav"), rt60=1.5)
-IR_PLAKA = oda.ir_uret(os.path.join(TMP, "ir_plaka.wav"), rt60=2.0, on_gecikme_ms=28, parlaklik=0.85, erken=False)
+IR_ODA = oda.ir_uret(os.path.join(TMP, "ir_oda_kisa.wav"), rt60=1.1)                  # 18 Aralık (2): yankı kısaldı ve azaldı
+IR_PLAKA = oda.ir_uret(os.path.join(TMP, "ir_plaka_kisa.wav"), rt60=1.4, on_gecikme_ms=28, parlaklik=0.85, erken=False)
 rev = Pedalboard([HighpassFilter(250), Convolution(IR_ODA, mix=1.0)])
 def wet_at(wet, dry, lu):
     lw, ld = meter.integrated_loudness(wet.T), meter.integrated_loudness(dry.T)
@@ -457,7 +457,7 @@ for k, y in stems.items():
     bus += st; send += st * rs
     grup["drums" if k in ("kick", "snare", "clap", "hat") else "bass" if k == "bas808" else "other"] += st
     if os.environ.get("KANAL"): grup["k_" + k] = st
-bus += wet_at(rev(send.astype(np.float32), FS), bus, 10)
+bus += wet_at(rev(send.astype(np.float32), FS), bus, 14)        # 10 LU'da "reverb çok fazla" geldi
 
 # Açılış süzgeci (telefon hoparlöründen çalıyor gibi) ve kapanışta kapanan süzgeç; köprü sonunda teyp durması
 i0, i1 = 0, smp(SEC["verse1"][0])
@@ -513,12 +513,11 @@ for name in ("pre1", "pre2"):
     k = int(0.03 * FS); w = np.ones(b - a); w[:k] = np.linspace(0, 1, k); w[-k:] = np.linspace(1, 0, k)
     v[a:b] = v[a:b] * (1 - 0.8 * w) + seg_t * 0.8 * w
 vst = np.stack([v, v])
-vrev = Pedalboard([HighpassFilter(250), LowpassFilter(9000), Convolution(IR_PLAKA, mix=1.0)])(vst.astype(np.float32), FS)
-vdel = Pedalboard([HighpassFilter(400), LowpassFilter(5000), Delay(delay_seconds=SPB, feedback=0.28, mix=1.0)])(vst.astype(np.float32), FS)
-vox = vst + wet_at(vrev, vst, 13) + wet_at(vdel, vst, 20)
+YANKI_LU = float(os.environ.get("YANKI_LU", "15"))     # 18 Aralık (2): "reverb çok fazla"; ölçüm studyo.yanki'de
+vox = vst + studyo.yanki(vst, FS, SPB, IR_PLAKA, YANKI_LU)   # sürekli gecikme kapalı
 CIFT_LU = float(os.environ.get("CIFT_LU", "9"))
 if CIFT_LU < 60: vox = vox + wet_at(studyo.cift(v, FS, studyo.cift_araliklari(Z)), vst, CIFT_LU)
-vox = vox + wet_at(studyo.atislar(vst, FS, SPB, studyo.son_heceler(Z)), vst, 12)
+vox = vox + wet_at(studyo.atislar(vst, FS, SPB, studyo.son_heceler(Z)), vst, 18)   # satır sonu atışları (eskiden 12 LU)
 
 # Son nakarat: üçlü armoni (WORLD ile perde kaydırma; formant yerinde kalır), iki yana açılmış iki kopya
 OLCEK = [0, 2, 3, 5, 7, 8, 10]                     # Sol minör dereceleri (Sol'den), F# yeden

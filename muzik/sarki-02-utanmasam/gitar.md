@@ -88,7 +88,7 @@ Kıta satırları konuşur gibi, sık heceyle söyleniyor (iki ölçüde 12–16
 | Kıta 1, 1 | Engeli kaldır-**dım**, | belki yazarsın di-**ye** |
 | Kıta 1, 2 | Çocuklara "geçti" dedim | ama bi' türlü geçme-**di** |
 | Kıta 1, 3 | (yarım vuruş geç gir) Her gece "özledim" ya- | zıp, yazıp, siliyo-**rum** |
-| Kıta 1, 4 | Kafam güzel yine, | elimde telefo-**num** |
+| Kıta 1, 4 | (tek nefes, virgülde durma) Kafam güzel yine, elimde te- | lefo-**num** |
 | Kıta 2, 1 | Sizin ordan geçe-**mem**, | yolumu değiştir-**dim** |
 | Kıta 2, 2 | Annem seni sordu dün, "bil- | mem" dedim, bilmez mi-**yim** |
 | Kıta 2, 3 | (yarım vuruş geç gir) Sen de bakıyor mu-**sun** | eski fotoğrafla-**ra** |

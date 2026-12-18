@@ -9,10 +9,21 @@ vokalin yan/orta oranı -13,2 dB (-17,1 … -9,8). Buradaki adımlar bir miks m�
               (research_notes/Tek şarkı analizi/tiktok.md §9 madde 4: kanca satırının altına temiz çift ses yok, çift ses yalnız son nakaratta)
   atislar     satır sonu yankı atışları: her satırın son hecesi noktalı sekizlik / dörtlük gecikmeye gider
   oyuk        ses varken altyapının ortasında 1-4 kHz bandı birkaç dB iner (söz bandı vokale kalır; yanlar yerinde)
+  yanki       kısa plaka (sürekli gecikme isteğe bağlı, varsayılan kapalı). 18 Aralık (2): kullanıcı "reverb çok fazla" dedi. BLOK3/Çakal/Poizi vokal kanallarında
+              cümle sonundan 80-250 ms sonraki kuyruk ortanca -18,7 dB (Demucs ile ayrılmış; çeyrekler -20,6 … -16,4). Rehber
+              (plaka 2 sn, 13 LU altı) -16 çıktı; kullanıcının kaydı (Freeverb + telefonun kendi odası) bundan da ıslaktı.
+              Ölçü ve seçilen ayar: yanki() ve research_notes/Yapanlar nasıl yapıyor/hype_olcumu.md §4
+  esitle      satır ve hece seviyesi (miks mühendisinin "clip gain"i): satırlar birbirine, satır içinde zayıf başlayan ya da
+              sonu erken sönen heceler satırın ortancasına doğru çekilir. Kullanıcı "Her gece özledim'de ses çok düşük başlıyor",
+              "gel dicem sana'da cümle biterken çok hızlı düşmüşüm" dedi: ölçüde satır öbür kıta satırlarından alçaktı, satır
+              sonunda da perde değil ses düşüyordu (kaydın sayıları depo dışında)
+  kuyruk_kes  telefon kaydının kendi oda yankısını cümle sonlarında kısar (yalnız perdesiz ve alçak yerde; nefes kalır)
+  sesli_not   telefonla alınmış sesli not rengi: alt ve üst dar, orta önde, sıkı kompresör, kayıt boyunca hafif hışırtı
 """
 import numpy as np
 import pyloudnorm as pyln
-from pedalboard import Pedalboard, HighpassFilter, LowpassFilter, LowShelfFilter, Distortion, Delay, PitchShift
+from pedalboard import (Pedalboard, HighpassFilter, LowpassFilter, LowShelfFilter, Distortion, Delay, PitchShift, Convolution,
+                        PeakFilter, Compressor)
 from scipy.signal import butter, sosfiltfilt
 
 _METRE = {}
@@ -95,3 +106,101 @@ def oyuk(inst, v, fs, db=3.0):
     orta = inst[:, :n].mean(0).astype(np.float64); band = sosfiltfilt(sos, orta)
     out = inst.copy(); out[:, :n] = inst[:, :n] - (band * (1 - 10 ** (-db / 20)) * var[:n])[None, :]
     return out.astype(np.float32)
+
+def yanki(vst, fs, spb, ir, lu=15.0, gecikme_lu=None):
+    """Vokal yankısı (yalnız ıslak kısım, (2, n)): kısa plaka 'lu' LU kuru sesin altında; 'gecikme_lu' verilirse
+    sürekli dörtlük gecikme de o kadar LU altında. ir: oda.ir_uret(yol, rt60=1.4, on_gecikme_ms=28, parlaklik=0.85, erken=False).
+    Ayar, kullanıcının kaydında aşama aşama ölçülerek seçildi (cümle sonundan 80-250 ms sonraki kuyruk): kuyruğu en çok
+    sürekli dörtlük gecikme büyütüyordu (önceki hecelerin ekosu cümle sonu boşluğuna düşüyor), plakanın payı küçüktü.
+    Bu yüzden sürekli gecikme kapalı. Hitlerle aynı ölçüyle (karışım Demucs ile ayrılıp; hitlerde ortanca -18,7,
+    çeyrekler -20,6 … -16,4) plaka 15 LU + atış 18 LU + oda kesici 10 dB çeyrek aralığının kuru ucuna düştü (seçilen;
+    vokal_isle varsayılanı); atış 22 + oda kesici 14 aralığın dışında, fazla kuru kaldı. Kaydın sayıları depo dışında."""
+    vst = vst.astype(np.float32)
+    rev = Pedalboard([HighpassFilter(300), LowpassFilter(8000), Convolution(ir, mix=1.0)])(vst, fs)
+    out = wet_at(rev, vst, lu, fs)
+    if gecikme_lu is not None and gecikme_lu < 60:
+        dly = Pedalboard([HighpassFilter(400), LowpassFilter(5000), Delay(delay_seconds=spb, feedback=0.22, mix=1.0)])(vst, fs)
+        out = out + wet_at(dly, vst, gecikme_lu, fs)
+    return out
+
+def _zarf_db(x, fs, adim=0.01, pencere=0.06):
+    hop = int(adim * fs); n = len(x) // hop
+    e = (x[:n * hop].astype(np.float64) ** 2).reshape(n, hop).mean(1)
+    k = max(1, int(round(pencere / adim)))
+    return 10 * np.log10(np.convolve(e, np.ones(k) / k, "same") + 1e-12), hop
+
+def esitle(x, fs, satirlar, satir_g=0.7, hece_g=0.8, sinir_satir=4.0, sinir_hece=8.0, pay=3.0, taban=20.0, ses=None):
+    """satirlar: [(bas_sn, son_sn[, grup]), ...] şarkı zamanında. Önce her satırın ortanca seviyesi kendi grubundaki (bölüm:
+    "Kıta 1", "Nakarat" ...) satırların ortancasına 'satir_g' oranında çekilir (en çok ±sinir_satir dB): bölümler arası fark
+    (nakarat kıtadan yüksek) korunur; bütün satırları tek ortancaya çekmek nakarat-kıta farkını yarıya indirmişti. Sonra satır içinde, satırın ortancasından 'pay' dB'den fazla alçak
+    çerçeveler (60 ms) farkın 'hece_g' katı kadar açılır (en çok +sinir_hece dB); satırın 'taban' dB altındaki çerçevelere
+    (nefes, sessizlik) dokunulmaz. Kazanç 40 ms'de yumuşar. Yalnız yükseltir (hece), sesi kısmaz: tepe kontrolü kompresörde.
+    ses: örnek başına 0-1 sesli (perdeli) maskesi verilirse hece açma yalnız sesli yerde olur: odanın kuyruğu açılmaz."""
+    x = x.astype(np.float64); lv, hop = _zarf_db(x, fs); n = len(lv)
+    sm = None if ses is None else np.asarray(ses[:n * hop], dtype=np.float64).reshape(n, hop).mean(1)
+    g = np.zeros(n); med = []
+    satirlar = [tuple(t) + (0,) * (3 - len(t)) for t in satirlar]
+    olc = _metre(fs)
+    for a, b, _ in satirlar:                  # satırın gürlüğü: LUFS (kulak ağırlıklı); kendi tepesine göre ortanca yanıltıyordu
+        i0, i1 = max(int(a / (hop / fs)), 0), min(int(b / (hop / fs)) + 1, n)
+        if i1 - i0 < 5: med.append(np.nan); continue
+        lu = olc.integrated_loudness(x[int(a * fs):int(b * fs)]) if (b - a) > 0.5 else -np.inf
+        if np.isfinite(lu): med.append(lu); continue
+        seg = lv[i0:i1]; akt = seg > seg.max() - 25
+        med.append(np.median(seg[akt]) if akt.any() else np.nan)
+    gruplar = {}
+    for (_, _, k), m in zip(satirlar, med): gruplar.setdefault(k, []).append(m)
+    for (a, b, k), m in zip(satirlar, med):
+        if not np.isfinite(m): continue
+        ort = np.nanmedian(gruplar[k])
+        i0, i1 = max(int((a - 0.05) / (hop / fs)), 0), min(int((b + 0.25) / (hop / fs)) + 1, n)
+        gs = float(np.clip((ort - m) * satir_g, -sinir_satir, sinir_satir))
+        ic = lv[max(int(a / (hop / fs)), 0):min(int(b / (hop / fs)) + 1, n)]
+        ic_m = np.median(ic[ic > ic.max() - 25]) if len(ic) else m
+        seg = lv[i0:i1] + gs; mm = ic_m + gs
+        acik = np.clip(((mm - pay) - seg) * hece_g, 0, sinir_hece)
+        acik *= np.clip((seg - (mm - taban)) / 6.0, 0, 1)     # sessizliğe yaklaşırken açma azalır: kuyruk birden kesilmez
+        if sm is not None: acik *= np.clip(sm[i0:i1] * 2 - 0.4, 0, 1)
+        g[i0:i1] = gs + acik
+    k = 4; g = np.convolve(g, np.ones(k) / k, "same")
+    return (x * 10 ** (np.interp(np.arange(len(x)), np.arange(n) * hop + hop / 2, g) / 20)).astype(np.float32)
+
+def sesli_not(v, fs, histirti_db=-36.0, tohum=7):
+    """Telefonla alınmış sesli not rengi (mono, (n,)): 220 Hz altı ve 6,5 kHz üstü kesik, 2,5 kHz önde, 400 Hz çamuru az,
+    telefonun otomatik kazancı gibi sıkı kompresör; sesin 'histirti_db' altında hafif hışırtı (kaydın tamamında, nota
+    aralarında da: sesli notun kendi zemini). Ses yüksekliği girişle aynı tutulur."""
+    v = v.astype(np.float32)
+    y = Pedalboard([HighpassFilter(220), LowpassFilter(6500), PeakFilter(400, -3.0, 1.0), PeakFilter(2500, 3.5, 0.8),
+                    Compressor(threshold_db=-28, ratio=5, attack_ms=4, release_ms=150), Distortion(drive_db=4)])(v[None, :], fs)[0]
+    m = _metre(fs); lv_, ly = m.integrated_loudness(v), m.integrated_loudness(y)
+    if np.isfinite(lv_) and np.isfinite(ly): y = y * 10 ** ((lv_ - ly) / 20)
+    r = np.random.default_rng(tohum).standard_normal(len(y))
+    r = Pedalboard([HighpassFilter(1500), LowpassFilter(7000)])(r[None, :].astype(np.float32), fs)[0]
+    rms = np.sqrt(np.mean(y[np.abs(y) > 1e-4] ** 2)) if np.any(np.abs(y) > 1e-4) else 0.0
+    r = r / (np.sqrt(np.mean(r ** 2)) + 1e-12) * rms * 10 ** (histirti_db / 20)
+    return (y + r).astype(np.float32)
+
+def kuyruk_kes(x, fs, ses, satirlar, derinlik=10.0, alt=12.0, bekle=0.04, en_uzun=0.5, nefes=0.25):
+    """Oda kuyruğu kesici (telefon kaydının kendi yankısı için): perdesiz aralıklar en az 120 ms sürüyorsa, aralığın
+    başından 'bekle' sn sonra en çok 'en_uzun' sn boyunca, satır ortancasının 'alt' dB altındaki çerçeveler 'derinlik' dB
+    kısılır. Bir sonraki sesten önceki 'nefes' sn'ye dokunulmaz (nefes kalır); kısa ünsüzler (s, ş, t) 120 ms'den kısa
+    olduğu için etkilenmez. Telefon kaydının odası tek başına hitlerin kuyruğundan ıslaktı; kompresör bunu büyütüyor."""
+    x = x.astype(np.float64); lv, hop = _zarf_db(x, fs, pencere=0.03); n = len(lv); fr = hop / fs
+    sm = np.asarray(ses[:n * hop], dtype=np.float64).reshape(n, hop).mean(1) > 0.5
+    ref = np.full(n, np.nan)
+    for a, b in satirlar:
+        i0, i1 = max(int(a / fr), 0), min(int((b + 0.6) / fr), n)
+        seg = lv[i0:i1]
+        if len(seg) > 5: ref[i0:i1] = np.median(seg[seg > seg.max() - 25])
+    g = np.zeros(n); i = 0
+    while i < n:
+        if sm[i]: i += 1; continue
+        j = i
+        while j < n and not sm[j]: j += 1
+        if (j - i) * fr >= 0.12 and i > 0:
+            a0 = i + int(bekle / fr); a1 = min(i + int(en_uzun / fr), j - int(nefes / fr))
+            for k in range(a0, a1):
+                if np.isfinite(ref[k]) and lv[k] < ref[k] - alt: g[k] = -derinlik
+        i = j
+    g = np.convolve(g, np.ones(3) / 3, "same")
+    return (x * 10 ** (np.interp(np.arange(len(x)), np.arange(n) * hop + hop / 2, g) / 20)).astype(np.float32)

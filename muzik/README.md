@@ -67,6 +67,15 @@ Nakaratın ezgisi biraz değişti; kayıttan önce yeni rehberle bir iki kez din
 - Ölçüler hit bandında.
 - Önizlemeler: `sarki-02-utanmasam/onizleme/hype_*`. Gitar düzeni de duruyor; prova sayfasında ikisi arasında geçiliyor.
 
+**18 Aralık, kaydın üstünden:** Hype sürümünü kendi sesinle dinleyip altı not verdin; sonra "bundan sonra benim kaydım üstünden gidelim, beni yönlendir" dedin.
+- Yankı hitlerin seviyesine indi: BLOK3/Çakal/Poizi'de ölçüldü, kuyruğu en çok sürekli eko büyütüyordu.
+- Satırlar kendi bölümleri içinde eşitleniyor: "Her gece özledim" artık kısık başlamıyor.
+- "Kafam güzel yine, elimde telefonum" senin önerinle tek nefes oldu (ezgi değişti).
+- Girişin "telefonla kaydedilmiş" hali araştırıldı ve üç sürüm olarak denendi.
+- Birkaç satırı yeniden söylediğinde o satırlar kaydına yerleşiyor (`araclar/vokal_isle.py --sadece / --yama`).
+- Ne kaydedeceğin prova sayfasındaki "Kayıt listesi"nde.
+- Ayrıntılar `sarki-02-utanmasam/denetim.md` §6f. Rehber önizlemeleri bu turda yeniden üretilmedi.
+
 - [x] **Gemini bağlandı** (18 Aralık; AI Studio anahtarı, oturum ortamında ağ sırrı). İlk iş: rehberi dinletip sözü okuttum; bulgular ve ölçümle sonucu `sarki-02-utanmasam/denetim.md` §6b. Bir bulgu doğru çıktı ve düzeltildi (rehber vokal söz bandında altyapının altındaydı). Ücretsiz katmanda yalnız hızlı modeller açık; gönderilen içerik Google'ın ürün geliştirmesine girebiliyor, bu yüzden ses kaydın ve hikâyen sen demeden gönderilmez.
 - [ ] **İkinci kayıt:** Do minör ve La minörü nakaratta dene, rahat olanında dört satırı açık sesle (mırıldanmadan) iki üç tur söyle, sayfadan gönder. `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor. Kayıt ve ondan çıkan dosyalar depoya girmez.
 - [x] ~~Nakaratı telefona söyle (20 saniye).~~ İlk kayıt geldi.
