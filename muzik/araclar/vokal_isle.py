@@ -3,6 +3,7 @@
 Kullanım:
   python3 vokal_isle.py <kayit.(m4a|mp3|wav|...)> <sarki_klasoru> --ornekler KLASOR [--tmp KLASOR]
                         [--esik 25] [--kalan 8] [--sertlik 0] [--zaman] [--ton N] [--ad ornek] [--cikti KLASOR] [--klip]
+                        [--kayma SN] [--ust 350] [--vokal_db 0]
 
 Ne yapar:
   1. Kaydı şarkının zaman çizelgesine hizalar (kayda ne zaman bastığın önemli değil).
@@ -42,6 +43,11 @@ ap.add_argument("--ton", type=int, default=None)
 ap.add_argument("--ad", default="senin_sesin_ornek")
 ap.add_argument("--cikti", default=None, help="çıktı klasörü; verilmezse --tmp (depo dışı)")
 ap.add_argument("--klip", action="store_true", help="yalnız söylenen bölgeyi ver (iki ölçü önce, bir ölçü sonra)")
+ap.add_argument("--kayma", type=float, default=None,
+                help="kaydın 0. saniyesi şarkının kaçıncı saniyesi (elle hizalama; olduğu gibi kullanılır). "
+                     "Melodiyi serbest söylediysen otomatik hizalama yanlış nakarata oturabilir")
+ap.add_argument("--ust", type=float, default=350, help="bu kadar centten fazla kayan notaya dokunma (başka nota söylenmiş say)")
+ap.add_argument("--vokal_db", type=float, default=0.0, help="vokali altyapıya göre bu kadar dB aç (kalın, boğuk kayıtta 2-3)")
 A = ap.parse_args()
 
 FS, FP, HOP = 44100, 5.0, 0.01           # örnekleme, WORLD çerçevesi (ms), hizalama çerçevesi (sn)
@@ -91,13 +97,15 @@ def score(o, T, i0=0, i1=None, weight_miss=0.5):
 c = correlate(ne, vu, mode="full"); lags = np.arange(len(c)) - (len(vu) - 1)
 peaks, _ = find_peaks(c, distance=int(0.5 / HOP)); peaks = peaks[np.argsort(c[peaks])[::-1][:8]]
 best = (-1e18, 0, 0)
-for p in peaks:
-    for o in range(lags[p] - 30, lags[p] + 31, 2):
+adaylar = ([[int(round(A.kayma / HOP))]] if A.kayma is not None                # elle verilen kayma olduğu gibi kullanılır
+           else [range(lags[p] - 30, lags[p] + 31, 2) for p in peaks])
+for aralik in adaylar:
+    for o in aralik:
         for T in ([A.ton % 12] if A.ton is not None else range(12)):
             sc = score(o, T)
             if sc > best[0]: best = (sc, o, T)
 _, O, T = best
-for o in range(O - 3, O + 4):
+for o in (range(O - 3, O + 4) if A.kayma is None else []):
     sc = score(o, T)
     if sc > best[0]: best = (sc, o, T)
 _, O, T = best
@@ -130,7 +138,7 @@ for m, a, b, li in notes:
     mid = seg[int(len(seg) * .2):max(int(len(seg) * .8), int(len(seg) * .2) + 1)]
     med = np.nanmedian(mid) if np.any(~np.isnan(mid)) else np.nanmedian(seg)
     dev = 100 * (med - tgt); acc_before.append((li, dev))
-    if abs(dev) > 350:                       # büyük olasılıkla perde izleme hatası ya da bilerek başka nota: dokunma
+    if abs(dev) > A.ust:                     # büyük olasılıkla perde izleme hatası ya da bilerek başka nota: dokunma
         corr[i0:i1][v] = 0.0; skipped += 1; continue
     if A.sertlik == 0 and abs(dev) <= A.esik:
         corr[i0:i1][v] = 0.0; continue
@@ -219,7 +227,7 @@ back = np.pad(back, ((0, 0), (0, max(0, N - back.shape[1]))))[:, :N]
 
 meter = pyln.Meter(FS)
 lb = meter.integrated_loudness(back.T); lv = meter.integrated_loudness(vox.T)
-vox = vox * 10 ** ((lb + 1.0 - lv) / 20)          # uretim.py'deki rehber vokal dengesiyle aynı
+vox = vox * 10 ** ((lb + 1.0 + A.vokal_db - lv) / 20)   # +1 LU: uretim.py'deki rehber vokal dengesiyle aynı
 mix = back + vox
 lm = meter.integrated_loudness(mix.T)
 mix = (mix * 10 ** ((-11 - lm) / 20)).astype(np.float32)                       # önizlemelerle aynı ses seviyesi

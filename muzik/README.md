@@ -53,9 +53,12 @@
 
 Nakaratın ezgisi biraz değişti; kayıttan önce yeni rehberle bir iki kez dinle (`sarki-02-utanmasam/gitar.md`, "v8'den farkı").
 
-- [ ] **Nakaratı telefona söyle (20 saniye).** Prova sayfasını bilgisayarda aç, kulaklık tak, "Nakarat" bölümünü tekrara al; altyapıyla birlikte dört satırı iki üç tur söyle. Sonra prova sayfasını telefonda aç, "Sesini gönder" kutusundan kaydı seçip gönder, sohbete "attım" yaz (`araclar/prova_sayfasi/`). `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor; güncel şarkıyla denendi (yalnız nakarat içeren deneme kaydı doğru yere oturdu). Kayıt ve ondan çıkan dosyalar depoya girmez.
+**18 Aralık, ilk kayıt:** Prova sayfasındaki "Sesini gönder" kutusundan ilk kayıt geldi (nakaratın ilk iki satırı). Tempo yerinde; melodi Mi minörün bir oktav altından söylenmiş, o yükseklik fazla kalın. Arası için sayfaya iki kalın ton eklendi (Do minör, La minör; `araclar/prova_sayfasi/README.md`). Kayıt, demo ve ölçümleri depoda değil, prova sayfasında.
+
+- [ ] **İkinci kayıt:** Do minör ve La minörü nakaratta dene, rahat olanında dört satırı açık sesle (mırıldanmadan) iki üç tur söyle, sayfadan gönder. `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor. Kayıt ve ondan çıkan dosyalar depoya girmez.
+- [x] ~~Nakaratı telefona söyle (20 saniye).~~ İlk kayıt geldi.
 - [ ] **Hikâyeni iki üç cümleyle anlat** (prova sayfasındaki "Hikâyeni yaz" kutusundan; metin depoya girmez): ne oldu, utanmasan ona ne derdin, onu hatırlatan saçma bir şey var mı? Kıtalar senin cümlelerinle yeniden yazılacak; nakarat kalıyor.
-- [ ] Prova sayfasında üç tonu da nakaratta dene, hangisi rahat söyle (Sol, Mi ya da Re minör).
+- [ ] Prova sayfasında tonları nakaratta dene, hangisi rahat söyle (Sol, Mi, Do ya da La minör).
 - [ ] `sarki-02-utanmasam/sozler.md`'yi oku. Batan satırı söyle; yalnız onu değiştiririm. Bu turda benim yazdıklarım: "Kafam güzel yine", "Sizin ordan geçemem, yolumu değiştirdim", "canım yanıyor hâlâ", son nakarattaki "Hiç gitmemiş gibi".
 - [ ] Gitarın varsa `sarki-02-utanmasam/gitar.md`: Mi minörde kapo yok, barre yok.
 

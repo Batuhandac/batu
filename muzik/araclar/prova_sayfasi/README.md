@@ -21,6 +21,10 @@ Kayıtlar ve hikâye metni sayfanın kendi özel alanında durur; **bu depoya gi
 2. Her parça için `read_asset` (`max_bytes: 4194304`). Çıktı dosyaya kaydedilir; yolunu not et.
 3. `python3 -I gelen_coz.py <depo dışı klasör> <kaydedilen çıktı>...` → dosya + "sha256 TAMAM".
 4. `python3 ../vokal_isle.py <dosya> ../../sarki-02-utanmasam --cikti <depo dışı klasör> --klip ...`
+   Melodi serbest söylendiyse otomatik hizalama yanlış nakarata oturabiliyor (ilk gerçek kayıtta son nakarata oturdu).
+   O zaman kaydın hangi satırlar olduğunu yazıya dökerek bul, hece başlangıçlarını şarkı ızgarasıyla karşılaştır,
+   `--kayma <sn> --ton <n>` ile elle ver. Başka nota söylenmiş yerlere dokunmamak için `--ust 180`;
+   kalın ve boğuk kayıtta `--vokal_db 3`.
 5. İşlenince satıra `durum: "alindi"` ve kısa bir `cevap` yaz (`db_write`, `merge`); sayfada "Claude aldı" ve cevap görünür.
 
 ## Denendi
@@ -28,4 +32,17 @@ Kayıtlar ve hikâye metni sayfanın kendi özel alanında durur; **bu depoya gi
 Sahte depoyla tarayıcıda: küçük dosya (tek parça), 10 MB WAV (iki parça, biri hata verip kaldığı yerden sürdü), video (yalnız ses), hikâye, silme.
 Gerçek görüntüleyicide yerel yedek servislerle: ses ve hikâye gönderildi, liste doldu.
 Okuma yolu gerçek sayfada: 0,3 MB ve 3 MB'lık deneme parçaları yüklendi, okundu, sha256 birebir tuttu.
-Denenmeyen: gerçek telefonda dosya seçme ve senin hesabınla sayfadan yükleme; ilk gerçek gönderimde görülecek.
+18 Aralık: ilk gerçek gönderim telefondan geldi (m4a, 205 KB, tek parça); sha256 tuttu, hikâye kutusu da çalıştı.
+
+## Kalın tonlar (La minör, Do minör)
+
+İlk kayıt Mi minörün bir oktav altında söylendi. Arası için iki ton prova sayfasına eklendi:
+altyapı yukarı kaydırılıyor, rehber ses bir oktav aşağıdan söylüyor.
+
+| Ton | `uretim.py` tonu | `sarkici.py` `TON` | Söylenen aralık |
+|---|---|---|---|
+| La minör | +2 (kapo 5) | −10 | Sol♯2–Sol3 |
+| Do minör | +5 (kapo 8) | −7 | Si2–Si♭3 |
+
+`perde_kontrol.py <zamanlama> <vokal> -1 0 <TON>` ikisinde de 385/385 nota verdi. Dosyalar yalnız prova sayfasında;
+ton seçilince `onizleme/` altına işlenecek.
