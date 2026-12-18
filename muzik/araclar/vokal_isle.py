@@ -40,6 +40,8 @@ ap.add_argument("--ornekler", required=True, help="ornekleri_indir.sh'in indirdi
 ap.add_argument("--esik", type=float, default=25, help="bu kadar centten az kaymış notalara dokunma")
 ap.add_argument("--kalan", type=float, default=8, help="düzeltilen notayı ortadan bu kadar cent uzakta bırak")
 ap.add_argument("--sertlik", type=float, default=0.0, help="0 doğal; 1 tam autotune efekti (her notaya uygulanır)")
+ap.add_argument("--sertlik_nakarat", type=float, default=None, help="yalnız nakaratlarda bu sertlik (ör. 0,9: Çakal'daki gibi belirgin autotune; kıtalar --sertlik ile doğal kalır)")
+ap.add_argument("--altyapi", default=None, help="hazır altyapı wav'ı (ör. hype.py'nin <gecici>/hype_altyapi_ton+2.wav'ı); verilmezse uretim.py'ninki")
 ap.add_argument("--zaman", action="store_true")
 ap.add_argument("--ton", type=int, default=None)
 ap.add_argument("--ad", default="senin_sesin_ornek")
@@ -132,6 +134,7 @@ for sec, txt, ls, le in lines:
 
 # ---------- 4. Akort ----------
 corr = np.full(len(f0), np.nan)
+GAM = {(7 + TON + d) % 12 for d in (0, 2, 3, 5, 7, 8, 10, 11)}            # şarkının gamı (Sol minör + yeden), senin tonunda
 acc_before, touched, skipped = [], 0, 0
 for m, a, b, li in notes:
     ua, ub = a - O * HOP - shift[li], b - O * HOP - shift[li]                # notayı gerçekte söylediğin an
@@ -143,12 +146,16 @@ for m, a, b, li in notes:
     mid = seg[int(len(seg) * .2):max(int(len(seg) * .8), int(len(seg) * .2) + 1)]
     med = np.nanmedian(mid) if np.any(~np.isnan(mid)) else np.nanmedian(seg)
     dev = 100 * (med - tgt); acc_before.append((li, dev))
-    if abs(dev) > A.ust:                     # büyük olasılıkla perde izleme hatası ya da bilerek başka nota: dokunma
+    sert = A.sertlik_nakarat if A.sertlik_nakarat is not None and lines[li][0] in ("Nakarat", "Son nakarat") else A.sertlik
+    if abs(dev) > A.ust:                     # büyük olasılıkla perde izleme hatası ya da bilerek başka nota
+        if sert >= 0.5 and abs(dev) < 700:   # autotune gibi: yazılı notaya değil, gamdaki en yakın notaya çek
+            q = int(round(med)); hedef = min((c for c in (q - 1, q, q + 1) if c % 12 in GAM), key=lambda c: abs(c - med))
+            corr[i0:i1][v] = sert * (hedef - seg[v]); touched += 1; continue
         corr[i0:i1][v] = 0.0; skipped += 1; continue
-    if A.sertlik == 0 and abs(dev) <= A.esik:
+    if sert == 0 and abs(dev) <= A.esik:
         corr[i0:i1][v] = 0.0; continue
     note_shift = -(dev - np.sign(dev) * min(abs(dev), A.kalan)) / 100   # ortaya değil, --kalan cent yakınına
-    corr[i0:i1][v] = A.sertlik * (tgt - seg[v]) + (1 - A.sertlik) * note_shift
+    corr[i0:i1][v] = sert * (tgt - seg[v]) + (1 - sert) * note_shift
     touched += 1
 voiced = f0 > 0
 # notaların dışındaki sesli çerçeveler: komşu notalardan ara değer, hiç nota yoksa dokunma
@@ -158,7 +165,7 @@ for r in runs:
     cr = corr[r]; good = ~np.isnan(cr)
     corr[r] = np.interp(r, r[good], cr[good]) if good.any() else 0.0
 corr = np.nan_to_num(np.clip(corr, -7, 7))
-corr = uniform_filter1d(corr, size=3 if A.sertlik >= 0.8 else 8)
+corr = uniform_filter1d(corr, size=3 if max(A.sertlik, A.sertlik_nakarat or 0) >= 0.8 else 8)
 f0n = np.where(voiced, f0 * 2 ** (corr / 12), 0.0)
 
 def synth(f, cents=0.0):
@@ -221,7 +228,7 @@ vst = np.stack([lead, lead])
 vox = vox + studyo.wet_at(studyo.atislar(vst, FS, BEAT, studyo.son_heceler(Z)), vst, 12, FS)   # satır sonu yankı atışları
 
 # ---------- 6. Altyapı: uretim.py'nin gerçek enstrümanlı altyapısı, senin tonunda ----------
-bw = os.path.join(A.tmp, "orijinal_altyapi.wav" if TON == 0 else f"altyapi_ton{TON:+d}.wav")
+bw = A.altyapi or os.path.join(A.tmp, "orijinal_altyapi.wav" if TON == 0 else f"altyapi_ton{TON:+d}.wav")
 if not os.path.exists(bw):
     env = dict(os.environ); tj = os.path.join(A.sarki, "tanim.json")
     if os.path.exists(tj): env["SARKI"] = tj

@@ -230,6 +230,35 @@ Kullanıcı bütün şarkıyı La minörde söyledi ve "söz söz gibi olmuş ol
 
 Yazılan nakaratın ortası kıtanınkinden yalnız iki yarım ses yukarıda (Sol minör yazımında nakarat ortancası Do5, kıta Si bemol4). Ezgi hit bandının altında dar ve nakarat kıtadan yeterince ayrılmıyor: açık madde (§4). Kullanıcının iki tutarlı ritim değişikliği ("sevicem"den sonra beklemeden "seni"; "basamıyo-rum"da "-rum"un yarım vuruş geç gelmesi) onayına sunuldu.
 
+## 6e. 18 Aralık: hype düzeni (BLOK3 / Çakal / Poizi çizgisi)
+
+Kullanıcı gitar düzenini "fena değil ama istediğimiz hype bu değil; bazı bölümler daha hızlı, bazıları daha yavaş olmalı; tek gitar var, prodüksiyonlu bir iş lazım" diye geri çevirdi. Ardından "gitar zorunlu değil, örneklere bak" dedi. Örnekler ölçüldü (`research_notes/Yapanlar nasıl yapıyor/hype_olcumu.md`) ve yeni düzen kuruldu: `araclar/hype.py` (düzen), `araclar/sesler.py` (sentez sesler).
+
+- **Hız hissi davul kalıbıyla değişiyor; tempo 94'te sabit.** Kıta 1 yarım zaman, nakarat düz (BLOK3 kalıbı), kıta 2 drill (triole hi-hat), köprü davulsuz.
+- **Çalgılar:** iki yana açık naylon gitar, saz/kanun benzeri tremololu telli, pad, pizzicato, yaylı, koro (son nakarat), zil (kıta 2), piyano (köprü), klarnetle Hicaz cevabı (nakarat sonrası).
+- **Telefon sesleri imza:** titreşim, klavye, telefondan "Adın ekranda", ekrana dokunma ile nakarat, sonda çalan telefon.
+- **Son nakarat:** rehbere WORLD ile üçlü armoni (formant yerinde kalıyor, Re7 altında Fa diyez).
+- **Kişisel kayıt için yeni seçenekler** (`araclar/vokal_isle.py`):
+  - `--altyapi`: hazır altyapı dosyası verir (hype altyapısı).
+  - `--sertlik_nakarat`: yalnız nakaratlarda autotune.
+  - Yazılı notadan uzak söylenen nakarat notaları artık gamdaki en yakın notaya çekiliyor; gerçek autotune da böyle çalışır.
+
+| Ölçü (Mi minör, rehberli) | Hitler | Gitar düzeni | Hype |
+|---|---|---|---|
+| `karisim_olc.py` bantta | — | 10/10 | 10/10 (Sol 9/10: 3 sn yükseklik aralığı 0,79, sınır 0,80; Do 10/10) |
+| Nakarat kıtadan yüksek | artı olmalı | artı | +1,5 LU |
+| Hi-hat, vuruş başına (kendi kanallarımız) | 2,11 (1,61–2,23) | ~1,3 | 1,66–2,07 |
+| 808 kayması, 10 sn'de | 0,48 (0–0,63) | — | 0–0,5 |
+| Vokal − geri kalan (kıta 1 / nakarat 1 / kıta 2 / son nakarat) | −2,5 (−4,8 … −0,9) | −0,5 / −1,5 / −1,5 / −0,5 | −0,4 / −1,4 / −0,2 / −0,5 |
+| Konuşma tanıma, 1. nakarat (25 kelime) | — | 5–8 | 9 |
+
+**İlk denemenin kusurları ve düzeltmeleri:**
+- 808 kayması 3,9 çıktı: her notanın başındaki perde düşüşü kayma gibi ölçülüyordu. Düşüş kısaltıldı.
+- Hi-hat'te on altılık payı 0,45'ti (hitlerde 0,18). Ölçü başına tek on altılık bırakıldı.
+- Karışım parlak kaldı (2–6 kHz payı 0,06, ağırlık merkezi 824 Hz) ve dar kaldı (yan/orta −13,7 dB). Trampetin tizi kısıldı ve el çırpma iki yana açıldı (Haas). Eşliğin yan sinyali açıldı, naylon gitar iki ayrı çalışla iki yana kondu.
+
+**Sınır:** Sesler kodla sentezlendi ya da ücretsiz örneklerden geliyor. Ölçüler hit bandında, ama bu bir prodüktörün DAW'da gerçek ses kütüphaneleriyle yapacağı işin yerine geçmez. Hype düzeni yönü gösteriyor; yayın sürümü bu düzenden yola çıkılarak bir prodüktörle bitirilmeli.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
@@ -237,6 +266,7 @@ cd muzik/araclar
 python3 denetim.py ../sarki-02-utanmasam -3
 python3 nota_olc.py ../sarki-02-utanmasam/tanim.json
 python3 karisim_olc.py ../sarki-02-utanmasam/onizleme/ton-3_rehber_vokal.mp3 ../sarki-02-utanmasam/tanim.json
+SARKI=../sarki-02-utanmasam/tanim.json VOKAL=vokal_insan_ton-3.wav python3 hype.py ../sarki-02-utanmasam <gecici> <ornekler> -3
 python3 perde_kontrol.py ../sarki-02-utanmasam/zamanlama_orijinal.json <vokal.wav> -1 0 -3
 ```
 

@@ -11,12 +11,17 @@ Altyapıdaki her ses ya tarafımızdan sentezlendi ya da ticari şarkıda kullan
 | El çırpma | FreePats "World Percussion" ([sayfa](https://freepats.zenvoid.org/Percussion/world-and-rare-percussion.html)) | CC0 1.0 |
 | Yaylılar | FluidR3 GM SoundFont (Debian `fluid-soundfont-gm` paketi) | MIT |
 | 808 bas, kick, trampet, hi-hat, riser, darbe | `araclar/uretim.py` içinde sıfırdan sentezlendi | bizim |
+| **Hype düzeni (`araclar/hype.py`):** naylon gitar | FreePats "Spanish Classical Guitar" ([dosya](https://freepats.zenvoid.org/Guitar/SpanishClassicalGuitar/SpanishClassicalGuitar-SF2-20190618.7z)) | CC0 1.0 |
+| Hype: piyano (köprü) | FreePats "Upright Piano KW" ([dosya](https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-SF2-20220221.7z)) | CC0 1.0 |
+| Hype: pizzicato, yaylı, koro | FluidR3 GM SoundFont (program 45, 48, 52) | MIT |
+| Hype: kick, trampet, el çırpma, hi-hat ve rulolar, kaymalı 808, saz/kanun benzeri telli, pad (supersaw), zil, riser, downlifter, darbe, ters zil, teyp durması | `araclar/sesler.py` içinde sıfırdan sentezlendi | bizim |
+| Hype: telefon sesleri (titreşim, ekrana dokunma, klavye, çalma sesi) | `araclar/sesler.py` içinde sinüs ve gürültüden sentezlendi; hiçbir uygulamanın ya da telefon markasının sesi kopyalanmadı. Çalma sesi telekom standardı tonu (425 Hz, 1 sn açık / 4 sn kapalı) | bizim |
 | Yankı (oda ve plaka) | `araclar/oda.py` içinde üretilen dürtü tepkisi | bizim |
 | Rehber vokal (eski) | MBROLA tr1 sesiyle sentez (sadece prova için, yayında kullanılmayacak) | MBROLA veritabanı lisansı: ticari olmayan kullanım |
 | Rehber vokal (yeni, `araclar/sarkici.py`) | Piper Türkçe erkek sesi `tr_TR-dfki-medium` ([rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices)), WORLD vokoderiyle melodiye oturtuldu (sadece prova için) | Ses modeli CC BY-NC-SA 4.0: ticari olmayan kullanım. Model depoya konmuyor (`muzik/.sesler/`) |
 
 **Notlar:**
-- **v3'te kullanılıp v4'te çıkanlar:** FreePats "Upright Piano KW" piyano ve "Spanish Classical Guitar" naylon gitar (ikisi de CC0 1.0). İndirme betiği hâlâ indiriyor; eski sürümleri yeniden üretmek için.
+- **v3'te kullanılıp v4'te çıkanlar:** FreePats "Upright Piano KW" piyano ve "Spanish Classical Guitar" naylon gitar (ikisi de CC0 1.0). 18 Aralık'ta hype düzeninde geri döndüler.
 - **CC0 ne demek:** Ses kamu malı. Ticari şarkıda kullanılabilir, isim vermek bile gerekmez. Örnekleri `araclar/ornekleri_indir.sh` indirir; depoya konmuyor (yaklaşık 110 MB).
 - **Rehber vokal yayına girmez.** Yayındaki vokal senin sesin olacak. MBROLA'nın ve Piper dfki sesinin lisansı ticari kullanıma izin vermiyor; iki rehber vokal de sadece prova için.
 - **Gerçek prodüksiyonda** (FL Studio, elektrocu arkadaş) eklenecek her sample'ın lisansı bu tabloya yazılsın.
