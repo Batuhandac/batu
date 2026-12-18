@@ -188,7 +188,37 @@ Kullanıcı Gemini'yi bağladı (`araclar/gemini_sor.py`). İki soru gönderildi
 
 Kullanılan modeller ücretsiz katmanın verdiği hızlı modeller (gemini-flash-latest, gemini-3.8-flash); üst modeller ücretsiz katmanda kapalı (429, sınır 0). Ücretsiz katmanda Google gönderileni ürünlerini geliştirmek için kullanıyor.
 
-Not: `vokal_isle.py` kullanıcının sesini oyuksuz altyapıyla karıştırıyor (o altyapı rehber sesten önce yazılıyor); orada `--vokal_db` kullanılıyor.
+Not: oyuk ilk başta yalnız rehberde vardı; `vokal_isle.py` de artık aynısını yapıyor (§6c).
+
+## 6c. 18 Aralık: stüdyo vokali (altyapı geri, ses önde)
+
+Kullanıcı: "Altyapı baskın. Ses stüdyoda kaydedilmiş, çok iyi bir aranjörle çalışılmış gibi otursun." 117 hitin kanallara ayrılmış vokali ölçüldü (`araclar/dinle/vokal_olc.py`; vokalin olduğu yarım saniyelik dilimlerde):
+
+| Ölçü | 117 hit: ortanca (çeyrekler) | Rehber, önce (Mi minör: nakarat 1 / 2 / son) | Rehber, sonra |
+|---|---|---|---|
+| vokal − geri kalan (geniş bant) | −2,5 dB (−4,8 … −0,9) | −3,5 / −3,4 / −2,9 | −1,5 / −1,5 / −0,5 |
+| vokal seviyesinin oynaklığı (400 ms) | 3,1 dB (2,2 … 4,2) | 4,6 / 3,7 / 4,3 | 3,4 / 3,0 / 2,7 |
+| vokal yan/orta | −13,2 dB (−17,1 … −9,8) | ölçülmedi | −14,0 / −13,8 / −13,3 |
+
+Rehber artık hitlerin sesi önde olanlarının yerinde (üst çeyrek). Öbür üç tonda nakaratlar −1,2 … −2,1 dB, oynaklık 2,6 … 3,4 dB.
+
+Yapılanlar (`araclar/studyo.py`; `uretim.py` ve `vokal_isle.py` ikisi de kullanıyor):
+
+- **Vokal sürme:** 300 ms'lik seviye, ses olan yerde ortancaya doğru çekilir (güç 0,7, en çok ±6 dB). Miks mühendisinin fader'la yaptığı iş.
+- **İki kademe kompresör:** hızlı tepe (−24 dB, 4:1, 2 ms) ve yavaş tutkal (−18 dB, 2,5:1, 20 ms).
+- **Paralel doygunluk:** 400 Hz–5 kHz arası hafif bozulma, kuru sesin 14 LU altında; ses büyümeden gövdeli duyulur.
+- **Satır sonu yankı atışları:** her satırın son hecesi solda noktalı sekizlik, sağda dörtlük gecikmeye gider (12 LU altta).
+- **Çift kayıt yalnız son nakaratta, kanca satırlarının altında değil** (son nakaratın 2. ve 4. satırı; ±10 cent, 18 / 27 ms, iki yana, 9 LU altta). İlk denemede bütün nakarat satırlarına konmuştu. Bu, `research_notes/Tek şarkı analizi/tiktok.md` §9 madde 4'e aykırıydı ("kanca satırının altına temiz çift ses yok"), düzeltildi.
+- **Altyapı:** ortadaki gitar 2,5 dB geri (orta vokale kalsın). Yan gitarlar 1,5 dB öne: çift kayıt son nakarata çekilince ilk nakaratta genişlik −12,5 dB'e inmişti (hitlerde −12,3 … −8,1); 0,5 dB yetmedi. 808 ve kick 1,5 dB öne, vokal altyapının 2,5 LU üstüne (`VOKAL_DB`), söz bandı oyuğu 3 dB.
+- **Aranjman:** her nakarat bir öncekinden büyük: 1. tarama; 2. + parmakla gitar; son: + yaylı, çift kayıt, büyük vuruş.
+
+Karışım (`karisim_olc.py`, 30–60 sn penceresi): Sol ve Mi minör 10 ölçünün 10'unda bantta. Do ve La minörde genişlik −12,33 / −12,42 dB (bandın alt sınırı −12,30), mono kaybı −0,25 / −0,24 (sınır −0,25): sınırda ve kulakla ayırt edilmez, bırakıldı. Nakarat kıtadan +1,3 … +1,5 LU yüksek. Tam duraklarda altyapı −40 dB'in altında.
+
+Anlaşılırlık (Whisper large-v3-turbo, 35,2–76,7 sn; nakaratın 25 kelimelik yazılı hâliyle eşleşen kelime): önceki karışım 8, yeni karışım çift kayıtsız 7, bütün nakarata çift kayıtla 5, rehber ses tek başına 7. Sınırı karışım değil, yapay rehber sesin söyleyişi çiziyor; aradaki fark gürültü düzeyinde. Kullanıcının kaydında eski ve yeni işlem aynı sayıda kelime okundu.
+
+Kullanıcının kaydı: `vokal_isle.py` aynı zinciri kullanıyor. Yeni seçenekler: `--soz_db` (kalın, alçak kayıtta söz bandını aç, gövdeyi kıs), `--oyuk`, `--surucu` (telefon kaydında 0; telefonun otomatik kazancı sesi zaten seviyeliyor, sürme oynaklığı artırdı). Ayar, kaydın söz bandı ve gövde payı hit bandına girecek şekilde seçildi; kayıt, demo ve kişisel ölçümler depoda değil, prova sayfasında.
+
+Sınır: bu bir demo motoru: örnek enstrümanlar ve yapay rehber ses. Stüdyo sesi için kullanıcının stüdyo kaydı ve bir insan prodüktör / miks mühendisi gerekiyor (§4).
 
 ## 7. Yeniden çalıştırmak için
 

@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sarki01 as S
 import gitar as G
 import oda
+import studyo
 
 SONG_DIR, TMP, SMP = sys.argv[1:4]
 TON = int(sys.argv[4]) if len(sys.argv) > 4 else 0
@@ -228,9 +229,10 @@ else:
 def pre(name):
     strum(name, "tutus", 86, bars=[0]); strum(name, "yarim", 88, bars=[1])
     strings(name, 56); hats(name, "build"); riser(SEC[name][0] + 8, bars=2)
-def chorus(name, son=False):
+def chorus(name, son=False, ikinci=False):
     strum(name, "chuck8" if DUZ else "chuck", 90 if son else 86)   # hitlerde eşlik daha sık vuruyor (dinleme ölçümü)
     if son: pick(name, "parmak", 62); strings(name, 66, 12)
+    elif ikinci: pick(name, "parmak", 56)                      # 18 Aralık: her nakarat bir öncekinden büyüsün (1: tarama, 2: + parmak, 3: + yaylı)
     elif DUZ: pass                                            # az öğe: gitar + davul + bas; yaylı yalnız son nakaratta
     else: strings(name, 58)
     kicks(name, K_FULL); claps(name, 104); snares(name); hats(name, "8s" if DUZ else "16")
@@ -244,7 +246,7 @@ pre("pre1"); chorus("chorus1"); post("post1")
 strum("verse2", "chuck", 70, tek=True); pick("verse2", "parmak", 60)
 kicks("verse2", K_V2); claps("verse2", 80); hats("verse2", "8s" if DUZ else "8"); bass("verse2", P_LONG)
 if DUZ: impact(SEC["verse2"][0] + 24, 0.3)           # soru satırında davul susar, cevap satırında geri gelir
-pre("pre2"); chorus("chorus2"); post("post2")
+pre("pre2"); chorus("chorus2", ikinci=True); post("post2")
 # Köprü: sadece gitar ve ses; son iki ölçüde akor tutuşları (bII = Abmaj7, sonra D7)
 nbr = SEC["bridge"][1]
 pick("bridge", "parmak", 70, bars=range(0, nbr - 2)); pick("bridge", "tutus", 78, bars=[nbr - 2, nbr - 1])
@@ -364,6 +366,11 @@ LEVEL = {"gitarP": -19, "gitarL": -20, "gitarR": -20, "klarnet": -21, "yayli": -
 if DUZ:   # dinleme ölçümü: hitlerde davul önde (mix'e göre ~-5 dB), eşlik çalgıları geride (~-12,5 dB)
     LEVEL.update({"gitarP": -20.0, "gitarL": -20.5, "gitarR": -20.5, "yayli": -28, "kick": -12.5, "bas808": -19.5, "snare": -15.0, "perk": -17.5, "hat": -26.5})
     # 17 Aralık denetimi: gitarlar geride ve dar kalıyordu (300-2000 Hz payı 0,15-0,19; hitlerde 0,26; yan/orta -14,6 dB; hitlerde -10,3)
+    # 18 Aralık (2): vokal öne alınınca 90 Hz altı payı 0,30'a düştü (hitlerde 0,31-0,55), 90-300 Hz 0,32'ye çıktı (hitlerde 0,17-0,30).
+    # Kullanıcının "altyapı baskın" dediği yer: orta vokale bırakıldı (ortadaki gitar 2,5 dB geri), yan gitarlar yerinde
+    # (genişlik bantta kalsın), 808 ve kick 1,5 dB öne. Çift kayıt yalnız son nakarata çekilince (kanca satırı çıplak) ilk nakaratta
+    # genişlik -12,5 dB'e indi (hitlerde -12,3 … -8,1): yan gitarlar 1,5 dB öne (0,5 dB yetmedi: -12,3).
+    LEVEL.update({"gitarP": -22.5, "gitarL": -19.0, "gitarR": -19.0, "bas808": -18.0, "kick": -11.0})
 ANA_DIS = ("akbas",)                                   # yalnız akustik sürümde
 AKUSTIK = ("gitarP", "gitarL", "gitarR", "yayli", "klarnet", "akbas")
 meter = pyln.Meter(FS)
@@ -422,10 +429,16 @@ v = np.pad(v, (0, max(0, N - len(v))))[:N].astype(np.float32)
 if "VOKAL" in os.environ:   # sarkici.py'nin sesi: gövde (200 Hz) biraz açık, 3 kHz az; ince ve genizden duyulmasın
     # 18 Aralık: 117 hitte (kanallara ayrılmış) vokal 1-4 kHz'de geri kalanın ortanca +3,6 dB üstünde (çeyrekler +0,8 … +7,0);
     # rehberde -1,8 dB'di ve karışımda sözler seçilmiyordu (Gemini ve konuşma tanıma). 3 kHz +1,5 → +3,5 dB.
-    vchain = Pedalboard([HighpassFilter(80), LowShelfFilter(220, -2.5), Compressor(-20, 3, 8, 100), PeakFilter(1400, 2.5, 0.8), PeakFilter(3000, 3.5, 0.9), HighShelfFilter(9000, 1.5)])
+    # 18 Aralık (2): kullanıcı "altyapı baskın, ses stüdyoda kaydedilmiş gibi olsun" dedi. Hitlerin vokal kanalında seviye
+    # oynaklığı ortanca 3,1 dB (çeyrekler 2,2-4,2), rehberde nakaratta 4,6 dB: iki kademe kompresör (hızlı tepe + yavaş tutkal).
+    # Vokal 2,5 dB öne alınınca 3 kHz artırımı ve oyuk fazla geldi (2-6 kHz payı 0,07; hitlerde 0,02-0,06): 3 kHz +2, oyuk 3 dB.
+    vchain = Pedalboard([HighpassFilter(100), LowShelfFilter(250, -5.5), Compressor(-24, 4, 2, 50), Compressor(-18, 2.5, 20, 200),
+                         PeakFilter(1400, 2.0, 0.8), PeakFilter(3000, 1.0, 0.9), HighShelfFilter(9000, 1.5)])
 else:
     vchain = Pedalboard([HighpassFilter(100), Compressor(-20, 3, 8, 100), PeakFilter(3000, 2.5, 1), HighShelfFilter(9000, 2)])
+if "VOKAL" in os.environ: v = studyo.surucu(v, FS)   # fader'la vokal sürme (studyo.py)
 v = vchain(v[None, :], FS)[0]
+if "VOKAL" in os.environ: v = studyo.doygunluk(v, FS)   # paralel doygunluk, kuru sesin 14 LU altında
 # Rehber ses her bölümde aynı güçle söylüyordu; gerçek şarkıcı kıtada kısar, nakaratta açar (kompresörden sonra uygulanır)
 VDYN = {"acilis": -1.5, "verse1": -2.0, "pre1": -0.5, "verse2": -1.5, "pre2": -0.5, "bridge": -2.5, "chorus3": 0.5, "tag": -2.0}
 v = v * dyn_env(VDYN)[:len(v)]
@@ -433,23 +446,16 @@ vst = np.stack([v, v])
 vrev = Pedalboard([HighpassFilter(250), LowpassFilter(9000), Convolution(IR_PLAKA, mix=1.0)])(vst, FS)
 vdel = Pedalboard([HighpassFilter(400), LowpassFilter(5000), Delay(delay_seconds=SPB, feedback=0.28, mix=1.0)])(vst, FS)
 vox = vst + wet_at(vrev, vst, 13) + wet_at(vdel, vst, 20)
+if "VOKAL" in os.environ:   # çift kayıt (yalnız son nakarat, kanca satırı hariç) ve satır sonu yankı atışları (studyo.py)
+    Z = json.load(open(os.path.join(SONG_DIR, "zamanlama_orijinal.json"), encoding="utf-8"))
+    CIFT_LU = float(os.environ.get("CIFT_LU", "9"))      # çift kaydın ana sesin kaç LU altında olduğu (60+ = yok)
+    if CIFT_LU < 60: vox = vox + wet_at(studyo.cift(v, FS, studyo.cift_araliklari(Z)), vst, CIFT_LU)
+    vox = vox + wet_at(studyo.atislar(vst, FS, SPB, studyo.son_heceler(Z)), vst, 12)
 
 # Söz bandını vokale aç: ses varken altyapının ortasında (L+R) 1-4 kHz bandı OYUK_DB kadar iner (vokale bağlı dinamik eş., kanal kaydırma yok).
 # Altyapı dosyası da aynı oyukla yazılır: rehberi açıp kapatınca altyapı değişmesin, kullanıcının sesi de aynı yere oturur.
-OYUK_DB = float(os.environ.get("OYUK_DB", "5"))
-if OYUK_DB > 0:
-    from scipy.signal import butter, sosfiltfilt
-    sos = butter(4, [1000, 4000], btype="bandpass", fs=FS, output="sos")
-    env = np.abs(v).astype(np.float64); a_at, a_bir = np.exp(-1 / (0.005 * FS)), np.exp(-1 / (0.15 * FS))
-    zarf = np.zeros_like(env); z = 0.0
-    for i in range(0, len(env), 32):                       # 32 örnekte bir (hız için), sonra ara değer
-        e = env[i:i + 32].max(); z = (a_at ** 32) * z + (1 - a_at ** 32) * e if e > z else (a_bir ** 32) * z + (1 - a_bir ** 32) * e
-        zarf[i:i + 32] = z
-    esik = np.percentile(zarf[zarf > 0], 60) * 10 ** (-20 / 20) if np.any(zarf > 0) else 1.0
-    var = np.clip((20 * np.log10(zarf + 1e-9) - 20 * np.log10(esik)) / 10.0, 0, 1)   # eşikten 10 dB yukarıda tam oyuk
-    # yalnız ortadan (vokal ortada): iki yana açılmış gitarlar ve genişlik yerinde kalsın
-    orta = inst.mean(0).astype(np.float64); band = sosfiltfilt(sos, orta)
-    inst = (inst - (band * (1 - 10 ** (-OYUK_DB / 20)) * var[:len(orta)])[None, :]).astype(np.float32)
+OYUK_DB = float(os.environ.get("OYUK_DB", "3"))
+inst = studyo.oyuk(inst, v, FS, OYUK_DB)
 
 def finish(mix, path, lufs=-12.0):
     l = meter.integrated_loudness(mix.T); mix = mix * 10 ** ((lufs - l) / 20)
@@ -464,7 +470,8 @@ def mp3(x, name):
 
 out = os.path.join(SONG_DIR, "onizleme"); os.makedirs(out, exist_ok=True)
 li, lv = meter.integrated_loudness(inst.T), meter.integrated_loudness(vox.T)
-g, extra = finish(inst + vox * 10 ** ((li + 0.0 - lv) / 20), os.path.join(out, ON + "_rehber_vokal.mp3"))
+VOKAL_DB = float(os.environ.get("VOKAL_DB", "2.5"))   # 18 Aralık (2): "altyapı baskın"; hitlerin üst çeyreğine doğru
+g, extra = finish(inst + vox * 10 ** ((li + VOKAL_DB - lv) / 20), os.path.join(out, ON + "_rehber_vokal.mp3"))
 mp3(limit(inst * g)[:, :END] * extra, ON + "_altyapi")       # rehberli sürümle aynı kazanç: ses açıp kapatınca seviye zıplamasın
 # Akustik sürüm taslağı (gitarlar + bas + yaylı + klarnet; davulsuz)
 # akustik referans (referans_harman.md): gövde 90-300 Hz payı >= 0,5; alt bas (<90) davulsuz sürümde az olmalı

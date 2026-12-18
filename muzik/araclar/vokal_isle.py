@@ -13,8 +13,9 @@ Ne yapar:
      yakınına çekilir. Nota içindeki kayış, düşüş, titreme korunur; dokunulmayan notalar senin gerçek
      kaydındır (yeniden sentezlenmez). --sertlik 1 bilerek "autotune efekti" ister.
   4. --zaman verilirse satır satır zamanlamayı da düzeltir (geç ya da erken girdiğin satırları kaydırır).
-  5. Kompresör, EQ, reverb, delay; çift ses yalnızca son nakaratta ve "Varınca yaz" satırlarının altında
-     değil (kanca satırı tek ve çıplak kalır). Gürültü azaltma hafif: nefes ve hırıltı kalır.
+  5. Rehber sesle aynı stüdyo işlemleri (studyo.py): vokal sürme, kompresör, EQ, paralel doygunluk, reverb, delay,
+     satır sonu yankı atışları; ses varken altyapının ortasında söz bandı (1-4 kHz) 3 dB iner. Çift ses yalnızca son
+     nakaratta ve kanca satırlarının ("Utanmasam ...") altında değil. Gürültü azaltma hafif: nefes ve hırıltı kalır.
      Altyapı uretim.py'nin gerçek enstrümanlı altyapısıdır; farklı tonda söylediysen o tonda yeniden üretilir.
   6. Satır satır rapor yazar: hangi satırda geç kaldın, hangi notalarda detone oldun.
 Çıktı: <cikti>/<ad>.mp3 ve <cikti>/<ad>_rapor.md. --cikti verilmezse --tmp klasörüne yazılır: ses kaydı ve ondan
@@ -28,8 +29,9 @@ import numpy as np
 import pyworld as pw, pyloudnorm as pyln, noisereduce as nr, soundfile as sf
 from scipy.signal import correlate, resample_poly, find_peaks
 from scipy.ndimage import uniform_filter1d
+import studyo   # rehber sesle aynı stüdyo işlemleri (vokal sürme, doygunluk, çift kayıt, yankı atışları, oyuk)
 from pedalboard import (Pedalboard, HighpassFilter, Compressor, PeakFilter, HighShelfFilter,
-                        Reverb, Delay, Limiter)
+                        LowShelfFilter, Reverb, Delay, Limiter)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("kayit"); ap.add_argument("sarki")
@@ -47,7 +49,10 @@ ap.add_argument("--kayma", type=float, default=None,
                 help="kaydın 0. saniyesi şarkının kaçıncı saniyesi (elle hizalama; olduğu gibi kullanılır). "
                      "Melodiyi serbest söylediysen otomatik hizalama yanlış nakarata oturabilir")
 ap.add_argument("--ust", type=float, default=350, help="bu kadar centten fazla kayan notaya dokunma (başka nota söylenmiş say)")
-ap.add_argument("--vokal_db", type=float, default=0.0, help="vokali altyapıya göre bu kadar dB aç (kalın, boğuk kayıtta 2-3)")
+ap.add_argument("--surucu", type=float, default=0.0, help="vokal sürme gücü (0 kapalı, 1 tam). Telefon kaydı zaten seviyeli (otomatik kazanç); ilk kayıtta sürme oynaklığı hit bandının (2,2-4,2 dB) üstüne çıkardı. Stüdyo kaydında 0,5 dene")
+ap.add_argument("--soz_db", type=float, default=0.0, help="söz bandını (1,4 ve 3,2 kHz) bu kadar dB aç, 250 Hz altını o kadar kıs (kalın, alçak kayıtta 2-3; kontrol: söz bandında vokal hitlerde altyapının ortanca 3,6 dB üstünde)")
+ap.add_argument("--oyuk", type=float, default=3.0, help="ses varken altyapının ortasında 1-4 kHz'i bu kadar dB indir")
+ap.add_argument("--vokal_db", type=float, default=0.0, help="vokali bu kadar dB aç (eksi: kıs). Temel: altyapının 2,5 LU üstü, rehberle aynı. Kontrol: vokal − geri kalan hitlerde -4,8 … -0,9 dB (araclar/dinle/vokal_olc.py)")
 A = ap.parse_args()
 
 FS, FP, HOP = 44100, 5.0, 0.01           # örnekleme, WORLD çerçevesi (ms), hizalama çerçevesi (sn)
@@ -193,27 +198,27 @@ def place(sig_u):
         w = np.ones(len(seg)); w[:fade] = np.linspace(0, 1, fade); w[-fade:] = np.linspace(1, 0, fade)
         out[a0:a1] += seg * w
     return out
-lead = place(lead_u)
+lead = studyo.surucu(place(lead_u).astype(np.float32), FS, guc=A.surucu)   # fader'la vokal sürme: satırlar arasında seviye zıplamasın
 
-# Çift ses (±8 cent, 12/20 ms gecikme) yalnızca son nakaratta, kanca satırının altında değil (tiktok.md §9.4)
-chorus_mask = np.zeros(N)
-for sec, txt, ls, le in lines:
-    if sec == "Son nakarat" and not txt.startswith("Varınca yaz"):
-        chorus_mask[int((ls - 0.1) * FS):int((le + 0.3) * FS)] = 1
-chorus_mask = uniform_filter1d(chorus_mask, int(0.05 * FS))
+# Çift ses (±8 cent, 12/20 ms gecikme) yalnızca son nakaratta, kanca satırlarının ("Utanmasam ...") altında değil
+# (research_notes/Tek şarkı analizi/tiktok.md §9 madde 4; studyo.cift_araliklari)
+chorus_mask = studyo.pencere(studyo.cift_araliklari(Z), N, FS, 0.05)
 dl = place(synth(f0n, +8)); dr = place(synth(f0n, -8))
 dl = np.roll(dl, int(0.012 * FS)) * chorus_mask; dr = np.roll(dr, int(0.020 * FS)) * chorus_mask
 
 chain = Pedalboard([HighpassFilter(90), Compressor(threshold_db=-22, ratio=3.5, attack_ms=5, release_ms=90),
-                    PeakFilter(250, -2.0, 1.0), PeakFilter(3200, 3.0, 0.9), HighShelfFilter(9000, 2.5),
+                    LowShelfFilter(250, -A.soz_db), PeakFilter(250, -2.0, 1.0), PeakFilter(1400, A.soz_db, 0.8),
+                    PeakFilter(3200, 3.0 + A.soz_db / 2, 0.9), HighShelfFilter(9000, 2.5),
                     Compressor(threshold_db=-12, ratio=2, attack_ms=2, release_ms=60)])
-lead = chain(lead.astype(np.float32), FS)
+lead = studyo.doygunluk(chain(lead.astype(np.float32), FS), FS)   # paralel doygunluk: gövdeli ve önde
 dl = chain(dl.astype(np.float32), FS); dr = chain(dr.astype(np.float32), FS)
 dry = np.stack([lead + 0.3 * dl, lead + 0.3 * dr])
 send = np.stack([lead, lead]).astype(np.float32)
 rev = Pedalboard([HighpassFilter(200), Reverb(room_size=0.6, damping=0.5, wet_level=1.0, dry_level=0.0, width=1.0)])(send, FS)
 dly = Pedalboard([HighpassFilter(300), Delay(delay_seconds=BEAT, feedback=0.3, mix=1.0)])(send, FS)
 vox = dry + 0.22 * rev + 0.10 * dly
+vst = np.stack([lead, lead])
+vox = vox + studyo.wet_at(studyo.atislar(vst, FS, BEAT, studyo.son_heceler(Z)), vst, 12, FS)   # satır sonu yankı atışları
 
 # ---------- 6. Altyapı: uretim.py'nin gerçek enstrümanlı altyapısı, senin tonunda ----------
 bw = os.path.join(A.tmp, "orijinal_altyapi.wav" if TON == 0 else f"altyapi_ton{TON:+d}.wav")
@@ -224,10 +229,11 @@ if not os.path.exists(bw):
 back, bfs = sf.read(bw, always_2d=True); back = back.T
 if bfs != FS: back = resample_poly(back, FS, bfs, axis=1)
 back = np.pad(back, ((0, 0), (0, max(0, N - back.shape[1]))))[:, :N]
+back = studyo.oyuk(back, lead, FS, A.oyuk)   # ses varken altyapının ortasında 1-4 kHz iner: söz bandı sana kalır
 
 meter = pyln.Meter(FS)
 lb = meter.integrated_loudness(back.T); lv = meter.integrated_loudness(vox.T)
-vox = vox * 10 ** ((lb + 1.0 + A.vokal_db - lv) / 20)   # +1 LU: uretim.py'deki rehber vokal dengesiyle aynı
+vox = vox * 10 ** ((lb + 2.5 + A.vokal_db - lv) / 20)   # +2,5 LU: uretim.py'deki rehber vokal dengesiyle aynı (VOKAL_DB)
 mix = back + vox
 lm = meter.integrated_loudness(mix.T)
 mix = (mix * 10 ** ((-11 - lm) / 20)).astype(np.float32)                       # önizlemelerle aynı ses seviyesi
@@ -247,6 +253,7 @@ wav = os.path.join(A.tmp, A.ad + ".wav"); sf.write(wav, mix.T, FS)
 mp3 = os.path.join(outdir, A.ad + ".mp3")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-b:a", "192k", mp3], check=True)
 sf.write(os.path.join(A.tmp, A.ad + "_vokal.wav"), vox.T, FS)
+sf.write(os.path.join(A.tmp, A.ad + "_altyapi.wav"), back.T.astype(np.float32), FS)   # ölçüm için (vokal ile aynı ölçekte)
 
 # ---------- 7. Rapor ----------
 R = [f"# Kayıt raporu: {os.path.basename(A.kayit)}", "",
