@@ -236,10 +236,10 @@ lb = meter.integrated_loudness(back.T); lv = meter.integrated_loudness(vox.T)
 vox = vox * 10 ** ((lb + 2.5 + A.vokal_db - lv) / 20)   # +2,5 LU: uretim.py'deki rehber vokal dengesiyle aynı (VOKAL_DB)
 mix = back + vox
 lm = meter.integrated_loudness(mix.T)
-mix = (mix * 10 ** ((-11 - lm) / 20)).astype(np.float32)                       # önizlemelerle aynı ses seviyesi
+mix = (mix * 10 ** ((-12 - lm) / 20)).astype(np.float32)                       # önizlemelerle aynı ses seviyesi (rehber -12 LUFS; -11 tepe/ortalamayı hit bandının altına itiyordu)
 mix = Limiter(threshold_db=-3.0, release_ms=80)(mix, FS) * 10 ** (-3.0 / 20)   # Limiter eşiği 0 dBFS'e yükseltir; geri al
 l2 = meter.integrated_loudness(mix.T)                                          # ilk kademesi sesi 1-4 dB yükseltebiliyor
-if l2 > -11: mix = mix * 10 ** ((-11 - l2) / 20)
+if l2 > -12: mix = mix * 10 ** ((-12 - l2) / 20)
 end = int(min(N, (Z["sure"] + 4) * FS)); mix = mix[:, :end]
 if A.klip:                                                                     # yalnız söylenen bölge
     act = np.where(np.abs(lead) > 10 ** (-45 / 20))[0]

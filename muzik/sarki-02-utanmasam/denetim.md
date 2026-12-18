@@ -220,6 +220,16 @@ Kullanıcının kaydı: `vokal_isle.py` aynı zinciri kullanıyor. Yeni seçenek
 
 Sınır: bu bir demo motoru: örnek enstrümanlar ve yapay rehber ses. Stüdyo sesi için kullanıcının stüdyo kaydı ve bir insan prodüktör / miks mühendisi gerekiyor (§4).
 
+## 6d. 18 Aralık: ikinci kayıt (bütün şarkı) ve ezginin genişliği
+
+Kullanıcı bütün şarkıyı La minörde söyledi ve "söz söz gibi olmuş olabilir; bazı yerler daha sert, daha hızlı" diye not düştü. Kayıt, demo ve kişisel ölçümler prova sayfasında, depoda değil. Depoya giren yalnız ezgiyle ilgili bulgu:
+
+| Ölçü (`araclar/dinle/aralik_olc.py`: cümle başına perde aralığı, %10–%90) | 117 hit | Rehber (yazılan ezgi) |
+|---|---|---|
+| Bir cümlenin gezdiği aralık | ortanca 6,5 yarım ses (çeyrekler 5,2–7,9) | 5,0 |
+
+Yazılan nakaratın ortası kıtanınkinden yalnız iki yarım ses yukarıda (Sol minör yazımında nakarat ortancası Do5, kıta Si bemol4). Ezgi hit bandının altında dar ve nakarat kıtadan yeterince ayrılmıyor: açık madde (§4). Kullanıcının iki tutarlı ritim değişikliği ("sevicem"den sonra beklemeden "seni"; "basamıyo-rum"da "-rum"un yarım vuruş geç gelmesi) onayına sunuldu.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
