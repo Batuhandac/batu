@@ -580,6 +580,8 @@ Kullanıcı son hali dinledi: ses "irite edici", söyleyiş "kasıntı", giriş 
 
 Aynı vokalle eski ve yeni altyapı karşılaştırıldı (nakarat penceresi, hit önizlemeleri biçiminde). Eski altyapıda on ölçünün altısı bantta: alt bölge ince, 90–300 Hz kalın, tepe/ortalama yüksek. Yeni altyapıda sekizi bantta, bu üçü de bandın içinde. Dışarıda kalanlar: stereo genişlik hitlerden biraz dar, mono uyumu hitlerden iyi.
 
+Kullanıcı iki sürümü dinleyip kalın olanı (La turları) seçti. Onun yayın dosyası teslim kontrolündeki bütün ölçütleri geçti.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
