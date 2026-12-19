@@ -19,4 +19,6 @@ Nasıl:
 3. Kayıt: ⌘R. Altyapı bloğun iki ölçü öncesinden başlar, blok bitince başa döner; her tur ayrı "take" olur. Söyleyeceğin satır "Söz" kanalında yazılı.
 4. Yeterli tur olunca boşluk tuşu (dur), sonra ⌘S. Kayıtlar `Kayitlar/<blok>/` altında WAV olarak durur.
 
-Kayıtlar depoya girmez (depo herkese açık). Projeleri `araclar/reaper_proje.py` yazar.
+Söz ekranı: `utanmasam.html` REAPER'ın web arayüzünden çalma konumunu okur, satırı büyük yazar, heceyi zamanında yakar, kayıtta kaçıncı turda olduğunu gösterir. Dosya REAPER'ın kaynak klasöründe `reaper_www_root/` içine konur; Tercihler → Control/OSC/web → Add → "Web browser interface" (port 8080, varsayılan sayfa `utanmasam.html`); tarayıcıda `http://localhost:8080/`.
+
+Kayıtlar depoya girmez (depo herkese açık). Projeleri `araclar/reaper_proje.py`, söz ekranını `araclar/reaper_karaoke.py` yazar.

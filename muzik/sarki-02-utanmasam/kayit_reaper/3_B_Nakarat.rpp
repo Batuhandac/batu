@@ -1,7 +1,7 @@
 <REAPER_PROJECT 0.1 "7.0" 0
   RIPPLE 0
   CURSOR 31.117
-  ZOOM 12 0 0
+  ZOOM 32.61 1014 0
   LOOP 1
   RECORD_PATH "Kayitlar/3_B_Nakarat" ""
   <RECORD_CFG
@@ -51,211 +51,280 @@
   >
   <TRACK
     NAME "Söz"
+    TRACKHEIGHT 110 0 0 0 0 0
     VOLPAN 1 0 -1 -1 1
     REC 0 0 0 0 0 0 0 0
     <ITEM
       POSITION 0.479
       LENGTH 4.449
       LOCK 1
-      NAME 'Utanmasam arıycam, "gel" dicem sana'
+      <NOTES
+        |Utanmasam arıycam, "gel" dicem sana
+      >
     >
     <ITEM
       POSITION 5.426
       LENGTH 4.768
       LOCK 1
-      NAME "Kapına gelicem, hiçbi' şey olmamış gibi"
+      <NOTES
+        |Kapına gelicem, hiçbi' şey olmamış gibi
+      >
     >
     <ITEM
       POSITION 10.532
       LENGTH 4.608
       LOCK 1
-      NAME "Engeli kaldırdım, belki yazarsın diye"
+      <NOTES
+        |Engeli kaldırdım, belki yazarsın diye
+      >
     >
     <ITEM
       POSITION 15.638
       LENGTH 4.609
       LOCK 1
-      NAME `Çocuklara "geçti" dedim ama bi' türlü geçmedi`
+      <NOTES
+        |Çocuklara "geçti" dedim ama bi' türlü geçmedi
+      >
     >
     <ITEM
       POSITION 21.064
       LENGTH 4.289
       LOCK 1
-      NAME 'Her gece "özledim" yazıp yazıp siliyorum'
+      <NOTES
+        |Her gece "özledim" yazıp yazıp siliyorum
+      >
     >
     <ITEM
       POSITION 25.851
       LENGTH 3.492
       LOCK 1
-      NAME "Kafam güzel yine, elimde telefonum"
+      <NOTES
+        |Kafam güzel yine, elimde telefonum
+      >
     >
     <ITEM
       POSITION 30.638
       LENGTH 2.534
       LOCK 1
-      NAME "Adın ekranda, bakıyorum"
+      <NOTES
+        |Adın ekranda, bakıyorum
+      >
     >
     <ITEM
       POSITION 33.670
       LENGTH 2.056
       LOCK 1
-      NAME "Bi' basamıyorum şu tuşa"
+      <NOTES
+        |Bi' basamıyorum şu tuşa
+      >
     >
     <ITEM
       POSITION 36.223
       LENGTH 4.449
       LOCK 1
-      NAME 'Utanmasam arıycam, "gel" dicem sana'
+      <NOTES
+        |Utanmasam arıycam, "gel" dicem sana
+      >
     >
     <ITEM
       POSITION 41.170
       LENGTH 4.768
       LOCK 1
-      NAME "Kapına gelicem, hiçbi' şey olmamış gibi"
+      <NOTES
+        |Kapına gelicem, hiçbi' şey olmamış gibi
+      >
     >
     <ITEM
       POSITION 46.436
       LENGTH 4.290
       LOCK 1
-      NAME "Utanmasam sevicem seni eskisi gibi"
+      <NOTES
+        |Utanmasam sevicem seni eskisi gibi
+      >
     >
     <ITEM
       POSITION 51.223
       LENGTH 4.928
       LOCK 1
-      NAME "Gözlerine bakıcam, hiçbi' şey olmamış gibi"
+      <NOTES
+        |Gözlerine bakıcam, hiçbi' şey olmamış gibi
+      >
     >
     <ITEM
       POSITION 56.809
       LENGTH 3.491
       LOCK 1
-      NAME "Ah…"
+      <NOTES
+        |Ah…
+      >
     >
     <ITEM
       POSITION 61.915
       LENGTH 1.736
       LOCK 1
-      NAME "Bi' utanmasam"
+      <NOTES
+        |Bi' utanmasam
+      >
     >
     <ITEM
       POSITION 66.702
       LENGTH 4.449
       LOCK 1
-      NAME "Sizin ordan geçemem, yolumu değiştirdim"
+      <NOTES
+        |Sizin ordan geçemem, yolumu değiştirdim
+      >
     >
     <ITEM
       POSITION 71.809
       LENGTH 4.608
       LOCK 1
-      NAME 'Annem seni sordu dün, "bilmem" dedim, bilmez miyim'
+      <NOTES
+        |Annem seni sordu dün, "bilmem" dedim, bilmez miyim
+      >
     >
     <ITEM
       POSITION 77.234
       LENGTH 4.130
       LOCK 1
-      NAME "Sen de bakıyor musun eski fotoğraflara?"
+      <NOTES
+        |Sen de bakıyor musun eski fotoğraflara?
+      >
     >
     <ITEM
       POSITION 82.021
       LENGTH 4.449
       LOCK 1
-      NAME "Ben silemedim, canım yanıyor hâlâ"
+      <NOTES
+        |Ben silemedim, canım yanıyor hâlâ
+      >
     >
     <ITEM
       POSITION 86.809
       LENGTH 2.534
       LOCK 1
-      NAME "Son görülmen az önce"
+      <NOTES
+        |Son görülmen az önce
+      >
     >
     <ITEM
       POSITION 89.681
       LENGTH 2.374
       LOCK 1
-      NAME "son görüşmemiz geçen sene"
+      <NOTES
+        |son görüşmemiz geçen sene
+      >
     >
     <ITEM
       POSITION 92.394
       LENGTH 4.449
       LOCK 1
-      NAME 'Utanmasam arıycam, "gel" dicem sana'
+      <NOTES
+        |Utanmasam arıycam, "gel" dicem sana
+      >
     >
     <ITEM
       POSITION 97.340
       LENGTH 4.769
       LOCK 1
-      NAME "Kapına gelicem, hiçbi' şey olmamış gibi"
+      <NOTES
+        |Kapına gelicem, hiçbi' şey olmamış gibi
+      >
     >
     <ITEM
       POSITION 102.606
       LENGTH 4.290
       LOCK 1
-      NAME "Utanmasam sevicem seni eskisi gibi"
+      <NOTES
+        |Utanmasam sevicem seni eskisi gibi
+      >
     >
     <ITEM
       POSITION 107.394
       LENGTH 4.927
       LOCK 1
-      NAME "Gözlerine bakıcam, hiçbi' şey olmamış gibi"
+      <NOTES
+        |Gözlerine bakıcam, hiçbi' şey olmamış gibi
+      >
     >
     <ITEM
       POSITION 112.979
       LENGTH 3.491
       LOCK 1
-      NAME "Ah…"
+      <NOTES
+        |Ah…
+      >
     >
     <ITEM
       POSITION 118.085
       LENGTH 1.736
       LOCK 1
-      NAME "Bi' utanmasam"
+      <NOTES
+        |Bi' utanmasam
+      >
     >
     <ITEM
       POSITION 122.872
       LENGTH 4.130
       LOCK 1
-      NAME "Büyük konuştum, haklıydın"
+      <NOTES
+        |Büyük konuştum, haklıydın
+      >
     >
     <ITEM
       POSITION 127.979
       LENGTH 4.449
       LOCK 1
-      NAME `Bi' "naber" yaz, yeter bana`
+      <NOTES
+        |Bi' "naber" yaz, yeter bana
+      >
     >
     <ITEM
       POSITION 133.245
       LENGTH 4.449
       LOCK 1
-      NAME 'Utanmasam arıycam, "gel" dicem sana'
+      <NOTES
+        |Utanmasam arıycam, "gel" dicem sana
+      >
     >
     <ITEM
       POSITION 138.191
       LENGTH 4.769
       LOCK 1
-      NAME "Kapına gelicem, hiçbi' şey olmamış gibi"
+      <NOTES
+        |Kapına gelicem, hiçbi' şey olmamış gibi
+      >
     >
     <ITEM
       POSITION 143.457
       LENGTH 4.290
       LOCK 1
-      NAME "Utanmasam sevicem seni eskisi gibi"
+      <NOTES
+        |Utanmasam sevicem seni eskisi gibi
+      >
     >
     <ITEM
       POSITION 148.404
       LENGTH 4.768
       LOCK 1
-      NAME "Hiç gitmemiş gibi, hiçbi' şey olmamış gibi"
+      <NOTES
+        |Hiç gitmemiş gibi, hiçbi' şey olmamış gibi
+      >
     >
     <ITEM
       POSITION 153.830
       LENGTH 3.491
       LOCK 1
-      NAME "Ah…"
+      <NOTES
+        |Ah…
+      >
     >
     <ITEM
       POSITION 158.936
       LENGTH 2.375
       LOCK 1
-      NAME "Bi' utanmasam"
+      <NOTES
+        |Bi' utanmasam
+      >
     >
   >
   <TRACK

@@ -1,6 +1,6 @@
 """Kayıt için REAPER proje dosyaları (.rpp) yazar: her kayıt bloğu için ayrı proje, açınca kayda hazır.
 
-Her projede: altyapı kanalı (kilitli), "Söz" kanalı (her satır kendi yerinde boş bir kutu, üstünde sözü yazar),
+Her projede: altyapı kanalı (kilitli), "Söz" kanalı (her satır kendi yerinde boş bir kutu, notunda söz yazar),
 kayda hazır "Vokal" kanalı (giriş 1, mono, dinleme kapalı: kulaklıksız kayıtta çınlama olmasın), bölüm bölgeleri,
 WAV 24 bit kayıt. Zaman seçimi bloğun iki ölçü öncesinden satır sonunun 1,2 sn sonrasına kadar ve tekrar açık:
 kayda basınca altyapı o aralıkta döner, her tur ayrı "take" olarak kaydedilir (kayit_sec.py tekrarları kendisi bulur).
@@ -9,6 +9,7 @@ Kullanım:
   python3 reaper_proje.py <sarki_klasoru> <cikti_klasoru> [--altyapi Ses/altyapi_sol.wav] [--sure 168.404]
 Çıktı klasörüne 1_Tam_sarki.rpp … 6_E_Son_nakarat.rpp yazılır; altyapı dosyası proje klasörüne göre yolda olmalı.
 Bloklar prova sayfasındaki "Kayıt blokları" ile aynı (satır sıraları zamanlama_orijinal.json'daki sıra).
+Sözü karaoke gibi akan ekran için reaper_karaoke.py (REAPER'ın web arayüzünden çalma konumunu okur).
 """
 import argparse, json, os
 
@@ -40,7 +41,7 @@ def bolumler(T, spb):
 
 
 def proje(ad, bas, son, satirlar, bolum, bpm, altyapi, sure):
-    r = [f'<REAPER_PROJECT 0.1 "7.0" 0', "  RIPPLE 0", f"  CURSOR {bas:.3f}", "  ZOOM 12 0 0", "  LOOP 1",
+    r = [f'<REAPER_PROJECT 0.1 "7.0" 0', "  RIPPLE 0", f"  CURSOR {bas:.3f}", f"  ZOOM {1100 / (son - bas):.2f} {int(bas * 1100 / (son - bas))} 0", "  LOOP 1",
          f"  RECORD_PATH {tirnak('Kayitlar/' + ad)} {tirnak('')}", "  <RECORD_CFG", "    ZXZhdxgAAQ==", "  >",
          f"  TEMPO {bpm} 4 4", f"  SELECTION {bas:.3f} {son:.3f}", f"  SELECTION2 {bas:.3f} {son:.3f}"]
     for i, (isim, a, b) in enumerate(bolum, 1):                         # bölge: başlangıç ve bitiş satırı aynı numarayla
@@ -48,9 +49,9 @@ def proje(ad, bas, son, satirlar, bolum, bpm, altyapi, sure):
     r += ["  <TRACK", f"    NAME {tirnak('Altyapı')}", "    VOLPAN 1 0 -1 -1 1", "    REC 0 0 0 0 0 0 0 0", "    NCHAN 2",
           "    <ITEM", "      POSITION 0", f"      LENGTH {sure:.3f}", "      LOCK 1", f"      NAME {tirnak('altyapı')}",
           "      <SOURCE WAVE", f"        FILE {tirnak(altyapi)}", "      >", "    >", "  >"]
-    r += ["  <TRACK", f"    NAME {tirnak('Söz')}", "    VOLPAN 1 0 -1 -1 1", "    REC 0 0 0 0 0 0 0 0"]
-    for s, e, t, _ in satirlar:                                         # boş kutu: sesi yok, adı sözü gösterir
-        r += ["    <ITEM", f"      POSITION {s:.3f}", f"      LENGTH {max(0.5, e - s):.3f}", "      LOCK 1", f"      NAME {tirnak(t)}", "    >"]
+    r += ["  <TRACK", f"    NAME {tirnak('Söz')}", "    TRACKHEIGHT 110 0 0 0 0 0", "    VOLPAN 1 0 -1 -1 1", "    REC 0 0 0 0 0 0 0 0"]
+    for s, e, t, _ in satirlar:                                         # boş kutu: sesi yok, notu sözü gösterir (boş kutuda REAPER adı değil notu yazar)
+        r += ["    <ITEM", f"      POSITION {s:.3f}", f"      LENGTH {max(0.5, e - s):.3f}", "      LOCK 1", "      <NOTES", "        |" + t, "      >", "    >"]
     r += ["  >", "  <TRACK", f"    NAME {tirnak('Vokal')}", "    VOLPAN 1 0 -1 -1 1", "    REC 1 0 0 0 0 0 0 0", "    NCHAN 2", "  >", ">"]
     return "\n".join(r) + "\n"
 
