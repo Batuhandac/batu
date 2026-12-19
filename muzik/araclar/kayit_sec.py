@@ -11,11 +11,14 @@ Kullanım:
      "Ah… / Bi' utanmasam"). Kayda ne zaman basıldığı ve kaç tekrar olduğu önemli değil: tekrarları kendi bulur.
   2. python3 kayit_sec.py sec <sarki_klasoru> <tara.json ...> --kes <depo_disi klasör> [--ek "<vokal_isle akort argümanları>"]
      Satır satır sıralama tablosu, <kes>/plan.json ve <kes>/komutlar.sh (tekrarları keser, her biri için --lead_kaydet).
-  3. bash <kes>/komutlar.sh   (tekrar başına ~13 sn), sonra ana çalıştırma:
+  3. bash <kes>/komutlar.sh   (kesilen parça başına 15-40 sn), sonra ana çalıştırma:
      python3 vokal_isle.py <ana kayıt> <sarki_klasoru> ... $(cat <kes>/ana_arg.txt)
-     ana_arg.txt: --nefes, her satır grubu için --yama, nakarat için --cift_gercek.
-  Aynı ezgideki satırlar (nakarat üç yerde, açılışta iki satırı) tek kayıttan doldurulur: en iyi tekrar ilk yere, ona
-  --fark puan içinde kalan öbür tekrarlar sırayla sonraki yerlere; o yerde ana ses olmayan en iyi iki tekrar çift ses olur.
+     ana_arg.txt: --nefes, --kuyruk, her satır grubu için --yama, nakarat için --cift_gercek.
+  Aynı ezgi ve ritimdeki satırların (nakarat üç yerde, açılışta iki satırı) bütün tekrarları tek havuzdur: bir yerin kendi
+  kaydı havuzun en iyisine --fark puan içindeyse yerinde kalır (--yerinde ek puanıyla: bölümün havası bozulmasın);
+  değilse o yere havuzdan, başka yerde kullanılmamış en iyi tekrar gelir (tabloda "(#satır)" diye görünür). Böylece
+  bir nakarattaki anlaşılmayan satırın yerine öbür nakarattaki net söyleniş geçer. O yerde ana ses olmayan en iyi iki
+  tekrar çift ses olur. Parça parça, başka dosyalardan gelen kayıtlar da aynı plana girer (her tara.json bir dosya).
 Deneme (19 Aralık 3): kullanıcının tam şarkı kaydındaki üç nakarat ve açılış "tekrar" sayıldı; 4 tekrar bulundu, 18 satır
 planlandı, 25 lead yazıldı. Çıkan karışımda konuşma tanıma bütün satırları sırasıyla okudu; vokalin genişliği gerçek çift
 sesle hit bandında kaldı (yan/orta -12,3 ve -12,1 dB; yapay çift sesle -11,9 ve -12,1; hitlerde -13,2 … -10,2).
@@ -25,7 +28,9 @@ Benzerliği 0,75'in altında kalan satır "başka söz" sayılır ve aday olmaz 
 tekrar). Bu olmadan araç başka bir bölümü de nakarat sanıp puanlıyordu (ilk denemede 7 "tekrar"ın 3'ü yanlıştı).
 Puan (0-100), ağırlıklar ölçüm değil benim seçimim; sonradan düzeltilemeyen şey ağır, düzeltilebilen hafif:
   hece 20   yazılı hecelerin kaçı gerçekten söylenmiş (yutulan hece düzeltilemez)
-  söz 15    konuşma tanımanın duyduğu söz ile yazılı sözün benzerliği (anlaşılırlık)
+  söz 15    konuşma tanımanın duyduğu söz ile yazılı sözün benzerliği (anlaşılırlık); 0,75 = 0 puan, 0,95 = tam puan.
+            Tanıma yazı diliyle yazdığı için ("arayacağım") söz iki yazımla da karşılaştırılır ("arıycam"). Uzun dosyada
+            tanıma bir bölümü hiç yazmazsa o satırın penceresi tek başına yeniden dinletilir.
   canlı 20  söylenen perde aralığı / yazılı aralık (tek notada söylenen satır "sönük" duyuluyor)
   zaman 10  satırın ızgaraya uzaklığı (250 ms'de sıfır)
   son 10    son hecenin seviyesi satıra göre (6 dB'ye kadar düşüş serbest, 18 dB'de sıfır)
@@ -44,7 +49,35 @@ AGIRLIK = {"hece": 20, "soz": 15, "canli": 20, "zaman": 10, "son": 10, "ilk": 10
 SOZ_ESIK = 0.75   # denemede doğru satırlar 0,85-0,96, başka satırlar 0,06-0,66 (yarısı aynı olan satır dahil)
 
 
+_MODEL = {}
+
+
 def duz(t): return "".join(c for c in t.replace("I", "ı").replace("İ", "i").lower() if c.isalpha())
+
+
+RESMI = (("arıycam", "arayacağım"), ("dicem", "diyeceğim"), ("gelicem", "geleceğim"), ("sevicem", "seveceğim"), ("bakıcam", "bakacağım"),
+         ("hiçbi'", "hiçbir"), ("bi'", "bir"), ("ordan", "oradan"))
+
+
+def benzer(yazili, duyulan):
+    """Yazılı söz ile tanımanın duyduğu söz, 0-1. Tanıma yazı diliyle yazar ("arayacağım"); söz ağızdan çıktığı gibi ("arıycam").
+    İkisi de denenir: yoksa doğru söylenmiş "arıycam" satırı 0,86'da kalıyor, yanlış duyulan 0,76 ile arası açılmıyordu."""
+    from difflib import SequenceMatcher
+    r = yazili.lower()
+    for k, v in RESMI: r = r.replace(k, v)
+    return max(SequenceMatcher(None, duz(t), duz(duyulan or "")).ratio() for t in (yazili, r))
+
+
+def soz_puan(soz): return float(np.clip((soz - SOZ_ESIK) / 0.2, 0, 1))        # eşikte 0, 0,95'te tam: anlaşılmayan söz düzeltilemez
+
+
+def yeniden_puan(o, yazili):
+    """tara çıktısındaki satırı güncel söz ölçüsüyle yeniden puanla (eski tara dosyaları da kullanılabilsin)."""
+    if len(duz(yazili)) < 4 or not o.get("duyulan"): return o["puan"]
+    soz = benzer(yazili, o["duyulan"])
+    if soz < SOZ_ESIK: return 0.0
+    parca = dict(o["parca"]); parca["soz"] = soz_puan(soz)
+    return round(sum(AGIRLIK[k] * v for k, v in parca.items()), 1)
 
 
 def kelimeler(x, model):
@@ -52,7 +85,7 @@ def kelimeler(x, model):
     try: from faster_whisper import WhisperModel
     except ImportError: return None
     from scipy.signal import resample_poly
-    m = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=4)
+    m = _MODEL.get(model) or _MODEL.setdefault(model, WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=4))
     segs, _ = m.transcribe(resample_poly(x, 160, 441).astype(np.float32), language="tr", word_timestamps=True, vad_filter=False,
                            beam_size=3, condition_on_previous_text=False)
     return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
@@ -150,14 +183,19 @@ def tara(A):
             if W is not None:
                 from difflib import SequenceMatcher
                 duyulan = " ".join(w for w, wa, wb in W if a * HOP - 0.25 <= (wa + wb) / 2 <= b * HOP + 0.25)
-                soz = SequenceMatcher(None, duz(l["text"]), duz(duyulan)).ratio()
+                soz = benzer(l["text"], duyulan)
+                if soz < SOZ_ESIK and len(duz(l["text"])) >= 4:                       # uzun kayıtta tanıma bir bölümü boş geçebiliyor: o satırı tek başına dinlet
+                    i0 = max(int((a * HOP - 0.8) * FS), 0); d2 = " ".join(w for w, _, _ in kelimeler(x[i0:int((b * HOP + 0.8) * FS)], A.asr))
+                    s2 = max((benzer(l["text"], " ".join(d2.split()[u:v])), " ".join(d2.split()[u:v]))
+                             for u in range(3) for v in range(max(len(d2.split()) - 2, u + 1), len(d2.split()) + 1)) if d2.split() else (0.0, "")
+                    if s2[0] > soz: soz, duyulan = s2
                 if len(duz(l["text"])) < 4:                                           # "Ah…": tanıma nidayı yazmaz; önceki satır tutuyorsa geçerli
                     onceki = [v for v in T["satir"].values()][-1:]; soz = 1.0 if not onceki or onceki[0]["soz"] >= SOZ_ESIK else 0.0
             o = {"soz": round(soz, 2), "duyulan": duyulan, "hece": soylenen / l["hece"], "zaman_ms": bd * 10, "ilk_db": round(float(ilk_db), 1), "son_db": round(son_db, 1),
                  "aralik_st": round(soy, 1), "yazili_st": round(yaz, 1), "perde_ok": float(np.mean(np.abs(dev) <= 50)) if dev else 0.0,
                  "perde_ort": round(float(np.median(np.abs(dev))), 0) if dev else None, "snr_db": round(duzey - gur, 1),
                  "kirpma": int(kirp[a:b].sum()), "duzey_db": round(duzey, 1)}
-            parca = {"hece": o["hece"], "soz": soz, "canli": min(1.0, soy / (0.8 * yaz)), "zaman": max(0.0, 1 - abs(bd * 10) / 250),
+            parca = {"hece": o["hece"], "soz": soz_puan(soz), "canli": min(1.0, soy / (0.8 * yaz)), "zaman": max(0.0, 1 - abs(bd * 10) / 250),
                      "son": float(np.clip(1 - (-son_db - 6) / 12, 0, 1)), "ilk": float(np.clip(1 - (-ilk_db - 3) / 9, 0, 1)),
                      "perde": o["perde_ok"], "temiz": float(o["kirpma"] == 0 and o["snr_db"] >= 30)}
             o["puan"] = round(sum(AGIRLIK[k] * v for k, v in parca.items()), 1) if soz >= SOZ_ESIK else 0.0
@@ -186,33 +224,46 @@ def es_satirlar(Z, i, tol=0.03):
 
 def sec(A):
     Z = json.load(open(A.zamanlama or os.path.join(A.sarki, "zamanlama_orijinal.json"), encoding="utf-8"))
-    aday = {}                                                                         # kaynak satır -> [(puan, dosya adı, tekrar)]
+    aday = {}                                                                         # söylenen satır -> [(puan, dosya adı, tekrar, J, T, o)]
     for yol in A.tara:
         J = json.load(open(yol, encoding="utf-8"))
         for T in J["tekrarlar"]:
             for i, o in T["satir"].items():
-                if o.get("soz", 1.0) < SOZ_ESIK: continue
-                aday.setdefault(int(i), []).append((o["puan"], J["ad"], T["sira"], J, T, o))
+                p = yeniden_puan(o, Z["satirlar"][int(i)]["text"])
+                if p > 0 or (len(duz(Z["satirlar"][int(i)]["text"])) < 4 and o.get("soz", 1.0) >= SOZ_ESIK):
+                    aday.setdefault(int(i), []).append((p or o["puan"], J["ad"], T["sira"], J, T, o))
     os.makedirs(A.kes, exist_ok=True)
-    plan, kesim, tablo = {}, {}, []
-    for i in sorted(aday):
-        c = sorted(aday[i], key=lambda t: -t[0]); hedefler = es_satirlar(Z, i)
-        kulak = len(c) > 1 and c[0][0] - c[1][0] < 5
-        tablo.append((i, Z["satirlar"][i]["text"], [(f"{ad}/{s}", p) for p, ad, s, *_ in c], kulak))
-        iyi = [t for t in c if t[0] >= c[0][0] - A.fark] or c[:1]                     # ana ses olabilecek tekrarlar
-        for n, j in enumerate(hedefler):
-            if str(j) in plan and plan[str(j)]["kaynak"] == j: continue               # o yerin kendi kaydı varsa kopya ezmesin
-            if j != i and j in aday: continue
-            ana = iyi[n % len(iyi)]
-            cift = [t for t in c if (t[1], t[2]) != (ana[1], ana[2])][:2]
-            plan[str(j)] = {"kaynak": i, "text": Z["satirlar"][j]["text"], "ana": [ana[1], ana[2], ana[0]],
-                            "cift": [[t[1], t[2], t[0]] for t in cift], "kulak": kulak,
-                            "kaydir": round(satir_bilgi(Z, j)["bas"] - satir_bilgi(Z, i)["bas"], 2)}   # 10 ms: aynı yere giden satırlar tek grupta
-            for t in [ana] + cift: kesim[(t[1], t[2])] = (t[3], t[4])
+    plan, kesim, tablo, kullanilan = {}, {}, [], {}
+    bas = lambda i: satir_bilgi(Z, i)["bas"]
+    havuzlar, secim = {}, {}
+    for j in range(len(Z["satirlar"])):
+        es = es_satirlar(Z, j)
+        # havuz: aynı ezgi ve ritimdeki bütün yerlerin tekrarları; o yerin kendi kaydına --yerinde puan (bölümün havası kalsın)
+        h = sorted(((p + (A.yerinde if i == j else 0), ad, s, J, T, o, i) for i in es if i in aday for p, ad, s, J, T, o in aday[i]),
+                   key=lambda t: -t[0])
+        if h: havuzlar[j] = (min(es), h)
+    kimlik = lambda t: (t[1], t[2], t[6])
+    for j, (g, h) in havuzlar.items():                                                # 1. tur: kendi kaydı yeterince iyiyse yerinde kalır
+        kendi = [t for t in h if t[6] == j and t[0] >= h[0][0] - A.fark]
+        if kendi: secim[j] = kendi[0]; kullanilan.setdefault(g, set()).add(kimlik(kendi[0]))
+    for j, (g, h) in havuzlar.items():                                                # 2. tur: kalan yerlere havuzun en iyisi; aynı tekrar iki yere gitmesin
+        if j in secim: continue
+        kul = kullanilan.setdefault(g, set()); iyi = [t for t in h if t[0] >= h[0][0] - A.fark]
+        secim[j] = next((t for t in iyi if kimlik(t) not in kul), iyi[0]); kul.add(kimlik(secim[j]))
+    for j in sorted(secim):
+        h, ana = havuzlar[j][1], secim[j]
+        cift = [t for t in h if kimlik(t) != kimlik(ana)][:2]
+        kulak = len(h) > 1 and h[0][0] - h[1][0] < 5
+        tablo.append((j, Z["satirlar"][j]["text"], [(f"{t[1]}/{t[2]}" + (f"(#{t[6]})" if t[6] != j else ""), t[0]) for t in h], kulak,
+                      f"{ana[1]}/{ana[2]}" + (f"(#{ana[6]})" if ana[6] != j else "")))
+        plan[str(j)] = {"kaynak": ana[6], "text": Z["satirlar"][j]["text"], "ana": [ana[1], ana[2], round(ana[0], 1)],
+                        "cift": [[t[1], t[2], round(t[0], 1), t[6]] for t in cift], "kulak": kulak,
+                        "kaydir": round(bas(j) - bas(ana[6]), 2)}                      # 10 ms: aynı yere giden satırlar tek grupta
+        for t in [ana] + cift: kesim[(t[1], t[2])] = (t[3], t[4])
     eksik = [i for i in range(len(Z["satirlar"])) if str(i) not in plan]
     print("| # | Satır | Tekrarlar (puan, iyiden kötüye) | Karar |\n|---|---|---|---|")
-    for i, text, c, kulak in tablo:
-        print(f"| {i} | {text} | " + ", ".join(f"{a} {p:.0f}" for a, p in c) + f" | {'kulak: ilk ikisi yakın' if kulak else c[0][0]} |")
+    for i, text, c, kulak, ana in tablo:
+        print(f"| {i} | {text} | " + ", ".join(f"{a} {p:.0f}" for a, p in c) + f" | {ana}{' (kulak: ilk ikisi yakın)' if kulak else ''} |")
     if eksik: print("\nSöylenmemiş satırlar: " + ", ".join(f"#{i} {Z['satirlar'][i]['text']}" for i in eksik))
     # komutlar: kes, her (tekrar, hedef kayması, rol) için bir --lead_kaydet, sonra ana çalıştırmanın --yama / --cift_gercek'i
     K = ["#!/bin/bash", "# kayit_sec.py yazdı. Kayıtlar ve çıktılar depo dışında kalır.", "set -e", f"K={os.path.abspath(A.kes)}",
@@ -225,14 +276,14 @@ def sec(A):
         grup.setdefault((p["ana"][0], p["ana"][1], p["kaydir"], "ana"), []).append(int(j))
         for n, c in enumerate(p["cift"]):
             if Z["satirlar"][int(j)]["sec"] in ("Nakarat", "Son nakarat", "Nakarat sonrası"):
-                grup.setdefault((c[0], c[1], p["kaydir"], f"cift{n}"), []).append(int(j))
+                grup.setdefault((c[0], c[1], round(bas(int(j)) - bas(c[3]), 2), f"cift{n}"), []).append(int(j))
     yama, ciftler = [], {"cift0": [], "cift1": []}
     for (ad, s, kaydir, rol), hedef in sorted(grup.items()):
         J, T = kesim[(ad, s)]; c0 = max(T["kayit_bas"] - 1.0, 0.0)
         kayma = T["kayma"] + kaydir + c0; ek = f"{ad}_{s}_{kaydir:+.2f}_{rol}".replace("+", "p").replace("-", "m").replace(".", "_")
         sat = ",".join(f"#{j}" for j in sorted(hedef))
         K.append(f"python3 vokal_isle.py $K/{ad}_{s}.wav {A.sarki} --tmp $K --ornekler $K --ton {J['ton']} --kayma {kayma:.3f} "
-                 f"--sadece '{sat}' --lead_kaydet $K/lead_{ek}.wav --yalniz_lead --nefes {A.nefes} {A.ek}"
+                 f"--sadece '{sat}' --lead_kaydet $K/lead_{ek}.wav --yalniz_lead --nefes {A.nefes} --kuyruk {A.kuyruk} {A.ek}"
                  + (" --zaman" if rol != "ana" else ""))
         if rol == "ana": yama.append(f"--yama $K/lead_{ek}.wav={sat}")
         else: ciftler[rol].append(f"$K/lead_{ek}.wav")
@@ -243,7 +294,7 @@ def sec(A):
                         f"$K/{rol}.wav " + " ".join(ys))
     cg = ",".join(f"$K/{r}.wav" for r, ys in ciftler.items() if ys)
     K.append("# ana çalıştırma: vokal_isle.py <kayit> <sarki> ... $(cat $K/ana_arg.txt)")
-    K.append("echo \"" + f"--nefes {A.nefes} " + " ".join(yama) + (f" --cift_gercek {cg}" if cg else "") + "\" > $K/ana_arg.txt")
+    K.append("echo \"" + f"--nefes {A.nefes} --kuyruk {A.kuyruk} " + " ".join(yama) + (f" --cift_gercek {cg}" if cg else "") + "\" > $K/ana_arg.txt")
     open(os.path.join(A.kes, "komutlar.sh"), "w", encoding="utf-8").write("\n".join(K) + "\n")
     json.dump({"plan": plan, "eksik": eksik}, open(os.path.join(A.kes, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"\n{len(plan)} satır planlandı, {len(kesim)} tekrar kullanılıyor -> {A.kes}/komutlar.sh")
@@ -260,6 +311,9 @@ s = sub.add_parser("sec"); s.add_argument("sarki"); s.add_argument("tara", nargs
 s.add_argument("--kes", required=True, help="kesilen tekrarların ve lead dosyalarının yazılacağı depo dışı klasör")
 s.add_argument("--zamanlama", default=None)
 s.add_argument("--nefes", type=float, default=0.45, help="satır öncesi nefes payı, sn (vokal_isle.py --nefes)")
+s.add_argument("--yerinde", type=float, default=3.0, help="bir yerin kendi kaydına verilen ek puan: nakarat 3'ün kaydı nakarat 3'te kalsın, "
+               "ama aynı ezgideki başka yerin tekrarı bundan daha iyiyse (ör. sözü daha net) o gelsin")
+s.add_argument("--kuyruk", type=float, default=0.9, help="satır sonundan sonra alınan pay, sn (vokal_isle.py --kuyruk): uzatılan son hece kesilmesin")
 s.add_argument("--fark", type=float, default=10.0, help="en iyiden en çok bu kadar puan düşük tekrar başka nakarata ana ses olabilir")
 s.add_argument("--ek", default="", help="her --lead_kaydet çalıştırmasına eklenecek akort argümanları (ör. \"--ust 180 --esik 30 --kalan 10 --sertlik_nakarat 1.0 --son_serbest 1\")")
 A = ap.parse_args()

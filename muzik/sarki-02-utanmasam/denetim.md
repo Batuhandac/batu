@@ -480,6 +480,49 @@ Master sıkılığı taraması (son kattaki yumuşak kırpmaya itiş, aynı biç
 
 Bitiş sürümü 3,5 ile yapılacak (`--master_db 3.5`). Hit önizlemelerinde tepeye 3 dB'den yakın örneklerin payı bizimkinden yüksek (ortanca %0,75; bizde %0,2): hitler daha sıkı, yani bu yön onlara doğru. Kırpma artığının 9 dB artması kulakla onaylanmalı; ölçüm bunu söylemez.
 
+## 6l. 19 Aralık (4): kayıtlar geldi, üç perde
+
+Kullanıcı yedi dosyalık listeyi beklemeden elindeki her şeyi gönderdi: 11 dosya, biri boş. Kayıtlar üç ayrı perdede çıktı: La minör (iki tam şarkı ve üç bölüm kaydı), Do minör (iki yarım ve bir uzun parça; birlikte tam şarkı), Sol minör (yalnız ilk dakika). İkisi kalın, biri daha ince söylenmiş. Kayıtlar, ölçümleri ve bunlardan çıkan bütün dosyalar depo dışında; burada yalnız karar, araç değişiklikleri ve hitlerden çıkan toplu sayılar var.
+
+**Karar kullanıcının kulağında.** Üç perde de aynı düzenle karıştırıldı (altyapı Sol, Do ve La minörde yeniden yazıldı; La sürümü eskisiyle örnek örnek aynı çıktı, yani üçü aynı aranjman). Prova sayfasında üçünün ilk dakikası yan yana, Do ve La'nın tam şarkısı ayrıca duruyor. Ölçümlerin gösterdiği yön: en yüksek perdede ses daha dolu, daha gür ve hitlerin ortasına daha yakın; en alçak perde hit dağılımının alt ucunda. Bu bir öneri, karar değil: perde seçimi tını ve rahatlık işi, ölçüm bunu söylemez.
+
+**Hit vokalleri hangi perdeden söylüyor** (`araclar/dinle/vokal_perde.py`; 82 bilinen hitin ayrılmış vokal kanalı, sesli çerçevelerin ortanca perdesi, MIDI):
+
+| | %10 | ortanca | %90 |
+|---|---|---|---|
+| 82 hit | 48,6 (Do3 civarı) | 57,3 (La3) | 65,1 (Fa4) |
+
+BLOK3 48,5–54 (iki şarkıda 57 ve 60), Çakal 53–59, Poizi 50 ve 58, Emir Can İğrek 47–59. 82 şarkının 9'unda ortanca 48,6'nın altında, 17'sinde 52'nin altında, 36'sında 58'in üstünde. Yani kalın söyleyen hit var ama azınlık.
+
+**Vokal kanalının rengi perdeye göre değişiyor** (`araclar/dinle/vokal_bant.py`; vokal kanalının enerjisinin bantlara payı, ortanca; kalın = ortanca perde 52'nin altı, orta = 52–58, ince = 58 üstü):
+
+| Bant | Kalın (17) | Orta (29) | İnce (36) |
+|---|---|---|---|
+| 150 Hz altı | 0,083 | 0,016 | 0,000 |
+| 150–250 | 0,096 | 0,212 | 0,018 |
+| 250–500 | 0,304 | 0,305 | 0,238 |
+| 500–1000 | 0,255 | 0,208 | 0,321 |
+| 1–2 kHz | 0,110 | 0,097 | 0,190 |
+| 2–4 kHz | 0,034 | 0,044 | 0,078 |
+| 4–6,5 kHz | 0,017 | 0,012 | 0,023 |
+| 6,5–10 kHz | 0,029 | 0,017 | 0,026 |
+| 10 kHz üstü | 0,016 | 0,011 | 0,010 |
+
+Karışımın vokal ayarı artık perdeye uygun sütunla karşılaştırılıyor: kalın söylenen kayda ince hitin parlaklığı verilirse ses cızırtılı, tersinde boğuk kalıyor.
+
+**Bulunan ve düzeltilen dört şey:**
+
+1. *Zincir yeni kaydı fazla parlattı.* Yeni kayıtlar önceki telefon kaydından belirgin biçimde daha parlak bir aygıtla alınmış. Telefon kaydına göre ayarlanmış zincir (tiz rafı, "s" bastırma eşiği) bu kayıtta vokalin 2–4 kHz payını hit değerlerinin belirgin biçimde üstüne, karışımın 2–6 kHz payını ve ağırlık merkezini bandın üstüne çıkardı. `vokal_isle.py --eq 'Hz:dB:Q;…'` eklendi (ana sese ek çan süzgeçleri); her perde için yukarıdaki tabloya göre ayarlandı. Sonra karışım ölçülerinin onu da bantta.
+2. *Uzatılan satır sonu kesiliyordu.* Parça parça kurulan karışımda "telefonum" "telefon" diye bitiyordu (ham kayıtta ve tek kayıtlı karışımda tamdı): yama penceresi yazılı satır sonundan 0,35 sn sonra kapanıyordu, kullanıcı son heceyi bundan uzun tutuyor. `--kuyruk` eklendi (varsayılan 0,35 = eski davranış; seçici akışında 0,9; sonraki satırın nefesine girmez). Sonra konuşma tanıma satırı tam okuyor.
+3. *Yazılı ezgiden uzak söylenen kıta notaları akortsuz kalıyordu.* Akort, yazılı notadan `--ust` cent'ten fazla sapan notaya dokunmuyor (kendi ezgisini söylüyorsa bozmasın diye). Kalın söylenen kayıtlarda kıta notalarının kayda değer bir bölümü böyle atlanıyordu. `--gam_cek S` eklendi: bu notalar yazılı notaya değil en yakın gam sesine çekilir (söylediği ezgi kalır, falso gider). Varsayılan 0 (kapalı); yeni karışımlarda 0,8.
+4. *Seçici net söylenmiş tekrarı bulamıyordu.* (a) Uzun dosyada konuşma tanıma bir bölümü hiç yazmayınca o satırlar "başka söz" sayılıp düşüyordu: satırın penceresi artık tek başına yeniden dinletiliyor. (b) Söz puanı satırlar arasında karşılaştırılamıyordu: tanıma "arayacağım" yazdığı için doğru söylenmiş "arıycam" satırı en çok 0,86 alıyor, yanlış duyulan satır 0,76 ile yanında duruyordu. Söz artık iki yazımla da karşılaştırılıyor ve puan 0,75–0,95 arasına yayılıyor. (c) Aynı ezgideki satırların bütün tekrarları tek havuz oldu: bir yerin kendi kaydı havuzun en iyisine yakınsa yerinde kalır, değilse o yere başka nakarattaki daha net söyleniş gelir.
+
+Üç değişiklik de varsayılanlarda eski çıktıyı örnek örnek veriyor (önceki karışımla fark −240 dB).
+
+**Kayıt için üç not** (sayfada da var): (1) bu aygıt öncekinden net, bununla devam; (2) satır başına tekrar az (perdeye göre bir ile üç arası), seçicinin işe yaraması için dört beş tur gerekiyor; (3) kulaklıktan mikrofona altyapı sızıyor ve kayıt düzeyi düşük: kulaklığın sesini kıs, mikrofona yaklaş.
+
+**Sınırlar.** Karışımdaki birkaç kelimeyi konuşma tanıma hâlâ yanlış duyuyor (ham kayıtta doğru okuduğu kelimeler); yumuşak söyleyiş mi karışım mı, kulak karar verir. Master itişi (3,5 dB) ve konuşulan kelimeler (`--konusma`) yeni karışımlarda kulakla onaylanmadı. Sol minörde şarkının ikinci yarısı yok; o perde seçilirse kayıt gerekir.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
@@ -518,6 +561,8 @@ python3 vokal_isle.py <ana kayit> ../sarki-02-utanmasam ... --konusma 'V2b:bilme
 HIT_BICIMI=1 python3 karisim_olc.py <depo_disi>/<ad>.wav ../sarki-02-utanmasam/tanim.json
 python3 teslim_kontrol.py <depo_disi>/<ad>.wav --yaz <depo_disi>/utanmasam_master.wav
 ```
+
+Üç perdede gelen kayıtlar (19 Aralık 4): altyapı her perde için ayrı yazılır (`python3 hype.py <sarki> <cikti> <ornekler> <ton>`; Sol 0, La 2, Do 5), `kayit_sec.py tara` ve `vokal_isle.py` aynı `--ton` ile çalışır. Seçici akışına eklenenler: `--ek "… --gam_cek 0.8"`, ana çalıştırmada `--gam_cek 0.8 --eq '<perdeye göre>'`; `--kuyruk` `ana_arg.txt`'den gelir. Vokalin rengi `python3 dinle/vokal_bant.py biz <ad>_vokal.wav` ile §6l'deki tabloya bakılarak ayarlanır.
 
 Bölümlerin satır sıraları §6k'deki tabloda (tam kayıt için `--satirlar 0-33`; eldeki tam kayıtta tek tekrar bulundu, 34 satırın hepsi söz denetiminden geçti).
 

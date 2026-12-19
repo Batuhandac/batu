@@ -91,6 +91,9 @@ ap.add_argument("--master_db", type=float, default=1.5, help="son kat: karışı
                 "14,4 dB (hitler 11,1-13,5); 3,5 ile 13,5. Kırpma artığı nakaratta -35 dB'den -26 dB'ye çıkar: kulakla onaylanmalı")
 ap.add_argument("--nefes", type=float, default=0.0, help="yama ve --sadece pencereleri satırdan bu kadar sn önce başlar (0: eski "
                 "davranış, 0,15 sn). Satır öncesi nefes yamayla birlikte gelir; önceki satırın kuyruğuna en az 0,2 sn kalır. Öneri 0,45")
+ap.add_argument("--kuyruk", type=float, default=0.35, help="yama ve --sadece pencereleri yazılı satır sonundan bu kadar sn sonra kapanır (0,35: eski "
+                "davranış). Uzatılan son hece yazılı notadan uzun sürer; 0,35'te 'telefonumm'un sonu kesiliyordu. Seçme akışında 0,9; "
+                "sonraki satırın nefesine girmez")
 ap.add_argument("--yalniz_lead", action="store_true", help="--lead_kaydet yazıldıktan sonra dur: stüdyo işlemleri, altyapı ve karışım "
                 "yapılmaz (çok tekrarlı kayıtta her tekrar için bir kez çalışır; kayit_sec.py bunu kullanır)")
 ap.add_argument("--yama", action="append", default=[], help="'DOSYA=V1c,V1d': ana kayıttaki bu satırların yerine --lead_kaydet ile "
@@ -109,6 +112,12 @@ ap.add_argument("--konusma", default="", help="akort uygulanmayacak heceler: 'V2
                 "'#15:11-14' (satırın 11.-14. heceleri). Konuşur gibi ya da gülerek söylenen yer yazılı notaya çekilmez")
 ap.add_argument("--cift_gercek", default=None, help="'sol.wav,sag.wav' (ya da tek dosya): nakarat satırlarında yapay çift ses yerine bu "
                 "kayıtlar iki yana (--lead_kaydet çıktısı; --cift_nakarat kazancıyla). Dosyada sesi olmayan satırda yapay çift ses kalır")
+ap.add_argument("--gam_cek", type=float, default=0.0, help="yazılı notadan --ust'ten fazla ayrılan (başka nota söylenmiş) kıta notalarını gamın en yakın "
+                "sesine bu oranda çek (0 kapalı: nota olduğu gibi kalır; 0,8 öneri). Konuşur gibi söylenen kıtada notaların bir bölümü "
+                "yazılı ezgiden ayrılır; onlar akortsuz kalınca altyapıyla sürtüşür")
+ap.add_argument("--eq", default="", help="vokal kanalına ek ton ayarı: 'Hz:dB:Q;...' (ör. '3000:-5:1;700:1.5:0.8'). Kayıt cihazı değişince "
+                "zincirin parlaklığı da değişir (zincir ilk telefon kaydına göre kuruldu); kontrol: dinle/vokal_bant.py ile vokal "
+                "kanalının bant payları aynı perdeden söyleyen hitlerle karşılaştırılır")
 ap.add_argument("--dokum", default=None, help="perde dökümü (.npz) buraya yazılır: f0, düzeltme, hizalama; depo dışı bir yol ver")
 A = ap.parse_args()
 
@@ -220,7 +229,7 @@ for sec, txt, ls, le in lines:
 # ---------- 4. Akort ----------
 corr = np.full(len(f0), np.nan)
 GAM = {(7 + TON + d) % 12 for d in (0, 2, 3, 5, 7, 8, 10, 11)}            # şarkının gamı (Sol minör + yeden), senin tonunda
-acc_before, touched, skipped, serbest, konusulan = [], 0, 0, 0, 0
+acc_before, touched, skipped, serbest, konusulan, gamli = [], 0, 0, 0, 0, 0
 GAM7 = sorted((7 + TON + d) % 12 for d in (0, 2, 3, 5, 7, 8, 10))            # doğal minör: basamaklama yeden sesine oturmaz
 SONNOTA = {i for i, (m, a, b, li) in enumerate(notes) if i + 1 == len(notes) or notes[i + 1][1] - b >= 0.2 or notes[i + 1][3] != li}
 def basamakla(c, bas, pay=0.3, bekle=12):
@@ -255,6 +264,9 @@ for ni, (m, a, b, li) in enumerate(notes):
         if sert >= 0.5 and abs(dev) < 700:   # autotune gibi: yazılı notaya değil, gamdaki en yakın notaya çek
             q = int(round(med)); hedef = min((c for c in (q - 1, q, q + 1) if c % 12 in GAM), key=lambda c: abs(c - med))
             corr[i0:i1][v] = sert * (hedef - seg[v]); touched += 1; continue
+        if A.gam_cek > 0 and abs(dev) < 700:   # kıtada yazılı ezgiden bilerek ayrılmış nota: kendi notası kalır, gamın en yakın sesine oturur
+            q = int(round(med)); hedef = min((c for c in (q - 1, q, q + 1) if c % 12 in GAM7), key=lambda c: abs(c - med)); d = 100 * (hedef - med)
+            if abs(d) > A.esik: corr[i0:i1][v] = A.gam_cek * (d - np.sign(d) * A.kalan) / 100; gamli += 1; continue
         corr[i0:i1][v] = 0.0; skipped += 1; continue
     if sert == 0 and abs(dev) <= A.esik:
         corr[i0:i1][v] = 0.0; continue
@@ -292,7 +304,7 @@ if A.dokum:                                                                  # i
              notes=np.array([(m, a, b, li) for m, a, b, li in notes]), keys=np.array([l["key"] for l in Z["satirlar"]]))
 grid_before, grid_after = grid_stats(f0), grid_stats(f0n)
 if KONUSMA: print(f"konuşma: {konusulan} nota akortsuz bırakıldı")
-print(f"akort: {touched} nota düzeltildi, {skipped} nota atlandı, {serbest} satır sonu serbest | ızgarada (±15 c): {grid_before:.0f}% -> {grid_after:.0f}%")
+print(f"akort: {touched} nota düzeltildi, {skipped} nota atlandı" + (f", {gamli} nota gama çekildi" if A.gam_cek else "") + f", {serbest} satır sonu serbest | ızgarada (±15 c): {grid_before:.0f}% -> {grid_after:.0f}%")
 
 # ---------- 5. Şarkı zamanına yerleştir ----------
 N = int((Z["sure"] + 6) * FS)
@@ -320,7 +332,10 @@ lead = place(lead_u).astype(np.float32)
 ses_u = np.interp(np.arange(len(x)) / FS, tpos, voiced.astype(float))       # perdeli (sesli) yerler, kayıt zamanında
 ses_s = place(ses_u)                                                          # şarkı zamanında
 if SADECE is not None:                                                        # yalnız söylenen satırlar; aradaki sesler (konuşma, gürültü) gitsin
-    ms = studyo.pencere([(lines[i][2] - max(0.3, A.nefes + 0.05), lines[i][3] + 0.5) for i in SADECE], N, FS, 0.05)
+    def son(i):                                                              # uzun kuyruk sonraki (bu dosyadan alınmayan) satırın başına girmesin
+        b = lines[i][3] + max(0.5, A.kuyruk + 0.15)
+        return b if A.kuyruk <= 0.35 or i + 1 >= len(lines) or i + 1 in SADECE else max(min(b, lines[i + 1][2] - 0.1), lines[i][3] + 0.2)
+    ms = studyo.pencere([(lines[i][2] - max(0.3, A.nefes + 0.05), son(i)) for i in SADECE], N, FS, 0.05)
     lead = (lead * ms).astype(np.float32); ses_s = ses_s * ms
 if A.lead_kaydet:
     sf.write(A.lead_kaydet, np.stack([lead, ses_s]).T.astype(np.float32), FS)
@@ -328,12 +343,12 @@ if A.lead_kaydet:
 def yama_pencere(idx):
     """Yamanın kapladığı aralıklar. --nefes verilmişse satır öncesi nefes de alınır; komşu satır başka kayıttan geliyorsa
     aradaki boşluk paylaşılır (önceki satırın kuyruğu en az 0,2 sn, sonraki satırın nefesi en az 0,15 sn)."""
-    if not A.nefes: return [(lines[i][2] - 0.15, lines[i][3] + 0.35) for i in idx]
+    if not A.nefes: return [(lines[i][2] - 0.15, lines[i][3] + A.kuyruk) for i in idx]
     pay = lambda bosluk: min(A.nefes, max(bosluk - 0.2, 0.15)); out = []
     for i in idx:
         ls, le = lines[i][2], lines[i][3]
         a = ls - pay(ls - lines[i - 1][3]) if i > 0 else ls - A.nefes
-        b = le + 0.35 if i + 1 >= len(lines) or i + 1 in idx else min(le + 0.35, lines[i + 1][2] - pay(lines[i + 1][2] - le))
+        b = le + A.kuyruk if i + 1 >= len(lines) or i + 1 in idx else min(le + A.kuyruk, lines[i + 1][2] - pay(lines[i + 1][2] - le))
         out.append((a, max(b, le + 0.1)))
     return out
 for yama in A.yama:                                                          # yeniden kaydedilen satırları ana kayda yerleştir
@@ -392,6 +407,8 @@ if A.kita_alt:                                                               # k
     mk = studyo.pencere([(ls - 0.1, le + 0.2) for sec, _, ls, le in lines if sec.startswith("Kıta")], len(lead), FS, 0.08)
     lead = (lead * (1 - mk) + Pedalboard([LowShelfFilter(240, -A.kita_alt)])(lead[None, :].astype(np.float32), FS)[0] * mk).astype(np.float32)
 if A.hava: lead = Pedalboard([HighShelfFilter(6500, A.hava)])(lead[None, :].astype(np.float32), FS)[0]
+if A.eq:                                                                     # kayıt cihazına ve perdeye göre ton (--eq)
+    lead = Pedalboard([PeakFilter(float(f), float(g), float(q)) for f, g, q in (t.split(":") for t in A.eq.split(";") if t.strip())])(lead[None, :].astype(np.float32), FS)[0]
 if A.sik: lead = studyo.sikistir(lead, FS, A.sik)                           # seviye oynaklığı ve tepe/ortalama hit bandına
 if A.islik: lead = studyo.sibilant(lead, FS, A.islik)                       # ıslık kesici: "ş/ç/s" (EQ ve doygunluktan sonra)
 if A.cift_nakarat is not None:                                               # çift ses bitmiş sesten (yamalar ve eşitleme dahil), iki yana
