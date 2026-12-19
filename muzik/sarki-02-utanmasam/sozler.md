@@ -1,9 +1,9 @@
-# Utanmasam: sözler (taslak v10)
+# Utanmasam: sözler (taslak v11)
 
 94 BPM · 64 ölçü · 2:43 · iki tonda önizleme: Sol ve Mi minör (`onizleme/`); prova sayfasında iki kalın ton daha var.
 Fikir tek cümle: engeli kendisi koymuş, büyük konuşmuş; özlüyor, yazmaya utanıyor.
 
-18 Aralık: nakaratın son iki satırı senin yazdığın cümleyle değişti (aşağıda eğik). Kalan her şey v9'daki gibi; v9'un denetimi: [`denetim.md`](denetim.md).
+19 Aralık (v11): ikinci nakarat öncesi değişti: "Son görülmen az önce / son görüşmemiz geçen sene" (aşağıda eğik). İlk nakarat öncesi aynı. 18 Aralık'ta (v10) nakaratın son iki satırı senin yazdığın cümleyle değişmişti. Kalan her şey v9'daki gibi; v9'un denetimi: [`denetim.md`](denetim.md).
 
 ## Söz
 
@@ -29,16 +29,36 @@ Kalın yazılanlar senin satırların, eğik yazılanlar bu turda değişenler.
 | | | Annem seni sordu dün, "bilmem" dedim, bilmez miyim | 15 |
 | | | Sen de bakıyor musun eski fotoğraflara? (yalnız gitar) | 14 |
 | | | Ben silemedim, canım yanıyor hâlâ | 12 |
-| Nakarat öncesi, nakarat, nakarat sonrası | 1:27 | (aynı) | |
+| Nakarat öncesi (ikinci) | 1:27 | ***Son görülmen az önce*** | 7 |
+| | | ***son görüşmemiz geçen sene*** (çıplak ses) | 9 |
+| Nakarat, nakarat sonrası | 1:32 | (aynı) | |
 | Köprü | 2:03 | Büyük konuştum, haklıydın | 8 |
 | | | Bi' "naber" yaz, yeter bana ("yeter bana" çıplak ses) | 8 |
 | Son nakarat | 2:13 | (ilk üç satır aynı; son satır: Hiç gitmemiş gibi, hiçbi' şey olmamış gibi; ikinci yarısı çıplak ses) | |
 | Kapanış | 2:33 | Ah… | |
 | | | Bi' utanmasam (çıplak ses, sonra tek akor) | 5 |
 
-Söz ağızdan çıktığı gibi yazıldı (bi', dicem, arıycam, ordan). "-yorum" tam söylenir. Tekrarsız satır sayısı 19; söylenen 34 satırın 15'i tekrar. "Utanmasam" şarkı boyunca 10 kez geçiyor.
+Söz ağızdan çıktığı gibi yazıldı (bi', dicem, arıycam, ordan). "-yorum" tam söylenir. Tekrarsız satır sayısı 21; söylenen 34 satırın 13'ü tekrar. "Utanmasam" şarkı boyunca 10 kez geçiyor.
 
 Çalgılar: kıtada parmakla gitar, bas ve seyrek davul; nakarat öncesinde tek tarama ve yaylı; nakaratta iki yana açılmış gitar, davul ve bas; yaylı ayrıca yalnız son nakaratta; klarnet yalnız nakarat sonrasında.
+
+## v10'dan v11'e ne değişti
+
+Senin isteğin: basit sözlerin arasında bir "patlayıcı" satır. Üç adaydan bunu seçtin (araştırma: `research_notes/Yapanlar nasıl yapıyor/patlayici_satir.md`).
+
+| Çıkan (v10, yalnız ikinci nakarat öncesi) | Gelen (v11) |
+|---|---|
+| Adın ekranda, bakıyorum | Son görülmen az önce |
+| Bi' basamıyorum şu tuşa | son görüşmemiz geçen sene |
+
+- **Nerede:** yalnız ikinci nakarat öncesinde (1:27). İlk nakarat öncesi ("Adın ekranda, bakıyorum / Bi' basamıyorum şu tuşa") yerinde; "şu tuşa" senin satırın, ona dokunulmadı.
+- **Neden orada:** nakarat öncesinin ikinci satırında müzik zaten susuyor; vuran yarı ("son görüşmemiz geçen sene") çıplak sese düşüyor. Bölüm ikinci gelişinde aynı sözü tekrar etmiyor; senin "full aynı şey olunca sıradanlaşır" dediğin şey söz tarafında da geçerli.
+- **Araç:** tezat (az önce ↔ geçen sene) ve neredeyse aynı iki kelime (görülme ↔ görüşme). İkisi de söz sanatı olarak eski; kelimeler gündelik.
+- **Ezgi:** ilk nakarat öncesinin çizgisiyle aynı aileden (Si♭'den Mi♭'e çıkış, ikinci satırda La–Do–Re ve Fa#'a iniş). İki satır aynı kalıba oturuyor: "gö-" ikisinde de aynı vuruşta, "az ÖN-ce" ile "ge-ÇEN se-ne" aynı yerde. İkinci satırda "görüşmemiz"den sonra çeyrek vuruş nefes var.
+- **Vurgu:** gö-rül-MEN · ÖN-ce · gö-rüş-me-MİZ · ge-ÇEN · se-NE. "Önce"nin "-ce"si vurgusuz ve nefesten önce: tutulur ama aşağı bırakılır. Vurgu denetiminde yeni işaret yok (kalan dört işaret eski).
+- **Hece:** 7 + 9 (eskisi 9 + 9).
+- **Senin kaydında:** "Adın ekranda" telefon sesi artık yalnız ilk nakarat öncesinde; yeni satır temiz ve yakın.
+- **Özgünlük:** `ozgunluk.md`, on ikinci tur. "Son Görülme" adında 2026'dan yirmi kadar küçük kayıt var; bizde başlık değil, bir satır. İki yarının birlikte geçtiği bir söz bulunamadı.
 
 ## v9'dan v10'a ne değişti
 

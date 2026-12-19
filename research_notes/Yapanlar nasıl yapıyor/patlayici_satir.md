@@ -28,14 +28,15 @@ Utanmasam'da bu kalıplardan biri zaten var: "Çocuklara 'geçti' dedim ama bi' 
 ## 3. Telefon dünyası ne kadar dolu
 
 - **Kalabalık:** aramak, mesaj, numarayı silmek, cevapsız arama. "Yazdım sildim" 2025–26'da en az beş şarkıda geçiyor; tek başına patlayıcı satır taşımaz. Bizde kıta 1'de ayrıntı olarak duruyor ("yazıp yazıp siliyorum"), öyle kalabilir.
-- **Bulunamayan (Türkçe olarak):** "son görülme", "yazıyor…", "görüldü", "engeli kaldırmak". 2026'da bir şarkı bunların İngilizcesini kullanıyor (last seen, online). Aramada "Çevrimiçi" adında bir şarkı çıktı (sözü görülmedi).
+- **Eldeki sözlerde bulunamayan (Türkçe olarak):** "son görülme", "yazıyor…", "görüldü", "engeli kaldırmak". 2026'da bir şarkı bunların İngilizcesini kullanıyor (last seen, online). Aramada "Çevrimiçi" adında bir şarkı çıktı (sözü görülmedi).
+- **Düzeltme (19 Aralık, başlık sorgusu):** "son görülme" sözlerde yok ama başlıklarda var. iTunes TR'de adı "Son Görülme" olan 18, "Son Görülmen" olan 2 kayıt bulundu; hepsi 2026'dan ve Deezer sıralamasının tabanında, hiçbirinin sözü yayımlanmamış. Konu el değmemiş değil; bilinen bir şarkının adı ya da kancası da değil.
 - Bulunamaması hiç kullanılmadığını kanıtlamaz; tarama tek sitenin aramasına ve eldeki metinlere dayanıyor.
 
 ## 4. Adaylar
 
-Hiçbiri şarkıya konmadı; karar kullanıcının.
+Kullanıcı birinciyi seçti; 19 Aralık'ta söze girdi (v11, ikinci nakarat öncesi; `muzik/sarki-02-utanmasam/sozler.md`). Öteki ikisi konmadı.
 
-1. **"Son görülmen az önce / son görüşmemiz geçen sene"** (öneri)
+1. **"Son görülmen az önce / son görüşmemiz geçen sene"** (seçildi)
    - Aynı kökten iki kelime (görülme, görüşme: iştikak), tezat (az önce, geçen sene), "son"un tekrarı, yarım uyak (önce, sene).
    - Herkesin yalnız kendisinin yaptığını sandığı şey: son görülmeye bakmak.
    - Yeri: ikinci nakarat öncesi (7 + 9 hece; oradaki satırlar 9 + 9). Ardından "Utanmasam arıycam" geliyor: üç satırlık kesit.
@@ -45,7 +46,7 @@ Hiçbiri şarkıya konmadı; karar kullanıcının.
 3. **"Engeli kaldırdım, aramızdaki kalkmadı"**
    - "Engel"in iki anlamı. Kıta 1'in ilk satırının yerine geçer; "belki yazarsın diye" gider.
 
-Özgünlük: üç satır da internette ve eldeki sözlerde arandı, aynısı çıkmadı. Yayından önce yeniden aranacak (`muzik/sarki-02-utanmasam/ozgunluk.md`).
+Özgünlük: üç satır da internette ve eldeki sözlerde arandı, aynısı çıkmadı. Seçilen satır ayrıca dört katalogda başlık düzeyinde arandı (`muzik/sarki-02-utanmasam/ozgunluk.md`, on ikinci tur): iki yarının birlikte geçtiği bir söz bulunamadı; adı "Son Görülme" olan küçük kayıtların sözü görülemediği için kesin değil.
 
 ## 5. Zanaat kaynakları
 

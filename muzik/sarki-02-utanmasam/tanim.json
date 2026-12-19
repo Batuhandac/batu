@@ -58,6 +58,14 @@
    "Bi' basamıyorum şu tuşa",
    "bi A4 .75 1|ba C5 1 1.25|sa C5 1.25 1.75|mı A4 1.75 2|yo A4 2 2.25|rum G4 2.25 2.75|şu C5 3 3.25|tu A4 3.25 3.5|şa F#4 3.5 4"
   ],
+  "P3": [
+   "Son görülmen az önce",
+   "son Bb4 0 .5|gö Bb4 .75 1|rül C5 1 1.25|men D5 1.25 2|az D5 2.5 2.75|ön Eb5 2.75 3.25|ce D5 3.25 4"
+  ],
+  "P4": [
+   "son görüşmemiz geçen sene",
+   "son A4 .5 .75|gö A4 .75 1|rüş C5 1 1.25|me C5 1.25 1.5|miz D5 1.5 2.25|ge A4 2.5 2.75|çen C5 2.75 3.25|se A4 3.25 3.5|ne F#4 3.5 4.25"
+  ],
   "V2a": [
    "Sizin ordan geçemem, yolumu değiştirdim",
    "si G4 .5 .75|zin A4 .75 1.25|or A4 1.25 1.5|dan Bb4 1.5 1.75|ge A4 1.75 2|çe C5 2 2.5|mem Bb4 2.5 3.5|yo A4 4.5 4.75|lu A4 4.75 5|mu C5 5 5.5|de C5 5.75 6|ğiş C5 6 6.25|tir Bb4 6.25 6.5|dim A4 6.5 7.5"
@@ -215,8 +223,8 @@
     "D7"
    ],
    [
-    "P1",
-    "P2"
+    "P3",
+    "P4"
    ],
    "build",
    4

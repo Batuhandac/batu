@@ -102,6 +102,13 @@ Nakaratın ezgisi biraz değişti; kayıttan önce yeni rehberle bir iki kez din
 - Patlayıcı satır için listedeki kalıplara bakıldı (tezat, çift anlam, soru, "ama" dönüşü) ve üç aday yazıldı; öneri "Son görülmen az önce / son görüşmemiz geçen sene". Söze konmadı, karar senin.
 - Ayrıntı: `research_notes/Yapanlar nasıl yapıyor/dinleme_olcumu.md` §5.2, `patlayici_satir.md`, `sarki-02-utanmasam/denetim.md` §6i.
 
+**19 Aralık (2), v11:** "Son görülmen"i seçtin; "Annem seni sordu"yu gülerek söylemek istediğini, hep aynı olunca şarkının sıradanlaşacağını yazdın; yayında tutması için ne gerektiğini sordun.
+- Söz: ikinci nakarat öncesi "Son görülmen az önce / son görüşmemiz geçen sene" oldu (`sarki-02-utanmasam/sozler.md`). Başlık sorgusu bir düzeltme getirdi: 2026'da adı "Son Görülme" olan yirmi kadar küçük kayıt var; satırın kuruluşu bulunamadı (`ozgunluk.md`, on ikinci tur).
+- Söyleyiş farkları: hitler cümleden cümleye hızı ve perdeyi değiştiriyor, ses düzeyini değil (29 önizleme). Kaynaklar "performans perdeden önce" diyor, ama belgelenmiş örneklerde bu anlar şarkı başına bir iki tane. Karar: her bölümde en çok bir an, gülüş bir kez, nakarat düz. Gülüşü otomatik sayma denemesi doğrulamadan geçemedi, kullanılmadı.
+- Yayın: tek gün değil 8–12 hafta. Sıra ve bu şarkının üç satırı `sarki-02-utanmasam/yayin_plani.md`'de.
+- Rehber önizlemeleri bu turda yeniden üretilmedi; ikinci nakarat öncesinde eski söz duyulur.
+- Ayrıntı: `research_notes/Yapanlar nasıl yapıyor/soyleyis_farklari.md`, `sarki-02-utanmasam/denetim.md` §6j.
+
 - [x] **Gemini bağlandı** (18 Aralık; AI Studio anahtarı, oturum ortamında ağ sırrı). İlk iş: rehberi dinletip sözü okuttum; bulgular ve ölçümle sonucu `sarki-02-utanmasam/denetim.md` §6b. Bir bulgu doğru çıktı ve düzeltildi (rehber vokal söz bandında altyapının altındaydı). Ücretsiz katmanda yalnız hızlı modeller açık; gönderilen içerik Google'ın ürün geliştirmesine girebiliyor, bu yüzden ses kaydın ve hikâyen sen demeden gönderilmez.
 - [ ] **İkinci kayıt:** Do minör ve La minörü nakaratta dene, rahat olanında dört satırı açık sesle (mırıldanmadan) iki üç tur söyle, sayfadan gönder. `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor. Kayıt ve ondan çıkan dosyalar depoya girmez.
 - [x] ~~Nakaratı telefona söyle (20 saniye).~~ İlk kayıt geldi.

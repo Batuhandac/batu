@@ -2,7 +2,7 @@
 
 Kural: beat, melodi ve söz çalıntı olmayacak. Tema ortak olabilir; ayırt edici satır, başlık ya da kanca başka bir şarkıyla aynı olamaz.
 
-Yöntem: on bir tur (son ikisi aşağıda ayrı başlıkta). Her turda web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır bakıldı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46, yedinci tur 7; sekizinci ve dokuzuncu turda web araması yok, yalnız katalog ve indirilmiş söz). Geçerli söz v9; her satır için en son tarandığı tur geçerli, öncekiler kayıt için duruyor. İlk altı turu bir ajan, sonraki üçünü ben yaptım. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
+Yöntem: on iki tur (son üçü aşağıda ayrı başlıkta). Her turda web araması, iTunes / Deezer / MusicBrainz katalog sorguları ve lrclib başlık aramasıyla satır satır bakıldı (ilk tur 18 arama, ikinci tur 9, üçüncü tur 13, dördüncü tur 7, beşinci tur 10, altıncı tur 46, yedinci tur 7; sekizinci ve dokuzuncu turda web araması yok, yalnız katalog ve indirilmiş söz). Geçerli söz v11; her satır için en son tarandığı tur geçerli, öncekiler kayıt için duruyor. İlk altı turu bir ajan, sonraki üçünü ben yaptım. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil, yalnızca bulunamadığını gösterir.
 
 ## İlk tur (v1): iki gerçek çakışma
 
@@ -186,6 +186,22 @@ Sınır: söz içi kontrol indirilmiş sözlere ve aynı adlı üç şarkıya da
 Not: yalnız "Arama" adlı dört küçük kayıt var (Deezer; en bilineni sıra değeri 124 bin, yani taban düzeyi). Bizde başlık değil, rehberdeki ad. Web araması Türkçe söz içi eşleşmede zayıf; "bulunamadı" yokluğun kanıtı değil.
 
 İmza riff: nakaratın kendi kancasından türedi (Re Re Do Si♭ Do Re, 3-3-2 ritminde, her ölçüde bir basamak iner). Başka bir şarkıyla karşılaştırılmadı; inen dizi ve bu akor yürüyüşü çok yaygın malzeme. Yayından önce mırıldanarak aramaya riff de girmeli.
+
+## On ikinci tur (v11, ikinci nakarat öncesi): başlık düzeyinde küçük kayıtlar var, satır bulunamadı
+
+19 Aralık. "Son görülmen az önce / son görüşmemiz geçen sene" söze girdi. Altı ifade için dört katalogda başlık sorgusu (iTunes TR, Deezer, lrclib, MusicBrainz; MusicBrainz sorgularının bir kısmı sunucu meşgul olduğu için yanıtsız kaldı), lrclib'de üç serbest arama, iki tırnaklı web araması (biri iki yarının birlikte geçtiği söz için), indirilmiş söz kayıtlarında yerel arama. Bu turu ben yaptım.
+
+| İfade | Bulunan | Karar |
+|---|---|---|
+| Son görülme / Son görülmen | iTunes TR'de adında "Son Görülme" geçen 18 kayıt, hepsi 2026 (ikisi "Son Görülme 2:17", biri "Son Görülme Yok", biri "Son Görülmem Sendeydi"); "Son Görülmen" adıyla iki kayıt (2026). Deezer'da hepsinin sıra değeri taban düzeyinde (100 bin; ölçek: BLOK3 "Kusura Bakma" 642 bin). Hiçbirinin sözü lrclib'de yok. İndirilmiş sözlerde "son görülme" geçmiyor | Kaldı. Konu 2026'da küçük kayıtlarda çok işlenmiş, bilinen bir şarkının adı ya da kancası değil. Bizde başlık değil, tek satırın yarısı |
+| Son görüşme / Son görüşmemiz | "Son Görüşme" adıyla üç kayıt (2015, 2026, 2026), "Son Görüşmemiz" adıyla bir kayıt (2025); hepsi taban düzeyinde | Kaldı |
+| Az önce | Başlıkta beş kayıt ("Az Önce Öldüm", "Az Önce Geçtin Aklımdan" gibi); gündelik zarf | Temiz |
+| Geçen sene | Seda Sayan, "Geçen Sene" (2009; sıra değeri 41 bin) ve iki küçük kayıt; gündelik zarf. Aynı adlı bir şarkının sözünde "geçen sene" bir satırda geçiyor, "son görüş-" yok | Temiz |
+| İki yarı birlikte | lrclib serbest aramalarında ve iki web aramasında çıkmadı | Bulunamadı |
+
+Sınır: adı "Son Görülme" ya da "Son Görülmen" olan küçük kayıtların sözüne ulaşılamadı; içlerinden birinde aynı karşıtlık geçiyorsa bu taramada görünmez. Önceki notta "son görülme bulunamadı" denmişti; o yalnız indirilmiş sözler içindi, başlık sorgusu bunu düzeltti: konu el değmemiş değil, satırın kuruluşu (az önce ↔ geçen sene, görülme ↔ görüşme) bulunamadı.
+
+Ezgi: iki satırın ezgisi ilk nakarat öncesinin çizgisinden türetildi; başka bir şarkıdan nota alınmadı.
 
 ## Müzik
 

@@ -21,7 +21,7 @@ Sol minör ve Mi minör aynı tutuşlarla çalınır; fark yalnız kapo. Re min�
 |---|---|---|---|
 | Açılış | 4 | Em · D · C · B7 | Parmakla arpej; son ölçüde akor bir kez vurulur, çınlar |
 | Kıta | 8 | Em · Bm7 · Am · Am (× 2) | Parmakla arpej, alçak sesle. Satırların son hecesi bir vuruş tutulur |
-| Nakarat öncesi | 2 | C · B7 | İlk ölçü tek vuruş. İkinci ölçünün başında bir kez vur (o vuruşta söz yok, nefes); "Bi' basamıyorum şu tuşa" çıplak ses |
+| Nakarat öncesi | 2 | C · B7 | İlk ölçü tek vuruş. İkinci ölçünün başında bir kez vur; ikinci satır çıplak ses ("Bi' basamıyorum şu tuşa"; ikinci gelişinde "son görüşmemiz geçen sene") |
 | Nakarat | 8 | Em · D · C · B7 (× 2) | Sekizlik tarama: aşağı, yukarı, tok, yukarı, aşağı, yukarı, tok, yukarı. "Tok" vuruşlar 2. ve 4. vuruşta, trampetle aynı yerde. Dört satır; her satır iki ölçü |
 | Nakarat sonrası | 4 | Cmaj7 · Bm7 · Cmaj7 · B7 | Düz tarama. İlk iki ölçü uzun "Ah…", üçüncü ölçüde "bi' utanmasam" |
 | Köprü | 4 | Am · Em · Fmaj7 · B7 | İlk iki ölçü arpej, son ikisi tek vuruş; "yeter bana"da sus |
@@ -78,6 +78,15 @@ v8'den farkı (eski rehberle öğrendiysen):
 | 2. ölçü (B7) | (nefes) bi' | **BA**-sa-mı- | **YO**-rum | **ŞU** tu-şa |
 
 "Bi'" artık ikinci satırın başında, "basamıyorum"a bağlı. İkinci ölçüde gitar ilk vuruşta bir kez vurur, sonra her şey susar.
+
+İkinci nakarat öncesinde (1:27) söz değişiyor (v11); akorlar ve gitarın çaldığı aynı:
+
+| | 1. vuruş | 2. vuruş | 3. vuruş | 4. vuruş |
+|---|---|---|---|---|
+| 1. ölçü (C) | **SON** | gö-rül-**MEN** | (nefes) az | **ÖN**-ce |
+| 2. ölçü (B7) | (nefes) son gö- | rüş-me-**MİZ** | (nefes) ge- | **ÇEN** se-**NE** |
+
+İki satır aynı kalıpta: "gö-" ikisinde de birinci vuruşun sonunda, "ÖN" ile "ÇEN" aynı yerde. İkinci satır yine çıplak ses.
 
 ## Kıtanın ritmi
 

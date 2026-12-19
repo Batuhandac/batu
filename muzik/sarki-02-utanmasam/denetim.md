@@ -375,6 +375,39 @@ Kullanıcı: "Bazı kelimelerde sorun var; 'sizin ordan geçemeeem' gibi söylü
 
 **Patlayıcı satır.** Listedeki alıntılanan satırların kalıpları ve üç aday: `research_notes/Yapanlar nasıl yapıyor/patlayici_satir.md`. Öneri: "Son görülmen az önce / son görüşmemiz geçen sene" (ikinci nakarat öncesi). Söze konmadı; karar kullanıcının.
 
+## 6j. 19 Aralık (2): v11, söyleyiş farkları ve yayın planı
+
+Kullanıcı "Son görülmen" satırını seçti; "Annem seni sordu"yu gülerek söylemek istediğini, "hep aynı olunca şarkı sıradanlaşır" dediğini yazdı; bunun şarkının genelinde doğru olup olmadığını ve yayında tutması için ne gerektiğini sordu.
+
+**Söz (v11).** İkinci nakarat öncesi: "Son görülmen az önce / son görüşmemiz geçen sene" (`tanim.json`: P3, P4; ilk nakarat öncesi P1, P2 aynı). Ezgi ilk nakarat öncesinin çizgisinden; iki satır aynı ritim kalıbında. `denetim.py`: vurgu denetiminde yeni işaret yok (kalan dört işaret eski); "men" ve "ce" Mi♭ akorunun üstünde Re (büyük yedili) tutuyor, nakaratta zaten olan renk (C2, C4, C4z). Özgünlük: `ozgunluk.md`, on ikinci tur.
+
+**Altyapı değişmedi.** Yeni rehber kaydın altyapısı öncekiyle örnek örnek aynı (fark −240 dB); yalnız rehber sesin o iki satırı değişti. Rehber yalnız La minör · hype düzeninde yeniden söyletildi; depodaki önizlemeler (`onizleme/`) bu turda yeniden üretilmedi, ikinci nakarat öncesinde eski söz duyulur.
+
+**Söyleyiş farkları.** Ayrıntı ve kaynaklar: `research_notes/Yapanlar nasıl yapıyor/soyleyis_farklari.md`. Özet:
+
+- Hitlerde cümleden cümleye değişen şey hız ve perde; ses düzeyi neredeyse sabit (29 önizleme; `araclar/soyleyis_cesitlilik.py`).
+- Kullanıcının kaydı aynı ölçülerde hitlerin ortasının biraz altında, aralığın içinde; en tekdüze yer Kıta 1.
+- Kaynaklar "performans perdeden önce gelir" diyor, belgelenmiş örneklerde bu anlar şarkı başına bir iki tane; aşırı kullanım için uyarı var.
+- Hit vokallerinde gülüşü otomatik sayma denemesi doğrulamadan geçemedi (karıştırılan gerçek gülüşlerin %6–8'ini yakaladı); sayı kullanılmadı.
+
+**An haritası** (her bölümde en çok bir an, her biri başka türden; gülüş şarkıda bir kez; nakarat düz):
+
+| Yer | An |
+|---|---|
+| Kıta 1, "geçti" | Konuşur gibi tek kelime |
+| Nakarat | Düz |
+| Kıta 2, "bilmez miyim" | Kısa nefes gülüşü (kullanıcının fikri) |
+| Kıta 2, "Sen de bakıyor musun…" | Gerçek soru: sonu yukarı |
+| İkinci nakarat öncesi | Kuru, süssüz; satırın kendisi an |
+| Köprü | İtiraf: kısık ve yakın |
+| Son nakarat | Serbest: çatlayan ses, araya giren nida kalır |
+
+Kayıtta: gülüş satırla birlikte söylenir (sonradan eklenmez), tekrar aralarında kayıt kesilmez, her bölümün düz bir tekrarı da alınır. İşlemde: nefesler kesilmez, konuşur gibi söylenen kelimeye tune uygulanmaz (satır bazında `--satir "<anahtar>:sert=…"`; kelime bazında ayar henüz yok, kayıt gelince eklenecek).
+
+**Yayın planı.** `yayin_plani.md`.
+
+**Eski kayıtlar.** Kullanıcının gitarla söylediği başka şarkıların kayıtları ton, satır sonu alışkanlığı ve hesabın ilk içerikleri için istenildi; ölçüm hattı hazır (ayırma, kelime zamanları, `hece_hizala.py`, `satir_sonu_bicim.py`, ses aralığı). Kayıtlar ve ölçümleri depoya girmez.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
@@ -401,6 +434,14 @@ Kullanıcının kaydı için 18 Aralık (4) zinciri (`vokal_isle.py`'ye ek argü
 
 ```
 --cift_nakarat 0.6 --cift_kita 0.4 --kita_alt 7.5 --surucu 0.5 --islik 7 --sik 2.5 --hava 3 --vokal_db -1.7
+```
+
+Söyleyiş ölçümleri (19 Aralık; `hece_hizala.py` bir iş dosyası ister: `[{"ad", "wav", "bpm", "kelimeler": [[kelime, bas, son, olasılık], …]}]`):
+
+```
+python hece_hizala.py <hizalama.jsonl> <is.json>
+python satir_sonu_bicim.py <bicim.jsonl> <is.json> -- <hizalama.jsonl>
+python soyleyis_cesitlilik.py <is.json> -- <hizalama.jsonl>
 ```
 
 Hit ölçümlerinin ham verisi (indirilmiş önizlemeler, sözler) depoya girmez; betiklerde yalnız toplu sayılar durur.
