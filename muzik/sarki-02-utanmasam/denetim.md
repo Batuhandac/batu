@@ -523,6 +523,36 @@ Karışımın vokal ayarı artık perdeye uygun sütunla karşılaştırılıyor
 
 **Sınırlar.** Karışımdaki birkaç kelimeyi konuşma tanıma hâlâ yanlış duyuyor (ham kayıtta doğru okuduğu kelimeler); yumuşak söyleyiş mi karışım mı, kulak karar verir. Master itişi (3,5 dB) ve konuşulan kelimeler (`--konusma`) yeni karışımlarda kulakla onaylanmadı. Sol minörde şarkının ikinci yarısı yok; o perde seçilirse kayıt gerekir.
 
+## 6m. 19 Aralık (5): Mac kaydı, hoparlör sızıntısı, son hal
+
+Kullanıcı Mac'te REAPER projesiyle bütün şarkıyı üç tur söyledi (Sol minör), kulaklıksız: altyapı dizüstünün hoparlöründen çalıyor, mikrofon onu da alıyor. Kayıtlar ve onlardan çıkan dosyalar depo dışında; burada yöntem, araç değişiklikleri ve sentetik denemenin sayıları var.
+
+**Sızıntıyı silmek (`araclar/sizinti.py`).** Mikrofona giren altyapı bilinen bir sinyal: yankı giderme (AEC) gibi çıkarılabilir.
+1. Kaba gecikme 4 kHz'e indirilmiş çapraz ilinti ile bulunur.
+2. İki hoparlörlü (stereo kaynak) aktarım işlevi her frekans için ağırlıklı en küçük kareyle kestirilir; ağırlık şarkının boşluklarından ve gürbüz yinelemeden (IRLS) gelir. 0,4 sn'lik FIR'e çevrilip çıkarılır.
+3. İsteğe bağlı olarak Demucs (htdemucs) ile vokal ayrılır.
+4. En sonda karar yönlendirmeli Wiener maskesi uygulanır.
+
+Dizüstü hoparlörünün kendi işlemesi ve doğrusal olmayan bozulması yüzünden doğrusal çıkarma tek başına sınırlı kalıyor; boşluklardaki uyum (coherence) bunu gösteriyor. Ayrıştırıcıyla birlikte gerçek boşluklarda sızıntı duyulmaz düzeye iniyor, altyapıyla ilinti neredeyse sıfıra düşüyor.
+
+Sentetik deneme: eski bir kayda bilinen sızıntı eklendi, SI-SDR ölçüldü (dB, yüksek iyi):
+
+| Ham | Doğrusal | Doğrusal + maske | Yalnız Demucs | Doğrusal + Demucs |
+|---|---|---|---|---|
+| 0,4 | 13,5 | 11,3 | 12,8 | 21,4 |
+
+WPE (yankı azaltma, `nara_wpe`) denendi, satır sonu kuyruğunda ölçülebilir fark yapmadı; kullanılmadı.
+
+**Bulunan ve düzeltilen beş şey:**
+
+1. *Demucs her çalışmada dosyayı başka bir kazançla veriyordu.* Varsayılan `--clip-mode rescale` aynı girişte bile farklı düzey veriyordu. `--float32 --clip-mode none` ile sabitlendi. Ayrıca ffmpeg `-ac 1` aynı iki kanalı toplayıp +3 dB veriyor; stereo dosya numpy'da ortalanarak okunuyor.
+2. *Bir tur bir oktav alçak söylenmiş.* Perde puanı oktavdan bağımsız olduğu için o turun satırları da yüksek puan aldı; satır satır karışınca ses oktav atlardı. `kayit_sec.py tara` artık her satırın oktavını yazıyor. `sec` çoğunluktan farklı oktavdaki dosyayı ana sese ve çift sese almıyor (`--oktav_serbest` ile alınır). O tur kullanılmadı.
+3. *Açılış yaması gömülüyordu.* Açılış iki satırı turlarda söylenmemiş, nakarattaki aynı söz oraya yamalanıyor. Yama, yerine geçtiği satırın düzeyine eşitleniyordu; orası boş olduğu için yama da boşluğun düzeyine indi. `vokal_isle.py --yama_sessiz` (varsayılan 8 dB) eklendi: şarkının ortanca satırından bu kadar kısık olan satır "söylenmemiş" sayılıyor; yama bölümün öbür satırlarına, o da yoksa bütün şarkıya eşitleniyor.
+4. *Seçici boş "Ah…" satırını seçiyordu.* Hece ve perde puanı satırın kendi düzeyine göre ölçüldüğünden boş satır da yüksek puan alabiliyor; kısa nidada söz denetimi de yok. Söylenmemiş iki "Ah…" iyi puanla seçilmişti. `kayit_sec.py` artık tekrarın ortanca satırından 20 dB'den kısık satırı "sessiz" sayıyor, aday yapmıyor. O yerlere başka nakarattaki söyleniş geliyor.
+5. *Konuşma tanıma boş açılışa "Altyazı M.K." yazıyor.* Whisper sessizlikte uydurma altyazı satırı yazıyor. Söz denetiminde bu "başka söz" sayıldığı için zarar vermedi; ama açılışın söylenip söylenmediğine bakarken perde ve düzey de ölçülmeli.
+
+**Sınırlar.** Altyapıyı dizüstü hoparlöründen çalıp kaydetmek tavanı belirliyor: ayrıştırıcı kalan sızıntıyı siliyor ama yer yer sesin rengine dokunuyor. Seçicinin "kulak" diye işaretlediği zayıf satırlar var (iki tur birbirine yakın ve ikisi de orta puanlı). Kulaklıkla bu birkaç satırın yeniden söylenmesi en büyük farkı yapar.
+
 ## 7. Yeniden çalıştırmak için
 
 ```

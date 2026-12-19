@@ -119,3 +119,61 @@ Nakarat sonrasının dört ölçüsünde ve kapanışın ilk iki ölçüsünde �
 | 4 | B7 | Fa♯ Fa♯ Mi Re♯ Fa♯ La | La La Sol Fa♯ La Do |
 
 Mi minör tutuşunda yazıldığı yükseklikte birinci telde çalınır (Si 7. perde, La 5, Sol 3, Fa♯ 2, Mi boş); Re♯ ikinci telde 4. perde. Riff'in kalıp kalmayacağı henüz belli değil (`denetim.md` §6g).
+
+## Satır satır (Sol minör, kapo 3)
+
+Tutuşlar kapo 3'e göre; duyulan akor: Em = Gm, D = F, C = Eb, B7 = D7, Bm7 = Dm7, Am = Cm, Cmaj7 = Ebmaj7, Fmaj7 = Abmaj7.
+Köşeli parantez akorun değiştiği heceyi gösterir; her akor bir ölçü (dört vuruş). Yerleri `zamanlama_orijinal.json`'daki
+hece zamanlarından ve `tanim.json`'daki ölçü akorlarından hesaplandı.
+
+```
+AÇILIŞ (arpej)
+[Em]Utanmasam arıycam, [D]"gel" dicem sana
+[C]Kapına gelicem, [B7]hiçbi' şey olmamış gibi
+
+KITA 1 (arpej, alçak)
+[Em]Engeli kaldırdım, [Bm7]belki yazarsın diye
+[Am]Çocuklara "geçti" dedim, ama bi' türlü geçmedi        (Am iki ölçü)
+[Em]Her gece "özledim" [Bm7]yazıp yazıp siliyorum
+[Am]Kafam güzel yine, elimde telefonum                    (Am iki ölçü)
+
+NAKARAT ÖNCESİ
+[C]Adın ekranda, bakıyorum
+[B7]Bi' basamıyorum şu tuşa
+
+NAKARAT (sekizlik tarama)
+[Em]Utanmasam arıycam, [D]"gel" dicem sana
+[C]Kapına gelicem, [B7]hiçbi' şey olmamış gibi
+[Em]Utanmasam sevicem [D]seni eskisi gibi
+[C]Gözlerine bakıcam, [B7]hiçbi' şey olmamış gibi
+
+NAKARAT SONRASI
+[Cmaj7]Ah…  [Bm7]
+[Cmaj7]Bi' utanmasam  [B7]
+
+KITA 2
+[Em]Sizin ordan geçemem, [Bm7]yolumu değiştirdim
+[Am]Annem seni sordu dün, "bilmem" dedim, bilmez miyim    (Am iki ölçü)
+[Em]Sen de bakıyor musun [Bm7]eski fotoğraflara?
+[Am]Ben silemedim, canım yanıyor hâlâ                     (Am iki ölçü)
+
+NAKARAT ÖNCESİ
+[C]Son görülmen az önce
+[B7]son görüşmemiz geçen se[Em]ne                          (Em nakaratın ilk akoru)
+
+NAKARAT, NAKARAT SONRASI: yukarıdaki gibi
+
+KÖPRÜ
+[Am]Büyük konuştum, [Em]haklıydın
+[Fmaj7]Bi' "naber" yaz, [B7]yeter bana                     ("yeter bana"da sus)
+
+SON NAKARAT
+[Em]Utanmasam arıycam, [D]"gel" dicem sana
+[C]Kapına gelicem, [B7]hiçbi' şey olmamış gibi
+[Em]Utanmasam sevicem [D]seni eskisi gibi
+[C]Hiç gitmemiş gibi, [B7]hiçbi' şey olmamış gibi          (B7'de sus, çıplak ses)
+
+KAPANIŞ
+[Cmaj7]Ah…  [Bm7]
+(çıplak ses) Bi' utanma[Em]sam                             (Em bir kez vurulur)
+```

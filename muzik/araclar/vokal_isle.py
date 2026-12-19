@@ -96,6 +96,8 @@ ap.add_argument("--kuyruk", type=float, default=0.35, help="yama ve --sadece pen
                 "sonraki satırın nefesine girmez")
 ap.add_argument("--yalniz_lead", action="store_true", help="--lead_kaydet yazıldıktan sonra dur: stüdyo işlemleri, altyapı ve karışım "
                 "yapılmaz (çok tekrarlı kayıtta her tekrar için bir kez çalışır; kayit_sec.py bunu kullanır)")
+ap.add_argument("--yama_sessiz", type=float, default=8.0, help="ana kayıtta yamanın yerindeki satırlar şarkının ortanca satırından bu kadar dB "
+                "kısıksa (orada söylenmemiş) yama onlara değil bölümün öbür satırlarına, yoksa bütün şarkıya eşitlenir")
 ap.add_argument("--yama", action="append", default=[], help="'DOSYA=V1c,V1d': ana kayıttaki bu satırların yerine --lead_kaydet ile "
                 "yazılmış yeni kaydı koy (ses seviyesi ana kayda eşitlenir). Birden çok verilebilir")
 ap.add_argument("--hava", type=float, default=0.0, help="6,5 kHz üstünü bu kadar dB aç (ıslık kesiciden önce; telefon kaydında 3). Kontrol: vokal kanalında 6-10 kHz payı hitlerde 0,02 (0,02-0,03), 10 kHz üstü 0,01")
@@ -360,10 +362,13 @@ for yama in A.yama:                                                          # y
     my = studyo.pencere(yama_pencere(idx), N, FS, 0.04)
     mt = pyln.Meter(FS); gur = lambda y, i: mt.integrated_loudness(y[int(lines[i][2] * FS):int(lines[i][3] * FS)])
     yen = [v for v in (gur(yl[0], i) for i in idx) if np.isfinite(v)]
-    ana = [v for v in (gur(lead, i) for i in idx) if np.isfinite(v)]           # önce yerine geçtiği eski satırlar
+    tum = [v for v in (gur(lead, i) for i in range(len(lines))) if np.isfinite(v)]
+    alt = np.median(tum) - A.yama_sessiz if tum else -np.inf                   # bunun altı: orada söylenmemiş (fısıltı/boşluk/sızıntı);
+    duy = lambda ii: [v for v in (gur(lead, i) for i in ii) if np.isfinite(v) and v >= alt]  # ona eşitlemek yamayı da gömer
+    ana = duy(idx)                                                             # önce yerine geçtiği eski satırlar (19 Aralık 5: açılış -18 dB)
     if not ana:                                                                # ana kayıtta söylenmemişse aynı bölümün öbür satırları
         bol = {lines[i][0] for i in idx}
-        ana = [v for v in (gur(lead, i) for i in range(len(lines)) if lines[i][0] in bol and i not in idx) if np.isfinite(v)]
+        ana = duy([i for i in range(len(lines)) if lines[i][0] in bol and i not in idx]) or tum
     g = 10 ** ((np.median(ana) - np.median(yen)) / 20) if ana and yen else 1.0
     lead = (lead * (1 - my) + yl[0] * g * my).astype(np.float32); ses_s = ses_s * (1 - my) + yl[1] * my
     print(f"yama: {os.path.basename(yol)} -> {', '.join(lines[i][1][:24] for i in idx)} ({20 * np.log10(g):+.1f} dB)")

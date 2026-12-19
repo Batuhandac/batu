@@ -39,6 +39,8 @@ Puan (0-100), ağırlıklar ölçüm değil benim seçimim; sonradan düzeltilem
   temiz 5   kırpma yok ve satır öncesi gürültü satırın en az 30 dB altında
 İlk iki tekrarın puanı 5'ten yakınsa araç seçmez, "kulak" diye işaretler: ikisini dinleyip karar verilir. Gülerek ya da
 konuşur gibi söylenen tekrarı araç ayırt edemez; o satırlarda seçim her zaman kulakla.
+Oktav: perde puanı oktavdan bağımsız olduğundan bir oktav kalın söylenmiş tekrar da yüksek puan alabilir. tara her satırın
+oktavını yazar; sec çoğunluktan farklı oktavdaki dosyayı ayırır ve bunu yazar (--oktav_serbest ile alınır).
 Kayıt ve çıktıları depo dışında kalmalı (depo herkese açık).
 """
 import argparse, json, os, subprocess, sys
@@ -163,14 +165,16 @@ def tara(A):
             for m, na, nb, si in l["ns"]:
                 i0, i1 = max(cer(na), 0), min(cer(nb), nu)
                 hece.setdefault(si, []).append((m, i0, i1))
-            soylenen, dev = 0, []
+            soylenen, dev, okt = 0, [], []
             for si, ns in hece.items():
                 v = sum(int(vu[i0:i1].sum()) for _, i0, i1 in ns); n = sum(i1 - i0 for _, i0, i1 in ns)
                 e = max((zarf[i0:i1].max() if i1 > i0 else -120) for _, i0, i1 in ns)
                 if n and (v >= 3 or e > duzey - 12): soylenen += 1                    # perdeli ya da duyulur (ünsüz ağırlıklı kısa hece)
                 for m, i0, i1 in ns:
                     seg = su[i0:i1]; seg = seg[~np.isnan(seg)]
-                    if len(seg) >= 3: dev.append(100 * (((np.median(seg) - m - A.ton) + 6) % 12 - 6))
+                    if len(seg) >= 3:
+                        dev.append(100 * (((np.median(seg) - m - A.ton) + 6) % 12 - 6))
+                        okt.append(np.median(seg) - m - A.ton)                         # oktav dahil fark (yarım ses)
             ilk = hece[0]; sonn = l["ns"][-1]
             ilk_db = max(zarf[i0:i1].max() for _, i0, i1 in ilk if i1 > i0) - duzey if any(i1 > i0 for _, i0, i1 in ilk) else -30
             s1 = min(cer(sonn[2]), nu); s0 = max(s1 - 20, cer(sonn[1]))
@@ -194,7 +198,8 @@ def tara(A):
             o = {"soz": round(soz, 2), "duyulan": duyulan, "hece": soylenen / l["hece"], "zaman_ms": bd * 10, "ilk_db": round(float(ilk_db), 1), "son_db": round(son_db, 1),
                  "aralik_st": round(soy, 1), "yazili_st": round(yaz, 1), "perde_ok": float(np.mean(np.abs(dev) <= 50)) if dev else 0.0,
                  "perde_ort": round(float(np.median(np.abs(dev))), 0) if dev else None, "snr_db": round(duzey - gur, 1),
-                 "kirpma": int(kirp[a:b].sum()), "duzey_db": round(duzey, 1)}
+                 "kirpma": int(kirp[a:b].sum()), "duzey_db": round(duzey, 1),
+                 "oktav": int(round(float(np.median(okt)) / 12)) if okt else None}
             parca = {"hece": o["hece"], "soz": soz_puan(soz), "canli": min(1.0, soy / (0.8 * yaz)), "zaman": max(0.0, 1 - abs(bd * 10) / 250),
                      "son": float(np.clip(1 - (-son_db - 6) / 12, 0, 1)), "ilk": float(np.clip(1 - (-ilk_db - 3) / 9, 0, 1)),
                      "perde": o["perde_ok"], "temiz": float(o["kirpma"] == 0 and o["snr_db"] >= 30)}
@@ -209,7 +214,8 @@ def tara(A):
     print(f"{A.ad}: {len(tekrarlar)} tekrar bulundu ({out['sure']} sn kayıt)")
     for T in tekrarlar:
         print(f"  {T['sira']}. tekrar, kaydın {T['kayit_bas']:.1f}. saniyesi: " +
-              " ".join(f"#{i}:{o['puan']:.0f}" if o["soz"] >= SOZ_ESIK else f"#{i}:başka söz" for i, o in T["satir"].items()))
+              " ".join(f"#{i}:sessiz" if i in sessiz_satirlar(T) else f"#{i}:{o['puan']:.0f}" if o["soz"] >= SOZ_ESIK else f"#{i}:başka söz"
+                       for i, o in T["satir"].items()))
 
 
 def es_satirlar(Z, i, tol=0.03):
@@ -222,16 +228,49 @@ def es_satirlar(Z, i, tol=0.03):
     return out
 
 
+SESSIZ_DB = 20.0
+def sessiz_satirlar(T):
+    """Tekrarın ortanca satır düzeyinden SESSIZ_DB'den fazla kısık satırlar: orada söylenmemiş. Hece ve perde puanı
+    satırın kendi düzeyine göre ölçüldüğünden boş satır da yüksek puan alabiliyor; "Ah…" gibi kısa nidalarda söz
+    denetimi de yok (19 Aralık 5: söylenmemiş iki "Ah…" 70 ve 78 puanla seçilmişti)."""
+    d = [o["duzey_db"] for o in T["satir"].values() if o.get("duzey_db") is not None and o.get("soz", 1.0) >= SOZ_ESIK]
+    if len(d) < 3: return set()
+    alt = float(np.median(d)) - SESSIZ_DB
+    return {i for i, o in T["satir"].items() if o.get("duzey_db") is not None and o["duzey_db"] < alt}
+
+
 def sec(A):
     Z = json.load(open(A.zamanlama or os.path.join(A.sarki, "zamanlama_orijinal.json"), encoding="utf-8"))
     aday = {}                                                                         # söylenen satır -> [(puan, dosya adı, tekrar, J, T, o)]
     for yol in A.tara:
         J = json.load(open(yol, encoding="utf-8"))
         for T in J["tekrarlar"]:
+            for i in sessiz_satirlar(T):                                              # puanı yüksek ama orada ses yok: aday değil
+                print(f"{J['ad']} {T['sira']}. tekrar #{i}: söylenmemiş (düzey {T['satir'][i]['duzey_db']:.0f} dB), aday değil")
             for i, o in T["satir"].items():
+                if i in sessiz_satirlar(T): continue
                 p = yeniden_puan(o, Z["satirlar"][int(i)]["text"])
                 if p > 0 or (len(duz(Z["satirlar"][int(i)]["text"])) < 4 and o.get("soz", 1.0) >= SOZ_ESIK):
                     aday.setdefault(int(i), []).append((p or o["puan"], J["ad"], T["sira"], J, T, o))
+    # Oktav denetimi: perde puanı oktavdan bağımsız, bu yüzden bir oktav kalın söylenmiş tekrar da yüksek puan alır ve
+    # satır satır karışınca ses oktav atlar (19 Aralık 5: tam şarkının ilk turu öbür ikisinden bir oktav alçaktı).
+    # Her dosyanın oktavı satırlarının ortancası; çoğunluk oktavından farklı dosya ana sese ve çift sese girmez.
+    dosya_okt = {}
+    for yol in A.tara:
+        J = json.load(open(yol, encoding="utf-8"))
+        ok = [o["oktav"] for T in J["tekrarlar"] for o in T["satir"].values() if o.get("oktav") is not None and o["soz"] >= SOZ_ESIK]
+        if ok: dosya_okt[J["ad"]] = int(np.median(ok))
+    if len(set(dosya_okt.values())) > 1 and not A.oktav_serbest:
+        sayi = {}
+        for ad, k in dosya_okt.items():
+            sayi[k] = sayi.get(k, 0) + sum(1 for v in aday.values() for x in v if x[1] == ad)
+        cogun = max(sayi, key=sayi.get)
+        disari = {ad for ad, k in dosya_okt.items() if k != cogun}
+        for ad in sorted(disari):
+            print(f"{ad}: öbürlerinden {abs(dosya_okt[ad] - cogun)} oktav {'alçak' if dosya_okt[ad] < cogun else 'yüksek'} söylenmiş; "
+                  f"ana sese ve çift sese alınmadı (karıştırmak için --oktav_serbest)")
+        aday = {i: [x for x in v if x[1] not in disari] for i, v in aday.items()}
+        aday = {i: v for i, v in aday.items() if v}
     os.makedirs(A.kes, exist_ok=True)
     plan, kesim, tablo, kullanilan = {}, {}, [], {}
     bas = lambda i: satir_bilgi(Z, i)["bas"]
@@ -314,6 +353,7 @@ s.add_argument("--nefes", type=float, default=0.45, help="satır öncesi nefes p
 s.add_argument("--yerinde", type=float, default=3.0, help="bir yerin kendi kaydına verilen ek puan: nakarat 3'ün kaydı nakarat 3'te kalsın, "
                "ama aynı ezgideki başka yerin tekrarı bundan daha iyiyse (ör. sözü daha net) o gelsin")
 s.add_argument("--kuyruk", type=float, default=0.9, help="satır sonundan sonra alınan pay, sn (vokal_isle.py --kuyruk): uzatılan son hece kesilmesin")
+s.add_argument("--oktav_serbest", action="store_true", help="başka oktavda söylenmiş dosyaları da kullan (bilerek oktav çift sesi için)")
 s.add_argument("--fark", type=float, default=10.0, help="en iyiden en çok bu kadar puan düşük tekrar başka nakarata ana ses olabilir")
 s.add_argument("--ek", default="", help="her --lead_kaydet çalıştırmasına eklenecek akort argümanları (ör. \"--ust 180 --esik 30 --kalan 10 --sertlik_nakarat 1.0 --son_serbest 1\")")
 A = ap.parse_args()

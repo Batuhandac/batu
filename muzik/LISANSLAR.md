@@ -25,4 +25,5 @@ Altyapıdaki her ses ya tarafımızdan sentezlendi ya da ticari şarkıda kullan
 - **v3'te kullanılıp v4'te çıkanlar:** FreePats "Upright Piano KW" piyano ve "Spanish Classical Guitar" naylon gitar (ikisi de CC0 1.0). 18 Aralık'ta hype düzeninde geri döndüler.
 - **CC0 ne demek:** Ses kamu malı. Ticari şarkıda kullanılabilir, isim vermek bile gerekmez. Örnekleri `araclar/ornekleri_indir.sh` indirir; depoya konmuyor (yaklaşık 110 MB).
 - **Rehber vokal yayına girmez.** Yayındaki vokal senin sesin olacak. MBROLA'nın ve Piper dfki sesinin lisansı ticari kullanıma izin vermiyor; iki rehber vokal de sadece prova için.
+- **Araç olarak kullanılan modeller:** kaydı hoparlör sızıntısından temizlerken Demucs (htdemucs, Meta, MIT lisansı) kullanılıyor. Şarkıya ondan ses girmiyor; yalnız senin kaydını ayırıyor. Model depoya konmuyor. Yankı azaltma için denenen `nara_wpe` (MIT) kullanılmadı.
 - **Gerçek prodüksiyonda** (FL Studio, elektrocu arkadaş) eklenecek her sample'ın lisansı bu tabloya yazılsın.
