@@ -1,0 +1,267 @@
+<REAPER_PROJECT 0.1 "7.0" 0
+  RIPPLE 0
+  CURSOR 31.117
+  ZOOM 12 0 0
+  LOOP 1
+  RECORD_PATH "Kayitlar/3_B_Nakarat" ""
+  <RECORD_CFG
+    ZXZhdxgAAQ==
+  >
+  TEMPO 94.0 4 4
+  SELECTION 31.117 64.851
+  SELECTION2 31.117 64.851
+  MARKER 1 0.000 "Açılış" 1
+  MARKER 1 10.213 "" 1
+  MARKER 2 10.213 "Kıta 1" 1
+  MARKER 2 30.638 "" 1
+  MARKER 3 30.638 "Nakarat öncesi" 1
+  MARKER 3 35.745 "" 1
+  MARKER 4 35.745 "Nakarat" 1
+  MARKER 4 56.170 "" 1
+  MARKER 5 56.170 "Nakarat sonrası" 1
+  MARKER 5 66.383 "" 1
+  MARKER 6 66.383 "Kıta 2" 1
+  MARKER 6 86.809 "" 1
+  MARKER 7 86.809 "Nakarat öncesi" 1
+  MARKER 7 91.915 "" 1
+  MARKER 8 91.915 "Nakarat" 1
+  MARKER 8 112.340 "" 1
+  MARKER 9 112.340 "Nakarat sonrası" 1
+  MARKER 9 122.553 "" 1
+  MARKER 10 122.553 "Köprü" 1
+  MARKER 10 132.766 "" 1
+  MARKER 11 132.766 "Son nakarat" 1
+  MARKER 11 153.191 "" 1
+  MARKER 12 153.191 "Kapanış" 1
+  MARKER 12 163.404 "" 1
+  <TRACK
+    NAME "Altyapı"
+    VOLPAN 1 0 -1 -1 1
+    REC 0 0 0 0 0 0 0 0
+    NCHAN 2
+    <ITEM
+      POSITION 0
+      LENGTH 168.404
+      LOCK 1
+      NAME "altyapı"
+      <SOURCE WAVE
+        FILE "Ses/altyapi_sol.wav"
+      >
+    >
+  >
+  <TRACK
+    NAME "Söz"
+    VOLPAN 1 0 -1 -1 1
+    REC 0 0 0 0 0 0 0 0
+    <ITEM
+      POSITION 0.479
+      LENGTH 4.449
+      LOCK 1
+      NAME 'Utanmasam arıycam, "gel" dicem sana'
+    >
+    <ITEM
+      POSITION 5.426
+      LENGTH 4.768
+      LOCK 1
+      NAME "Kapına gelicem, hiçbi' şey olmamış gibi"
+    >
+    <ITEM
+      POSITION 10.532
+      LENGTH 4.608
+      LOCK 1
+      NAME "Engeli kaldırdım, belki yazarsın diye"
+    >
+    <ITEM
+      POSITION 15.638
+      LENGTH 4.609
+      LOCK 1
+      NAME `Çocuklara "geçti" dedim ama bi' türlü geçmedi`
+    >
+    <ITEM
+      POSITION 21.064
+      LENGTH 4.289
+      LOCK 1
+      NAME 'Her gece "özledim" yazıp yazıp siliyorum'
+    >
+    <ITEM
+      POSITION 25.851
+      LENGTH 3.492
+      LOCK 1
+      NAME "Kafam güzel yine, elimde telefonum"
+    >
+    <ITEM
+      POSITION 30.638
+      LENGTH 2.534
+      LOCK 1
+      NAME "Adın ekranda, bakıyorum"
+    >
+    <ITEM
+      POSITION 33.670
+      LENGTH 2.056
+      LOCK 1
+      NAME "Bi' basamıyorum şu tuşa"
+    >
+    <ITEM
+      POSITION 36.223
+      LENGTH 4.449
+      LOCK 1
+      NAME 'Utanmasam arıycam, "gel" dicem sana'
+    >
+    <ITEM
+      POSITION 41.170
+      LENGTH 4.768
+      LOCK 1
+      NAME "Kapına gelicem, hiçbi' şey olmamış gibi"
+    >
+    <ITEM
+      POSITION 46.436
+      LENGTH 4.290
+      LOCK 1
+      NAME "Utanmasam sevicem seni eskisi gibi"
+    >
+    <ITEM
+      POSITION 51.223
+      LENGTH 4.928
+      LOCK 1
+      NAME "Gözlerine bakıcam, hiçbi' şey olmamış gibi"
+    >
+    <ITEM
+      POSITION 56.809
+      LENGTH 3.491
+      LOCK 1
+      NAME "Ah…"
+    >
+    <ITEM
+      POSITION 61.915
+      LENGTH 1.736
+      LOCK 1
+      NAME "Bi' utanmasam"
+    >
+    <ITEM
+      POSITION 66.702
+      LENGTH 4.449
+      LOCK 1
+      NAME "Sizin ordan geçemem, yolumu değiştirdim"
+    >
+    <ITEM
+      POSITION 71.809
+      LENGTH 4.608
+      LOCK 1
+      NAME 'Annem seni sordu dün, "bilmem" dedim, bilmez miyim'
+    >
+    <ITEM
+      POSITION 77.234
+      LENGTH 4.130
+      LOCK 1
+      NAME "Sen de bakıyor musun eski fotoğraflara?"
+    >
+    <ITEM
+      POSITION 82.021
+      LENGTH 4.449
+      LOCK 1
+      NAME "Ben silemedim, canım yanıyor hâlâ"
+    >
+    <ITEM
+      POSITION 86.809
+      LENGTH 2.534
+      LOCK 1
+      NAME "Son görülmen az önce"
+    >
+    <ITEM
+      POSITION 89.681
+      LENGTH 2.374
+      LOCK 1
+      NAME "son görüşmemiz geçen sene"
+    >
+    <ITEM
+      POSITION 92.394
+      LENGTH 4.449
+      LOCK 1
+      NAME 'Utanmasam arıycam, "gel" dicem sana'
+    >
+    <ITEM
+      POSITION 97.340
+      LENGTH 4.769
+      LOCK 1
+      NAME "Kapına gelicem, hiçbi' şey olmamış gibi"
+    >
+    <ITEM
+      POSITION 102.606
+      LENGTH 4.290
+      LOCK 1
+      NAME "Utanmasam sevicem seni eskisi gibi"
+    >
+    <ITEM
+      POSITION 107.394
+      LENGTH 4.927
+      LOCK 1
+      NAME "Gözlerine bakıcam, hiçbi' şey olmamış gibi"
+    >
+    <ITEM
+      POSITION 112.979
+      LENGTH 3.491
+      LOCK 1
+      NAME "Ah…"
+    >
+    <ITEM
+      POSITION 118.085
+      LENGTH 1.736
+      LOCK 1
+      NAME "Bi' utanmasam"
+    >
+    <ITEM
+      POSITION 122.872
+      LENGTH 4.130
+      LOCK 1
+      NAME "Büyük konuştum, haklıydın"
+    >
+    <ITEM
+      POSITION 127.979
+      LENGTH 4.449
+      LOCK 1
+      NAME `Bi' "naber" yaz, yeter bana`
+    >
+    <ITEM
+      POSITION 133.245
+      LENGTH 4.449
+      LOCK 1
+      NAME 'Utanmasam arıycam, "gel" dicem sana'
+    >
+    <ITEM
+      POSITION 138.191
+      LENGTH 4.769
+      LOCK 1
+      NAME "Kapına gelicem, hiçbi' şey olmamış gibi"
+    >
+    <ITEM
+      POSITION 143.457
+      LENGTH 4.290
+      LOCK 1
+      NAME "Utanmasam sevicem seni eskisi gibi"
+    >
+    <ITEM
+      POSITION 148.404
+      LENGTH 4.768
+      LOCK 1
+      NAME "Hiç gitmemiş gibi, hiçbi' şey olmamış gibi"
+    >
+    <ITEM
+      POSITION 153.830
+      LENGTH 3.491
+      LOCK 1
+      NAME "Ah…"
+    >
+    <ITEM
+      POSITION 158.936
+      LENGTH 2.375
+      LOCK 1
+      NAME "Bi' utanmasam"
+    >
+  >
+  <TRACK
+    NAME "Vokal"
+    VOLPAN 1 0 -1 -1 1
+    REC 1 0 0 0 0 0 0 0
+    NCHAN 2
+  >
+>
