@@ -558,6 +558,28 @@ Son karışımın on ölçüsünden dokuzu hit bandında, tepe/ortalama oranı b
 
 **Sınırlar.** Altyapıyı dizüstü hoparlöründen çalıp kaydetmek tavanı belirliyor: ayrıştırıcı kalan sızıntıyı siliyor ama yer yer sesin rengine dokunuyor. Seçicinin "kulak" diye işaretlediği zayıf satırlar var (iki tur birbirine yakın ve ikisi de orta puanlı). Kulaklıkla bu birkaç satırın yeniden söylenmesi en büyük farkı yapar.
 
+## 6n. 19 Aralık (6): kasıntısız ses, yeni altyapı
+
+Kullanıcı son hali dinledi: ses "irite edici", söyleyiş "kasıntı", giriş "sert, müziksiz gibi" ve ince; cümleler yanlış yerden bölünüyor. İstediği: müzikle oturan, önde, yapay durmayan ama profesyonel akortlu bir ses ve daha kaliteli çalgı, beat ve pad. Kendi sesinin yapay zekâ hâliyle küçük rötuşlara da izin verdi; dağıtımcı sorarsa yapay zekâ kullanımı doğru beyan edilecek (önce kendi kayıtlarından gelen çözümler deneniyor).
+
+**Sesin neden kasıntı duyulduğu.** Ham kayıtlar aslında oldukça akıcı (cümle içinde kopma az). Kasıntının bir kısmı işlemeden geliyordu: nakaratta sert akort, hece eşitleme ve fazla parlak tiz. 4–10 kHz payı hit vokallerinin yaklaşık iki katıydı.
+
+**Yapılanlar:**
+1. *Akort yumuşadı.* Nakarat sertliği yarıya indi. Hece eşitleme de yarıdan aza indi. Dikkat: yamalar (başka turdan gelen satırlar) seçicinin hazırladığı dosyalarda akortlanmış geliyor. Ana çalıştırmada sertliği değiştirmek onlara dokunmuyor, yama dosyaları yeni ayarla yeniden üretilmeli.
+2. *Tiz hit vokallerinin dağılımına indi.* Hava katmanı kapandı. 5 ve 8 kHz kısıldı. 2–10 kHz payları hit ortancasına oturdu. 1–2 kHz'deki eksik dizüstü mikrofonundan geliyor, işlemeyle tam kapanmıyor.
+3. *Ses biraz öne alındı.* Vokal ile geri kalanın farkı hit ortancasında. Bandın "önde" tarafına yakın.
+4. *Yamada tını eşleme (`vokal_isle.py --yama_renk`).* Stüdyodaki EQ Match gibi çalışıyor. Yamanın uzun süreli tayfı, ana kaydın duyulan satırlarınınkine üçte bir oktavlık yumuşatmayla eşitleniyor. Sınır ±dB, 90 Hz altına ve 12 kHz üstüne dokunulmuyor. Başka turdan gelen satır artık ayrı mikrofondan gelmiş gibi durmuyor.
+5. *Satır başına gövde, tiz ve düzey (`--satir "#0:govde=3,tiz=-3,son_db=-3"`).* Zincirin sonunda, o satırın penceresinde 200 Hz gövde ve 4,5 kHz üstü ayarlanıyor. İnce ve sert duyulan açılış için.
+6. *Eski seçici çıktısında oktav uyarısı.* La turları Mac turlarına göre bir oktav alçak söylenmiş. Satır satır karışınca ses oktav atlıyor. Oktav bilgisi olmayan eski `tara` çıktısı karışınca `kayit_sec.py sec` artık uyarıyor. Bu yüzden iki ayrı tam sürüm hazırlandı, satırlar karıştırılmadı: biri yalnız La turlarından (Sol'e indirilmiş, kalın), biri yalnız Mac turlarından (orta).
+
+**Altyapı (`hype.py`, ortam değişkenleriyle; ayrıntı ve lisanslar `../LISANSLAR.md`).**
+1. *Davul kaydedilmiş tek vuruşlardan.* Hazır döngü yok, kalıplar aynı. Her vuruş, hitlerin davul kanalında ölçülen sönüme kısıldı. Kick'in alt bölgesindeki 10 dB ve 20 dB düşüş süreleri hit hedefiyle aynı.
+2. *808'in tınısı kaydedilmiş bir 808'den.* Tek devirlik dalga tablosu kullanılıyor; perde, kayma ve zarf bizim notalarımızdan. Telefon hoparlöründe duyulan ikinci harmonik artık güçlü.
+3. *Pad testere sentezi yerine kaydedilmiş bir pad.* Bölümlerin süzgeci korunuyor.
+4. *Açılış, kıtalar ve köprüde Rhodes.* Açılış ve kıtalarda tutulan yumuşak akorlar, köprüde piyanonun yerinde. Açılışın "telefon hoparlörü" süzgeci de açıldı.
+
+Aynı vokalle eski ve yeni altyapı karşılaştırıldı (nakarat penceresi, hit önizlemeleri biçiminde). Eski altyapıda on ölçünün altısı bantta: alt bölge ince, 90–300 Hz kalın, tepe/ortalama yüksek. Yeni altyapıda sekizi bantta, bu üçü de bandın içinde. Dışarıda kalanlar: stereo genişlik hitlerden biraz dar, mono uyumu hitlerden iyi.
+
 ## 7. Yeniden çalıştırmak için
 
 ```

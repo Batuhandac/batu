@@ -27,6 +27,9 @@ Düzen (tempo 94 sabit; "hız" hissi davul kalıbıyla değişir):
     başlayıp arayarak biter.
 Bütün davul, 808, telli, pad, zil, efekt ve telefon sesleri sesler.py'de sentezlenir; naylon gitar ve piyano FreePats (CC0),
 klarnet FreePats, pizzicato / yaylı / koro FluidR3 GM (MIT). Ezgiler şarkının kendi ezgisinden türetilir.
+19 Aralık: kaydedilmiş sesler isteğe bağlı (örnekler depoda yok; ornekleri_indir.sh indirir ve değişkenleri yazar):
+  DAVUL_ORNEK (SampleRadar trap tek vuruşları), ORNEK_808 + SURUS_808 (808 tınısı), PAD_SF2 (FreePats Synth Pad Bowed),
+  RHODES (jRhodes3d; açılış, kıtalar, köprü), INTRO_LP / INTRO_HP (açılış süzgeci). Verilmezse eski sentez düzeni çalar.
 """
 import sys, os, glob, json, subprocess
 import numpy as np, mido, soundfile as sf, pyloudnorm as pyln, pyworld as pw
@@ -91,7 +94,8 @@ def ekle(stem, sig, i, g=1.0):
     j = min(N, i + len(sig)); ST[stem][i:j] += sig[:j - i] * g
 def put(stem, sig, beat, g=1.0): ekle(stem, sig, smp(beat), g)
 def put_sn(stem, sig, sn, g=1.0): ekle(stem, sig, int(sn * FS), g)
-EV = {k: [] for k in ("nylon", "pizz", "yayli", "piyano", "klarnet", "koro", "elcirp", "elcirp2")}
+EV = {k: [] for k in ("nylon", "pizz", "yayli", "piyano", "klarnet", "koro", "elcirp", "elcirp2", "rhodes")}
+RHODES = os.environ.get("RHODES")      # 19 Aralık: jRhodes3d-mono klasörü (Jeff Learman; müzikte kullanımı CC0, örneklerin kendisi CC BY 4.0; depoda yok)
 def note(tr, b, d, m, v, jit=0.01):
     b = b + rng.normal(0, jit) if jit else b
     EV[tr].append((max(b, 0), d, int(m), int(np.clip(v + rng.integers(-6, 7), 1, 127))))
@@ -99,9 +103,39 @@ def note(tr, b, d, m, v, jit=0.01):
 # ---------- Davul ----------
 KICK, SNR, CLP, RIM = SS.kick(FS, rng), SS.snare(FS, rng), SS.clap(FS, rng), SS.rim(FS)
 HATS = [SS.hat(FS, rng) for _ in range(6)]; OHAT = SS.hat(FS, rng, acik=True)
+# 19 Aralık: kullanıcı "müziği aşırı kaliteli enstrüman, beat ve pad'le" istedi. DAVUL_ORNEK=<SampleRadar trap 'Drum_Hits' klasörü>
+# verilirse davul kaydedilmiş tek vuruşlardan kurulur (telifsiz, yeniden dağıtılamaz: depoda yok, LISANSLAR.md). Örnekler hitlerin
+# davul kanalında ölçülen sönüm hedeflerine kısılır (kick altı 23 ms'de 10 dB / 82 ms'de 20 dB; trampet 1-5 kHz 7 / 34 ms;
+# hi-hat 44 ms'de 10 dB). Hazır döngü (loop) kullanılmaz: yalnız tek vuruş, kalıplar bizim.
+DAVUL_ORNEK = os.environ.get("DAVUL_ORNEK")
+HAT_ORNEK = []
+def _ornek(ad, kuyruk_ms=None, bekle_ms=10, sure=None, perde=1.0):
+    y, fs_ = sf.read(os.path.join(DAVUL_ORNEK, ad), always_2d=True); y = y.mean(axis=1)
+    if fs_ != FS: y = resample_poly(y, FS, fs_)
+    if perde != 1.0: y = resample_poly(y, 1000, int(round(1000 * perde)))
+    k = np.flatnonzero(np.abs(y) > np.max(np.abs(y)) * 10 ** (-50 / 20)); y = y[k[0]:] if len(k) else y
+    t = np.arange(len(y)) / FS; tp = np.argmax(np.abs(y)) / FS + bekle_ms / 1000
+    if kuyruk_ms: y = y * np.where(t > tp, np.exp(-(t - tp) / (kuyruk_ms / 1000)), 1.0)
+    if sure: y = y[:int(sure * FS)]
+    r = min(int(0.008 * FS), len(y)); y[-r:] *= np.linspace(1, 0, r)
+    return y / (np.max(np.abs(y)) + 1e-12)
+if DAVUL_ORNEK:
+    KICK = _ornek(os.environ.get("KICK_ORNEK", "Kick_07.wav"), kuyruk_ms=float(os.environ.get("KICK_KUYRUK", "60")), bekle_ms=12, sure=0.3)
+    _a, _b = _ornek("Snare_Clap_Layer_02.wav", kuyruk_ms=70, sure=0.3), _ornek("Snare_02.wav", kuyruk_ms=60, sure=0.25)
+    SNR = np.pad(_a, (0, max(0, len(_b) - len(_a)))); SNR[:len(_b)] += 0.55 * _b; SNR = SNR / np.max(np.abs(SNR))
+    CLP = _ornek("Clap_02.wav", kuyruk_ms=45, sure=0.3)
+    RIM = _ornek("Rimshot_01.wav", kuyruk_ms=20, sure=0.12)
+    HAT_ORNEK = [_ornek(a, kuyruk_ms=90, bekle_ms=5, sure=0.2) for a in ("ClosedHat_04.wav", "ClosedHat_03.wav")]
+    HATS = [_ornek(a, kuyruk_ms=90, bekle_ms=5, sure=0.2, perde=p) for a, p in
+            (("ClosedHat_04.wav", 1.0), ("ClosedHat_03.wav", 1.0), ("ClosedHat_04.wav", 1.025), ("ClosedHat_03.wav", 0.98),
+             ("ClosedHat_04.wav", 0.985), ("ClosedHat_03.wav", 1.015))]
+    OHAT = _ornek("OpenHat_01.wav", kuyruk_ms=110, bekle_ms=20, sure=0.45)
+def hat_sesi(ton):
+    if not DAVUL_ORNEK: return SS.hat(FS, rng, ton=ton)
+    return _ornek(("ClosedHat_04.wav", "ClosedHat_03.wav")[_hk[0] % 2], kuyruk_ms=90, bekle_ms=5, sure=0.2, perde=ton)
 _hk = [0]
 def hh(b, v, ton=1.0):
-    sig = HATS[_hk[0] % 6] if ton == 1.0 else SS.hat(FS, rng, ton=ton); _hk[0] += 1
+    sig = HATS[_hk[0] % 6] if ton == 1.0 else hat_sesi(ton); _hk[0] += 1
     put("hat", sig, b + rng.normal(0, 0.005), v * rng.uniform(0.9, 1.05))
 def kk(b, v=0.9): put("kick", KICK, b, v)
 def tr(b, v=0.85, el=True):
@@ -251,10 +285,17 @@ def koro(name, v=60, bars=None):
 def piyano(name, v=62, bars=None):
     for i, (b, ch) in enumerate(chords_of(name)):
         if bars is not None and i not in bars: continue
-        r = S.p(S.ROOT[ch]); note("piyano", b, 3.9, r, v + 4, jit=0.006); note("piyano", b, 3.9, r + 12, v - 6, jit=0.006)
+        tr_ = "rhodes" if RHODES else "piyano"
+        r = S.p(S.ROOT[ch]); note(tr_, b, 3.9, r, v + 4, jit=0.006); note(tr_, b, 3.9, r + 12, v - 6, jit=0.006)
         sag = [S.p(x) + 12 for x in S.CH[ch][1:]]
         for x, d in ((0, 1.4), (1.5, 1.4), (3, 0.9)):
-            for m in sag: note("piyano", b + x, d, m, v if x == 0 else v - 8, jit=0.008)
+            for m in sag: note(tr_, b + x, d, m, v if x == 0 else v - 8, jit=0.008)
+def rhodes_akor(name, v=52, bars=None):
+    """Tutulan yumuşak akor (sol el kök, sağ el üçlü-beşli-oktav): açılışta ve kıtalarda eşliğe gövde verir; ritim gitarda kalır."""
+    for i, (b, ch) in enumerate(chords_of(name)):
+        if bars is not None and i not in bars: continue
+        r = S.p(S.ROOT[ch]); note("rhodes", b, 3.9, r, v, jit=0.006)
+        for m in [S.p(x) + 12 for x in S.CH[ch][1:]] + [r + 12]: note("rhodes", b + 0.02, 3.85, m, v - 6, jit=0.01)
 def klarnet_cevap(name):
     b = SEC[name][0] + 4 * (SEC[name][1] - 1)
     for x, d, nt in S.KLARNET: note("klarnet", b + x, d * 0.95, S.p(nt) - 12, 92 if x == 0 else 80, jit=0.008)
@@ -306,6 +347,7 @@ BRIDGE_DUR = STOPS_FULL[2][0]
 # Açılış: telefon titrer, kanca; naylon gitar + pad (süzgeçli)
 put_sn("tel", SS.titresim(FS, rng, 1), 0.0, 1.0)
 naylon("acilis", "parmak", 66); pad_bolum("acilis", 1200, 0.8)
+if RHODES: rhodes_akor("acilis", 56); rhodes_akor("verse1", 48); rhodes_akor("verse2", 46)     # 19 Aralık: "girişte müziksiz gibi" geri bildirimi
 ters_crash(SEC["verse1"][0], 0.3)
 # Kıta 1: yarım zaman; 808 baştan, davul 3. ölçüden, hi-hat 3. ölçüden
 naylon("verse1", "blok", 70); pad_bolum("verse1", 2000, 0.7)        # kıtada arpej yerine akor vuruşu: hitlerde eşlikte tek başına yürüyen ezgi yok
@@ -381,6 +423,29 @@ def render_events(events, sf2path, tag, program=0, gain="0.5"):
     y, _ = sf.read(wp, always_2d=True); y = y.mean(axis=1)
     return np.pad(y, (0, max(0, N - len(y))))[:N]
 
+_RH = {}
+def _rh_ornek(m, v):
+    kok = (29, 35, 40, 45, 50, 55, 59, 62, 65, 71, 76, 81, 86, 91, 96)
+    r = min(kok, key=lambda k: (abs(k - m), k > m))
+    kat = 5 if v < 45 else 4 if v < 72 else 3 if v < 95 else 2 if v < 115 else 1     # _5 en yumuşak katman (SFZ: lovel 1)
+    for kk in (kat, kat + 1, kat - 1, kat + 2, kat - 2):
+        p = glob.glob(os.path.join(RHODES, f"A_{r:03d}__*_{kk}.flac"))
+        if p: break
+    if (p[0], m) not in _RH:
+        y, fs_ = sf.read(p[0], always_2d=True); y = y.mean(axis=1)[:int(9 * fs_)]
+        adim = fs_ / FS * 2 ** ((m - r) / 12)                       # perde kaydırma: en çok ±3 yarım ses, doğrusal ara değer yeter (yumuşak tını)
+        _RH[(p[0], m)] = np.interp(np.arange(0, len(y) - 1, adim), np.arange(len(y)), y)
+    return _RH[(p[0], m)]
+def render_rhodes(events):
+    y = np.zeros(N)
+    if not RHODES: return y
+    for b, d, m, v in events:
+        sig = _rh_ornek(m, v); i = smp(b)
+        if i >= N: continue
+        n_ = min(len(sig), int((d * SPB + 0.5) * FS), N - i); env = np.ones(n_); r0 = int(d * SPB * FS)
+        if r0 < n_: env[r0:] = np.exp(-np.arange(n_ - r0) / (0.1 * FS))          # tuştan kalkınca sönüm (SFZ ampeg_release ~0,3 sn)
+        y[i:i + n_] += sig[:n_] * env * (0.6 + 0.4 * v / 127)
+    return y
 def render_saz():
     y = np.zeros(N)
     for b, d, m, g, trem in SAZ:
@@ -402,7 +467,23 @@ def render_riff_saz():
         i = smp(b + (rng.normal(0, 0.008) if j_ else 0.0))
         if i < N: jj = min(N, i + len(sig)); y[i:jj] += sig[:jj - i] * g
     return y
+PAD_SF2 = os.environ.get("PAD_SF2")     # 19 Aralık: kaydedilmiş pad (FreePats Synth Pad Bowed, CC0); verilmezse testere sentezi
+def render_events_st(events, sf2path, tag, program=0, gain="0.5"):
+    render_events(events, sf2path, tag, program, gain)
+    y, _ = sf.read(os.path.join(TMP, f"h_{tag}.wav"), always_2d=True); y = y.T
+    return np.pad(y, ((0, 0), (0, max(0, N - y.shape[1]))))[:, :N]
 def render_pad():
+    if PAD_SF2:
+        ev = [(b, d, m, int(np.clip(92 * g, 1, 127))) for b, d, nts, kesim, g in PAD for m in nts]
+        y = render_events_st(ev, PAD_SF2, "pad_sf2", gain="0.6")
+        # bölümün süzgeci (kesim) zamanla değişir: blok blok, süzgeç durumu taşınarak (tık olmasın)
+        kes = np.full(N, 2000.0)
+        for b, d, nts, kesim, g in PAD: kes[smp(b):smp(b + d)] = kesim * float(os.environ.get("PAD_KESIM_KAT", "1.6"))
+        out = np.zeros_like(y); blk = 1024; zi = np.zeros((1, 2, 2))
+        for k in range(0, N, blk):
+            sos = butter(2, min(kes[k], 16000), "lp", fs=FS, output="sos")
+            out[:, k:k + blk], zi = sosfilt(sos, y[:, k:k + blk], axis=-1, zi=zi)
+        return out
     y = np.zeros((2, N))
     for b, d, nts, kesim, g in PAD:
         for c in range(2):
@@ -416,7 +497,13 @@ def render_zil():
         if i < N: jj = min(N, i + len(sig)); y[i:jj] += sig[:jj - i] * g
     return y
 for b, sig, g in FX: put("fx", sig, b, g)
-b808 = SS.b808(FS, [(b * SPB, d * SPB, m, k or round(b, 3) in KAYAN) for b, d, m, k in B8], N)   # KAYAN: oktavdan geri inen ölçü başları
+# 19 Aralık: ORNEK_808=<wav> verilirse 808'in tınısı kaydedilmiş bir 808 vuruşundan (SampleRadar 808 Weight, tek devir dalga tablosu);
+# perde, kayma ve zarf yine bizim notalarımızdan. Verilmezse sinüs + doygunluk.
+_d808 = None
+if os.environ.get("ORNEK_808"):
+    _y8, _f8 = sf.read(os.environ["ORNEK_808"], always_2d=True); _d808 = SS.tek_devir(_y8.mean(axis=1), _f8, t=float(os.environ.get("ORNEK_808_T", "0.25")))
+b808 = SS.b808(FS, [(b * SPB, d * SPB, m, k or round(b, 3) in KAYAN) for b, d, m, k in B8], N, dalga=_d808,
+               surus=float(os.environ.get("SURUS_808", "2.8")))   # KAYAN: oktavdan geri inen ölçü başları
 
 stems = {k: ST[k] for k in ("kick", "snare", "hat", "fx", "tel")}
 _c = ST["clap"]; _d = int(0.009 * FS)
@@ -429,6 +516,7 @@ stems.update({
     "yayli": render_events(EV["yayli"], P_GM, "yayli", program=48),
     "koro": render_events(EV["koro"], P_GM, "koro", program=52),
     "piyano": render_events(EV["piyano"], P_PIANO, "piyano"),
+    "rhodes": render_rhodes(EV["rhodes"]),
     "klarnet": render_events(EV["klarnet"], P_CLAR, "klarnet"),
     "elcirp": (lambda a, b: np.stack([a + 0.25 * b, 0.25 * a + b]))(render_events(EV["elcirp"], P_PERC, "elcirp"), render_events(EV["elcirp2"], P_PERC, "elcirp2")),
     "saz": render_saz(), "pad": render_pad(), "zil": render_zil(),
@@ -461,7 +549,7 @@ duck = np.ones(N); idx = np.flatnonzero(np.diff(kenv.astype(int)) == 1)
 dl = int(0.24 * FS); dshape = 1 - 0.9 * np.exp(-np.arange(dl) / (0.05 * FS))
 for i in idx: duck[i:i + dl] = np.minimum(duck[i:i + dl], dshape[:len(duck[i:i + dl])])
 stems["bas808"] *= duck                       # kick anında alt bölge kick'in (hitlerde kick, bastan 19 dB önde; bizde 4-7 dB idi)
-for k in ("pad", "pizz", "yayli", "koro"): stems[k] = stems[k] * (0.8 + 0.2 * duck)
+for k in ("pad", "pizz", "yayli", "koro", "rhodes"): stems[k] = stems[k] * (0.8 + 0.2 * duck)
 # 18 Aralık (4): gitar vuruşları kick'le aynı ana düşüyor; eşlik kick'ten hemen sonra 1,5–3 dB yüksek ölçüldü (hitlerde 0). Gitar da biraz kısılır.
 _dg = np.ones(N); _dlg = int(0.4 * FS); _dsg = 1 - 0.9 * np.exp(-np.arange(_dlg) / (0.09 * FS))      # gitarın kısması daha uzun: tel 0,3 sn'de zaten 4 dB sönüyor
 for i in idx: _dg[i:i + _dlg] = np.minimum(_dg[i:i + _dlg], _dsg[:len(_dg[i:i + _dlg])])
@@ -488,6 +576,7 @@ CH = {   # zincir, pan, yankı gönderimi
     "yayli": (Pedalboard([HighpassFilter(180), LowpassFilter(9000), Chorus(rate_hz=0.4, depth=0.2, mix=0.4)]), -0.2, 0.35),
     "koro": (Pedalboard([HighpassFilter(220), Chorus(rate_hz=0.3, depth=0.25, mix=0.5)]), 0.2, 0.4),
     "piyano": (Pedalboard([HighpassFilter(70), Compressor(-18, 2, 10, 150)]), -0.1, 0.25),
+    "rhodes": (Pedalboard([HighpassFilter(90), PeakFilter(300, -2.0, 0.9), Compressor(-20, 2, 10, 150), Chorus(rate_hz=0.5, depth=0.12, mix=0.35)]), 0.2, 0.22),
     "klarnet": (Pedalboard([HighpassFilter(200), PeakFilter(1500, 1.5, 1), Compressor(-18, 2.5, 10, 120)]), 0.25, 0.3),
     "zil": (Pedalboard([HighpassFilter(400), Delay(delay_seconds=SPB * 0.75, feedback=0.25, mix=0.25)]), -0.4, 0.25),
 }
@@ -498,7 +587,7 @@ CH = {   # zincir, pan, yankı gönderimi
 TEPE = {"kick": 4.2, "snare": 3.2, "clap": -3.0, "elcirp": 0.5, "hat": -9.9}
 LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0,
          "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
-         "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0}
+         "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0}
 for _k in list(TEPE):
     if os.environ.get("TEPE_" + _k): TEPE[_k] = float(os.environ["TEPE_" + _k])
 for _k in list(LEVEL):                       # deneme sırasında tek tek oynatmak için: SEV_kick=-9 gibi
@@ -567,8 +656,9 @@ bus += wet_at(rev(send.astype(np.float32), FS), bus, 14)        # 10 LU'da "reve
 
 # Açılış süzgeci (telefon hoparlöründen çalıyor gibi) ve kapanışta kapanan süzgeç; köprü sonunda teyp durması
 i0, i1 = 0, smp(SEC["verse1"][0])
-lp = sosfilt(butter(2, 1000, "lp", fs=FS, output="sos"), bus[:, i0:i1], axis=-1)
-lp = sosfilt(butter(1, 250, "hp", fs=FS, output="sos"), lp, axis=-1)
+# 19 Aralık: "girişte müziksiz / sert" geri bildirimi; INTRO_LP / INTRO_HP ile süzgeç açılabilir (eski: 1000 / 250 Hz)
+lp = sosfilt(butter(2, float(os.environ.get("INTRO_LP", "1000")), "lp", fs=FS, output="sos"), bus[:, i0:i1], axis=-1)
+lp = sosfilt(butter(1, float(os.environ.get("INTRO_HP", "250")), "hp", fs=FS, output="sos"), lp, axis=-1)
 x = np.clip((np.arange(i1 - i0) - (i1 - i0 - int(0.25 * FS))) / int(0.25 * FS), 0, 1)       # son 0,25 sn'de açılır
 bus[:, i0:i1] = lp * (1 - x) + bus[:, i0:i1] * x
 t0, t1 = smp(SEC["tag"][0]), smp(SEC["tag"][0] + 8); blk = 1024; zi = np.zeros((1, 2, 2))

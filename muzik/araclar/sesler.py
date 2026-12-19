@@ -95,10 +95,25 @@ def ters_crash(fs, rng, sure=1.6):
 
 
 # ---------------- 808 ----------------
-def b808(fs, notalar, n, surme=0.09, surus=2.8, tau=1.1):
+def tek_devir(y, fs, t=0.25, P=2048, harmonik=24):
+    """Kaydedilmiş bir 808 vuruşundan tek devirlik dalga biçimi (dalga tablosu): t anındaki perde öz ilintiyle bulunur, iki devir
+    P noktaya örneklenip ortalanır, doğru akım ve 'harmonik' üstü atılır. b808(dalga=...) bu biçimi kaymalı osilatörde kullanır:
+    perde ve kayma bizim notalarımızdan, tını kayıttan gelir."""
+    from scipy.signal import resample
+    x = np.asarray(y, dtype=float)[int(t * fs):int((t + 0.15) * fs)]; x = x - x.mean()
+    ac = np.correlate(x, x, "full")[len(x) - 1:]; lo, hi = int(fs / 200), int(fs / 28)
+    per = lo + int(np.argmax(ac[lo:hi]))
+    i = int(np.argmax(np.diff(np.sign(x[:per])) > 0))              # yükselen sıfır geçişinden başla
+    tab = resample(x[i:i + 2 * per], 2 * P).reshape(2, P).mean(0)
+    X = np.fft.rfft(tab); X[0] = 0; X[harmonik + 1:] = 0; tab = np.fft.irfft(X, P)
+    return tab / (np.max(np.abs(tab)) + 1e-12)
+
+
+def b808(fs, notalar, n, surme=0.09, surus=2.8, tau=1.1, dalga=None):
     """notalar: [(başlangıç_sn, süre_sn, midi, kayma)] sıralı. Tek sürekli osilatör: kaymalı notada genlik sürer, perde bir önceki
     notadan 'surme' sn'de kayar (808 glide); kaymasız notada 4 ms kısılıp yeniden vurur, başta kısa perde vuruşu (tok ses).
-    Doygunluk (tanh) üst harmonik verir: telefon hoparlöründe de duyulsun."""
+    Doygunluk (tanh) üst harmonik verir: telefon hoparlöründe de duyulsun.
+    dalga: tek_devir() tablosu; verilirse sinüs yerine kaydedilmiş 808'in tınısı çalar (doygunluk 'surus' ile yine uygulanır)."""
     f = np.zeros(n); a = np.zeros(n); onceki = None
     for s, d, m, kay in sorted(notalar):
         i, j = int(s * fs), min(n, int((s + d) * fs))
@@ -116,7 +131,11 @@ def b808(fs, notalar, n, surme=0.09, surus=2.8, tau=1.1):
         r = min(int(0.03 * fs), j - i); a[j - r:j] *= np.linspace(1, 0, r)
         onceki = m
     ph = 2 * np.pi * np.cumsum(f) / fs
-    y = np.tanh(surus * (np.sin(ph) + 0.18 * np.sin(2 * ph))) / np.tanh(surus) * a
+    if dalga is not None:
+        P = len(dalga); osc = np.interp((ph / (2 * np.pi)) % 1.0 * P, np.arange(P + 1), np.append(dalga, dalga[0]))
+    else:
+        osc = np.sin(ph) + 0.18 * np.sin(2 * ph)
+    y = np.tanh(surus * osc) / np.tanh(surus) * a
     return _f(y, "lp", 3000, fs)
 
 

@@ -20,3 +20,18 @@ for f in glob.glob("*.7z"):
     with py7zr.SevenZipFile(f) as z: z.extractall("x")
 EOF
 find x -name "*.sf2"
+# 19 Aralık: hype.py'nin kaydedilmiş davul / 808 / pad / Rhodes sesleri (ortam değişkenleriyle açılır; ayrıntı ../LISANSLAR.md)
+# SampleRadar paketleri telifsiz ama yeniden dağıtılamaz: yalnız bu betikle indirilir, depoya ve başka yere konmaz.
+get "https://cdn.mos.musicradar.com/audio/samples/musicradar-trap-samples.zip" trap.zip
+get "https://cdn.mos.musicradar.com/audio/samples/musicradar-808-weight-samples.zip" 808w.zip
+for z in trap.zip 808w.zip; do python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall('x')" "$z"; done
+get "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SF2-20190719.7z" pad_bowed.7z
+python3 -c "import py7zr,sys; py7zr.SevenZipFile(sys.argv[1]).extractall('x')" pad_bowed.7z
+[ -d x/jRhodes3d ] || git clone -q --depth 1 https://github.com/sfzinstruments/jlearman.jRhodes3d x/jRhodes3d
+cat <<EOT
+hype.py için:
+  DAVUL_ORNEK="$PWD/x/musicradar-trap-samples/Drum_Hits"
+  ORNEK_808="$PWD/x/musicradar-808-weight-samples/Type D/808W_OneShot_D-01.wav" SURUS_808=1.8
+  PAD_SF2="$(find "$PWD/x" -name 'SynthPadBowed*.sf2' | head -1)"
+  RHODES="$PWD/x/jRhodes3d/jRhodes3d-mono"   INTRO_LP=2400 INTRO_HP=120
+EOT
