@@ -73,7 +73,8 @@ ap.add_argument("--oyuk", type=float, default=3.0, help="ses varken altyapının
 ap.add_argument("--vokal_db", type=float, default=0.0, help="vokali bu kadar dB aç (eksi: kıs). Temel: altyapının 2,5 LU üstü, rehberle aynı. Kontrol: vokal − geri kalan hitlerde -4,8 … -0,9 dB (araclar/dinle/vokal_olc.py)")
 ap.add_argument("--satir", default="", help="satıra özel ayar: 'V2c:sert=0.75,ust=800,db=1.5;V2d:...'. Anahtar satırın kodu "
                 "(V2c) ya da 'Bölüm/kod' (Açılış/C1). sert: o satırda autotune sertliği, ust: dokunulmayan sapma sınırı (cent), "
-                "db: o satırın sesi. Ör. kıtada melodiyi düz söylediğin satırlar yazılı melodiye çekilir")
+                "db: o satırın sesi; govde / tiz / son_db: zincirden sonra o satırda 200 Hz gövde, 4,5 kHz üstü ve son ses (dB; ör. ince "
+                "kalan açılışı dolgunlaştırıp müziğin içine almak için). Ör. kıtada melodiyi düz söylediğin satırlar yazılı melodiye çekilir")
 ap.add_argument("--satir_esitle", type=float, default=0.0, help="satırların seviyesini birbirine bu oranda yaklaştır (0 kapalı, 0,7 öneri; en çok ±4 dB)")
 ap.add_argument("--oda_kes", type=float, default=10.0, help="cümle sonlarında kaydın kendi oda yankısını bu kadar dB kıs (telefon kaydı için 10; stüdyo kaydında 0; studyo.kuyruk_kes)")
 ap.add_argument("--hece_esitle", type=float, default=0.0, help="satır içinde zayıf başlayan/erken sönen heceleri bu oranda aç (0 kapalı, 0,8 öneri; en çok +8 dB)")
@@ -98,6 +99,9 @@ ap.add_argument("--yalniz_lead", action="store_true", help="--lead_kaydet yazıl
                 "yapılmaz (çok tekrarlı kayıtta her tekrar için bir kez çalışır; kayit_sec.py bunu kullanır)")
 ap.add_argument("--yama_sessiz", type=float, default=8.0, help="ana kayıtta yamanın yerindeki satırlar şarkının ortanca satırından bu kadar dB "
                 "kısıksa (orada söylenmemiş) yama onlara değil bölümün öbür satırlarına, yoksa bütün şarkıya eşitlenir")
+ap.add_argument("--yama_renk", type=float, default=0.0, help="yamanın rengini ana kayda eşitle (stüdyodaki EQ Match): ortalama "
+                "tayflar 1/3 oktav yumuşatılıp karşılaştırılır, fark en çok bu kadar dB düzeltilir (0 kapalı; başka aygıtla "
+                "alınmış kayıttan yama için 6 öneri)")
 ap.add_argument("--yama", action="append", default=[], help="'DOSYA=V1c,V1d': ana kayıttaki bu satırların yerine --lead_kaydet ile "
                 "yazılmış yeni kaydı koy (ses seviyesi ana kayda eşitlenir). Birden çok verilebilir")
 ap.add_argument("--hava", type=float, default=0.0, help="6,5 kHz üstünü bu kadar dB aç (ıslık kesiciden önce; telefon kaydında 3). Kontrol: vokal kanalında 6-10 kHz payı hitlerde 0,02 (0,02-0,03), 10 kHz üstü 0,01")
@@ -344,6 +348,21 @@ if SADECE is not None:                                                        # 
 if A.lead_kaydet:
     sf.write(A.lead_kaydet, np.stack([lead, ses_s]).T.astype(np.float32), FS)
     if A.yalniz_lead: print("lead:", A.lead_kaydet); raise SystemExit(0)
+def renk_esitle(y, ref_sig, y_ar, ref_ar, sinir_db):
+    """y'nin y_ar aralıklarındaki ortalama tayfını ref_sig'in ref_ar aralıklarındakine yaklaştırır (EQ Match).
+    1/3 oktav yumuşatma, 200 Hz-5 kHz ortalamasına göre (düzey değişmez), fark en çok ±sinir_db; 90 Hz altı ve 12 kHz
+    üstüne dokunmaz (gürültü ve uğultu taşımasın)."""
+    from scipy.signal import welch, firwin2, fftconvolve
+    def ltas(s, ar):
+        p = np.concatenate([s[int(a * FS):int(b * FS)] for a, b in ar if b > a])
+        f, P = welch(p, FS, nperseg=4096); return f, P + 1e-14
+    f, Py = ltas(y, y_ar); _, Pr = ltas(ref_sig, ref_ar)
+    d = 10 * np.log10(Pr / Py)
+    lf = np.log2(np.maximum(f, 20.0)); sm = np.array([d[np.abs(lf - v) <= 1 / 6].mean() for v in lf])
+    orta = (f >= 200) & (f <= 5000); sm = sm - sm[orta].mean()
+    sm = np.clip(sm, -sinir_db, sinir_db); sm[(f < 90) | (f > 12000)] = 0.0
+    h = firwin2(2049, f / (FS / 2), 10 ** (sm / 20))
+    return fftconvolve(y, h, mode="same").astype(np.float32)
 def yama_pencere(idx):
     """Yamanın kapladığı aralıklar. --nefes verilmişse satır öncesi nefes de alınır; komşu satır başka kayıttan geliyorsa
     aradaki boşluk paylaşılır (önceki satırın kuyruğu en az 0,2 sn, sonraki satırın nefesi en az 0,15 sn)."""
@@ -371,6 +390,11 @@ for yama in A.yama:                                                          # y
     if not ana:                                                                # ana kayıtta söylenmemişse aynı bölümün öbür satırları
         bol = {lines[i][0] for i in idx}
         ana = duy([i for i in range(len(lines)) if lines[i][0] in bol and i not in idx]) or tum
+    if A.yama_renk:                                                            # renk eşitleme: başka aygıt/oda/perde
+        ref = [i for i in range(len(lines)) if i not in idx and np.isfinite(gur(lead, i)) and gur(lead, i) >= alt]
+        if ref and yen:
+            yl[0] = renk_esitle(yl[0], lead, [(lines[i][2], lines[i][3]) for i in idx], [(lines[i][2], lines[i][3]) for i in ref], A.yama_renk)
+            yen = [v for v in (gur(yl[0], i) for i in idx) if np.isfinite(v)]
     g = 10 ** ((np.median(ana) - np.median(yen)) / 20) if ana and yen else 1.0
     lead = (lead * (1 - my) + yl[0] * g * my).astype(np.float32); ses_s = ses_s * (1 - my) + yl[1] * my
     print(f"yama: {os.path.basename(yol)} -> {', '.join(lines[i][1][:24] for i in idx)} ({20 * np.log10(g):+.1f} dB)")
@@ -418,6 +442,12 @@ if A.eq:                                                                     # k
     lead = Pedalboard([PeakFilter(float(f), float(g), float(q)) for f, g, q in (t.split(":") for t in A.eq.split(";") if t.strip())])(lead[None, :].astype(np.float32), FS)[0]
 if A.sik: lead = studyo.sikistir(lead, FS, A.sik)                           # seviye oynaklığı ve tepe/ortalama hit bandına
 if A.islik: lead = studyo.sibilant(lead, FS, A.islik)                       # ıslık kesici: "ş/ç/s" (EQ ve doygunluktan sonra)
+for li in range(len(lines)):                                                 # --satir ... govde=, tiz=, son_db= (zincirden sonra:
+    gv, tz, sd = satir_ayar(li, "govde", 0.0), satir_ayar(li, "tiz", 0.0), satir_ayar(li, "son_db", 0.0)   # sürücü ve sıkıştırma geri almasın)
+    if not (gv or tz or sd): continue
+    w = studyo.pencere([(lines[li][2] - 0.25, lines[li][3] + 0.6)], len(lead), FS, 0.08)
+    y = Pedalboard([PeakFilter(200, gv, 0.8), HighShelfFilter(4500, tz)])(lead[None, :].astype(np.float32), FS)[0] * 10 ** (sd / 20)
+    lead = (lead * (1 - w) + y * w).astype(np.float32)
 if A.cift_nakarat is not None:                                               # çift ses bitmiş sesten (yamalar ve eşitleme dahil), iki yana
     gn = studyo.pencere([(ls - 0.05, le + 0.15) for sec, _, ls, le in lines if sec in ("Nakarat", "Son nakarat", "Nakarat sonrası")], len(lead), FS, 0.05)
     gk = studyo.pencere([(ls - 0.05, le + 0.15) for sec, _, ls, le in lines if sec not in ("Nakarat", "Son nakarat", "Nakarat sonrası", "Açılış", "Kapanış")], len(lead), FS, 0.05)

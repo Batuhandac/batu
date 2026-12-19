@@ -260,6 +260,10 @@ def sec(A):
         J = json.load(open(yol, encoding="utf-8"))
         ok = [o["oktav"] for T in J["tekrarlar"] for o in T["satir"].values() if o.get("oktav") is not None and o["soz"] >= SOZ_ESIK]
         if ok: dosya_okt[J["ad"]] = int(np.median(ok))
+    bilinmez = sorted({json.load(open(y, encoding="utf-8"))["ad"] for y in A.tara} - set(dosya_okt))
+    if bilinmez and dosya_okt:                                                        # eski tara çıktısında oktav yok: denetlenemez
+        print(f"UYARI: {', '.join(bilinmez)} için oktav bilgisi yok (eski tara çıktısı); oktav denetimi bu dosyaları "
+              f"karşılaştıramıyor. Oktavı farklı kayıtlar karışabilir: tara'yı yeniden çalıştır (19 Aralık 5)")
     if len(set(dosya_okt.values())) > 1 and not A.oktav_serbest:
         sayi = {}
         for ad, k in dosya_okt.items():
