@@ -582,6 +582,31 @@ Aynı vokalle eski ve yeni altyapı karşılaştırıldı (nakarat penceresi, hi
 
 Kullanıcı iki sürümü dinleyip kalın olanı (La turları) seçti. Onun yayın dosyası teslim kontrolündeki bütün ölçütleri geçti.
 
+## 6o. 19 Aralık (7): kalın sürümde kötü satırların düzeltilmesi
+
+Kullanıcı: girişten sona kadar kötü yerler var; eski kayıtlardan ya da kendi sesinin yapay zekâ hâlinden düzeltilsin.
+
+**Nasıl bulundu.** Her satır üç yerde konuşma tanıyıcıdan geçirildi: ham kayıtta, akortlu kuru lead'de ve tam karışımda. Kuru lead'lerde ayrıca dolu süre, beklenmeyen boşluk, yazılı ezgiye uzaklık ve düzey ölçüldü. Bulunanlar:
+1. Önceki master'daki güçlü 3 ve 5 kHz kısması, kuru lead'de anlaşılan satırları karışımda bozuyordu.
+2. Birkaç satırda seçilen tur zayıftı: giriş ikinci satırı, "Bi' basamıyorum şu tuşa", "Büyük konuştum".
+3. "Bi' 'naber' yaz, yeter bana" La turlarının hiçbirinde karışımda anlaşılmıyordu.
+4. İki "Ah…" neredeyse yalnız nefesti. Karışımda satır eşitleme onları kaldırınca oda gürültüsü de kalkıyordu.
+5. Bir nakarat "Bi' utanmasam"ı yazılı ezgiden belirgin uzaktı. Çift sesleriyle çatışıyordu.
+
+**Ne yapıldı.**
+1. Diğer turlardan satır adayları çıkarıldı: Do ve La turları, aynı oktav. Her satır için daha iyi okunan ve ezgide kalan tur seçildi.
+2. Nakaratta en temiz "Bi' utanmasam" öbür nakarata da kondu. Pop yapımında olağan bir yöntem. Aynı kopyadan iki ses üst üste gelmesin diye çift sesler yeniden dağıtıldı.
+3. Temiz "Ah…" aynı oturumdan diğer iki yere kondu. Çift sesleri de aynı kuralla değişti.
+4. "Bi' 'naber' yaz" Mac turundan alındı. O satır aynı oktavda söylenmiş, tını eşleme ile oturdu.
+5. Yapay zekâ ile ses dönüştürme de denendi: kendi sesinden, yerel çalışan bir model, dışarı ses gönderilmedi. Çıkan satırın tınısı komşu satırlara gerçek Mac kaydından daha uzak kaldı. Son karışımda yapay zekâ ile üretilmiş ses yok.
+6. Vokal EQ'su iki uç arasında ortaya alındı: anlaşılırlık ile hitlerin tiz dağılımı arasında. 2–6 kHz payı ve ağırlık merkezi bandın hemen üstünde kalıyor. Önceki master'dan açık, ilk kalın denemeden koyu.
+
+Cümle bölünmesi kelime zamanlarıyla da bakıldı. Seçilen turlarda duraklar yazılı ezginin duraklarıyla aynı yerde. "Silemedim"den sonraki es doğru yerde.
+
+Kısa, uzun ünlülü kancalarda ("Bi' utanmasam") konuşma tanıyıcı her sürümde zorlanıyor, Orta sürüm dahil. Orada seçim perdeye, dolu süreye ve temizliğe göre yapıldı.
+
+Yeni master teslim kontrolündeki bütün ölçütleri geçti. Vokalin önde duruşu hit bandında.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
