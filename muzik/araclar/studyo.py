@@ -84,6 +84,45 @@ def cift(v, fs, araliklar):
         out += pan2(d, -0.75 if kanal == 0 else 0.75)
     return out
 
+def hizala(ref, y, fs, araliklar, pay=0.2, pencere_ms=40, adim_ms=10, ara_ms=8):
+    """Çift sesi ana sese hizalar (stüdyoda VocAlign'ın işi). Başka tekrardan gelen çift ses ana sesten onlarca ms önde
+    ya da geride söylenmiş olur; üst üste binince ünsüzler bulanır, söz anlaşılmaz (19 Aralık 5: nakaratta 50-150 ms
+    kayma). Her aralıkta log-mel özniteliklerle alt dizi DTW'si ana sesin zamanını çift sese eşler, WSOLA bu eşlemeyle
+    çift sesi büker: perde ve tını çift sesin kendi, zamanlama ana sesin. Aralık dışı olduğu gibi kalır.
+    pay: çift ses ana sesten en çok bu kadar sn kayık aranır."""
+    import librosa
+    out = np.asarray(y, dtype=np.float64).copy()
+    H, W, tol = int(adim_ms * fs / 1000), int(pencere_ms * fs / 1000), int(ara_ms * fs / 1000)
+    win = np.hanning(W)
+    oz = lambda x: (lambda m: m - m.mean(axis=1, keepdims=True))(librosa.power_to_db(librosa.feature.melspectrogram(
+        y=x.astype(np.float32), sr=fs, n_fft=2048, hop_length=H, center=False, n_mels=40, fmin=80, fmax=8000) + 1e-10))
+    for a, b in araliklar:
+        i0, i1 = max(int(a * fs), 0), min(int(b * fs), len(ref))
+        j0, j1 = max(int((a - pay) * fs), 0), min(int((b + pay) * fs), len(y))
+        R, Y = np.asarray(ref[i0:i1], float), np.asarray(y[j0:j1], float)
+        if len(R) < 8 * W or len(Y) < len(R) or np.abs(Y).max() < 1e-5 or np.abs(R).max() < 1e-5: continue
+        FR, FY = oz(R), oz(Y)
+        _, wp = librosa.sequence.dtw(X=FR, Y=FY, metric="cosine", subseq=True)
+        wp = wp[::-1]
+        m = np.array([wp[wp[:, 0] == r, 1].mean() if np.any(wp[:, 0] == r) else np.nan for r in range(FR.shape[1])])
+        ok = np.isfinite(m); m = np.interp(np.arange(len(m)), np.flatnonzero(ok), m[ok])
+        k = 7; m = np.convolve(np.pad(m, k // 2, mode="edge"), np.ones(k) / k, "valid")      # yumuşak eşleme
+        duz = np.arange(len(m)) + (i0 - j0) / H                                         # kaymasız eşleme
+        m = np.maximum.accumulate(np.clip(m, duz - pay * fs / H, duz + pay * fs / H))
+        n = len(R); o = np.zeros(n + W); ws = np.zeros(n + W); onceki = None
+        for kk in range(0, n, H):
+            p = int(np.interp(kk / H, np.arange(len(m)), m) * H)
+            if onceki is not None and onceki + H + W <= len(Y):                         # WSOLA: dalga biçimi sürsün
+                lo, hi = max(p - tol, 0), min(p + tol, len(Y) - W)
+                if hi > lo:
+                    c = np.correlate(Y[lo:hi + W], Y[onceki + H:onceki + H + W], "valid"); p = lo + int(np.argmax(c))
+            p = int(np.clip(p, 0, len(Y) - W))
+            o[kk:kk + W] += Y[p:p + W] * win; ws[kk:kk + W] += win; onceki = p
+        o = o[:n] / np.maximum(ws[:n], 1e-3)
+        r = min(int(0.01 * fs), n // 4); w = np.ones(n); w[:r] = np.linspace(0, 1, r); w[-r:] = np.linspace(1, 0, r)
+        out[i0:i1] = o * w + out[i0:i1] * (1 - w)
+    return out
+
 def atislar(vst, fs, spb, araliklar):
     """Satır sonu yankı atışları: solda noktalı sekizlik, sağda dörtlük; ölçeklenmemiş (2, n)."""
     at = (vst * pencere(araliklar, vst.shape[1], fs, 0.02)[None, :]).astype(np.float32)

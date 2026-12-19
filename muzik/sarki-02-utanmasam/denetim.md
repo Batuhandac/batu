@@ -543,13 +543,18 @@ Sentetik deneme: eski bir kayda bilinen sızıntı eklendi, SI-SDR ölçüldü (
 
 WPE (yankı azaltma, `nara_wpe`) denendi, satır sonu kuyruğunda ölçülebilir fark yapmadı; kullanılmadı.
 
-**Bulunan ve düzeltilen beş şey:**
+**Bulunan ve düzeltilen yedi şey:**
 
 1. *Demucs her çalışmada dosyayı başka bir kazançla veriyordu.* Varsayılan `--clip-mode rescale` aynı girişte bile farklı düzey veriyordu. `--float32 --clip-mode none` ile sabitlendi. Ayrıca ffmpeg `-ac 1` aynı iki kanalı toplayıp +3 dB veriyor; stereo dosya numpy'da ortalanarak okunuyor.
 2. *Bir tur bir oktav alçak söylenmiş.* Perde puanı oktavdan bağımsız olduğu için o turun satırları da yüksek puan aldı; satır satır karışınca ses oktav atlardı. `kayit_sec.py tara` artık her satırın oktavını yazıyor. `sec` çoğunluktan farklı oktavdaki dosyayı ana sese ve çift sese almıyor (`--oktav_serbest` ile alınır). O tur kullanılmadı.
 3. *Açılış yaması gömülüyordu.* Açılış iki satırı turlarda söylenmemiş, nakarattaki aynı söz oraya yamalanıyor. Yama, yerine geçtiği satırın düzeyine eşitleniyordu; orası boş olduğu için yama da boşluğun düzeyine indi. `vokal_isle.py --yama_sessiz` (varsayılan 8 dB) eklendi: şarkının ortanca satırından bu kadar kısık olan satır "söylenmemiş" sayılıyor; yama bölümün öbür satırlarına, o da yoksa bütün şarkıya eşitleniyor.
 4. *Seçici boş "Ah…" satırını seçiyordu.* Hece ve perde puanı satırın kendi düzeyine göre ölçüldüğünden boş satır da yüksek puan alabiliyor; kısa nidada söz denetimi de yok. Söylenmemiş iki "Ah…" iyi puanla seçilmişti. `kayit_sec.py` artık tekrarın ortanca satırından 20 dB'den kısık satırı "sessiz" sayıyor, aday yapmıyor. O yerlere başka nakarattaki söyleniş geliyor.
 5. *Konuşma tanıma boş açılışa "Altyazı M.K." yazıyor.* Whisper sessizlikte uydurma altyazı satırı yazıyor. Söz denetiminde bu "başka söz" sayıldığı için zarar vermedi; ama açılışın söylenip söylenmediğine bakarken perde ve düzey de ölçülmeli.
+
+6. *Nakaratta çift ses sözü bulandırıyordu.* Başka turdan gelen gerçek çift sesler ana sesten onlarca, yer yer yüz ms'den fazla kayıktı; üst üste binince ünsüzler eziliyordu (temiz kayıtta net okunan nakarat satırlarını konuşma tanıma karışımda okuyamıyordu, kıtalar sorunsuzdu). `studyo.hizala` eklendi (stüdyodaki VocAlign'ın işi: log-mel öznitelikleriyle alt dizi DTW, WSOLA ile zaman bükme; perde ve tını çift sesin, zamanlama ana sesin). `vokal_isle.py --cift_hizala 0.2` ile açılıyor (varsayılan 0 = eski davranış). Çift sesler de bir kademe kısıldı (`--cift_nakarat 0.4`).
+7. *Ses müziğin üstünde ayrı duruyordu.* Vokalin altyapıya göre düzeyi 117 hitin ortancasından yaklaşık 2 dB yüksekti (`dinle/vokal_olc.py` ölçüsüyle). `--vokal_db` buna göre indirildi; şimdi hit ortancasında. Islık kesici de hafifletildi (`--islik 4`): sert ayarda "ş", "ç", "c" sesleri de eziliyordu, hafif ayarda nakarat sözleri belirgin biçimde daha net okunuyor.
+
+Son karışımın on ölçüsünden dokuzu hit bandında, tepe/ortalama oranı bandın üst sınırında. Yayın dosyası teslim kontrolündeki bütün ölçütleri geçti.
 
 **Sınırlar.** Altyapıyı dizüstü hoparlöründen çalıp kaydetmek tavanı belirliyor: ayrıştırıcı kalan sızıntıyı siliyor ama yer yer sesin rengine dokunuyor. Seçicinin "kulak" diye işaretlediği zayıf satırlar var (iki tur birbirine yakın ve ikisi de orta puanlı). Kulaklıkla bu birkaç satırın yeniden söylenmesi en büyük farkı yapar.
 

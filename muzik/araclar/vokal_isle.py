@@ -112,6 +112,8 @@ ap.add_argument("--son_serbest", type=float, default=0.0, help="satır sonu nota
                 "basamak olarak kalır. 0 kapalı, 1 tam. Kontrol: hitlerde duraklamadan önceki uzun hecelerin yalnız %4'ü düz (dinleme_olcumu.md §5.2)")
 ap.add_argument("--konusma", default="", help="akort uygulanmayacak heceler: 'V2b:bilmez miyim;V1b:geçti' (satırdaki kelime) ya da "
                 "'#15:11-14' (satırın 11.-14. heceleri). Konuşur gibi ya da gülerek söylenen yer yazılı notaya çekilmez")
+ap.add_argument("--cift_hizala", type=float, default=0.0, help="--cift_gercek kayıtlarını ana sese hizala (stüdyodaki VocAlign): "
+                "çift sesin ana sesten en çok kaç sn kayık aranacağı; 0 = hizalama yok (eski davranış), öneri 0,2")
 ap.add_argument("--cift_gercek", default=None, help="'sol.wav,sag.wav' (ya da tek dosya): nakarat satırlarında yapay çift ses yerine bu "
                 "kayıtlar iki yana (--lead_kaydet çıktısı; --cift_nakarat kazancıyla). Dosyada sesi olmayan satırda yapay çift ses kalır")
 ap.add_argument("--gam_cek", type=float, default=0.0, help="yazılı notadan --ust'ten fazla ayrılan (başka nota söylenmiş) kıta notalarını gamın en yakın "
@@ -426,6 +428,9 @@ if A.cift_nakarat is not None:                                               # �
             y, yfs = sf.read(yol.strip(), always_2d=True); y = y.T[0]
             if yfs != FS: y = resample_poly(y, FS, yfs)
             y = np.pad(y, (0, max(0, len(lead) - len(y))))[:len(lead)]
+            if A.cift_hizala:                                                # başka tekrar ana sesten kayık söylenmiş: zamanlamayı ana sese çek
+                y = studyo.hizala(lead, y, FS, [(ls - 0.05, le + 0.15) for sec, _, ls, le in lines
+                                               if sec in ("Nakarat", "Son nakarat", "Nakarat sonrası")], pay=A.cift_hizala)
             y = chain(y.astype(np.float32), FS)
             yan.append(studyo.sibilant(Pedalboard([HighpassFilter(150), LowShelfFilter(300, -3)])(y[None, :], FS)[0], FS, A.islik or 7.0))
         gur = lambda y, a, b: mt.integrated_loudness(y[int(a * FS):int(b * FS)]) if b - a > 0.5 else -np.inf
