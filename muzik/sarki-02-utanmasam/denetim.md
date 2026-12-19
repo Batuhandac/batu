@@ -402,11 +402,72 @@ Kullanıcı "Son görülmen" satırını seçti; "Annem seni sordu"yu gülerek s
 | Köprü | İtiraf: kısık ve yakın |
 | Son nakarat | Serbest: çatlayan ses, araya giren nida kalır |
 
-Kayıtta: gülüş satırla birlikte söylenir (sonradan eklenmez), tekrar aralarında kayıt kesilmez, her bölümün düz bir tekrarı da alınır. İşlemde: nefesler kesilmez, konuşur gibi söylenen kelimeye tune uygulanmaz (satır bazında `--satir "<anahtar>:sert=…"`; kelime bazında ayar henüz yok, kayıt gelince eklenecek).
+Kayıtta: gülüş satırla birlikte söylenir (sonradan eklenmez), tekrar aralarında kayıt kesilmez, her bölümün düz bir tekrarı da alınır. İşlemde: nefesler kesilmez, konuşur gibi söylenen kelimeye tune uygulanmaz (satır bazında `--satir "<anahtar>:sert=…"`; kelime bazında `--konusma`, §6k).
 
 **Yayın planı.** `yayin_plani.md`.
 
 **Eski kayıtlar.** Kullanıcının gitarla söylediği başka şarkıların kayıtları ton, satır sonu alışkanlığı ve hesabın ilk içerikleri için istenildi; ölçüm hattı hazır (ayırma, kelime zamanları, `hece_hizala.py`, `satir_sonu_bicim.py`, ses aralığı). Kayıtlar ve ölçümleri depoya girmez.
+
+## 6k. 19 Aralık (3): şarkıyı bitirmek
+
+Kullanıcı: "Önce şarkıyı bir tamamen bitirelim." Kimlik ve çıkış işleri şarkıdan sonraya kaldı. Bu bölüm şarkının bitmesi için kalan her şeyi ve hazırlananları yazıyor.
+
+**Donduruldu.** Kural: kullanıcının onayladığı hâl kalır; açık bırakılan seçenekler kapanır. Hepsi tek cümleyle geri açılabilir.
+
+| Konu | Karar | Gerekçe |
+|---|---|---|
+| Söz | v11 | "Son görülmen" onaylandı |
+| "Arama" seçeneği | Kapandı | Şarkıda artık bir telefon ekranı satırı var; ikincisi kullanıcının "yapay zekâ kokusu" listesindeki ilk maddeye ("fazla akıllı") girer |
+| Altyapı | 18 Aralık (4) düzeni | Kullanıcının "fena fena iyi" dediği sürüm |
+| Riff | Kalıyor | Onaylanan sürümde vardı. Hit ölçümü desteklemiyor (§6g); çıkarmak tek argüman |
+| Giriş | Normal (sesli not değil) | Onaylanan sürümler böyleydi. Sesli not sürümü aynı kayıttan tek argümanla çıkar; karar kulakla |
+
+**Kalan işler.**
+
+1. Kayıt (kullanıcı): bölüm bölüm, her bölüm dört beş kez. Tek eksik bu.
+2. Seçme (`kayit_sec.py`): her satırın en iyi tekrarı; yakın olanlar kullanıcıya dinletilir.
+3. Karışım ve yayın dosyası (`vokal_isle.py`, `teslim_kontrol.py`).
+4. Ezgi için kulak kontrolü (kullanıcı, §4 D): nakaratı mırıldanarak arama. Kayıttan bağımsız, bugün yapılabilir.
+
+**Seçme aracı (`araclar/kayit_sec.py`).** Stüdyodaki "comp". `tara` bir kayıt dosyasındaki tekrarları bulur ve her satırı ölçer; `sec` satır satır sıralar, kesme ve işleme komutlarını yazar.
+
+- Önce söz denetimi: konuşma tanımanın duyduğu söz yazılı sözle karşılaştırılır. Bu olmadan araç başka bölümleri de nakarat sanıp puanlıyordu (ilk denemede bulunan 7 "tekrar"ın 3'ü yanlıştı; denetimle 4 doğru tekrar kaldı, son nakaratın farklı son satırı da ayıklandı).
+- Puanda sonradan düzeltilemeyen şey ağır (yutulan hece, anlaşılırlık, tek notada söylenen satır, zamanlama, sönen son hece, kısık giriş), düzeltilebilen hafif (perde). Ağırlıklar ölçüm değil, benim seçimim.
+- İlk iki tekrar 5 puandan yakınsa araç seçmez; kulakla seçilir. Gülerek ya da konuşur gibi söylenen tekrarı ayırt edemez; o satırlarda seçim hep kulakla.
+- Aynı ezgideki satırlar (nakarat üç yerde) tek kayıttan doldurulur. Tekrarlar yeterince iyiyse her nakarata başka tekrar gider: aynı ses üç kez kopyalanmaz. Ana ses olmayan en iyi iki tekrar o nakaratta iki yana çift ses olur.
+- Deneme: kullanıcının tam şarkı kaydındaki üç nakarat ve açılış "tekrar" sayıldı. 18 satır planlandı, 25 parça işlendi (parça başına 13 sn). Çıkan karışımda konuşma tanıma bütün satırları sırasıyla okudu. Vokalin genişliği gerçek çift sesle hit bandında kaldı (yan/orta −12,3 ve −12,1 dB; yapay çift sesle −11,9 ve −12,1; hitlerde −13,2 … −10,2).
+- Sınır: ayrı ayrı kaydedilmiş çok tekrarlı dosyalarla denenmedi. Bölümler arası ses dengesi ilk gerçek seçmeden sonra ölçülecek (her dosya kendi tepesine göre ölçekleniyor).
+
+**İşleme aracına eklenenler (`vokal_isle.py`).** Varsayılanlarla çıktı öncekiyle birebir aynı (fark −240 dB).
+
+- `--konusma 'V2b:bilmez miyim;V1b:geçti'`: bu hecelerde akort yok. An haritasındaki konuşulan ve gülünen yerler yazılı notaya çekilmez (§6j'de "henüz yok" denen ayar).
+- `--cift_gercek sol.wav,sag.wav`: nakaratta yapay çift ses yerine başka tekrarların kaydı, yapay olanla aynı gürlükte.
+- `--nefes 0.45`: yama pencereleri satırdan önce başlar; satır öncesi nefes yamayla birlikte gelir.
+- `'#20'` gibi sıra numarasıyla satır seçimi (aynı kodlu satırları ayırmak için), `--yalniz_lead`, `--master_db`.
+
+**Teslim kontrolü (`araclar/teslim_kontrol.py`).** `yayin_oncesi.md`'nin 8–12. ölçütleri tek komutta; `--yaz` ile 24 bit 44,1 kHz WAV yazar. Bugünkü karışımda (kullanıcının eski kaydı) ilk çalıştırma:
+
+| Ölçüt | Karışım | Yazılan dosya |
+|---|---|---|
+| Gerçek tepe (sınır −1 dBTP) | −0,65: kaldı | −1,05 (dosya 0,4 dB kısıldı) |
+| Son sesten sonra sessizlik (en çok 3 sn) | 3,2 sn: kaldı | 1,0 sn |
+| Kodlanmış dosyada gerçek tepe, Ogg Vorbis / MP3 96k | −0,1 / — | −0,7 / −0,2 (0'ın altında) |
+| Ardışık tam ölçek örnek, doğru akım, mono kayıp, sol-sağ bağıntısı | geçti | geçti |
+
+Kodlanmış dosya için ölçek: 117 hit önizlemesinde (MP3 96k) gerçek tepe ortanca −1,8 dBTP; 24'ü 0'ın üstünde. ffmpeg'in kendi AAC kodlayıcısı kaynağın −3,6 dBFS olduğu bir yerde +2,6 dBTP üretti; bu kodlayıcının kusuru, satır yalnız bilgi olarak yazılıyor.
+
+**Düzeltme: tepe / ortalama aynı biçimde ölçülmemişti.** Hitler 96 kb/sn MP3 önizlemede ölçüldü, bizim karışım çoğu kez WAV'da. Kodlama tepeleri büyütüyor: aynı karışım WAV'da 13,1 dB (bantta), 192k MP3'te 13,7, 96k MP3'te 14,3 dB (hitler 11,1–13,5; yani üstünde). Önceki bölümlerdeki "bantta" sonucu bu ölçü için iyimserdi. Öbür dokuz ölçü biçimden etkilenmiyor. `karisim_olc.py` artık `HIT_BICIMI=1` ile kaydı önce 96k MP3'e kodluyor.
+
+Master sıkılığı taraması (son kattaki yumuşak kırpmaya itiş, aynı biçimde ölçüm):
+
+| İtiş | Tepe / ortalama | Nakaratta kırpma artığı | Öbür ölçüler |
+|---|---|---|---|
+| 1,5 dB (eski) | 14,4 | −35 dB | aynı |
+| 2,5 dB | 13,9 | −30 dB | aynı |
+| 3,5 dB | 13,5 (bandın üst kenarı) | −26 dB | aynı |
+| 5,5 dB | 12,6 | | 90 Hz altı pay bandın altına düşüyor |
+
+Bitiş sürümü 3,5 ile yapılacak (`--master_db 3.5`). Hit önizlemelerinde tepeye 3 dB'den yakın örneklerin payı bizimkinden yüksek (ortanca %0,75; bizde %0,2): hitler daha sıkı, yani bu yön onlara doğru. Kırpma artığının 9 dB artması kulakla onaylanmalı; ölçüm bunu söylemez.
 
 ## 7. Yeniden çalıştırmak için
 
@@ -435,6 +496,19 @@ Kullanıcının kaydı için 18 Aralık (4) zinciri (`vokal_isle.py`'ye ek argü
 ```
 --cift_nakarat 0.6 --cift_kita 0.4 --kita_alt 7.5 --surucu 0.5 --islik 7 --sik 2.5 --hava 3 --vokal_db -1.7
 ```
+
+Çok tekrarlı kayıttan bitiş sürümü (19 Aralık 3; kayıtlar ve bütün çıktılar depo dışında):
+
+```
+python3 kayit_sec.py tara <kayit> ../sarki-02-utanmasam --satirlar 8-13 --ad B1 --cikti <depo_disi>/B1.json     # her dosya için
+python3 kayit_sec.py sec ../sarki-02-utanmasam <depo_disi>/*.json --kes <depo_disi>/kes --ek "--ust 180 --esik 30 --kalan 10 --sertlik_nakarat 1.0 --son_serbest 1"
+bash <depo_disi>/kes/komutlar.sh
+python3 vokal_isle.py <ana kayit> ../sarki-02-utanmasam ... --konusma 'V2b:bilmez miyim;V1b:geçti' --master_db 3.5 $(cat <depo_disi>/kes/ana_arg.txt)
+HIT_BICIMI=1 python3 karisim_olc.py <depo_disi>/<ad>.wav ../sarki-02-utanmasam/tanim.json
+python3 teslim_kontrol.py <depo_disi>/<ad>.wav --yaz <depo_disi>/utanmasam_master.wav
+```
+
+Bölümlerin satır sıraları: Kıta 1 ve nakarat öncesi 2-7, nakarat ve sonrası 8-13, Kıta 2 ve yeni nakarat öncesi 14-19, köprü 26-27, son satır 31, açılış 0-1.
 
 Söyleyiş ölçümleri (19 Aralık; `hece_hizala.py` bir iş dosyası ister: `[{"ad", "wav", "bpm", "kelimeler": [[kelime, bas, son, olasılık], …]}]`):
 

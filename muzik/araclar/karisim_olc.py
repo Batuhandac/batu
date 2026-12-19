@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Karışımı ölçer ve hit önizlemelerinden çıkan ölçüyle yan yana yazar.
 
-Kullanım: python3 karisim_olc.py <kayit.mp3|wav> <tanim.json> [pencere_baslangic_sn]
+Kullanım: [HIT_BICIMI=1] python3 karisim_olc.py <kayit.mp3|wav> <tanim.json> [pencere_baslangic_sn]
+  HIT_BICIMI=1: kayıt önce 96 kb/sn MP3'e kodlanır, öyle ölçülür. Hit önizlemeleri bu biçimde; kodlama tepeleri büyüttüğü
+  için tepe / ortalama aynı karışımda WAV'da 13,1, 192k MP3'te 13,7, 96k MP3'te 14,3 dB çıktı (19 Aralık 3). Hitlerle
+  kıyas için bunu kullan; öbür dokuz ölçü biçimden etkilenmiyor (fark en çok 0,01 pay / 12 Hz).
   1) Bölüm bölüm: yükseklik (LUFS), parlaklık (ağırlık merkezi), bant payları, genişlik (yan/orta).
      Nakarat kıtadan yüksek ve parlak çıkmalı; çıkmıyorsa şarkı nakaratta büyümüyor demektir.
   2) 30 saniyelik pencere (varsayılan: ilk nakarat öncesinden başlar) hitlerin 30 saniyelik önizlemeleriyle
@@ -24,6 +27,11 @@ AD = {"kisa_aralik": "3 sn'lik yükseklik aralığı (LU)", "tepe_ort": "tepe / 
       "yan_orta_db": "yan / orta (dB)", "mono_kayip_db": "mono toplamda kayıp (dB)"}
 
 def oku(p):
+    if os.environ.get("HIT_BICIMI") == "1":                                  # hit önizlemeleriyle aynı biçim: 96k MP3
+        m = tempfile.NamedTemporaryFile(suffix=".mp3", delete=False).name
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-c:a", "libmp3lame", "-b:a", "96k", m], check=True)
+        t = m[:-4] + ".wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", m, t], check=True)
+        y, fs = sf.read(t, always_2d=True); os.unlink(t); os.unlink(m); return y, fs
     if p.lower().endswith(".wav"): return sf.read(p, always_2d=True)
     t = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, t], check=True)
