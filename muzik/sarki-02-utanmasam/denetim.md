@@ -424,7 +424,18 @@ Kullanıcı: "Önce şarkıyı bir tamamen bitirelim." Kimlik ve çıkış işle
 
 **Kalan işler.**
 
-1. Kayıt (kullanıcı): bölüm bölüm, her bölüm dört beş kez. Tek eksik bu.
+1. Kayıt (kullanıcı). Tek eksik bu. Yedi dosya, yaklaşık 40 dakika: iki kez baştan sona (başta ve sonda), beş bölüm dörder beşer tur. Baştan sona kayıt ana kayıt olur ve akışı verir; bölüm turlarından satır satır en iyisi seçilir. Prova sayfasında her bölüm için bir düğme var: bölümü iki ölçü önden başlatır, tur sayısı kadar çalar, durur. Turlar arasında kayıt kesilmez.
+
+   | Dosya | İçerik | Satır sırası | Tur |
+   |---|---|---|---|
+   | TAM1, TAM2 | Baştan sona | 0-33 | 1'er |
+   | A | Kıta 1 + nakarat öncesi (0:10–0:36) | 2-7 | 5 |
+   | B | Nakarat + "Ah… / Bi' utanmasam" (0:36–1:06) | 8-13 | 5 |
+   | C | Kıta 2 + "Son görülmen" (1:06–1:32) | 14-19 | 5 |
+   | D | Köprü (2:03–2:13) | 26-27 | 4 |
+   | E | Son nakarat + kapanış (2:13–2:43) | 28-33 | 4 |
+
+   Son nakarat ayrı bölüm, çünkü an haritasında serbest; kapanıştaki "Bi' utanmasam" öbürlerinden uzun ve nakarat turlarından doldurulamıyor. Açılışın iki satırı nakarat turlarından gelir.
 2. Seçme (`kayit_sec.py`): her satırın en iyi tekrarı; yakın olanlar kullanıcıya dinletilir.
 3. Karışım ve yayın dosyası (`vokal_isle.py`, `teslim_kontrol.py`).
 4. Ezgi için kulak kontrolü (kullanıcı, §4 D): nakaratı mırıldanarak arama. Kayıttan bağımsız, bugün yapılabilir.
@@ -508,7 +519,7 @@ HIT_BICIMI=1 python3 karisim_olc.py <depo_disi>/<ad>.wav ../sarki-02-utanmasam/t
 python3 teslim_kontrol.py <depo_disi>/<ad>.wav --yaz <depo_disi>/utanmasam_master.wav
 ```
 
-Bölümlerin satır sıraları: Kıta 1 ve nakarat öncesi 2-7, nakarat ve sonrası 8-13, Kıta 2 ve yeni nakarat öncesi 14-19, köprü 26-27, son satır 31, açılış 0-1.
+Bölümlerin satır sıraları §6k'deki tabloda (tam kayıt için `--satirlar 0-33`; eldeki tam kayıtta tek tekrar bulundu, 34 satırın hepsi söz denetiminden geçti).
 
 Söyleyiş ölçümleri (19 Aralık; `hece_hizala.py` bir iş dosyası ister: `[{"ad", "wav", "bpm", "kelimeler": [[kelime, bas, son, olasılık], …]}]`):
 

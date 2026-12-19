@@ -111,14 +111,14 @@ Nakaratın ezgisi biraz değişti; kayıttan önce yeni rehberle bir iki kez din
 
 **19 Aralık (3), şarkıyı bitirmek:** "Önce şarkıyı bir tamamen bitirelim" dedin; kimlik ve çıkış sonraya kaldı.
 - Şarkı donduruldu: söz v11, altyapı "fena fena iyi" dediğin düzen, riff kalıyor, giriş normal. "Arama" seçeneği kapandı. Hepsi tek cümleyle geri açılır.
-- Tek eksik kayıt: bölüm bölüm, her bölüm dört beş kez (prova sayfasındaki kayıt listesi).
+- Tek eksik kayıt: yedi dosya, yaklaşık 40 dakika. İki kez baştan sona, beş bölüm dörder beşer tur (liste: `sarki-02-utanmasam/denetim.md` §6k; prova sayfasında işaretlenebilir liste ve her bölümü tur tur çalan düğmeler).
 - Kayıt gelince çalışacak hat hazır ve eldeki kayıtla uçtan uca denendi: `araclar/kayit_sec.py` tekrarları bulur, önce sözü denetler, satır satır sıralar; yakın olanlar kulakla seçilir. `vokal_isle.py` konuşulan ve gülünen kelimeye akort uygulamıyor, nakaratta başka tekrarları çift ses yapıyor, satır öncesi nefesi koruyor.
 - `araclar/teslim_kontrol.py` yayın dosyasını yazar ve ölçer (gerçek tepe, kodlanmış dosyada tepe, baş ve son, mono). Bugünkü karışımda iki ölçüt kaldı (gerçek tepe, sondaki sessizlik); yazılan dosyada ikisi de geçiyor.
 - Düzeltme: tepe / ortalama hitlerde MP3 önizlemede, bizde WAV'da ölçülmüştü. Aynı biçimde ölçünce karışım hitlerden biraz gevşek çıktı; master ayarı buna göre sıkılaştı (`karisim_olc.py` `HIT_BICIMI=1`, `vokal_isle.py --master_db 3.5`).
 - Ayrıntı: `sarki-02-utanmasam/denetim.md` §6k.
 
 - [x] **Gemini bağlandı** (18 Aralık; AI Studio anahtarı, oturum ortamında ağ sırrı). İlk iş: rehberi dinletip sözü okuttum; bulgular ve ölçümle sonucu `sarki-02-utanmasam/denetim.md` §6b. Bir bulgu doğru çıktı ve düzeltildi (rehber vokal söz bandında altyapının altındaydı). Ücretsiz katmanda yalnız hızlı modeller açık; gönderilen içerik Google'ın ürün geliştirmesine girebiliyor, bu yüzden ses kaydın ve hikâyen sen demeden gönderilmez.
-- [ ] **Bitiş kaydı (sıradaki tek iş):** La minörde, bölüm bölüm, her bölüm dört beş kez; prova sayfasındaki kayıt listesi.
+- [ ] **Bitiş kaydı (sıradaki tek iş):** La minörde yedi dosya: TAM1, A, B, C, D, E, TAM2 (prova sayfasındaki kayıt listesi).
 - [ ] **Ezgi için kulak kontrolü:** nakaratı mırıldanarak arat (Google "şarkı ara"); başka şarkı çıkarsa söyle.
 - [x] ~~İkinci kayıt:~~ geldi (bütün şarkı, La minör). Eski madde: Do minör ve La minörü nakaratta dene, rahat olanında dört satırı açık sesle (mırıldanmadan) iki üç tur söyle, sayfadan gönder. `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor. Kayıt ve ondan çıkan dosyalar depoya girmez.
 - [x] ~~Nakaratı telefona söyle (20 saniye).~~ İlk kayıt geldi.
