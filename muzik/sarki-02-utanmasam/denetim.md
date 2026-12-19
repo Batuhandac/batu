@@ -355,6 +355,26 @@ Kullanıcı: "Fena fena iyi. Daha iyisi nasıl olur bir bak, ama doğru yoldayı
 
 **Kullanıcıdan istenen yeni kayıt.** Nakaratın iki ayrı kaydı daha (prova sayfasında kayıt listesi, madde 7): iki yana açılan ses şu an tek kaydın kopyası.
 
+## 6i. 19 Aralık: söyleyiş (satır sonları) ve patlayıcı satır
+
+Kullanıcı: "Bazı kelimelerde sorun var; 'sizin ordan geçemeeem' gibi söylüyor, bu örnekten çok var. Vokal koçları ne diyor, hitler bu kelime okunuşlarını nasıl yapıyor, ona bak. Tekrar okursam vokal örneğindeki gibi robotik olacak." Ayrıca: "Patlayıcı bir söz de lazım."
+
+**Ölçüm.** 66 hit önizlemesinde 229 satır sonu hece hece ölçüldü (`hece_hizala.py`, `satir_sonu_sure.py`, `satir_sonu_bicim.py`). Sayılar ve kaynaklar: `research_notes/Yapanlar nasıl yapıyor/dinleme_olcumu.md` §5.2.
+
+- Hitler duraklamadan önceki heceyi tutuyor (0,45 sn; vurgulu olsun olmasın), ama düz tutmuyor: uzun tutulan sonların %4'ü tek perdede; %39'unda ses sonda bir basamak düşüyor.
+- Bu denetimin 1. bölümündeki (vurgu–ezgi) satır sonu muafiyeti ölçümle doğrulandı; değişmedi.
+- Yazılı ezgide satır sonu süreleri hit bandında. Ezgi değişmedi.
+
+**Bulunan iki sorun.**
+
+- **İşleme zinciri:** nakarattaki sert akort satır sonlarını tek perdeye düzleştiriyordu; söylenen düşüşler siliniyordu. Düzeltme: `vokal_isle.py --son_serbest 1` (satır sonu notasında söylenen perde gamın en yakın basamağına oturur; 60 ms'den kısa oynamalar sayılmaz). Vurgulu biten sonların biçimi hit bandına girdi.
+- **Söyleyiş:** vurgusuz biten kelimelerin (geÇEmem, GEÇmedi, siLİyorum, Gİbi, HÂlâ) son hecesi düz tutuluyor. İşlemle düzelmiyor; sonradan düşüş eklemek denendi, tutarlı çıkmadı, bırakıldı.
+- **Geri alınan yönerge:** önceki kayıt listesindeki "gi-Bİ'yi sesini düşürmeden bir vuruş tut". "Gibi"de vurgu ilk hecede ve hitler sonu düşürüyor.
+
+**Yeni kayıt planı (prova sayfası).** Bütün şarkı bölüm bölüm, her bölüm dört beş tekrar; satır satır en iyisi seçilip birleştirilecek. Her satırda yaslanılacak hece ve düşürülecek sonlar "söyleyiş kâğıdı"nda işaretli. Nakaratın tekrarlarından ikisi çift ses olarak kullanılacak (§6h'deki ayrı çift ses kaydı isteği buna bağlandı).
+
+**Patlayıcı satır.** Listedeki alıntılanan satırların kalıpları ve üç aday: `research_notes/Yapanlar nasıl yapıyor/patlayici_satir.md`. Öneri: "Son görülmen az önce / son görüşmemiz geçen sene" (ikinci nakarat öncesi). Söze konmadı; karar kullanıcının.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
@@ -365,7 +385,7 @@ python3 karisim_olc.py ../sarki-02-utanmasam/onizleme/ton-3_rehber_vokal.mp3 ../
 SARKI=../sarki-02-utanmasam/tanim.json VOKAL=vokal_insan_ton-3.wav python3 hype.py ../sarki-02-utanmasam <gecici> <ornekler> -3
 python3 perde_kontrol.py ../sarki-02-utanmasam/zamanlama_orijinal.json <vokal.wav> -1 0 -3
 python3 vokal_isle.py <kayit> ../sarki-02-utanmasam --tmp <depo_disi> --ornekler <ornekler> --ton 2 --altyapi <gecici>/hype_altyapi_ton+2.wav \
-  --sertlik_nakarat 1.0 --satir_esitle 0.9 --hece_esitle 0.8 --telefon P1 [--sesli_not 'Açılış/C1,Açılış/C2'] [--yama <yama.wav>=V1c,V1d]
+  --sertlik_nakarat 1.0 --son_serbest 1 --satir_esitle 0.9 --hece_esitle 0.8 --telefon P1 [--sesli_not 'Açılış/C1,Açılış/C2'] [--yama <yama.wav>=V1c,V1d]
 ```
 
 `hype.py` için ortam değişkenleri:

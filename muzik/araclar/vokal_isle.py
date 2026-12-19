@@ -91,6 +91,9 @@ ap.add_argument("--kita_alt", type=float, default=0.0, help="kıta satırlarınd
 ap.add_argument("--cift_nakarat", type=float, default=None, help="iki yana çift ses, nakarat ve nakarat sonrasında (kazanç; 0,45 öneri). Verilmezse eski davranış: yalnız son nakaratta, kanca satırları hariç. "
                 "Kontrol: vokal kanalında yan/orta hitlerde -12,1 dB (-13,2 … -10,2), sol-sağ ilintisi 0,88")
 ap.add_argument("--cift_kita", type=float, default=0.0, help="--cift_nakarat verildiğinde öbür bölümlerdeki çift ses kazancı (0,2 öneri; açılış ve kapanış tek kalır)")
+ap.add_argument("--son_serbest", type=float, default=0.0, help="satır sonu notalarında (ardından en az 0,2 sn boşluk olan nota) sert akort yazılı notaya "
+                "düzleştirmez; söylediğin perde gamın en yakın basamağına oturur (60 ms'den kısa oynamalar sayılmaz): sonda yaptığın düşüş "
+                "basamak olarak kalır. 0 kapalı, 1 tam. Kontrol: hitlerde duraklamadan önceki uzun hecelerin yalnız %4'ü düz (dinleme_olcumu.md §5.2)")
 ap.add_argument("--dokum", default=None, help="perde dökümü (.npz) buraya yazılır: f0, düzeltme, hizalama; depo dışı bir yol ver")
 A = ap.parse_args()
 
@@ -189,8 +192,23 @@ for sec, txt, ls, le in lines:
 # ---------- 4. Akort ----------
 corr = np.full(len(f0), np.nan)
 GAM = {(7 + TON + d) % 12 for d in (0, 2, 3, 5, 7, 8, 10, 11)}            # şarkının gamı (Sol minör + yeden), senin tonunda
-acc_before, touched, skipped = [], 0, 0
-for m, a, b, li in notes:
+acc_before, touched, skipped, serbest = [], 0, 0, 0
+GAM7 = sorted((7 + TON + d) % 12 for d in (0, 2, 3, 5, 7, 8, 10))            # doğal minör: basamaklama yeden sesine oturmaz
+SONNOTA = {i for i, (m, a, b, li) in enumerate(notes) if i + 1 == len(notes) or notes[i + 1][1] - b >= 0.2 or notes[i + 1][3] != li}
+def basamakla(c, bas, pay=0.3, bekle=12):
+    """c (yarım ses, nan olabilir) -> gam basamakları; 'bas' notasından başlar, başka basamağa ancak ona 'pay' kadar daha yakın
+    olarak 'bekle' çerçeve (5 ms) kalırsa geçer: titreme ve kısa kaymalar düz kalır, gerçek düşüş basamak olur."""
+    out = np.full(len(c), float(bas)); durum = float(bas); aday, say = None, 0
+    for j, x in enumerate(c):
+        if not np.isnan(x):
+            q = int(round(x)); yakin = float(min((g for g in range(q - 2, q + 3) if g % 12 in GAM7), key=lambda g: abs(g - x)))
+            if yakin != durum and abs(x - durum) > abs(x - yakin) + pay:
+                aday, say = (yakin, say + 1) if aday == yakin else (yakin, 1)
+                if say >= bekle: durum = yakin; out[j - say + 1:j] = durum; aday, say = None, 0
+            else: aday, say = None, 0
+        out[j] = durum
+    return out
+for ni, (m, a, b, li) in enumerate(notes):
     if SADECE is not None and li not in SADECE: continue
     ua, ub = a - O * HOP - shift[li], b - O * HOP - shift[li]                # notayı gerçekte söylediğin an
     i0, i1 = int((ua + 0.02) / (FP / 1000)), int((ub - 0.01) / (FP / 1000))
@@ -211,7 +229,10 @@ for m, a, b, li in notes:
     if sert == 0 and abs(dev) <= A.esik:
         corr[i0:i1][v] = 0.0; continue
     note_shift = -(dev - np.sign(dev) * min(abs(dev), A.kalan)) / 100   # ortaya değil, --kalan cent yakınına
-    corr[i0:i1][v] = sert * (tgt - seg[v]) + (1 - sert) * note_shift
+    hedef = np.full(len(seg), float(tgt))
+    if A.son_serbest > 0 and sert >= 0.5 and ni in SONNOTA:                # satır sonu: gövde yazılı notada, oynadığın yer gam basamağında
+        hedef = tgt + A.son_serbest * (basamakla(seg + (tgt - med), tgt) - tgt); serbest += 1
+    corr[i0:i1][v] = sert * (hedef[v] - seg[v]) + (1 - sert) * note_shift
     touched += 1
 voiced = f0 > 0
 # notaların dışındaki sesli çerçeveler: komşu notalardan ara değer, hiç nota yoksa dokunma
@@ -240,7 +261,7 @@ if A.dokum:                                                                  # i
     np.savez(A.dokum, f0=f0, f0n=f0n, tpos=tpos, corr=corr, O=O * HOP, shift=np.array(shift), ton=TON, okt=OKT,
              notes=np.array([(m, a, b, li) for m, a, b, li in notes]), keys=np.array([l["key"] for l in Z["satirlar"]]))
 grid_before, grid_after = grid_stats(f0), grid_stats(f0n)
-print(f"akort: {touched} nota düzeltildi, {skipped} nota atlandı | ızgarada (±15 c): {grid_before:.0f}% -> {grid_after:.0f}%")
+print(f"akort: {touched} nota düzeltildi, {skipped} nota atlandı, {serbest} satır sonu serbest | ızgarada (±15 c): {grid_before:.0f}% -> {grid_after:.0f}%")
 
 # ---------- 5. Şarkı zamanına yerleştir ----------
 N = int((Z["sure"] + 6) * FS)

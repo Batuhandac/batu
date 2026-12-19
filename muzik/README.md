@@ -95,6 +95,13 @@ Nakaratın ezgisi biraz değişti; kayıttan önce yeni rehberle bir iki kez din
 - Senden istenen: nakaratın iki ayrı kaydı daha (iki yana açılan ses şu an tek kaydının kopyası).
 - Ayrıntı: `research_notes/Yapanlar nasıl yapıyor/hype_olcumu.md` §6, `sarki-02-utanmasam/denetim.md` §6h.
 
+**19 Aralık, söyleyiş ve patlayıcı satır:** "Bazı kelimelerde sorun var, 'geçemeeem' gibi söylüyor; vokal koçları ne diyor, hitler nasıl yapıyor bak" dedin. 66 hit önizlemesinde 229 satır sonu hece hece ölçüldü.
+- Hitler satır sonunu tutuyor (0,45 sn, vurgulu olsun olmasın) ama düz tutmuyor: uzun tutulan sonların %4'ü tek perdede, %39'unda ses sonda bir perde düşüyor.
+- Sebebin bir kısmı işleme zincirindeydi: nakarattaki sert tune satır sonlarını düzleştiriyordu. Düzeltildi (`vokal_isle.py --son_serbest`).
+- Kalanı söyleyiş: vurgusuz biten kelimelerde (geÇEmem, GEÇmedi, Gİbi) son hece düz tutuluyor. Prova sayfasında söyleyiş kâğıdı ve yeni kayıt planı var: bölüm bölüm, her bölüm dört beş tekrar.
+- Patlayıcı satır için listedeki kalıplara bakıldı (tezat, çift anlam, soru, "ama" dönüşü) ve üç aday yazıldı; öneri "Son görülmen az önce / son görüşmemiz geçen sene". Söze konmadı, karar senin.
+- Ayrıntı: `research_notes/Yapanlar nasıl yapıyor/dinleme_olcumu.md` §5.2, `patlayici_satir.md`, `sarki-02-utanmasam/denetim.md` §6i.
+
 - [x] **Gemini bağlandı** (18 Aralık; AI Studio anahtarı, oturum ortamında ağ sırrı). İlk iş: rehberi dinletip sözü okuttum; bulgular ve ölçümle sonucu `sarki-02-utanmasam/denetim.md` §6b. Bir bulgu doğru çıktı ve düzeltildi (rehber vokal söz bandında altyapının altındaydı). Ücretsiz katmanda yalnız hızlı modeller açık; gönderilen içerik Google'ın ürün geliştirmesine girebiliyor, bu yüzden ses kaydın ve hikâyen sen demeden gönderilmez.
 - [ ] **İkinci kayıt:** Do minör ve La minörü nakaratta dene, rahat olanında dört satırı açık sesle (mırıldanmadan) iki üç tur söyle, sayfadan gönder. `araclar/vokal_isle.py` hizalıyor, tonu buluyor, kayan notaları düzeltip altyapıyla karıştırıyor. Kayıt ve ondan çıkan dosyalar depoya girmez.
 - [x] ~~Nakaratı telefona söyle (20 saniye).~~ İlk kayıt geldi.

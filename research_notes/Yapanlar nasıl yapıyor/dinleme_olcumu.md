@@ -156,6 +156,60 @@ Bu ölçü sesten değil, önceki turda toplanan satır zamanlarından (47 hit; 
 
 Utanmasam v4 nakaratı iki ölçüde 8 hece söylüyordu.
 
+### 5.2 Satır sonları: tutuluyor ama düz tutulmuyor (19 Aralık)
+
+Soru: "Sizin ordan geçemeeem" gibi çıkan kelimelerde yanlış olan ne; hitler satır sonu hecesini nasıl söylüyor?
+
+**Yöntem.** 66 önizlemenin ayrıştırılmış vokali; kelime zamanları Whisper'dan, hece sınırları MMS zorunlu hizalamasından (`muzik/araclar/hece_hizala.py`): 1.508 kelime, 3.495 hece. Ardından en az 0,2 sn boşluk gelen çok heceli kelimelerin son hecesi "satır sonu" sayıldı: 229 tane. Hecenin sonu, seviyenin hecenin tepesinden 15 dB düştüğü an. Perde Praat'tan (10 ms). Araç, zamanları bilinen rehber seste sınandı: hece başlangıcı hatası ortanca 14 ms (%91'i 60 ms içinde), süre ilintisi 0,93; uzun notanın sonunu yaklaşık 0,1 sn erken okuyor (bütün kayıtlarda aynı ölçüt kullanıldı).
+
+Vurgu sınıfı yalnız güvenli kurallarla: **U** = son hecesi vurgusuz olduğu kesin kelimeler (-yor'lu fiiller, yeterlik olumsuzu, -medi, "gibi, diye, ama, hâlâ, yine…"), **S** = geri kalan (Türkçede varsayılan: son hece vurgulu), iyelik mi kişi eki mi belli olmayanlar ayrı tutuldu.
+
+| Ölçü (duraklamadan önceki son hece) | Son hece vurgulu (131) | Son hece vurgusuz (30) |
+|---|---|---|
+| Süre | 0,46 sn (0,33–0,70) | 0,43 sn (0,37–0,56) |
+| Süre, vuruş | 0,90 (0,57–1,46) | 0,91 (0,65–1,22) |
+| ÷ şarkının ortanca hecesi | 1,76 (1,29–2,65) | 1,56 (1,23–2,24) |
+| ÷ kelimenin vurgulu hecesi | – | 1,99 (1,47–2,77) |
+| Kelimenin en uzun hecesi son hece | %76 | %77 |
+| Seviye: hecenin ikinci yarısı − ilk yarısı | −3,4 dB (−5,2 … −1,7) | −3,7 dB (−5,4 … −2,4) |
+| Hece içinde perde aralığı | 2,3 yarım ses (1,4–3,9) | 2,0 (1,3–3,3) |
+| Tepe seviyesi, vurgulu heceye göre | – | +0,1 dB (−0,8 … +1,2) |
+| Perde, vurgulu heceye göre | – | −0,9 yarım ses (−2,1 … −0,2) |
+
+Kelime cümlenin içindeyse (ardında boşluk yok) son hece 0,20–0,22 sn; yani uzama duraklamadan geliyor, vurgudan değil.
+
+Son hecenin perde biçimi (perdesi okunabilen 219 son; eşik 0,7 yarım ses):
+
+| Biçim | Hepsi | 0,45 sn'den uzun tutulanlar (122) | BLOK3 / Çakal / Poizi (28) |
+|---|---|---|---|
+| Sonda düşüş | %39 | %34 | %54 |
+| Titreşim ya da süs | %20 | %25 | %11 |
+| Heceye üstten ya da alttan giriş | %18 | %23 | %14 |
+| Sonda çıkış | %12 | %13 | %7 |
+| Düz (tek perde) | %11 | **%4** | %14 |
+
+Düşüşün büyüklüğü 1,9 yarım ses (1,3–2,9): gamın bir basamağı.
+
+Okunuşu:
+
+- **Son heceyi tutmak hata değil.** Hitlerde duraklamadan önceki hece, vurgulu olsun olmasın, şarkının ortanca hecesinin 1,6–1,8 katı; vurgusuzsa kelimenin vurgulu hecesinin iki katı. `denetim.py`'nin vurgu denetiminde satır sonu hecesini muaf tutması bu yüzden doğru.
+- **Yanlış olan düz tutmak.** Uzun tutulan sonların %4'ü tek perdede kalıyor; gerisi düşüyor, titriyor ya da kayarak giriliyor, ve ses sönüyor.
+- Vurgusuz son hece vurguludan alçak perdede (bir yarım ses kadar) ama aynı seviyede: ağırlık farkını ses yüksekliği değil perde ve süre veriyor.
+- Rehber ses (yapay) sonların %98'ini düz tutuyor; söyleyiş için örnek alınacak şey değil.
+
+**Bizde.** Yazılı ezgide satır sonu süreleri hit bandında (son hece ÷ vurgulu hece 2,1). Kullanıcının kaydında sorun iki yerden geliyordu: işleme zinciri nakaratta sert akortla satır sonlarını tek perdeye düzleştiriyordu (düzeltildi: `vokal_isle.py --son_serbest`, satır sonunda söylenen perde gamın en yakın basamağına oturuyor, yapılan düşüş basamak olarak kalıyor); vurgusuz biten kelimelerin son hecesi ise söylenirken düz tutuluyor, bu yeniden kayıtta söyleyişle düzelecek. Kullanıcının sesine sonradan düşüş eklemek denendi, tutarlı çıkmadı, bırakıldı.
+
+**Vokal hocaları ve yazılı kaynaklar** (alıntılar sayfada doğrulandı):
+
+- Caitlin Smith: "Natural phrasing means being as speech-like as possible."; "It's just as important to not stress an unimportant word as it is to give the important words their glory."; sözü önce şiir gibi sesli oku ([NZ Musician](https://nzmusician.co.nz/?p=37147)).
+- Türkçede vurgu: "-AmA- yeterlilik eyleminin olumsuz biçimbiriminin kullanıldığı sözcüklerde vurgu, biçimbirimden önceki seslemdedir. geLEmem, yaPAmaz"; "GELmedi", "geLİyor" ([Ankara Üniversitesi açık ders notu](https://acikders.ankara.edu.tr/mod/resource/view.php?id=88527)).
+- Prozodi: "Cümle sonlarındaki heceler, cümle bitişini anlatıyor olmaları sebebi ile daha uzun süreli notaya ya da nota gruplarına karşılık gelebilir." ([Büyükbayram ve Tansever 2020](https://efd.aydin.edu.tr/wp-content/uploads/2020/11/efd_v06i2006.pdf)).
+- Bitiş: kelime ünsüzle bitiyorsa "sing through the last consonant and inhale right away" ([Pamelia Phillips](https://www.dummies.com/article/academics-the-arts/music/voice/improving-your-singing-cutting-off-a-note-178790)).
+- Kayıt: bölüm bölüm çalış; tekrar sayısı için "somewhere between four and eight strikes a good balance" ([Mike Senior, Sound On Sound](https://www.soundonsound.com/techniques/vocal-comping-editing)).
+- Türkçe trap ya da arabesk-pop'ta söyleyişi anlatan sanatçı ya da prodüktör açıklaması bulunamadı.
+
+Sınırlar: ayrıştırılmış vokalde geri vokal ve yankı da var; vurgusuz sınıf 30 kelime; biçim eşikleri (0,7 yarım ses) seçimdir; önizlemeler şarkının 30 saniyesi.
+
 ## 6. Çalgılar
 
 Etiketleyici kaba: 81 kesitin 48'inde hiçbir çalgı ailesi eşiği geçmedi, "synth" sınıfı hiç yanmadı. Yalnız en baskın aile sayıldı:

@@ -8,7 +8,7 @@
 2. **Müziği yapanlar** ([`muzigi_yapanlar.md`](muzigi_yapanlar.md)): 25 liste şarkısının ve referansların künyesi (kim yazmış, kim düzenlemiş, kim çalmış, kim mikslemiş); prodüktörlerin ve düzenlemecilerin kendi sözleri; Türkçe söyleyişin kuralları.
 3. **Sesin kendisi** ([`dinleme_olcumu.md`](dinleme_olcumu.md)): 81 şarkının 30 saniyelik kesiti kanallara ayrılıp ölçüldü; bizim kayıt aynı cetvelle yanına kondu.
 
-Sonradan eklenenler: bağlamın nasıl verildiği ([`baglam.md`](baglam.md)); yayından önce bakılacak 18 ölçüt ile karışım ve kafiye için iki yeni hit cetveli ([`yayin_oncesi.md`](yayin_oncesi.md)). 18 Aralık: hype prodüksiyonunun ölçümü ve davul / bas / eşlik dengesi ([`hype_olcumu.md`](hype_olcumu.md)); şarkıyı taşıyan "şey" ([`tasiyan_sey.md`](tasiyan_sey.md)).
+Sonradan eklenenler: bağlamın nasıl verildiği ([`baglam.md`](baglam.md)); yayından önce bakılacak 18 ölçüt ile karışım ve kafiye için iki yeni hit cetveli ([`yayin_oncesi.md`](yayin_oncesi.md)). 18 Aralık: hype prodüksiyonunun ölçümü ve davul / bas / eşlik dengesi ([`hype_olcumu.md`](hype_olcumu.md)); şarkıyı taşıyan "şey" ([`tasiyan_sey.md`](tasiyan_sey.md)). 19 Aralık: satır sonlarının nasıl söylendiği ([`dinleme_olcumu.md`](dinleme_olcumu.md) §5.2) ve alıntılanan satırların kalıpları ([`patlayici_satir.md`](patlayici_satir.md)).
 
 ## Önce bir düzeltme
 
