@@ -1,9 +1,9 @@
 # Utanmasam: sözler (taslak v12)
 
-94 BPM · 64 ölçü · 2:43 · iki tonda önizleme: Sol ve Mi minör (`onizleme/`); prova sayfasında iki kalın ton daha var.
+94 BPM · 68 ölçü · 2:54 · iki tonda önizleme: Sol ve Mi minör (`onizleme/`); prova sayfasında iki kalın ton daha var.
 Fikir tek cümle: engeli kendisi koymuş, büyük konuşmuş; özlüyor, yazmaya utanıyor.
 
-20 Aralık (v12): ikinci nakarat öncesinin ikinci satırı senin seçiminle "yine kimleydin geçen sene" oldu (kaydında böyle söyledin, sonra böyle kalsın dedin). 19 Aralık (v11): ikinci nakarat öncesi değişti: "Son görülmen az önce / son görüşmemiz geçen sene" (aşağıda eğik). İlk nakarat öncesi aynı. 18 Aralık'ta (v10) nakaratın son iki satırı senin yazdığın cümleyle değişmişti. Kalan her şey v9'daki gibi; v9'un denetimi: [`denetim.md`](denetim.md).
+20 Aralık (düzen 2): başa 2 ölçü müzik, açılışla kıta 1 arasına 2 ölçü ara girdi (senin isteğin: "önce bi çıtır müzik sonra utanmasam girsin, sonra çıtır bi boşluk"); söz aynı, zamanlar aşağıda yeni düzene göre. 20 Aralık (v12): ikinci nakarat öncesinin ikinci satırı senin seçiminle "yine kimleydin geçen sene" oldu (kaydında böyle söyledin, sonra böyle kalsın dedin). 19 Aralık (v11): ikinci nakarat öncesi değişti: "Son görülmen az önce / son görüşmemiz geçen sene" (aşağıda eğik). İlk nakarat öncesi aynı. 18 Aralık'ta (v10) nakaratın son iki satırı senin yazdığın cümleyle değişmişti. Kalan her şey v9'daki gibi; v9'un denetimi: [`denetim.md`](denetim.md).
 
 ## Söz
 
@@ -11,31 +11,33 @@ Kalın yazılanlar senin satırların, eğik yazılanlar bu turda değişenler.
 
 | Bölüm | Başlangıç | Satır | Hece |
 |---|---|---|---|
-| Açılış (yalnız gitar) | 0:00 | Utanmasam arıycam, "gel" dicem sana | 12 |
+| Giriş (müzik, 2 ölçü) | 0:00 | | |
+| Açılış (yalnız gitar) | 0:05 | Utanmasam arıycam, "gel" dicem sana | 12 |
 | | | Kapına gelicem, hiçbi' şey olmamış gibi | 14 |
-| Kıta 1 | 0:10 | Engeli kaldırdım, belki yazarsın diye | 13 |
+| Ara (müzik, 2 ölçü; imza riff'inin son iki ölçüsü) | 0:15 | | |
+| Kıta 1 | 0:20 | Engeli kaldırdım, belki yazarsın diye | 13 |
 | | | **Çocuklara "geçti" dedim ama bi' türlü geçmedi** | 16 |
 | | | Her gece "özledim" yazıp yazıp siliyorum | 14 |
 | | | Kafam güzel yine, **elimde telefonum** | 13 |
-| Nakarat öncesi | 0:31 | Adın ekranda, bakıyorum | 9 |
+| Nakarat öncesi | 0:41 | Adın ekranda, bakıyorum | 9 |
 | | | Bi' basamıyorum **şu tuşa** (çıplak ses) | 9 |
-| Nakarat | 0:36 | Utanmasam arıycam, "gel" dicem sana | 12 |
+| Nakarat | 0:46 | Utanmasam arıycam, "gel" dicem sana | 12 |
 | | | Kapına gelicem, hiçbi' şey olmamış gibi | 14 |
 | | | ***Utanmasam sevicem seni eskisi gibi*** | 14 |
 | | | ***Gözlerine bakıcam, hiçbi' şey olmamış gibi*** | 15 |
-| Nakarat sonrası | 0:56 | Ah… (uzun, nağmeli) | |
+| Nakarat sonrası | 1:06 | Ah… (uzun, nağmeli) | |
 | | | Bi' utanmasam | 5 |
-| Kıta 2 | 1:06 | Sizin ordan geçemem, yolumu değiştirdim | 14 |
+| Kıta 2 | 1:17 | Sizin ordan geçemem, yolumu değiştirdim | 14 |
 | | | Annem seni sordu dün, "bilmem" dedim, bilmez miyim | 15 |
 | | | Sen de bakıyor musun eski fotoğraflara? (yalnız gitar) | 14 |
 | | | Ben silemedim, canım yanıyor hâlâ | 12 |
-| Nakarat öncesi (ikinci) | 1:27 | ***Son görülmen az önce*** | 7 |
+| Nakarat öncesi (ikinci) | 1:37 | ***Son görülmen az önce*** | 7 |
 | | | ***yine kimleydin geçen sene*** (çıplak ses) | 9 |
-| Nakarat, nakarat sonrası | 1:32 | (aynı) | |
-| Köprü | 2:03 | Büyük konuştum, haklıydın | 8 |
+| Nakarat, nakarat sonrası | 1:42 | (aynı) | |
+| Köprü | 2:13 | Büyük konuştum, haklıydın | 8 |
 | | | Bi' "naber" yaz, yeter bana ("yeter bana" çıplak ses) | 8 |
-| Son nakarat | 2:13 | (ilk üç satır aynı; son satır: Hiç gitmemiş gibi, hiçbi' şey olmamış gibi; ikinci yarısı çıplak ses) | |
-| Kapanış | 2:33 | Ah… | |
+| Son nakarat | 2:23 | (ilk üç satır aynı; son satır: Hiç gitmemiş gibi, hiçbi' şey olmamış gibi; ikinci yarısı çıplak ses) | |
+| Kapanış | 2:43 | Ah… | |
 | | | Bi' utanmasam (çıplak ses, sonra tek akor) | 5 |
 
 Söz ağızdan çıktığı gibi yazıldı (bi', dicem, arıycam, ordan). "-yorum" tam söylenir. Tekrarsız satır sayısı 21; söylenen 34 satırın 13'ü tekrar. "Utanmasam" şarkı boyunca 10 kez geçiyor.
@@ -266,17 +268,17 @@ Kesitlerin başı ve sonu hece zamanlarından hesaplandı; hiçbiri bir kelimeni
 
 | An | Zaman |
 |---|---|
-| Açılış: "Utanmasam arıycam, 'gel' dicem sana / Kapına gelicem, hiçbi' şey olmamış gibi" | 0:00–0:10 |
-| Kıta: "Engeli kaldırdım, belki yazarsın diye / Çocuklara 'geçti' dedim ama bi' türlü geçmedi" | 0:10–0:20 |
-| Kıta: "Her gece 'özledim' yazıp yazıp siliyorum / Kafam güzel yine, elimde telefonum" (davul burada dolu girer) | 0:21–0:31 |
-| "Adın ekranda, bakıyorum / Bi' basamıyorum şu tuşa" → nakaratın ilk yarısı | 0:30–0:46 |
-| "Utanmasam sevicem seni eskisi gibi / Gözlerine bakıcam, hiçbi' şey olmamış gibi" + "Ah…" | 0:46–1:01 |
-| Kıta: "Sizin ordan geçemem, yolumu değiştirdim / Annem seni sordu dün, 'bilmem' dedim, bilmez miyim" | 1:06–1:17 |
-| Kıta: "Sen de bakıyor musun eski fotoğraflara? / Ben silemedim, canım yanıyor hâlâ" (soru yalnız gitarla) | 1:17–1:27 |
-| "Büyük konuştum, haklıydın / Bi' 'naber' yaz, yeter bana" | 2:03–2:13 |
-| Son: "Utanmasam sevicem… / Hiç gitmemiş gibi, hiçbi' şey olmamış gibi" (müzik susar) + kapanış | 2:23–2:42 |
+| Açılış: "Utanmasam arıycam, 'gel' dicem sana / Kapına gelicem, hiçbi' şey olmamış gibi" | 0:05–0:15 |
+| Kıta: "Engeli kaldırdım, belki yazarsın diye / Çocuklara 'geçti' dedim ama bi' türlü geçmedi" | 0:20–0:30 |
+| Kıta: "Her gece 'özledim' yazıp yazıp siliyorum / Kafam güzel yine, elimde telefonum" (davul burada dolu girer) | 0:31–0:41 |
+| "Adın ekranda, bakıyorum / Bi' basamıyorum şu tuşa" → nakaratın ilk yarısı | 0:40–0:56 |
+| "Utanmasam sevicem seni eskisi gibi / Gözlerine bakıcam, hiçbi' şey olmamış gibi" + "Ah…" | 0:56–1:11 |
+| Kıta: "Sizin ordan geçemem, yolumu değiştirdim / Annem seni sordu dün, 'bilmem' dedim, bilmez miyim" | 1:16–1:27 |
+| Kıta: "Sen de bakıyor musun eski fotoğraflara? / Ben silemedim, canım yanıyor hâlâ" (soru yalnız gitarla) | 1:27–1:37 |
+| "Büyük konuştum, haklıydın / Bi' 'naber' yaz, yeter bana" | 2:13–2:23 |
+| Son: "Utanmasam sevicem… / Hiç gitmemiş gibi, hiçbi' şey olmamış gibi" (müzik susar) + kapanış | 2:33–2:52 |
 
-Yayında TikTok bir şarkıdan varsayılan olarak 0:29'dan başlayan bir dakikayı kullanıyor; bu şarkıda 0:29 "telefonum"un ortasına düşüyor. Dağıtıcıda başlangıç 0:36 seçilmeli (nakaratın ilk vuruşu; bir dakikaya nakarat, nakarat sonrası, ikinci kıta ve ikinci nakaratın girişi sığıyor).
+Yayında TikTok bir şarkıdan varsayılan olarak 0:29'dan başlayan bir dakikayı kullanıyor; bu şarkıda (düzen 2) 0:29 "Çocuklara 'geçti' dedim" satırının ortasına düşüyor. Dağıtıcıda başlangıç 0:46 seçilmeli (nakaratın ilk vuruşu; bir dakikaya nakarat, nakarat sonrası, ikinci kıta ve ikinci nakaratın girişi sığıyor).
 
 ## Açık kalanlar
 

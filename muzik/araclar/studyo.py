@@ -248,6 +248,50 @@ def kuyruk_kes(x, fs, ses, satirlar, derinlik=10.0, alt=12.0, bekle=0.04, en_uzu
     g = np.convolve(g, np.ones(3) / 3, "same")
     return (x * 10 ** (np.interp(np.arange(len(x)), np.arange(n) * hop + hop / 2, g) / 20)).astype(np.float32)
 
+def nefes_bul(x, fs, en_kisa=0.16, harm=0.45, c_alt=500.0, c_ust=4200.0, taban_db=45.0, koru=0.03):
+    """Nefes öbekleri [(bas_sn, son_sn)]: 30 ms çerçevede (10 ms adım) perdesiz (öz ilinti tepesi 2-14 ms gecikmede < harm),
+    ağırlık merkezi c_alt..c_ust Hz (nefes; "s" ve "ş" daha tizde), seviyesi en yüksek yerin taban_db altından yüksek ve en az
+    en_kisa sn süren yerler. Perdeli çerçeveye 'koru' sn kala durur (sesli hecenin başı kalır). Ses/perde maskesine
+    güvenilmez: maske nefesin çoğunu sesli sayıyordu (20 Aralık denemesi)."""
+    x = np.asarray(x, dtype=np.float64); hop = int(0.01 * fs); W = int(0.03 * fs); n = (len(x) - W) // hop
+    if n <= 0: return []
+    out, kr = [], int(round(koru / 0.01))
+    e_all, c_all, h_all = np.empty(n), np.empty(n), np.empty(n)
+    win = np.hanning(W); fr = np.fft.rfftfreq(W, 1 / fs); lo, hi = int(0.002 * fs), int(0.014 * fs)
+    for s0 in range(0, n, 4000):                                              # bellek: 40 sn'lik parçalar
+        k = np.arange(s0, min(n, s0 + 4000))
+        F = x[np.arange(W)[None, :] + hop * k[:, None]] * win[None, :]
+        e_all[k] = 10 * np.log10((F ** 2).mean(1) + 1e-14)
+        S = np.abs(np.fft.rfft(F, axis=1)); c_all[k] = (S * fr[None, :]).sum(1) / (S.sum(1) + 1e-12)
+        P = np.fft.irfft(np.abs(np.fft.rfft(F, 2 * W, axis=1)) ** 2, axis=1)[:, :W]
+        h_all[k] = (P[:, lo:hi] / (P[:, :1] + 1e-12)).max(1)
+    top = np.percentile(e_all, 99)
+    br = (h_all < harm) & (c_all > c_alt) & (c_all < c_ust) & (e_all > top - taban_db)
+    perde = h_all > 0.6
+    i = 0
+    while i < n:
+        if not br[i]: i += 1; continue
+        j = i
+        while j < n and br[j]: j += 1
+        b = j
+        while b > i and np.any(perde[b:min(b + kr + 1, n)]): b -= 1
+        if (b - i) * 0.01 >= en_kisa: out.append((i * 0.01, b * 0.01 + W / fs / 2))
+        i = j
+    return out
+
+def nefes_kis(x, fs, ses=None, derinlik=9.0, **kw):
+    """Nefes kısıcı (20 Aralık: kullanıcı "bazı yerlerde nefes alışlarım var" dedi): nefes_bul'un bulduğu öbekler
+    'derinlik' dB kısılır, kenarlar 20 ms'de yumuşar. Nefes silinmez, geri çekilir (tamamen silinen nefes yapay duyulur).
+    ses: eski imzayla uyum için; kullanılmıyor."""
+    x = np.asarray(x, dtype=np.float32); g = np.ones(len(x))
+    r = int(0.02 * fs)
+    for a, b in nefes_bul(x, fs, **kw):
+        i0, i1 = max(int(a * fs), 0), min(int(b * fs), len(x))
+        if i1 - i0 < 2 * r: continue
+        w = np.ones(i1 - i0); w[:r] = np.linspace(0, 1, r); w[-r:] = np.linspace(1, 0, r)     # kısma ağırlığı: ortada tam
+        g[i0:i1] = np.minimum(g[i0:i1], 1 - (1 - 10 ** (-derinlik / 20)) * w)
+    return (x * g).astype(np.float32)
+
 def sibilant(x, fs, derinlik=7.0, bant=(3000, 9000), esik=0.3):
     """Islık kesici (de-esser): 3-9 kHz bandının o andaki payı (genlik oranı) 'esik'i geçince yalnız o bandı kısar;
     payın iki katında tam 'derinlik' dB. Sesli harflere dokunmaz (onlarda pay 0,1 dolayında).

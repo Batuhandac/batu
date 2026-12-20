@@ -348,6 +348,15 @@ BRIDGE_DUR = STOPS_FULL[2][0]
 put_sn("tel", SS.titresim(FS, rng, 1), 0.0, 1.0)
 naylon("acilis", "parmak", 66); pad_bolum("acilis", 1200, 0.8)
 if RHODES: rhodes_akor("acilis", 56); rhodes_akor("verse1", 48); rhodes_akor("verse2", 46)     # 19 Aralık: "girişte müziksiz gibi" geri bildirimi
+# 20 Aralık: "önce bi çıtır müzik sonra utanmasam girsin; sonra çıtır bi boşluk, şarkı 'engeli kaldırdım'la başlasın".
+# tanim.json'da "intro" (açılıştan önce) ve "ara" (açılışla kıta 1 arasında) bölümleri varsa: giriş gitar, pad ve Rhodes;
+# ara aynı eşlik ve imza riff'inin son iki ölçüsü (Mi♭ ve Re7 üstünde iner, kıtanın Sol minörüne çözülür). Süzgeç arada açılır.
+if "intro" in SEC:
+    naylon("intro", "parmak", 60); pad_bolum("intro", 1200, 0.8)
+    if RHODES: rhodes_akor("intro", 52)
+if "ara" in SEC:
+    naylon("ara", "parmak", 62); pad_bolum("ara", 1400, 0.85); riff(SEC["ara"][0] - 8, olculer=(2, 3), v=74, saz_g=0.35)
+    if RHODES: rhodes_akor("ara", 50)
 ters_crash(SEC["verse1"][0], 0.3)
 # Kıta 1: yarım zaman; 808 baştan, davul 3. ölçüden, hi-hat 3. ölçüden
 naylon("verse1", "blok", 70); pad_bolum("verse1", 2000, 0.7)        # kıtada arpej yerine akor vuruşu: hitlerde eşlikte tek başına yürüyen ezgi yok
@@ -598,7 +607,7 @@ DYN = {
     "kick": {"verse1": -3.5, "verse2": -4.5, "tag": -2.0},
     "snare": {"verse1": -3.0, "verse2": -3.0},
     "clap": {"verse1": -3.0, "verse2": -3.0}, "elcirp": {"verse1": -3.0, "verse2": -3.0},
-    "pad": {"acilis": -2.0, "verse1": -4.0, "verse2": -4.0, "chorus1": 0.0, "chorus2": 0.0, "chorus3": 0.0},
+    "pad": {"intro": -2.0, "acilis": -2.0, "ara": -2.0, "verse1": -4.0, "verse2": -4.0, "chorus1": 0.0, "chorus2": 0.0, "chorus3": 0.0},
     "nylon": {"verse1": -2.5, "verse2": -2.0, "chorus1": 1.0, "chorus2": 0.5, "chorus3": -2.5},
     "pizz": {"chorus2": 0.0, "chorus3": -3.5},
     "yayli": {"chorus3": -5.5}, "saz": {"chorus3": -3.5},
@@ -659,7 +668,8 @@ i0, i1 = 0, smp(SEC["verse1"][0])
 # 19 Aralık: "girişte müziksiz / sert" geri bildirimi; INTRO_LP / INTRO_HP ile süzgeç açılabilir (eski: 1000 / 250 Hz)
 lp = sosfilt(butter(2, float(os.environ.get("INTRO_LP", "1000")), "lp", fs=FS, output="sos"), bus[:, i0:i1], axis=-1)
 lp = sosfilt(butter(1, float(os.environ.get("INTRO_HP", "250")), "hp", fs=FS, output="sos"), lp, axis=-1)
-x = np.clip((np.arange(i1 - i0) - (i1 - i0 - int(0.25 * FS))) / int(0.25 * FS), 0, 1)       # son 0,25 sn'de açılır
+_ac = i1 - smp(SEC["ara"][0]) if "ara" in SEC else int(0.25 * FS)     # ara varsa süzgeç ara boyunca açılır
+x = np.clip((np.arange(i1 - i0) - (i1 - i0 - _ac)) / _ac, 0, 1) ** (2 if "ara" in SEC else 1)       # yoksa son 0,25 sn'de
 bus[:, i0:i1] = lp * (1 - x) + bus[:, i0:i1] * x
 t0, t1 = smp(SEC["tag"][0]), smp(SEC["tag"][0] + 8); blk = 1024; zi = np.zeros((1, 2, 2))
 for k in range(t0, N, blk):                    # süzgeç durumu bloktan bloğa taşınır (tık olmasın)

@@ -667,6 +667,43 @@ Sonuçta o bölgede 4 kHz üstü düzey 5–15 dB indi. Master'ın tepesi -1,5 d
 
 **Söz (v12).** İkinci nakarat öncesinin ikinci satırı kullanıcının seçimiyle "yine kimleydin geçen sene" oldu (`sozler.md`, `tanim.json` P4, `vurgu.json`). Aynı ezgi, aynı hece sayısı. Özgünlük notu: `ozgunluk.md`.
 
+## 6r. 20 Aralık (3): giriş ve ara, beş kayıttan seçim, eko ve nefes
+
+**Düzen 2.** Kullanıcı "önce bi çıtır müzik sonra utanmasam girsin; sonra çıtır bi boşluk, şarkı 'engeli kaldırdım'la başlasın" dedi. `tanim.json`'a iki bölüm girdi:
+- başa 2 ölçü giriş: Mi♭ · Re7; gitar, pad, Rhodes, telefon titreşimi;
+- açılışla kıta 1 arasına 2 ölçü ara: aynı akorlar, üstte imza riff'inin son iki ölçüsü (Re7'den kıtanın Sol minörüne çözülür).
+
+Açılışın süzgeci (telefon hoparlörü gibi) artık ara boyunca açılıyor (`hype.py`). Şarkı 68 ölçü, 2:54. Söz ve ezgi aynı, tempo 94; yeni zamanlar `sozler.md`'de.
+
+**Eski kayıtları yeni düzene taşıma.** Her kayıt, açılışla kıta 1 arasındaki sessiz yerden bölünüp araya 2 ölçü sessizlik eklendi. Kesim ilk satırın bitişinden hemen sonra; ikinci satırın nefesi onunla kalıyor. Böylece kaydın her satırı aynı kaymayla yeni düzene oturuyor. Tarama (`kayit_sec.py tara`) yeni zamanlamayla yeniden çalıştırıldı.
+
+**Seçim.** Beş tam tur tarandı: iki Windows, iki eski Sol, bir Mac. Mac turu öbürlerinden bir oktav yüksek söylendiği için seçicinin oktav denetimiyle dışarıda kaldı. Seçiciye iki düzeltme:
+- `sec --gecis 6`: satır satır en iyisi, bir kıtada dört satırı üç ayrı kayıttan alıyordu. Mikrofon, oda ve tını satır satır değişir; kullanıcı "ayrık bi ürün istemiyorum" demişti. Artık komşu satırın kaydından en çok 6 puan düşük bir tekrar varsa o alınıyor.
+- Kısık satır cezası: perde ve hece puanı düzeyden bağımsız. Bu yüzden gürültü düzeyine yakın söylenmiş bir "Ah…" en yüksek puanla seçilmiş, yamada gürültüsüyle birlikte ~19 dB yükseltilmişti. Tekrarın ortancasından 8 dB'den fazla kısık satır, fark başına 2 puan kaybediyor.
+
+**Eko.** Kaynağı aşama aşama ölçüldü (sert kesilişten 80–250 ms sonraki seviye). Eklenen bütün yankılar kapatıldığında (plaka, satır sonu atışları, çift sesler) vokal kanalının kuyruğu değişmedi. Eko kayıtların kendisinde:
+- oda;
+- eski kayıtlarda hoparlör sızıntısının kalıntısı;
+- Windows kaydında kulaklıktan gelen çok kısık sızıntı. Demucs ile ayrılınca altyapıyla bağıntılı çıktı.
+
+WPE ile yankı giderme ölçüde 1 dB'den az kazandırdı. Demucs ile ayırma kuyruğu değiştirmedi. İkisi de kullanılmadı. Yapılanlar:
+1. Bütün satırlar yamadan geldiği için ana kaydın satır araları susturuldu (`vokal_isle.py --yama_disi_sus`). Spektrogramda satır aralarında müzik kalıntısı ve düzenli tıkırtı görünüyordu; susturulunca o bölgeler boşaldı.
+2. Cümle sonu oda kesici 10 dB'den 14 dB'e çıktı.
+3. Eklenen yankı da kısıldı: plaka 15 LU'dan 18'e, atışlar 18 LU'dan 26'ya, kıtadaki yapay çift ses 0,4'ten 0,15'e.
+
+Nakarattaki gerçek çift seslerin ana sese hizası ölçüldü: 20 ms'nin içinde, eko yapmıyor.
+
+**Nefes.** `studyo.nefes_bul` ve `nefes_kis`, `vokal_isle.py --nefes_kis 9` ile çalışıyor. Nefes, 30 ms çerçevede şöyle tanınıyor: perdesiz (öz ilinti tepesi düşük), ağırlık merkezi 0,5–4,2 kHz ("s" ve "ş" daha tizde), en az 0,16 sn süren yer. Bulunan yer 9 dB kısılıyor, perdeli hecenin önündeki 30 ms kalıyor. İlk denemede perde maskesine dayanılmıştı; maske nefesin çoğunu sesli saydığı için kısma 0,1 dB'de kaldı. Spektral tanıyıcı bulduğu nefeslerin çoğunu satır başından 0,2–0,6 sn önce buldu. Bir yamada nefeslerde 7 dB, sesin geri kalanında 0,0 dB değişim ölçüldü.
+
+**Zamanlama.** Ana satırlar da artık satır satır yazılı zamana kaydırılıyor (`--zaman`; önceden yalnız çift seslerde). Satırın içindeki ritim kullanıcının.
+
+**Kayıt kiti 2.** Kullanıcıya ayrı gönderilen Windows kitinde altyapı ve söz sayfası yeni düzende. Sayfa, kaydın WAV yorumuna `surum=duzen2` yazıyor (`reaper_karaoke.py --surum`). `kayit_reaper/` projeleri eski düzende kaldı; README'de not var.
+
+**Sonuç.** Yeni karışım teslim kontrolünün 14 maddesinden geçti. Satır sonlarındaki kuyruk, ilk Windows birleştirmesine göre kuru tarafa geçti; satır araları boş. Vokal kanalı satır satır konuşma tanımaya verildi:
+- "Ben silemedim / canım yanıyor / hâlâ" üç parça duyuluyor, duraklama "silemedim"den sonra.
+- Nakarat öncesi 2'nin ikinci satırı iki Windows turunda da "geçen gece" söylenmiş; söz "sene". Yeniden kayıt gerekiyor.
+- Köprünün iki satırı belirsiz ("haklıydın" ve "naber" tam duyulmuyor). Yeniden kayıt listesinde.
+
 ## 7. Yeniden çalıştırmak için
 
 ```

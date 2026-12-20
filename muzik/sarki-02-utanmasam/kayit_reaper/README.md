@@ -2,6 +2,8 @@
 
 Sol minör, güncel altyapı (v12 sözü, 94 BPM). Her dosya bir kayıt bloğu; açınca kayda hazır.
 
+**Eski düzen.** Bu projeler ve `Ses/altyapi_sol.mp3` 20 Aralık'taki giriş ve ara eklenmeden önceki düzende (girişsiz, açılıştan hemen kıta 1). Bunlarla alınan kayıtlar da kullanılır: birleştirirken açılışla kıta 1 arasına 2 ölçü boşluk eklenir, satırlar yeni düzene oturur. Yeni düzenin altyapısı depoya konmaz (içindeki davul ve 808 örnekleri yeniden dağıtılamaz). Kullanıcıya ayrı gönderilen Windows kitinde o altyapı ve söz sayfası var; oradan inen kayıtların WAV yorumunda `surum=duzen2` yazar.
+
 | Dosya | Ne söylenir | Önerilen tur |
 |---|---|---|
 | `1_Tam_sarki.rpp` | Baştan sona | 2 |

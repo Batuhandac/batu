@@ -229,6 +229,7 @@ def es_satirlar(Z, i, tol=0.03):
 
 
 SESSIZ_DB = 20.0
+KISIK_DB = 8.0          # bundan fazla kısık satır puan kaybeder (sec)
 def sessiz_satirlar(T):
     """Tekrarın ortanca satır düzeyinden SESSIZ_DB'den fazla kısık satırlar: orada söylenmemiş. Hece ve perde puanı
     satırın kendi düzeyine göre ölçüldüğünden boş satır da yüksek puan alabiliyor; "Ah…" gibi kısa nidalarda söz
@@ -247,9 +248,16 @@ def sec(A):
         for T in J["tekrarlar"]:
             for i in sessiz_satirlar(T):                                              # puanı yüksek ama orada ses yok: aday değil
                 print(f"{J['ad']} {T['sira']}. tekrar #{i}: söylenmemiş (düzey {T['satir'][i]['duzey_db']:.0f} dB), aday değil")
+            dz = [o["duzey_db"] for o in T["satir"].values() if o.get("duzey_db") is not None]
+            ort_dz = float(np.median(dz)) if len(dz) >= 3 else None
             for i, o in T["satir"].items():
                 if i in sessiz_satirlar(T): continue
                 p = yeniden_puan(o, Z["satirlar"][int(i)]["text"])
+                # 20 Aralık: kısık söylenmiş satır (tekrarın ortancasından KISIK_DB'den fazla alçak) yamada o kadar yükseltilir,
+                # gürültüsü ve sızıntı kalıntısı da onunla yükselir. Perde ve hece puanı düzeyden bağımsız olduğu için
+                # gürültü düzeyindeki bir "Ah…" 98 puanla seçilmişti (yama +19 dB). Fark başına 2 puan düşülür.
+                if p and ort_dz is not None and o.get("duzey_db") is not None and o["duzey_db"] < ort_dz - KISIK_DB:
+                    p = round(p - 2.0 * (ort_dz - KISIK_DB - o["duzey_db"]), 1)
                 if p > 0 or (len(duz(Z["satirlar"][int(i)]["text"])) < 4 and o.get("soz", 1.0) >= SOZ_ESIK):
                     aday.setdefault(int(i), []).append((p or o["puan"], J["ad"], T["sira"], J, T, o))
     # Oktav denetimi: perde puanı oktavdan bağımsız, bu yüzden bir oktav kalın söylenmiş tekrar da yüksek puan alır ve
@@ -293,6 +301,20 @@ def sec(A):
         if j in secim: continue
         kul = kullanilan.setdefault(g, set()); iyi = [t for t in h if t[0] >= h[0][0] - A.fark]
         secim[j] = next((t for t in iyi if kimlik(t) not in kul), iyi[0]); kul.add(kimlik(secim[j]))
+    if A.gecis:                                                                       # 3. tur: bölüm içinde kayıt değişmesin
+        # 20 Aralık: satır satır en iyisi bölüm içinde dört satırda üç kayda atlıyordu (oda, mikrofon, tını değişir; kullanıcı
+        # "ayrık bi ürün istemiyorum" demişti). Komşu satırın kaydından, en çok --gecis puan düşük bir tekrar varsa o alınır.
+        sec_ad = lambda j: Z["satirlar"][j]["sec"]
+        for _ in range(2):
+            for j in sorted(secim):
+                g, h = havuzlar[j]; ad0 = secim[j][1]
+                kom = [secim[k][1] for k in (j - 1, j + 1) if k in secim and sec_ad(k) == sec_ad(j)]
+                if not kom or ad0 in kom: continue
+                kul = kullanilan.setdefault(g, set())
+                for ad in kom:
+                    t = next((t for t in h if t[1] == ad and t[0] >= secim[j][0] - A.gecis and kimlik(t) not in kul), None)
+                    if t:
+                        kul.discard(kimlik(secim[j])); secim[j] = t; kul.add(kimlik(t)); break
     for j in sorted(secim):
         h, ana = havuzlar[j][1], secim[j]
         cift = [t for t in h if kimlik(t) != kimlik(ana)][:2]
@@ -358,6 +380,8 @@ s.add_argument("--yerinde", type=float, default=3.0, help="bir yerin kendi kayd�
                "ama aynı ezgideki başka yerin tekrarı bundan daha iyiyse (ör. sözü daha net) o gelsin")
 s.add_argument("--kuyruk", type=float, default=0.9, help="satır sonundan sonra alınan pay, sn (vokal_isle.py --kuyruk): uzatılan son hece kesilmesin")
 s.add_argument("--oktav_serbest", action="store_true", help="başka oktavda söylenmiş dosyaları da kullan (bilerek oktav çift sesi için)")
+s.add_argument("--gecis", type=float, default=0.0, help="bölüm içinde komşu satırın kaydından en çok bu kadar puan düşük tekrar varsa "
+               "onu al (kayıt, oda ve tını satır satır değişmesin; 0: kapalı, 6 öneri)")
 s.add_argument("--fark", type=float, default=10.0, help="en iyiden en çok bu kadar puan düşük tekrar başka nakarata ana ses olabilir")
 s.add_argument("--ek", default="", help="her --lead_kaydet çalıştırmasına eklenecek akort argümanları (ör. \"--ust 180 --esik 30 --kalan 10 --sertlik_nakarat 1.0 --son_serbest 1\")")
 A = ap.parse_args()

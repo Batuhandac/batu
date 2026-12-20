@@ -19,7 +19,9 @@ Sol minör ve Mi minör aynı tutuşlarla çalınır; fark yalnız kapo. Re min�
 
 | Bölüm | Ölçü | Akorlar | Çalış |
 |---|---|---|---|
+| Giriş | 2 | C · B7 | Parmakla arpej, alçak sesle (20 Aralık, düzen 2: önce biraz müzik, sonra "Utanmasam") |
 | Açılış | 4 | Em · D · C · B7 | Parmakla arpej; son ölçüde akor bir kez vurulur, çınlar |
+| Ara | 2 | C · B7 | Parmakla arpej; kayıtta üstte imza riff'inin son iki ölçüsü çalar. Sonra kıta 1 |
 | Kıta | 8 | Em · Bm7 · Am · Am (× 2) | Parmakla arpej, alçak sesle. Satırların son hecesi bir vuruş tutulur |
 | Nakarat öncesi | 2 | C · B7 | İlk ölçü tek vuruş. İkinci ölçünün başında bir kez vur; ikinci satır çıplak ses ("Bi' basamıyorum şu tuşa"; ikinci gelişinde "yine kimleydin geçen sene") |
 | Nakarat | 8 | Em · D · C · B7 (× 2) | Sekizlik tarama: aşağı, yukarı, tok, yukarı, aşağı, yukarı, tok, yukarı. "Tok" vuruşlar 2. ve 4. vuruşta, trampetle aynı yerde. Dört satır; her satır iki ölçü |
@@ -28,7 +30,7 @@ Sol minör ve Mi minör aynı tutuşlarla çalınır; fark yalnız kapo. Re min�
 | Son nakarat | 8 | Em · D · C · B7 (× 2) | Dördüncü satır burada "Hiç gitmemiş gibi" diye başlar. Son ölçünün başında (B7) sus; "hiçbi' şey olmamış gibi" çıplak ses |
 | Kapanış | 4 | Cmaj7 · Bm7 · (çıplak ses) · Em | Yarım tarama; son akor bir kez vurulur |
 
-Sıra: Açılış, Kıta 1, Nakarat öncesi, Nakarat, Nakarat sonrası, Kıta 2, Nakarat öncesi, Nakarat, Nakarat sonrası, Köprü, Son nakarat, Kapanış.
+Sıra: Giriş, Açılış, Ara, Kıta 1, Nakarat öncesi, Nakarat, Nakarat sonrası, Kıta 2, Nakarat öncesi, Nakarat, Nakarat sonrası, Köprü, Son nakarat, Kapanış.
 
 ## Söylenen aralık
 

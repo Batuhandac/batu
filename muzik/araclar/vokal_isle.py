@@ -76,6 +76,9 @@ ap.add_argument("--satir", default="", help="satıra özel ayar: 'V2c:sert=0.75,
                 "db: o satırın sesi; govde / tiz / son_db: zincirden sonra o satırda 200 Hz gövde, 4,5 kHz üstü ve son ses (dB; ör. ince "
                 "kalan açılışı dolgunlaştırıp müziğin içine almak için). Ör. kıtada melodiyi düz söylediğin satırlar yazılı melodiye çekilir")
 ap.add_argument("--satir_esitle", type=float, default=0.0, help="satırların seviyesini birbirine bu oranda yaklaştır (0 kapalı, 0,7 öneri; en çok ±4 dB)")
+ap.add_argument("--yama_disi_sus", action="store_true", help="yamaların kapladığı yerin dışında ana kaydı sustur (bütün satırlar yamadan gelince: "
+               "ana kayıt yalnız seviye ve renk ölçüsü olur, satır aralarındaki sesi karışıma girmez)")
+ap.add_argument("--nefes_kis", type=float, default=0.0, help="perdesiz duraklardaki nefesleri bu kadar dB kıs (0: kapalı; 9 öneri; studyo.nefes_kis)")
 ap.add_argument("--oda_kes", type=float, default=10.0, help="cümle sonlarında kaydın kendi oda yankısını bu kadar dB kıs (telefon kaydı için 10; stüdyo kaydında 0; studyo.kuyruk_kes)")
 ap.add_argument("--hece_esitle", type=float, default=0.0, help="satır içinde zayıf başlayan/erken sönen heceleri bu oranda aç (0 kapalı, 0,8 öneri; en çok +8 dB)")
 ap.add_argument("--telefon", default="", help="telefon hattından duyulan satırlar (dar bant), virgülle: ör. 'P1' (rehberdeki 'Adın ekranda')")
@@ -397,6 +400,7 @@ def yama_pencere(idx):
         b = le + A.kuyruk if i + 1 >= len(lines) or i + 1 in idx else min(le + A.kuyruk, lines[i + 1][2] - pay(lines[i + 1][2] - le))
         out.append((a, max(b, le + 0.1)))
     return out
+ytum = np.zeros(N)                                                           # yamaların kapladığı yer (--yama_disi_sus)
 for yama in A.yama:                                                          # yeniden kaydedilen satırları ana kayda yerleştir
     yol, _, hangi = yama.partition("=")
     yl, yfs = sf.read(yol, always_2d=True); yl = yl.T
@@ -420,7 +424,10 @@ for yama in A.yama:                                                          # y
             yen = [v for v in (gur(yl[0], i) for i in idx) if np.isfinite(v)]
     g = 10 ** ((np.median(ana) - np.median(yen)) / 20) if ana and yen else 1.0
     lead = (lead * (1 - my) + yl[0] * g * my).astype(np.float32); ses_s = ses_s * (1 - my) + yl[1] * my
+    ytum = np.maximum(ytum, my)
     print(f"yama: {os.path.basename(yol)} -> {', '.join(lines[i][1][:24] for i in idx)} ({20 * np.log10(g):+.1f} dB)")
+if A.yama_disi_sus and A.yama:                                               # bütün satırlar yamadan geliyorsa ana kaydın satır araları
+    lead = (lead * ytum).astype(np.float32); ses_s = ses_s * ytum             # (sızıntı kalıntısı, oda, nefes) susar
 if A.oda_kes:                                                                 # cümle sonu oda kuyruğu (studyo.kuyruk_kes)
     lead = studyo.kuyruk_kes(lead, FS, ses_s, [(ls, le) for _, _, ls, le in lines], A.oda_kes)
 if A.satir_esitle or A.hece_esitle:                                          # satır ve hece seviyesi (studyo.esitle)
@@ -468,6 +475,7 @@ if A.eq:                                                                     # k
 if A.sik: lead = studyo.sikistir(lead, FS, A.sik)                           # seviye oynaklığı ve tepe/ortalama hit bandına
 if A.islik: lead = studyo.sibilant(lead, FS, A.islik)                       # ıslık kesici: "ş/ç/s" (EQ ve doygunluktan sonra)
 if A.kapi: lead = studyo.genislet(lead, FS, A.kapi)                          # duraklarda sıkıştırmanın kaldırdığı oda gürültüsü
+if A.nefes_kis: lead = studyo.nefes_kis(lead, FS, ses_s, A.nefes_kis)         # satır aralarındaki nefesler geri (studyo.nefes_kis)
 for li in range(len(lines)):                                                 # --satir ... govde=, tiz=, son_db= (zincirden sonra:
     gv, tz, sd = satir_ayar(li, "govde", 0.0), satir_ayar(li, "tiz", 0.0), satir_ayar(li, "son_db", 0.0)   # sürücü ve sıkıştırma geri almasın)
     if not (gv or tz or sd): continue

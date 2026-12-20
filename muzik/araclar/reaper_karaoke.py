@@ -119,7 +119,7 @@ footer{padding:10px 26px 14px;color:#6c6962;font-size:13px}
 </div>
 <footer><span id="baglanti">REAPER'a bağlanıyor…</span> · Kayıt Ctrl+R (Mac ⌘R) · Dur: boşluk · Kaydet Ctrl+S (⌘S)</footer>
 __SESJS__<script>
-const L=__L__, BOL=__BOL__, SES=__SES__, OLCU=__OLCU__;
+const L=__L__, BOL=__BOL__, SES=__SES__, OLCU=__OLCU__, SURUM=__SURUM__;
 const $=id=>document.getElementById(id);
 let poz=0, durum=0, zaman=performance.now(), tur=1, oncekiDurum=0, sonPoz=0, hata=0, ciz=-2;
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -291,7 +291,7 @@ registerProcessor('kaydedici',K)`;
     const n=Math.max(0,k.son-k.bas), x=new Float32Array(n);
     for(const [f,d] of k.parcalar){ const i0=f-k.bas; for(let j=Math.max(0,-i0);j<d.length&&i0+j<n;j++) x[i0+j]=d[j] }
     k.parcalar=null;
-    const y=`Utanmasam kayit; bolum=${k.P.ad}; ornek 0 = altyapi_sol t=${k.P.pb.toFixed(4)} sn; cikis_gecikme=${k.G.cikis.toFixed(4)} giris_gecikme=${k.G.giris.toFixed(4)} sr=${k.sr}`;
+    const y=`Utanmasam kayit; bolum=${k.P.ad}; ornek 0 = altyapi_sol t=${k.P.pb.toFixed(4)} sn; cikis_gecikme=${k.G.cikis.toFixed(4)} giris_gecikme=${k.G.giris.toFixed(4)} sr=${k.sr}${SURUM?'; surum='+SURUM:''}`;
     const url=URL.createObjectURL(wav24(x,k.sr,y)), d=new Date(), hm=String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
     const ad=`Utanmasam_${k.P.ad}_tur${k.tur}${k.tamam?'':'_yarim'}_${hm}.wav`;
     const el=document.createElement('a'); el.href=url; el.download=ad; document.body.appendChild(el); el.click(); el.remove();
@@ -329,13 +329,14 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument("sarki"); ap.add_argument("cikti")
     ap.add_argument("--kayma", type=float, default=0.0); ap.add_argument("--ses", default="")
+    ap.add_argument("--surum", default="", help="kaydın WAV yorumuna (ICMT) yazılır: hangi düzenin altyapısıyla alındığı (ör. duzen2)")
     ap.add_argument("--gom", default="", help="altyapı dosyası (diskteki yol): sayfanın yanına --ses ile aynı adda .js olarak gömülür; sayfa kaydı da alır")
     A = ap.parse_args(); sys.argv = [sys.argv[0], A.sarki, A.cikti]
     L, BOL = veri(sys.argv[1])
     olcu = round(4 * 60 / float(json.load(open(os.path.join(sys.argv[1], "zamanlama_orijinal.json"), encoding="utf-8"))["bpm"]), 4)
     if A.kayma: kaydir(L, BOL, A.kayma)
     bozuk = [i for i, x in enumerate(L) if len(x["p"]) == 1 and len(x["t"].split()) > 1]
-    html = SAYFA.replace("__L__", json.dumps(L, ensure_ascii=False)).replace("__BOL__", json.dumps(BOL, ensure_ascii=False)).replace("__SES__", json.dumps(A.ses)).replace("__OLCU__", str(olcu)).replace("__SESJS__", f'<script src="{os.path.splitext(A.ses)[0]}.js"></script>\n' if A.gom else "")
+    html = SAYFA.replace("__L__", json.dumps(L, ensure_ascii=False)).replace("__BOL__", json.dumps(BOL, ensure_ascii=False)).replace("__SES__", json.dumps(A.ses)).replace("__OLCU__", str(olcu)).replace("__SURUM__", json.dumps(A.surum)).replace("__SESJS__", f'<script src="{os.path.splitext(A.ses)[0]}.js"></script>\n' if A.gom else "")
     open(sys.argv[2], "w", encoding="utf-8").write(html)
     if A.gom:
         import base64
