@@ -87,6 +87,8 @@ ap.add_argument("--sadece", default="", help="kayıtta yalnız bu satırlar var 
                 "yalnız bunlara bakar, geri kalan sessiz bırakılır. --lead_kaydet ile birlikte kullan")
 ap.add_argument("--lead_kaydet", default=None, help="akortlu, şarkı zamanına yerleşmiş ham vokali (efektsiz) bu wav'a yaz: başka bir "
                 "çalıştırmada --yama ile kullanılır")
+ap.add_argument("--perde_onar", action="store_true", help="WORLD'den önce perde izini onar (studyo.perde_onar): oktav kaçırmaları ortancaya, satır sonunda hırıltıya düşen kareler son sağlam perdeye")
+ap.add_argument("--sinirlayici", action="store_true", help="son katta yumuşak kırpma yerine ileri bakışlı tepe sınırlayıcı (studyo.sinirla; 20 Aralık: kırpmanın tiz bozulması kullanıcıya 'cızırtı' olarak duyuldu). Bununla --master_db 2,5 öneri")
 ap.add_argument("--master_db", type=float, default=1.5, help="son kat: karışım -14 LUFS'a getirildikten sonra yumuşak kırpmaya bu kadar dB "
                 "itilir (çıkış -12 LUFS'u geçmez). 1,5 ile tepe/ortalama WAV'da bantta ama hit önizlemeleri gibi 96k MP3'e kodlanınca "
                 "14,4 dB (hitler 11,1-13,5); 3,5 ile 13,5. Kırpma artığı nakaratta -35 dB'den -26 dB'ye çıkar: kulakla onaylanmalı")
@@ -106,6 +108,7 @@ ap.add_argument("--yama", action="append", default=[], help="'DOSYA=V1c,V1d': an
                 "yazılmış yeni kaydı koy (ses seviyesi ana kayda eşitlenir). Birden çok verilebilir")
 ap.add_argument("--hava", type=float, default=0.0, help="6,5 kHz üstünü bu kadar dB aç (ıslık kesiciden önce; telefon kaydında 3). Kontrol: vokal kanalında 6-10 kHz payı hitlerde 0,02 (0,02-0,03), 10 kHz üstü 0,01")
 ap.add_argument("--sik", type=float, default=0.0, help="vokal veriyolu sıkıştırması: tepeden bu kadar dB yumuşak kırpma ile birlikte 4:1 kompresör (0 kapalı; 2,5 öneri; studyo.sikistir)")
+ap.add_argument("--kapi", type=float, default=0.0, help="aşağı genişletici derinliği, dB (0 kapalı; 8 öneri; studyo.genislet): sıkıştırmanın duraklarda yükselttiği oda gürültüsünü indirir")
 ap.add_argument("--islik", type=float, default=7.0, help="ıslık kesici derinliği, dB (0 kapalı; studyo.sibilant). Kontrol: vokal kanalında 3-6 kHz payı hitlerde 0,02 (0,01-0,04)")
 ap.add_argument("--kita_alt", type=float, default=0.0, help="kıta satırlarında 240 Hz altını bu kadar dB kıs (alçaktan söylenen kıtada 3-4). Kontrol: vokal kanalında 250 Hz altı pay hitlerde 0,12 (0,08-0,27)")
 ap.add_argument("--cift_nakarat", type=float, default=None, help="iki yana çift ses, nakarat ve nakarat sonrasında (kazanç; 0,45 öneri). Verilmezse eski davranış: yalnız son nakaratta, kanca satırları hariç. "
@@ -145,6 +148,8 @@ x = x / (np.max(np.abs(x)) + 1e-9) * 0.9
 x = nr.reduce_noise(y=x, sr=FS, stationary=True, prop_decrease=0.4)   # yalnız oda uğultusu; nefes kalsın
 x16 = resample_poly(x, 160, 441)
 f0, tpos = pw.harvest(x16, 16000, f0_floor=65, f0_ceil=900, frame_period=FP)
+if A.perde_onar:                                                              # 20 Aralık: harvest'in oktav kaçırmaları ve hırıltılı satır sonları
+    f0, n_on = studyo.perde_onar(f0, FP); print(f"perde onarıldı: {n_on} kare / {int((f0 > 0).sum())}")   # yanlış perdeyle sentez "cızırtı" yapıyordu
 sp = pw.cheaptrick(x, f0, tpos, FS)
 apr = pw.d4c(x, f0, tpos, FS)
 st = np.where(f0 > 0, 12 * np.log2(np.maximum(f0, 1) / 440) + 69, np.nan)   # yarım ses cinsinden
@@ -291,6 +296,24 @@ for r in runs:
     if len(r) == 0: continue
     cr = corr[r]; good = ~np.isnan(cr)
     corr[r] = np.interp(r, r[good], cr[good]) if good.any() else 0.0
+# --satir "#N:gam=0.85": şiir/konuşma gibi okunan satır. Yazılı notalara değil, kendi ezgisinin gamdaki basamaklarına
+# çekilir (Auto-Tune'un gam kipi gibi): perde sürekli kaymaz, her hece bir notada tutulur. Hece zamanı yazılı notalarla
+# örtüşmese de çalışır (hece hizası gerekmez). Değer: çekme gücü (0-1).
+gamli_satir = 0
+for li in range(len(lines)):
+    g = satir_ayar(li, "gam", 0.0)
+    if not g or (SADECE is not None and li not in SADECE): continue
+    ua = lines[li][2] - O * HOP - shift[li] - 0.05; ub = lines[li][3] - O * HOP - shift[li] + 0.4
+    i0, i1 = max(0, int(ua / (FP / 1000))), min(len(st), int(ub / (FP / 1000)))
+    seg = st[i0:i1]; idx = np.where(~np.isnan(seg))[0]
+    if len(idx) < 4: continue
+    for r in np.split(idx, np.where(np.diff(idx) > 1)[0] + 1):
+        if len(r) < 4: continue
+        c = seg[r]; q = int(round(np.median(c[:min(len(c), 8)])))
+        bas = float(min((p for p in range(q - 2, q + 3) if p % 12 in GAM7), key=lambda p: abs(p - c[0])))
+        corr[i0 + r] = g * (basamakla(c, bas) - c)
+    gamli_satir += 1
+if gamli_satir: print(f"gam kipi: {gamli_satir} satır kendi ezgisinin gam basamaklarına çekildi")
 corr = np.nan_to_num(np.clip(corr, -7, 7))
 corr = uniform_filter1d(corr, size=3 if max(A.sertlik, A.sertlik_nakarat or 0) >= 0.8 else 8)
 f0n = np.where(voiced, f0 * 2 ** (corr / 12), 0.0)
@@ -423,7 +446,9 @@ dl = chain(dl.astype(np.float32), FS); dr = chain(dr.astype(np.float32), FS)
 def satir_maske(idx, once=0.05, sonra=0.25):
     return studyo.pencere([(lines[i][2] - once, lines[i][3] + sonra) for i in idx], len(lead), FS, 0.03)
 if A.telefon:
-    tel = Pedalboard([HighpassFilter(500), LowpassFilter(3200), Distortion(10), PeakFilter(1500, 4.0, 1.0)])(lead[None, :].astype(np.float32), FS)[0]
+    u = resample_poly(lead.astype(np.float64), 4, 1).astype(np.float32)        # 20 Aralık: 4 kat örneklemede (katlanma "cızırtı" yapıyordu)
+    u = Pedalboard([HighpassFilter(500), LowpassFilter(3200), Distortion(10), PeakFilter(1500, 4.0, 1.0), LowpassFilter(6000)])(u[None, :], 4 * FS)[0]
+    tel = resample_poly(u.astype(np.float64), 1, 4)[:len(lead)].astype(np.float32)
     mt = satir_maske(secili(A.telefon))
     lt, lv0 = pyln.Meter(FS).integrated_loudness(tel[mt > 0.5]), pyln.Meter(FS).integrated_loudness(lead[mt > 0.5])
     if np.any(mt > 0.5) and np.isfinite(lt) and np.isfinite(lv0): tel = tel * 10 ** ((lv0 - lt) / 20)
@@ -442,6 +467,7 @@ if A.eq:                                                                     # k
     lead = Pedalboard([PeakFilter(float(f), float(g), float(q)) for f, g, q in (t.split(":") for t in A.eq.split(";") if t.strip())])(lead[None, :].astype(np.float32), FS)[0]
 if A.sik: lead = studyo.sikistir(lead, FS, A.sik)                           # seviye oynaklığı ve tepe/ortalama hit bandına
 if A.islik: lead = studyo.sibilant(lead, FS, A.islik)                       # ıslık kesici: "ş/ç/s" (EQ ve doygunluktan sonra)
+if A.kapi: lead = studyo.genislet(lead, FS, A.kapi)                          # duraklarda sıkıştırmanın kaldırdığı oda gürültüsü
 for li in range(len(lines)):                                                 # --satir ... govde=, tiz=, son_db= (zincirden sonra:
     gv, tz, sd = satir_ayar(li, "govde", 0.0), satir_ayar(li, "tiz", 0.0), satir_ayar(li, "son_db", 0.0)   # sürücü ve sıkıştırma geri almasın)
     if not (gv or tz or sd): continue
@@ -505,7 +531,7 @@ vox = vox * 10 ** ((lb + 2.5 + A.vokal_db - lv) / 20)   # +2,5 LU: uretim.py'dek
 mix = back + vox
 lm = meter.integrated_loudness(mix.T)
 mix = (mix * 10 ** ((-14 - lm) / 20)).astype(np.float32)                       # önce -14 LUFS, limitleyici yalnız -1 dBFS üstünü tutar
-mix = studyo.kirp(mix * 10 ** (A.master_db / 20), -1.0)                                # 18 Aralık (4): sınırlayıcı yerine yumuşak kırpma, -12,5 LUFS'ta (hit önizlemeleri -12,5; -13,4 … -10,2)
+mix = (studyo.sinirla(mix * 10 ** (A.master_db / 20), FS, -1.0) if A.sinirlayici else studyo.kirp(mix * 10 ** (A.master_db / 20), -1.0))                                # 18 Aralık (4): sınırlayıcı yerine yumuşak kırpma, -12,5 LUFS'ta (hit önizlemeleri -12,5; -13,4 … -10,2)
 #     eski: Limiter(threshold_db=-1.0, release_ms=80); 18 Aralık (2): -12'de -3 eşik
                                                                                # tepe/ortalamayı hit bandının (11,1-13,5) altına itiyordu
 l2 = meter.integrated_loudness(mix.T)                                          # ilk kademesi sesi 1-4 dB yükseltebiliyor

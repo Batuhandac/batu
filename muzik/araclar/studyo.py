@@ -56,7 +56,11 @@ def surucu(x, fs, guc=0.7, sinir=6.0):
 
 def doygunluk(v, fs, lu=14):
     """Paralel doygunluk: 400 Hz-5 kHz arası hafif bozulma, kuru sesin 'lu' LU altına eklenir."""
-    sat = Pedalboard([HighpassFilter(400), Distortion(drive_db=14), LowpassFilter(5000)])(v[None, :].astype(np.float32), fs)[0]
+    from scipy.signal import resample_poly                    # 20 Aralık: bozulma 4 kat örneklemede (katlanma "cızırtı" yapıyordu)
+    u = resample_poly(v.astype(np.float64), 4, 1).astype(np.float32)
+    u = Pedalboard([HighpassFilter(400), Distortion(drive_db=14)])(u[None, :], 4 * fs)[0]
+    from scipy.signal import butter, sosfiltfilt                # 5 kHz üstü dik kesim (eski tek kutuplu süzgeç 5-12 kHz'e
+    sat = sosfiltfilt(butter(6, 5000, "lp", fs=fs, output="sos"), resample_poly(u.astype(np.float64), 1, 4)[:len(v)]).astype(np.float32)  # bozulma hışırtısı bırakıyordu)
     return (v + wet_at(np.stack([sat, sat]), np.stack([v, v]), lu, fs)[0]).astype(np.float32)
 
 def _sinir(l): return l["syl"][0]["n"][0][1], l["syl"][-1]["n"][-1][2]
@@ -267,13 +271,80 @@ def kirp(x, tavan_db=-1.0, diz=0.7):
     u = np.sign(u) * np.where(a <= d, a, d + (c - d) * np.tanh((a - d) / (c - d)))
     return np.clip(resample_poly(u, 1, 4, axis=-1), -1.0, 1.0).astype(np.float32)
 
+def perde_onar(f0, fp_ms, sapma=4.0, pencere_ms=75.0, dusus=6.0):
+    """WORLD'den önce perde izini onarır (20 Aralık, "cızırtı"): harvest alçak satır sonlarında ve hırıltılı seste
+    (vocal fry) perdeyi bir anda oktav ya da beşli aşağı/yukarı kaçırıyor; o yanlış perdeyle yeniden sentezlenen ses
+    hırıltılı, cızırtılı çıkıyor. Her sesli parçada: kayan ortancadan 'sapma' yarım sesten çok ayrılan kare ortancaya;
+    parçanın ortancasından 'dusus' yarım ses aşağı düşen kuyruk kareleri son sağlam perdede tutulur.
+    Ortanca süzgeci basamağı korur: gerçek atlamalar (ezgi) kalır. Dönüş: (onarılmış f0, onarılan kare sayısı)."""
+    from scipy.ndimage import median_filter
+    f = f0.copy(); v = f > 0; n_on = 0
+    if not v.any(): return f, 0
+    st = np.where(v, 12 * np.log2(np.maximum(f, 1e-6) / 440) + 69, 0.0)
+    k = max(3, int(round(pencere_ms / fp_ms)) | 1)
+    idx = np.where(v)[0]
+    for r in np.split(idx, np.where(np.diff(idx) > 1)[0] + 1):
+        if len(r) < 5: continue
+        s = st[r].copy(); m = median_filter(s, size=min(k, len(r) | 1), mode="nearest")
+        kot = np.abs(s - m) > sapma
+        orta = np.median(s); kot |= s < orta - dusus
+        if not kot.any(): continue
+        iyi = ~kot
+        if not iyi.any(): continue
+        s[kot] = np.interp(np.where(kot)[0], np.where(iyi)[0], s[iyi])   # aradaysa iki sağlam kare arasında, uçtaysa son sağlam perdede
+        f[r] = 440 * 2 ** ((s - 69) / 12); n_on += int(kot.sum())
+    return f, n_on
+
+def sinirla(x, fs, tavan_db=-1.0, ileri_ms=5.0, birak_ms=80.0):
+    """İleri bakışlı tepe sınırlayıcı (20 Aralık, "cızırtı"): tepe 4 kat örneklemede bulunur, kazanç tepe gelmeden
+    ileri_ms içinde iner, birak_ms ile döner; kalan küçük aşımlara çok sert dizli kırpma. Aynı yükseklikte (-12 LUFS)
+    eski yumuşak kırpmanın 2-12 kHz bozulması (en kötü %5 pencere) sinyalin 12-14 dB altındaydı, bunda 30 dB'den fazla
+    altında. Kazanç inişi zamanın %95'inde 1,5 dB'den az: pompalama duyulmaz. x: (2, n)."""
+    from scipy.signal import resample_poly
+    from scipy.ndimage import minimum_filter1d
+    c = 10 ** (tavan_db / 20); N = x.shape[1]; Bk = 16
+    pk = np.abs(resample_poly(x.astype(np.float64), 4, 1, axis=-1)).max(0)[:4 * N]
+    pk = np.pad(pk, (0, 4 * N - len(pk))).reshape(-1, 4).max(1)
+    nb = -(-N // Bk); pk = np.pad(pk, (0, nb * Bk - N)).reshape(nb, Bk).max(1)
+    L = max(1, int(ileri_ms / 1000 * fs / Bk))
+    g = minimum_filter1d(np.minimum(1.0, c / np.maximum(pk, 1e-9)), size=2 * L + 1)
+    rel = np.exp(-Bk / (birak_ms / 1000 * fs)); out = np.empty_like(g); cur = 1.0
+    for i in range(nb):                                       # iniş anında (ileri bakış zaten önden indirdi), dönüş yavaş
+        cur = g[i] if g[i] < cur else g[i] + (cur - g[i]) * rel
+        out[i] = cur
+    sm = np.minimum(np.convolve(np.pad(out, (L, L), mode="edge"), np.ones(L) / L, "same")[L:-L], out)
+    return kirp(x * np.interp(np.arange(N), np.arange(nb) * Bk + Bk / 2, sm)[None, :], tavan_db, 0.9)
+
 def sikistir(x, fs, kirpma_db=2.5):
     """Vokal veriyolu sıkıştırması (kuru sese, yankıdan önce): 4:1 kompresör, ardından tepeden 'kirpma_db' yumuşak kırpma.
     18 Aralık (4) ölçümü, BLOK3/Çakal/Poizi vokal kanalı: 0,4 sn'lik seviyenin oynaklığı 2,4 dB (1,6-2,8), tepe/ortalama
     14,9 dB (13,8-15,4). Telefon kaydı öbür işlemlerden sonra ikisinde de bandın üstünde kalıyordu."""
     tp = float(np.max(np.abs(x))) + 1e-9
     y = Compressor(threshold_db=-28, ratio=4, attack_ms=5, release_ms=120)((x / tp)[None, :].astype(np.float32), fs)[0].astype(np.float64)
-    if kirpma_db > 0:
-        c = np.max(np.abs(y)) * 10 ** (-kirpma_db / 20); z = 0.6 * c; a = np.abs(y)
-        y = np.sign(y) * np.where(a <= z, a, z + (c - z) * np.tanh((a - z) / (c - z)))
+    if kirpma_db > 0:                      # 20 Aralık: 4 kat örneklemede (örneklemesiz kırpma katlanma yapıyordu: "cızırtı")
+        from scipy.signal import resample_poly
+        u = resample_poly(y, 4, 1)
+        c = np.max(np.abs(u)) * 10 ** (-kirpma_db / 20); z = 0.6 * c; a = np.abs(u)
+        u = np.sign(u) * np.where(a <= z, a, z + (c - z) * np.tanh((a - z) / (c - z)))
+        y = resample_poly(u, 1, 4)[:len(y)]
     return (y * tp).astype(np.float32)
+
+def genislet(x, fs, derinlik_db=8.0, esik_db=-32.0, oran=2.0):
+    """Aşağı genişletici (stüdyodaki expander/kapı): sıkıştırmanın yükselttiği oda gürültüsünü duraklarda geri indirir.
+    Eşik, sesin yüksek yerlerinin (95. yüzdelik, 10 ms'lik) bu kadar dB altında; altındaki düzeyler 'oran' ile iner,
+    en çok 'derinlik_db'. Ünsüzler (s, ş, t) eşiğin üstünde kalır. Açılış 3 ms, bırakış 120 ms, bekleme 40 ms."""
+    w = int(0.010 * fs); n = len(x) // w
+    if n < 4 or derinlik_db <= 0: return x.astype(np.float32)
+    e = 10 * np.log10(np.mean(x[:n * w].reshape(n, w) ** 2, axis=1) + 1e-14)
+    ust = np.percentile(e[e > -90], 95) if np.any(e > -90) else 0.0
+    t = ust + esik_db
+    g = np.clip((e - t) * (oran - 1), -derinlik_db, 0.0)          # dB, eşik altında negatif
+    bek = 4                                                       # 40 ms: kısa duraklarda kapı açılıp kapanmasın
+    g = np.array([g[max(0, i - bek):i + 1].max() for i in range(n)])
+    out = np.empty(n); a_k, r_k = np.exp(-10 / 3.0), np.exp(-10 / 120.0)
+    s = 0.0
+    for i in range(n):                                            # açılış hızlı, bırakış yavaş (dB alanında)
+        k = a_k if g[i] > s else r_k
+        s = k * s + (1 - k) * g[i]; out[i] = s
+    gs = np.interp(np.arange(len(x)), np.arange(n) * w + w / 2, 10 ** (out / 20))
+    return (x * gs).astype(np.float32)
