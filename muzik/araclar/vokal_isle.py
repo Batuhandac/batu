@@ -79,6 +79,9 @@ ap.add_argument("--satir_esitle", type=float, default=0.0, help="satırların se
 ap.add_argument("--yama_disi_sus", action="store_true", help="yamaların kapladığı yerin dışında ana kaydı sustur (bütün satırlar yamadan gelince: "
                "ana kayıt yalnız seviye ve renk ölçüsü olur, satır aralarındaki sesi karışıma girmez)")
 ap.add_argument("--nefes_kis", type=float, default=0.0, help="perdesiz duraklardaki nefesleri bu kadar dB kıs (0: kapalı; 9 öneri; studyo.nefes_kis)")
+ap.add_argument("--nefes_arasi", type=float, default=0.0, help="yalnız satır aralarında ve satır başının önünde, daha gevşek tanıyıcıyla bulunan nefesleri "
+                "bu kadar dB kıs (0: kapalı; 18 öneri). 21 Aralık: kullanıcı \"Engeli'den önce nefesim duyuluyor\" dedi; sıkı tanıyıcı Windows "
+                "kaydında nefeslerin çoğunu kaçırıyordu, gevşek tanıyıcı da satır içinde nefesli heceyi nefes sanıyordu")
 ap.add_argument("--oda_kes", type=float, default=10.0, help="cümle sonlarında kaydın kendi oda yankısını bu kadar dB kıs (telefon kaydı için 10; stüdyo kaydında 0; studyo.kuyruk_kes)")
 ap.add_argument("--hece_esitle", type=float, default=0.0, help="satır içinde zayıf başlayan/erken sönen heceleri bu oranda aç (0 kapalı, 0,8 öneri; en çok +8 dB)")
 ap.add_argument("--telefon", default="", help="telefon hattından duyulan satırlar (dar bant), virgülle: ör. 'P1' (rehberdeki 'Adın ekranda')")
@@ -318,7 +321,19 @@ for li in range(len(lines)):
     gamli_satir += 1
 if gamli_satir: print(f"gam kipi: {gamli_satir} satır kendi ezgisinin gam basamaklarına çekildi")
 corr = np.nan_to_num(np.clip(corr, -7, 7))
-corr = uniform_filter1d(corr, size=3 if max(A.sertlik, A.sertlik_nakarat or 0) >= 0.8 else 8)
+# Düzeltme eğrisinin yumuşatması (Auto-Tune'un "retune speed"i): sert akortta kısa pencere. 21 Aralık: --sertlik_nakarat 0,8
+# bütün şarkıyı kısa pencereye geçiriyordu, kıtada nota içi oynama Poizi'nin yarısının altına indi (robotik). Pencere bölüme göre.
+c_hiz, c_yav = uniform_filter1d(corr, size=3), uniform_filter1d(corr, size=8)
+if (A.sertlik_nakarat or 0) >= 0.8 and A.sertlik < 0.8:
+    nm = np.zeros(len(corr))
+    for li in range(len(lines)):
+        if lines[li][0] not in ("Nakarat", "Son nakarat"): continue
+        ua = lines[li][2] - O * HOP - shift[li] - 0.05; ub = lines[li][3] - O * HOP - shift[li] + 0.4
+        nm[max(0, int(ua / (FP / 1000))):min(len(nm), int(ub / (FP / 1000)))] = 1.0
+    nm = uniform_filter1d(nm, size=10)
+    corr = nm * c_hiz + (1 - nm) * c_yav
+else:
+    corr = c_hiz if max(A.sertlik, A.sertlik_nakarat or 0) >= 0.8 else c_yav
 f0n = np.where(voiced, f0 * 2 ** (corr / 12), 0.0)
 
 def synth(f, cents=0.0):
@@ -476,6 +491,10 @@ if A.sik: lead = studyo.sikistir(lead, FS, A.sik)                           # se
 if A.islik: lead = studyo.sibilant(lead, FS, A.islik)                       # ıslık kesici: "ş/ç/s" (EQ ve doygunluktan sonra)
 if A.kapi: lead = studyo.genislet(lead, FS, A.kapi)                          # duraklarda sıkıştırmanın kaldırdığı oda gürültüsü
 if A.nefes_kis: lead = studyo.nefes_kis(lead, FS, ses_s, A.nefes_kis)         # satır aralarındaki nefesler geri (studyo.nefes_kis)
+if A.nefes_arasi:                                                            # satır araları ve satır başının önü: daha gevşek tanıyıcı, daha derin
+    ara = [(-1.0, lines[0][2] - 0.04)] + [(lines[i][3] + 0.05, lines[i + 1][2] - 0.04) for i in range(len(lines) - 1)] + [(lines[-1][3] + 0.05, N / FS)]
+    lead = studyo.nefes_kis(lead, FS, ses_s, A.nefes_arasi, araliklar=[(a, b) for a, b in ara if b > a],
+                            harm=0.55, c_ust=4800.0, en_kisa=0.12)
 for li in range(len(lines)):                                                 # --satir ... govde=, tiz=, son_db= (zincirden sonra:
     gv, tz, sd = satir_ayar(li, "govde", 0.0), satir_ayar(li, "tiz", 0.0), satir_ayar(li, "son_db", 0.0)   # sürücü ve sıkıştırma geri almasın)
     if not (gv or tz or sd): continue

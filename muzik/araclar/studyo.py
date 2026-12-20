@@ -279,13 +279,17 @@ def nefes_bul(x, fs, en_kisa=0.16, harm=0.45, c_alt=500.0, c_ust=4200.0, taban_d
         i = j
     return out
 
-def nefes_kis(x, fs, ses=None, derinlik=9.0, **kw):
+def nefes_kis(x, fs, ses=None, derinlik=9.0, araliklar=None, **kw):
     """Nefes kısıcı (20 Aralık: kullanıcı "bazı yerlerde nefes alışlarım var" dedi): nefes_bul'un bulduğu öbekler
     'derinlik' dB kısılır, kenarlar 20 ms'de yumuşar. Nefes silinmez, geri çekilir (tamamen silinen nefes yapay duyulur).
-    ses: eski imzayla uyum için; kullanılmıyor."""
+    araliklar: [(bas, son)] verilirse yalnız bu aralıklara düşen kısım kısılır (satır araları; satır içindeki
+    nefesli heceye dokunulmasın diye). ses: eski imzayla uyum için; kullanılmıyor."""
     x = np.asarray(x, dtype=np.float32); g = np.ones(len(x))
     r = int(0.02 * fs)
-    for a, b in nefes_bul(x, fs, **kw):
+    obek = nefes_bul(x, fs, **kw)
+    if araliklar is not None:
+        obek = [(max(a, p), min(b, q)) for a, b in obek for p, q in araliklar if min(b, q) > max(a, p)]
+    for a, b in obek:
         i0, i1 = max(int(a * fs), 0), min(int(b * fs), len(x))
         if i1 - i0 < 2 * r: continue
         w = np.ones(i1 - i0); w[:r] = np.linspace(0, 1, r); w[-r:] = np.linspace(1, 0, r)     # kısma ağırlığı: ortada tam

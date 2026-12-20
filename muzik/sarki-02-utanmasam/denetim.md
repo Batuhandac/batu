@@ -704,6 +704,47 @@ Nakarattaki gerçek çift seslerin ana sese hizası ölçüldü: 20 ms'nin için
 - Nakarat öncesi 2'nin ikinci satırı iki Windows turunda da "geçen gece" söylenmiş; söz "sene". Yeniden kayıt gerekiyor.
 - Köprünün iki satırı belirsiz ("haklıydın" ve "naber" tam duyulmuyor). Yeniden kayıt listesinde.
 
+## 6s. 21 Aralık: yalnız Windows kayıtları, Poizi ölçüsü
+
+Kullanıcı şunları söyledi:
+- "Engeli"ye girmeden önceki nefes duyuluyor.
+- 1:06'da cızırtı var, satır anlaşılmıyor.
+- Eski kayıttan alınan yerler irite ediyor; orada ezgiyle söylememiş.
+- Poizi'deki gibi pürüzsüz ve müzikle uyumlu bir ses istiyor.
+
+**Kaynak.** 1:06'daki "Ah…" eski Sol kaydından geliyordu. Kısık söylendiği için yamada yükseltilmiş, gürültüsü ve düzenli tıkırtısı da onunla yükselmişti. "Engeli"den önceki nefes de eski kayıttandı.
+
+**Seçim.** Artık yalnız Windows kayıtları kullanılıyor: bir tam tur, bir açılış, bir yarım tur. Eski Sol ve Mac kayıtları dışarıda. Köprü ve kıta 2 de böylece yeni kayıttan geliyor; konuşma tanıma köprünün iki satırını artık anlaşılır duyuyor. Nakarat 2'nin ikinci satırı tam turda "geliysem" söylenmişti; yerine aynı turun son nakaratındaki "gelicem" kondu.
+
+**Nefes.**
+- Önceki sıkı tanıyıcı Windows kaydında nefeslerin çoğunu kaçırıyordu.
+- Gevşek tanıyıcı ise satır içinde nefesli söylenmiş heceyi nefes sanıyordu.
+- Yeni seçenek `vokal_isle.py --nefes_arasi 18`: gevşek tanıyıcı yalnız satır aralarında ve satır başının hemen önünde çalışıyor, bulduğunu 18 dB kısıyor. Satır içinde eski sıkı tanıyıcı ve 9 dB kalıyor.
+- Denemede satır aralarında 51 nefes öbeği bulundu; satır içindeki seste değişim 0,00 dB.
+
+**Cümle içi es.** "Ben silemedim, canım yanıyor hâlâ": yazılı ezgide "silemedim"den sonra 0,66 sn es var, kayıtta kısa kalmış. Bu yüzden duraklama yanlış yerde duyuluyordu. Kayıtta satırın ikinci parçası ("canım…") yazılı yerine kaydırıldı. Kaydırma ham kayıtta yapıldı, çünkü yapay çift ses de aynı kayıttan üretiliyor. Konuşma tanıma artık satırı "silemedim"den bölüyor.
+
+**Çift ses.** Son nakaratın bir satırında gerçek çift ses başka bir söyleyişten geliyordu: ana ses "gelicem", çift ses "geliysem" diyordu ve kelime bulanıyordu. O çift ses o satırdan çıkarıldı.
+
+**Poizi ölçüsü.** Beş Poizi ve iki BLOK3 önizlemesi Demucs ile ayrıldı. Bizim karışımın 30 saniyelik nakarat ve kıta parçası da aynı yoldan geçirildi, ölçüler aynı araçla alındı (`tiktok/scripts/vmetrics.py`, yankı ölçüsü ve tını payları). Poizi ortancaları:
+
+| Ölçü | Poizi ortancası (aralık) |
+|---|---|
+| Notaya ±15 cent oturan kare | %58 (46–62) |
+| Nota içi oynama (cent) | 15 (11,5–18) |
+| Vokal kanalında 250–800 Hz payı | 0,47 (0,33–0,55) |
+| Vokal kanalında 800–2000 Hz payı | 0,27 (0,11–0,44) |
+| Vokal kanalında 5–9 kHz payı | 0,046 (0,025–0,065) |
+
+Pürüz (jitter, shimmer), ses/gürültü oranı ve kuyruk bizde zaten bu aralıktaydı. Ayrılan üç şey vardı:
+1. **Nakarat gevşekti** (bandın altında). `--sertlik_nakarat` 0,5'ten 0,8'e çıktı; nakarat bandın ortasına geldi.
+2. **Sertlik 0,8'e çıkınca kıta fazla düzleşti** (nota içi oynama bandın yarısının altında: robotik). Nedeni `vokal_isle.py`'deki akort hızının (düzeltme eğrisinin yumuşatma penceresi) bütün şarkı için tek olmasıydı. Artık bölüme göre: nakaratta kısa pencere, kıtada uzun. Kıta yine de bandın biraz üstünde ve altında kalıyor (notaya oturma çok, nota içi oynama az). Bunun nedeni kıtadaki gam kipi (`--satir '#0:gam=0.85;…'`, eski "şiir gibi" kayıtlar için konmuştu). Kulakta yapay gelirse ilk gevşetilecek yer burası.
+3. **Vokal koyu ve kutuluydu.** 250–800 Hz payı bandın üstündeydi, 800–2000 Hz payı ortancanın altındaydı. EQ'da 700 Hz +2 yerine 650 Hz −1,5, 1,4 kHz −1 yerine 1,2 kHz +2,5, 8 kHz −4 yerine −2. Üç pay da bandın içine girdi. 3 ve 5 kHz'teki kısma ("irite edici" tiz) aynı kaldı; 2–5 kHz payı zaten Poizi'yle aynıydı.
+
+"Ah…" satırlarında 4,5 kHz üstü 3 dB kısıldı (`--satir '#12:tiz=-3;…'`): nefesli söylenen "Ah", sıkıştırmadan sonra pürüzlü duyuluyordu.
+
+Tempo aynı (94). Nakarat öncesi 2'nin ikinci satırı Windows turlarında da "geçen gece" söylenmiş; söz "sene".
+
 ## 7. Yeniden çalıştırmak için
 
 ```
