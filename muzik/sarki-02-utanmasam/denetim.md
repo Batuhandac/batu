@@ -607,6 +607,47 @@ Kısa, uzun ünlülü kancalarda ("Bi' utanmasam") konuşma tanıyıcı her sür
 
 Yeni master teslim kontrolündeki bütün ölçütleri geçti. Vokalin önde duruşu hit bandında.
 
+## 6p. 20 Aralık: cızırtı ve "şiir gibi" giriş
+
+Kullanıcının iki şikâyeti vardı. Kayıtta çok cızırtı var. Baştaki satırları şiir okur gibi söylemiş, onların düzeltilmesi gerek.
+
+**Cızırtı nereden geliyordu.** Kayıttan master'a kadar her aşama ayrı ayrı ölçüldü.
+1. En büyük kaynak master'daki yumuşak kırpmaydı. Karışım önce kırpılıyor, sonra -12 LUFS'a geri kısılıyordu, yani gereğinden 3 dB fazla kırpılıyordu. Sesli yerlerde 2–12 kHz bozulması sinyalin yalnızca 12–14 dB altındaydı (en kötü %5'lik pencerelerde). Bu duyulur bir hışırtıdır.
+2. Perde izinin kaçtığı kareler. Alçak satır sonlarında ve hırıltılı seste harvest perdeyi bir anda aşağı kaçırıyor. Ton indirme ve akort sesi bu yanlış perdeyle yeniden sentezleyince kısa hırıltılar çıkıyordu.
+3. Ağız tıkları ham kayıtta vardı. Zincirdeki sıkıştırma onları öne çıkarıyordu.
+4. Paralel doygunluk ve telefon hattı satırındaki bozulma örneklemesiz yapılıyordu. Doygunluğun tek kutuplu süzgeci 5–12 kHz'e bozulma hışırtısı bırakıyordu.
+
+**Ne yapıldı.**
+1. `studyo.sinirla`, yani `vokal_isle.py --sinirlayici --master_db 2.5`: ileri bakışlı tepe sınırlayıcı. Tepeler 4 kat örneklemede bulunuyor; ileri bakış 5 ms, bırakış 80 ms. Aynı yükseklikte (-12 LUFS) 2–12 kHz bozulması:
+   - ortancada yaklaşık -24 dB'den -42 dB'ye indi;
+   - en kötü %5'lik pencerelerde -13/-14 dB'den -22/-28 dB'ye indi.
+
+   Kazanç inişi zamanın %95'inde 1,5 dB'den az, yani pompalama duyulmuyor.
+2. `studyo.perde_onar` (`--perde_onar`): perde izi sentezden önce onarılıyor. Kayan ortancadan uzaklaşan kareler ortancaya çekiliyor. Satır sonunda hırıltıya düşen kareler son sağlam perdede tutuluyor. Ton indirmede de aynı onarım yapıldı.
+3. `tik_temizle.py`: ham kayıttaki ağız tıklarını temizler.
+   - Tıkı, LPC artığında tek başına duran kısa bir tepe olarak bulur.
+   - Gırtlak darbeleri tık sayılmasın diye komşu artıklara bakar.
+   - Bulunan tıkı AR ara değerle onarır.
+   - 2–3 ms süren, salınımlı ağız seslerini yakalamaz.
+4. Diğer değişiklikler:
+   - Doygunluk ve telefon hattı 4 kat örneklemede çalışıyor; doygunluğa 5 kHz'te dik kesim eklendi.
+   - Vokal kırpması da 4 kat örneklemede çalışıyor; kırpma 2,5 dB'den 1 dB'ye indi.
+   - Duraklarda aşağı genişletici var (`--kapi 8`).
+
+**Şiir gibi giriş.** İki ölçüye bakıldı:
+- satırda tutulan nota payı (150 ms'den uzun ve 0,4 yarım sesten az oynayan parçalar);
+- perdenin ortalama kayma hızı.
+
+Giriş, birinci kıta ve nakarat öncesi (ilk 8 satır) konuşma gibi çıktı: tutulan pay nakaratın çok altındaydı ve perde sürekli kayıyordu.
+
+`--satir "#N:gam=0.85"` bu satırları yazılı notalara değil, kendi ezgisinin gamdaki basamaklarına çeker (Auto-Tune'un gam kipi gibi). Hece hizası gerekmez. Bundan sonra sekiz satırın tutulan payı ve kayma hızı nakarat aralığına girdi.
+
+Kıtanın iki satırı ("Engeli kaldırdım", "Çocuklara 'geçti' dedim") öbür turdan alındı. O turda bu satırlar daha az nefesli söylenmiş ve gam kipiyle tutuluyor. Önceki turda nefesli söyleyiş sentezde hışırtıya dönüyordu ve gam kipi bile notayı tutturamıyordu.
+
+Bütün satırlar tam karışımda konuşma tanıyıcıdan geçirildi. Sonuç önceki master'la aynı düzeyde. Kısa kancalarda ve "Ah…"larda tanıyıcı yine zorlanıyor (§6o).
+
+Yeni master teslim kontrolündeki bütün ölçütleri geçti. `karisim_olc` sonucu önceki master'la aynı. Bir fark var: kırpma kalkınca tepe/ortalama bandın hemen üstüne çıktı, tiz pay biraz arttı.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
