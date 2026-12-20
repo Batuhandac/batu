@@ -659,6 +659,14 @@ Sonuçta o bölgede 4 kHz üstü düzey 5–15 dB indi. Master'ın tepesi -1,5 d
 
 İleride yapılacak iş (araçta yok): yama penceresinde sesin başladığı ve bittiği yer kendiliğinden bulunmalı, ses dışı kısım eşitlemeye girmemeli.
 
+## 6q. 20 Aralık (2): Windows kaydı, kaydı alan söz sayfası, v12 sözü
+
+**Kayıt.** Windows'ta REAPER yoktu; iki programı (kaydedici ve altyapı) elle aynı anda başlatmak hizayı bozuyordu. Söz sayfası (`araclar/reaper_karaoke.py --gom`) artık kaydı kendisi alıyor. Altyapı ile mikrofon aynı ses saatinden gidiyor. Kayıt altyapının ilk örneğiyle başlıyor; tarayıcının bildirdiği çıkış ve giriş gecikmesi düşülüyor. Ses işlenmiyor: yankı ve gürültü bastırma, otomatik seviye kapalı. Hiza denemesinde sayfa altyapıyı kendisine kaydetti; tam şarkıda sapma sıfır örnek çıktı. Bölüm bölüm kayıt da var: bölümden 2 ölçü önce başlıyor, bitince durup kaydediyor. Dosyanın yorumuna altyapıdaki başlangıç anı yazılıyor, birleştirirken parça o sayıyla yerine oturuyor.
+
+**İlk kayıtlar.** Bir tam ve bir yarım tur geldi. Kulaklıkla alınmış: sayım bölgesinde altyapı kayda sızmamış. Satır satır seçimle (`kayit_sec.py`) ilk birleştirme yapıldı. Nakaratlar, açılış ve ilk nakarat öncesi iyi. Köprü, kıta 2'nin son satırı, kapanış ve "Ah…"lar zayıf; bunlar bölüm bölüm yeniden istendi. Tam karışımda konuşma tanıma bütün satırları sırasıyla okudu. Karışım hit önizlemelerine göre (30–60 sn penceresi): 2–6 kHz payı bantta (önceki kalın sürümde üstündeydi); 300–2000 Hz payı ve ağırlık merkezi üstünde, 90–300 Hz payı ve yan/orta altında. Ses yeni mikrofondan daha ince geliyor; zincirin eşitleyicisi önceki kayıtlara göre ayarlıydı, bölüm kayıtları gelince yeniden ayarlanacak.
+
+**Söz (v12).** İkinci nakarat öncesinin ikinci satırı kullanıcının seçimiyle "yine kimleydin geçen sene" oldu (`sozler.md`, `tanim.json` P4, `vurgu.json`). Aynı ezgi, aynı hece sayısı. Özgünlük notu: `ozgunluk.md`.
+
 ## 7. Yeniden çalıştırmak için
 
 ```

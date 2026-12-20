@@ -1,13 +1,13 @@
 # Kayıt projeleri (REAPER)
 
-Sol minör, güncel altyapı (v11 sözü, 94 BPM). Her dosya bir kayıt bloğu; açınca kayda hazır.
+Sol minör, güncel altyapı (v12 sözü, 94 BPM). Her dosya bir kayıt bloğu; açınca kayda hazır.
 
 | Dosya | Ne söylenir | Önerilen tur |
 |---|---|---|
 | `1_Tam_sarki.rpp` | Baştan sona | 2 |
 | `2_A_Kita1.rpp` | Kıta 1 + nakarat öncesi | 5 |
 | `3_B_Nakarat.rpp` | Nakarat + "Ah… / Bi' utanmasam" | 5 |
-| `4_C_Kita2.rpp` | Kıta 2 + "Son görülmen / son görüşmemiz" | 5 |
+| `4_C_Kita2.rpp` | Kıta 2 + "Son görülmen / yine kimleydin" | 5 |
 | `5_D_Kopru.rpp` | Köprü | 4 |
 | `6_E_Son_nakarat.rpp` | Son nakarat + kapanış | 4 |
 

@@ -21,7 +21,7 @@ Sol minör ve Mi minör aynı tutuşlarla çalınır; fark yalnız kapo. Re min�
 |---|---|---|---|
 | Açılış | 4 | Em · D · C · B7 | Parmakla arpej; son ölçüde akor bir kez vurulur, çınlar |
 | Kıta | 8 | Em · Bm7 · Am · Am (× 2) | Parmakla arpej, alçak sesle. Satırların son hecesi bir vuruş tutulur |
-| Nakarat öncesi | 2 | C · B7 | İlk ölçü tek vuruş. İkinci ölçünün başında bir kez vur; ikinci satır çıplak ses ("Bi' basamıyorum şu tuşa"; ikinci gelişinde "son görüşmemiz geçen sene") |
+| Nakarat öncesi | 2 | C · B7 | İlk ölçü tek vuruş. İkinci ölçünün başında bir kez vur; ikinci satır çıplak ses ("Bi' basamıyorum şu tuşa"; ikinci gelişinde "yine kimleydin geçen sene") |
 | Nakarat | 8 | Em · D · C · B7 (× 2) | Sekizlik tarama: aşağı, yukarı, tok, yukarı, aşağı, yukarı, tok, yukarı. "Tok" vuruşlar 2. ve 4. vuruşta, trampetle aynı yerde. Dört satır; her satır iki ölçü |
 | Nakarat sonrası | 4 | Cmaj7 · Bm7 · Cmaj7 · B7 | Düz tarama. İlk iki ölçü uzun "Ah…", üçüncü ölçüde "bi' utanmasam" |
 | Köprü | 4 | Am · Em · Fmaj7 · B7 | İlk iki ölçü arpej, son ikisi tek vuruş; "yeter bana"da sus |
@@ -159,7 +159,7 @@ KITA 2
 
 NAKARAT ÖNCESİ
 [C]Son görülmen az önce
-[B7]son görüşmemiz geçen se[Em]ne                          (Em nakaratın ilk akoru)
+[B7]yine kimleydin geçen se[Em]ne                          (Em nakaratın ilk akoru)
 
 NAKARAT, NAKARAT SONRASI: yukarıdaki gibi
 

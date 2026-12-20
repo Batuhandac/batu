@@ -35,7 +35,7 @@ Yapılmayacaklar: satın alınmış dinlenme ya da "garantili liste"; resmî hı
 | Satır | Yer | Biçim |
 |---|---|---|
 | Annem seni sordu dün, "bilmem" dedim, bilmez miyim | 1:11 | Kameraya, gülüşle (dudak eşlemesi) |
-| Son görülmen az önce / son görüşmemiz geçen sene | 1:27 | Ekranda yazıyla |
+| Son görülmen az önce / yine kimleydin geçen sene | 1:27 | Ekranda yazıyla |
 | Utanmasam arıycam, "gel" dicem sana… | 0:36, 1:32 | Gitarla kameraya (cover'a uygun) |
 
 Üçü de 1:06'dan başlayan bir dakikanın içinde: ikinci kıta, yeni nakarat öncesi, nakaratın tamamı. 0:31'den başlayan dakika "Son görülmen"in ortasında bitiyor. Bu bir çıkarım; tohum klipler başka satırı gösterirse başlangıç ona göre değişir.

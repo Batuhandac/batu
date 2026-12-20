@@ -14,7 +14,7 @@
  "P1": [[2, 1, "adın"], [3, 2, "ekranda"], [4, 1, "bakıyorum"]],
  "P2": [[1, null, "bi"], [5, 1, "basamıyorum"], [1, null, "şu"], [2, 1, "tuşa"]],
  "P3": [[1, null, "son"], [3, 2, "görülmen"], [1, null, "az"], [2, 0, "önce"]],
- "P4": [[1, null, "son"], [4, 3, "görüşmemiz"], [2, 1, "geçen"], [2, 1, "sene"]],
+ "P4": [[2, 0, "yine"], [3, 0, "kimleydin"], [2, 1, "geçen"], [2, 1, "sene"]],
  "V2a": [[2, 1, "sizin"], [2, 1, "ordan"], [3, 1, "geçemem"], [3, 2, "yolumu"], [4, 3, "değiştirdim"]],
  "V2b": [[2, 1, "annem"], [2, 1, "seni"], [2, 1, "sordu"], [1, null, "dün"], [2, 1, "bilmem"], [2, 1, "dedim"], [2, 1, "bilmez"], [2, null, "miyim"]],
  "V2c": [[1, null, "sen"], [1, null, "de"], [3, 1, "bakıyor"], [2, null, "musun"], [2, 1, "eski"], [5, 4, "fotoğraflara"]],

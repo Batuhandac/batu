@@ -1,9 +1,9 @@
-# Utanmasam: sözler (taslak v11)
+# Utanmasam: sözler (taslak v12)
 
 94 BPM · 64 ölçü · 2:43 · iki tonda önizleme: Sol ve Mi minör (`onizleme/`); prova sayfasında iki kalın ton daha var.
 Fikir tek cümle: engeli kendisi koymuş, büyük konuşmuş; özlüyor, yazmaya utanıyor.
 
-19 Aralık (v11): ikinci nakarat öncesi değişti: "Son görülmen az önce / son görüşmemiz geçen sene" (aşağıda eğik). İlk nakarat öncesi aynı. 18 Aralık'ta (v10) nakaratın son iki satırı senin yazdığın cümleyle değişmişti. Kalan her şey v9'daki gibi; v9'un denetimi: [`denetim.md`](denetim.md).
+20 Aralık (v12): ikinci nakarat öncesinin ikinci satırı senin seçiminle "yine kimleydin geçen sene" oldu (kaydında böyle söyledin, sonra böyle kalsın dedin). 19 Aralık (v11): ikinci nakarat öncesi değişti: "Son görülmen az önce / son görüşmemiz geçen sene" (aşağıda eğik). İlk nakarat öncesi aynı. 18 Aralık'ta (v10) nakaratın son iki satırı senin yazdığın cümleyle değişmişti. Kalan her şey v9'daki gibi; v9'un denetimi: [`denetim.md`](denetim.md).
 
 ## Söz
 
@@ -30,7 +30,7 @@ Kalın yazılanlar senin satırların, eğik yazılanlar bu turda değişenler.
 | | | Sen de bakıyor musun eski fotoğraflara? (yalnız gitar) | 14 |
 | | | Ben silemedim, canım yanıyor hâlâ | 12 |
 | Nakarat öncesi (ikinci) | 1:27 | ***Son görülmen az önce*** | 7 |
-| | | ***son görüşmemiz geçen sene*** (çıplak ses) | 9 |
+| | | ***yine kimleydin geçen sene*** (çıplak ses) | 9 |
 | Nakarat, nakarat sonrası | 1:32 | (aynı) | |
 | Köprü | 2:03 | Büyük konuştum, haklıydın | 8 |
 | | | Bi' "naber" yaz, yeter bana ("yeter bana" çıplak ses) | 8 |
@@ -41,6 +41,18 @@ Kalın yazılanlar senin satırların, eğik yazılanlar bu turda değişenler.
 Söz ağızdan çıktığı gibi yazıldı (bi', dicem, arıycam, ordan). "-yorum" tam söylenir. Tekrarsız satır sayısı 21; söylenen 34 satırın 13'ü tekrar. "Utanmasam" şarkı boyunca 10 kez geçiyor.
 
 Çalgılar: kıtada parmakla gitar, bas ve seyrek davul; nakarat öncesinde tek tarama ve yaylı; nakaratta iki yana açılmış gitar, davul ve bas; yaylı ayrıca yalnız son nakaratta; klarnet yalnız nakarat sonrasında.
+
+## v11'den v12'ye ne değişti
+
+| Çıkan (v11) | Gelen (v12, senin satırın) |
+|---|---|
+| son görüşmemiz geçen sene | yine kimleydin geçen sene |
+
+- **Nerede:** yalnız ikinci nakarat öncesinin ikinci satırı (1:27). "Son görülmen az önce" yerinde.
+- **Ne değişti:** tezat yerinde (az önce ↔ geçen sene). Kelime oyunu (görülme ↔ görüşme) yerine soru geldi: "son görülmen az önce" ekranda gördüğü şey, "yine kimleydin" aklından geçen. Kıskançlık ilk kez burada açıkça söyleniyor.
+- **Ezgi ve hece:** aynı ezgi, 9 hece (eskisi de 9). Heceler aynı notalara iniyor: yi-ne · KİM-ley-din · ge-ÇEN · se-NE.
+- **Vurgu:** "kimleydin"in vurgusu ilk hecede (KİM), ezginin uzun ve yüksek notası ise üçüncü hecede (-din). Söylerken "kim"i biraz bastır, "-din"i uzat ama itme.
+- **Özgünlük:** söz kataloğunda (lrclib) bu satır ya da "yine kimleydin" geçen bir söz yok. "Kimleydin" adıyla bir şarkı var (Barkan & Arduc); bizim şarkının adı değil, satırın içinde gündelik bir kelime.
 
 ## v10'dan v11'e ne değişti
 

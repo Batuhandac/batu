@@ -21,6 +21,26 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 
 #cubuk i{display:block;height:100%;width:0;background:#ffcf5a}
 #geri{font-size:clamp(16px,2.2vw,30px);color:#ffcf5a;min-height:1.3em;font-variant-numeric:tabular-nums}
 footer{padding:10px 26px 14px;color:#6c6962;font-size:13px}
+#yerel{display:flex;flex-direction:column;gap:12px;padding:0 6vw 3vh;color:#9b988f;font-size:15px}
+#yerel[hidden],#yerel [hidden]{display:none}
+.sira{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#yerel button{font:inherit;font-size:20px;font-weight:650;padding:11px 22px;border-radius:12px;border:0;background:#ffcf5a;color:#1a1608;cursor:pointer}
+#yerel button.ikinci{background:#2c2c31;color:#ece9e3}
+#yerel button.calar{background:#3a3a40;color:#ece9e3}
+#yerel button:disabled{opacity:.35;cursor:default}
+#kayitBas{background:#ff5a52!important;color:#fff!important}
+#kayitBas.calar{background:#3a3a40!important}
+#aygit{font:inherit;font-size:15px;background:#1c1c20;color:#ece9e3;border:1px solid #333;border-radius:8px;padding:7px 9px;max-width:340px}
+#olcer{width:240px;height:12px;background:#242428;border-radius:6px;overflow:hidden}
+#olcer i{display:block;height:100%;width:0;background:#5ad17a}
+#tepe{font-variant-numeric:tabular-nums;min-width:12em}
+#tepe.cok{color:#ff8a80;font-weight:650}
+#turlar div{color:#cfcac0}
+#turlar a{color:#ffcf5a}
+.uyari{color:#ff8a80}
+#bolSira label{display:flex;align-items:center;gap:8px}
+#bolSira select{font:inherit;font-size:16px;background:#1c1c20;color:#ece9e3;border:1px solid #333;border-radius:8px;padding:8px 10px;max-width:420px}
+#bolSira input{width:18px;height:18px;accent-color:#ffcf5a}
 #baglanti.yok{color:#ff8a80}
 </style></head><body>
 <header><span id="bolum">Utanmasam</span><span id="durum">■ duruyor</span></header>
@@ -31,9 +51,15 @@ footer{padding:10px 26px 14px;color:#6c6962;font-size:13px}
 <div class="k" id="sonraki"></div>
 <div id="geri"></div>
 </main>
-<footer><span id="baglanti">REAPER'a bağlanıyor…</span> · Kayıt ⌘R · Dur: boşluk · Kaydet ⌘S</footer>
+<div id="yerel" hidden>
+<div class="sira" id="mikSira" hidden><button id="mik" class="ikinci">🎤 Mikrofonu aç</button><select id="aygit" hidden></select><div id="olcer"><i id="seviye"></i></div><span id="tepe"></span></div>
+<div class="sira" id="bolSira"><label>Bölüm <select id="bolBas"></select></label><label id="bolSonEt">→ <select id="bolSon"></select></label><label id="tekrarEt" hidden><input type="checkbox" id="tekrar"> bitince aynı bölümü yeniden al</label></div>
+<div class="sira"><button id="kayitBas" hidden disabled>● Kaydı başlat</button><button id="bas" class="ikinci">▶ Sadece dinle</button><span id="ipucu"></span></div>
+<div id="turlar"></div>
+</div>
+<footer><span id="baglanti">REAPER'a bağlanıyor…</span> · Kayıt Ctrl+R (Mac ⌘R) · Dur: boşluk · Kaydet Ctrl+S (⌘S)</footer>
 <script>
-const L=[{"s": 0.479, "e": 4.928, "t": "Utanmasam arıycam, \"gel\" dicem sana", "p": [["U", 0.479, 0.619], ["tan", 0.638, 1.098], ["ma", 1.117, 1.257], ["sam", 1.277, 1.577], [" a", 1.596, 1.896], ["rıy", 1.915, 2.215], ["cam", 2.234, 2.694], [", \"gel", 3.191, 3.491], ["\" di", 3.67, 3.811], ["cem", 3.83, 4.13], [" sa", 4.149, 4.449], ["na", 4.468, 4.928]]}, {"s": 5.426, "e": 10.194, "t": "Kapına gelicem, hiçbi' şey olmamış gibi", "p": [["Ka", 5.426, 5.566], ["pı", 5.585, 5.726], ["na", 5.745, 6.204], [" ge", 6.383, 6.683], ["li", 6.702, 7.002], ["cem", 7.021, 7.64], [", hiç", 7.979, 8.279], ["bi", 8.298, 8.438], ["' şey", 8.457, 8.757], [" ol", 8.936, 9.236], ["ma", 9.255, 9.396], ["mış", 9.415, 9.715], [" gi", 9.734, 9.874], ["bi", 9.894, 10.194]]}, {"s": 10.532, "e": 15.14, "t": "Engeli kaldırdım, belki yazarsın diye", "p": [["En", 10.532, 10.672], ["ge", 10.691, 10.832], ["li", 10.851, 11.151], [" kal", 11.33, 11.63], ["dır", 11.649, 11.949], ["dım", 11.968, 12.587], [", bel", 13.085, 13.385], ["ki", 13.404, 13.545], [" ya", 13.564, 13.704], ["zar", 13.723, 14.183], ["sın", 14.202, 14.343], [" di", 14.362, 14.502], ["ye", 14.521, 15.14]]}, {"s": 15.638, "e": 20.247, "t": "Çocuklara \"geçti\" dedim ama bi' türlü geçmedi", "p": [["Ço", 15.638, 15.779], ["cuk", 15.798, 16.098], ["la", 16.117, 16.257], ["ra", 16.277, 16.577], [" \"geç", 16.596, 16.896], ["ti", 16.915, 17.215], ["\" de", 17.234, 17.374], ["dim", 17.394, 17.694], [" a", 17.872, 18.013], ["ma", 18.032, 18.172], [" bi", 18.191, 18.332], ["' tür", 18.351, 18.651], ["lü", 18.67, 18.97], [" geç", 19.149, 19.449], ["me", 19.468, 19.609], ["di", 19.628, 20.247]]}, {"s": 21.064, "e": 25.353, "t": "Her gece \"özledim\" yazıp yazıp siliyorum", "p": [["Her", 21.064, 21.204], [" ge", 21.223, 21.364], ["ce", 21.383, 21.523], [" \"öz", 21.702, 22.002], ["le", 22.021, 22.162], ["dim", 22.181, 22.64], ["\" ya", 22.819, 22.96], ["zıp", 22.979, 23.279], [" ya", 23.457, 23.598], ["zıp", 23.617, 23.917], [" sil", 24.096, 24.236], ["i", 24.255, 24.555], ["yo", 24.574, 24.715], ["rum", 24.734, 25.353]]}, {"s": 25.851, "e": 29.343, "t": "Kafam güzel yine, elimde telefonum", "p": [["Ka", 25.851, 25.991], ["fam", 26.011, 26.311], [" gü", 26.33, 26.47], ["zel", 26.489, 26.789], [" yi", 26.809, 27.109], ["ne", 27.128, 27.268], [", e", 27.287, 27.428], ["lim", 27.447, 27.587], ["de", 27.606, 27.906], [" te", 27.926, 28.066], ["le", 28.085, 28.226], ["fo", 28.245, 28.385], ["num", 28.404, 29.343]]}, {"s": 30.638, "e": 33.172, "t": "Adın ekranda, bakıyorum", "p": [["A", 30.638, 30.779], ["dın", 30.798, 31.098], [" ek", 31.277, 31.417], ["ran", 31.436, 31.736], ["da", 31.755, 32.055], [", ba", 32.234, 32.374], ["kı", 32.394, 32.694], ["yo", 32.713, 32.853], ["rum", 32.872, 33.172]]}, {"s": 33.67, "e": 35.726, "t": "Bi' basamıyorum şu tuşa", "p": [["Bi", 33.67, 33.811], ["' ba", 33.83, 33.97], ["sa", 33.989, 34.289], ["mı", 34.309, 34.449], ["yo", 34.468, 34.609], ["rum", 34.628, 34.928], [" şu", 35.106, 35.247], [" tu", 35.266, 35.406], ["şa", 35.426, 35.726]]}, {"s": 36.223, "e": 40.672, "t": "Utanmasam arıycam, \"gel\" dicem sana", "p": [["U", 36.223, 36.364], ["tan", 36.383, 36.843], ["ma", 36.862, 37.002], ["sam", 37.021, 37.321], [" a", 37.34, 37.64], ["rıy", 37.66, 37.96], ["cam", 37.979, 38.438], [", \"gel", 38.936, 39.236], ["\" di", 39.415, 39.555], ["cem", 39.574, 39.874], [" sa", 39.894, 40.194], ["na", 40.213, 40.672]]}, {"s": 41.17, "e": 45.938, "t": "Kapına gelicem, hiçbi' şey olmamış gibi", "p": [["Ka", 41.17, 41.311], ["pı", 41.33, 41.47], ["na", 41.489, 41.949], [" ge", 42.128, 42.428], ["li", 42.447, 42.747], ["cem", 42.766, 43.385], [", hiç", 43.723, 44.023], ["bi", 44.043, 44.183], ["' şey", 44.202, 44.502], [" ol", 44.681, 44.981], ["ma", 45.0, 45.14], ["mış", 45.16, 45.46], [" gi", 45.479, 45.619], ["bi", 45.638, 45.938]]}, {"s": 46.436, "e": 50.726, "t": "Utanmasam sevicem seni eskisi gibi", "p": [["U", 46.436, 46.577], ["tan", 46.596, 47.055], ["ma", 47.074, 47.215], ["sam", 47.234, 47.534], [" se", 47.553, 47.853], ["vi", 47.872, 48.172], ["cem", 48.191, 48.811], [" se", 48.989, 49.13], ["ni", 49.149, 49.449], [" es", 49.468, 49.609], ["ki", 49.628, 49.768], ["si", 49.787, 50.087], [" gi", 50.106, 50.406], ["bi", 50.426, 50.726]]}, {"s": 51.223, "e": 56.151, "t": "Gözlerine bakıcam, hiçbi' şey olmamış gibi", "p": [["Göz", 51.223, 51.364], ["le", 51.383, 51.523], ["ri", 51.543, 51.683], ["ne", 51.702, 52.162], [" ba", 52.34, 52.64], ["kı", 52.66, 52.96], ["cam", 52.979, 53.598], [", hiç", 53.936, 54.236], ["bi", 54.255, 54.396], ["' şey", 54.415, 54.715], [" ol", 54.894, 55.194], ["ma", 55.213, 55.353], ["mış", 55.372, 55.672], [" gi", 55.691, 55.832], ["bi", 55.851, 56.151]]}, {"s": 56.809, "e": 60.3, "t": "Ah…", "p": [["Ah…", 56.809, 60.3]]}, {"s": 61.915, "e": 63.651, "t": "Bi' utanmasam", "p": [["Bi", 61.915, 62.055], ["' u", 62.074, 62.215], ["tan", 62.234, 62.694], ["ma", 62.713, 62.853], ["sam", 62.872, 63.651]]}, {"s": 66.702, "e": 71.151, "t": "Sizin ordan geçemem, yolumu değiştirdim", "p": [["Si", 66.702, 66.843], ["zin", 66.862, 67.162], [" or", 67.181, 67.321], ["dan", 67.34, 67.481], [" ge", 67.5, 67.64], ["çe", 67.66, 67.96], ["mem", 67.979, 68.598], [", yo", 69.255, 69.396], ["lu", 69.415, 69.555], ["mu", 69.574, 69.874], [" de", 70.053, 70.194], ["ğiş", 70.213, 70.353], ["tir", 70.372, 70.513], ["dim", 70.532, 71.151]]}, {"s": 71.809, "e": 76.417, "t": "Annem seni sordu dün, \"bilmem\" dedim, bilmez miyim", "p": [["An", 71.809, 71.949], ["nem", 71.968, 72.268], [" se", 72.287, 72.428], ["ni", 72.447, 72.587], [" sor", 72.606, 72.747], ["du", 72.766, 73.066], [" dün", 73.085, 73.545], [", \"bil", 73.723, 74.023], ["mem", 74.043, 74.343], ["\" de", 74.362, 74.502], ["dim", 74.521, 74.821], [", bil", 75.0, 75.3], ["mez", 75.319, 75.619], [" mi", 75.638, 75.779], ["yim", 75.798, 76.417]]}, {"s": 77.234, "e": 81.364, "t": "Sen de bakıyor musun eski fotoğraflara?", "p": [["Sen", 77.234, 77.534], [" de", 77.553, 77.694], [" ba", 77.713, 77.853], ["kı", 77.872, 78.172], ["yor", 78.191, 78.332], [" mu", 78.351, 78.491], ["sun", 78.511, 79.13], [" es", 79.468, 79.609], ["ki", 79.628, 79.928], [" fo", 79.947, 80.087], ["toğ", 80.106, 80.406], ["raf", 80.426, 80.566], ["la", 80.585, 80.726], ["ra?", 80.745, 81.364]]}, {"s": 82.021, "e": 86.47, "t": "Ben silemedim, canım yanıyor hâlâ", "p": [["Ben", 82.021, 82.162], [" sil", 82.181, 82.321], ["e", 82.34, 82.64], ["me", 82.66, 82.8], ["dim", 82.819, 83.438], [", ca", 84.096, 84.236], ["nım", 84.255, 84.555], [" ya", 84.734, 84.874], ["nı", 84.894, 85.194], ["yor", 85.213, 85.513], [" hâ", 85.532, 85.991], ["lâ", 86.011, 86.47]]}, {"s": 86.809, "e": 89.343, "t": "Son görülmen az önce", "p": [["Son", 86.809, 87.109], [" gö", 87.287, 87.428], ["rül", 87.447, 87.587], ["men", 87.606, 88.066], [" az", 88.404, 88.545], [" ön", 88.564, 88.864], ["ce", 88.883, 89.343]]}, {"s": 89.681, "e": 92.055, "t": "son görüşmemiz geçen sene", "p": [["son", 89.681, 89.821], [" gö", 89.84, 89.981], ["rüş", 90.0, 90.14], ["me", 90.16, 90.3], ["miz", 90.319, 90.779], [" ge", 90.957, 91.098], ["çen", 91.117, 91.417], [" se", 91.436, 91.577], ["ne", 91.596, 92.055]]}, {"s": 92.394, "e": 96.843, "t": "Utanmasam arıycam, \"gel\" dicem sana", "p": [["U", 92.394, 92.534], ["tan", 92.553, 93.013], ["ma", 93.032, 93.172], ["sam", 93.191, 93.491], [" a", 93.511, 93.811], ["rıy", 93.83, 94.13], ["cam", 94.149, 94.609], [", \"gel", 95.106, 95.406], ["\" di", 95.585, 95.726], ["cem", 95.745, 96.045], [" sa", 96.064, 96.364], ["na", 96.383, 96.843]]}, {"s": 97.34, "e": 102.109, "t": "Kapına gelicem, hiçbi' şey olmamış gibi", "p": [["Ka", 97.34, 97.481], ["pı", 97.5, 97.64], ["na", 97.66, 98.119], [" ge", 98.298, 98.598], ["li", 98.617, 98.917], ["cem", 98.936, 99.555], [", hiç", 99.894, 100.194], ["bi", 100.213, 100.353], ["' şey", 100.372, 100.672], [" ol", 100.851, 101.151], ["ma", 101.17, 101.311], ["mış", 101.33, 101.63], [" gi", 101.649, 101.789], ["bi", 101.809, 102.109]]}, {"s": 102.606, "e": 106.896, "t": "Utanmasam sevicem seni eskisi gibi", "p": [["U", 102.606, 102.747], ["tan", 102.766, 103.226], ["ma", 103.245, 103.385], ["sam", 103.404, 103.704], [" se", 103.723, 104.023], ["vi", 104.043, 104.343], ["cem", 104.362, 104.981], [" se", 105.16, 105.3], ["ni", 105.319, 105.619], [" es", 105.638, 105.779], ["ki", 105.798, 105.938], ["si", 105.957, 106.257], [" gi", 106.277, 106.577], ["bi", 106.596, 106.896]]}, {"s": 107.394, "e": 112.321, "t": "Gözlerine bakıcam, hiçbi' şey olmamış gibi", "p": [["Göz", 107.394, 107.534], ["le", 107.553, 107.694], ["ri", 107.713, 107.853], ["ne", 107.872, 108.332], [" ba", 108.511, 108.811], ["kı", 108.83, 109.13], ["cam", 109.149, 109.768], [", hiç", 110.106, 110.406], ["bi", 110.426, 110.566], ["' şey", 110.585, 110.885], [" ol", 111.064, 111.364], ["ma", 111.383, 111.523], ["mış", 111.543, 111.843], [" gi", 111.862, 112.002], ["bi", 112.021, 112.321]]}, {"s": 112.979, "e": 116.47, "t": "Ah…", "p": [["Ah…", 112.979, 116.47]]}, {"s": 118.085, "e": 119.821, "t": "Bi' utanmasam", "p": [["Bi", 118.085, 118.226], ["' u", 118.245, 118.385], ["tan", 118.404, 118.864], ["ma", 118.883, 119.023], ["sam", 119.043, 119.821]]}, {"s": 122.872, "e": 127.002, "t": "Büyük konuştum, haklıydın", "p": [["Bü", 122.872, 123.172], ["yük", 123.191, 123.651], [" ko", 123.67, 123.97], ["nuş", 123.989, 124.449], ["tum", 124.468, 125.087], [", hak", 125.426, 125.726], ["lıy", 125.745, 126.364], ["dın", 126.383, 127.002]]}, {"s": 127.979, "e": 132.428, "t": "Bi' \"naber\" yaz, yeter bana", "p": [["Bi", 127.979, 128.279], ["' \"na", 128.298, 128.757], ["ber", 128.777, 129.077], ["\" yaz", 129.255, 130.034], [", ye", 130.851, 130.991], ["ter", 131.011, 131.47], [" ba", 131.489, 131.789], ["na", 131.809, 132.428]]}, {"s": 133.245, "e": 137.694, "t": "Utanmasam arıycam, \"gel\" dicem sana", "p": [["U", 133.245, 133.385], ["tan", 133.404, 133.864], ["ma", 133.883, 134.023], ["sam", 134.043, 134.343], [" a", 134.362, 134.662], ["rıy", 134.681, 134.981], ["cam", 135.0, 135.46], [", \"gel", 135.957, 136.257], ["\" di", 136.436, 136.577], ["cem", 136.596, 136.896], [" sa", 136.915, 137.215], ["na", 137.234, 137.694]]}, {"s": 138.191, "e": 142.96, "t": "Kapına gelicem, hiçbi' şey olmamış gibi", "p": [["Ka", 138.191, 138.332], ["pı", 138.351, 138.491], ["na", 138.511, 138.97], [" ge", 139.149, 139.449], ["li", 139.468, 139.768], ["cem", 139.787, 140.406], [", hiç", 140.745, 141.045], ["bi", 141.064, 141.204], ["' şey", 141.223, 141.523], [" ol", 141.702, 142.002], ["ma", 142.021, 142.162], ["mış", 142.181, 142.481], [" gi", 142.5, 142.64], ["bi", 142.66, 142.96]]}, {"s": 143.457, "e": 147.747, "t": "Utanmasam sevicem seni eskisi gibi", "p": [["U", 143.457, 143.598], ["tan", 143.617, 144.077], ["ma", 144.096, 144.236], ["sam", 144.255, 144.555], [" se", 144.574, 144.874], ["vi", 144.894, 145.194], ["cem", 145.213, 145.832], [" se", 146.011, 146.151], ["ni", 146.17, 146.47], [" es", 146.489, 146.63], ["ki", 146.649, 146.789], ["si", 146.809, 147.109], [" gi", 147.128, 147.428], ["bi", 147.447, 147.747]]}, {"s": 148.404, "e": 153.172, "t": "Hiç gitmemiş gibi, hiçbi' şey olmamış gibi", "p": [["Hiç", 148.404, 148.704], [" git", 148.723, 149.183], ["me", 149.202, 149.343], ["miş", 149.362, 149.821], [" gi", 150.0, 150.3], ["bi", 150.319, 150.779], [", hiç", 150.957, 151.257], ["bi", 151.277, 151.417], ["' şey", 151.436, 151.736], [" ol", 151.915, 152.215], ["ma", 152.234, 152.374], ["mış", 152.394, 152.694], [" gi", 152.713, 152.853], ["bi", 152.872, 153.172]]}, {"s": 153.83, "e": 157.321, "t": "Ah…", "p": [["Ah…", 153.83, 157.321]]}, {"s": 158.936, "e": 161.311, "t": "Bi' utanmasam", "p": [["Bi", 158.936, 159.077], ["' u", 159.096, 159.236], ["tan", 159.255, 159.715], ["ma", 159.734, 159.874], ["sam", 159.894, 161.311]]}], BOL=[["Açılış", 0.0], ["Kıta 1", 10.213], ["Nakarat öncesi", 30.638], ["Nakarat", 35.745], ["Nakarat sonrası", 56.17], ["Kıta 2", 66.383], ["Nakarat öncesi", 86.809], ["Nakarat", 91.915], ["Nakarat sonrası", 112.34], ["Köprü", 122.553], ["Son nakarat", 132.766], ["Kapanış", 153.191]];
+const L=[{"s": 0.479, "e": 4.928, "t": "Utanmasam arıycam, \"gel\" dicem sana", "p": [["U", 0.479, 0.619], ["tan", 0.638, 1.098], ["ma", 1.117, 1.257], ["sam", 1.277, 1.577], [" a", 1.596, 1.896], ["rıy", 1.915, 2.215], ["cam", 2.234, 2.694], [", \"gel", 3.191, 3.491], ["\" di", 3.67, 3.811], ["cem", 3.83, 4.13], [" sa", 4.149, 4.449], ["na", 4.468, 4.928]]}, {"s": 5.426, "e": 10.194, "t": "Kapına gelicem, hiçbi' şey olmamış gibi", "p": [["Ka", 5.426, 5.566], ["pı", 5.585, 5.726], ["na", 5.745, 6.204], [" ge", 6.383, 6.683], ["li", 6.702, 7.002], ["cem", 7.021, 7.64], [", hiç", 7.979, 8.279], ["bi", 8.298, 8.438], ["' şey", 8.457, 8.757], [" ol", 8.936, 9.236], ["ma", 9.255, 9.396], ["mış", 9.415, 9.715], [" gi", 9.734, 9.874], ["bi", 9.894, 10.194]]}, {"s": 10.532, "e": 15.14, "t": "Engeli kaldırdım, belki yazarsın diye", "p": [["En", 10.532, 10.672], ["ge", 10.691, 10.832], ["li", 10.851, 11.151], [" kal", 11.33, 11.63], ["dır", 11.649, 11.949], ["dım", 11.968, 12.587], [", bel", 13.085, 13.385], ["ki", 13.404, 13.545], [" ya", 13.564, 13.704], ["zar", 13.723, 14.183], ["sın", 14.202, 14.343], [" di", 14.362, 14.502], ["ye", 14.521, 15.14]]}, {"s": 15.638, "e": 20.247, "t": "Çocuklara \"geçti\" dedim ama bi' türlü geçmedi", "p": [["Ço", 15.638, 15.779], ["cuk", 15.798, 16.098], ["la", 16.117, 16.257], ["ra", 16.277, 16.577], [" \"geç", 16.596, 16.896], ["ti", 16.915, 17.215], ["\" de", 17.234, 17.374], ["dim", 17.394, 17.694], [" a", 17.872, 18.013], ["ma", 18.032, 18.172], [" bi", 18.191, 18.332], ["' tür", 18.351, 18.651], ["lü", 18.67, 18.97], [" geç", 19.149, 19.449], ["me", 19.468, 19.609], ["di", 19.628, 20.247]]}, {"s": 21.064, "e": 25.353, "t": "Her gece \"özledim\" yazıp yazıp siliyorum", "p": [["Her", 21.064, 21.204], [" ge", 21.223, 21.364], ["ce", 21.383, 21.523], [" \"öz", 21.702, 22.002], ["le", 22.021, 22.162], ["dim", 22.181, 22.64], ["\" ya", 22.819, 22.96], ["zıp", 22.979, 23.279], [" ya", 23.457, 23.598], ["zıp", 23.617, 23.917], [" sil", 24.096, 24.236], ["i", 24.255, 24.555], ["yo", 24.574, 24.715], ["rum", 24.734, 25.353]]}, {"s": 25.851, "e": 29.343, "t": "Kafam güzel yine, elimde telefonum", "p": [["Ka", 25.851, 25.991], ["fam", 26.011, 26.311], [" gü", 26.33, 26.47], ["zel", 26.489, 26.789], [" yi", 26.809, 27.109], ["ne", 27.128, 27.268], [", e", 27.287, 27.428], ["lim", 27.447, 27.587], ["de", 27.606, 27.906], [" te", 27.926, 28.066], ["le", 28.085, 28.226], ["fo", 28.245, 28.385], ["num", 28.404, 29.343]]}, {"s": 30.638, "e": 33.172, "t": "Adın ekranda, bakıyorum", "p": [["A", 30.638, 30.779], ["dın", 30.798, 31.098], [" ek", 31.277, 31.417], ["ran", 31.436, 31.736], ["da", 31.755, 32.055], [", ba", 32.234, 32.374], ["kı", 32.394, 32.694], ["yo", 32.713, 32.853], ["rum", 32.872, 33.172]]}, {"s": 33.67, "e": 35.726, "t": "Bi' basamıyorum şu tuşa", "p": [["Bi", 33.67, 33.811], ["' ba", 33.83, 33.97], ["sa", 33.989, 34.289], ["mı", 34.309, 34.449], ["yo", 34.468, 34.609], ["rum", 34.628, 34.928], [" şu", 35.106, 35.247], [" tu", 35.266, 35.406], ["şa", 35.426, 35.726]]}, {"s": 36.223, "e": 40.672, "t": "Utanmasam arıycam, \"gel\" dicem sana", "p": [["U", 36.223, 36.364], ["tan", 36.383, 36.843], ["ma", 36.862, 37.002], ["sam", 37.021, 37.321], [" a", 37.34, 37.64], ["rıy", 37.66, 37.96], ["cam", 37.979, 38.438], [", \"gel", 38.936, 39.236], ["\" di", 39.415, 39.555], ["cem", 39.574, 39.874], [" sa", 39.894, 40.194], ["na", 40.213, 40.672]]}, {"s": 41.17, "e": 45.938, "t": "Kapına gelicem, hiçbi' şey olmamış gibi", "p": [["Ka", 41.17, 41.311], ["pı", 41.33, 41.47], ["na", 41.489, 41.949], [" ge", 42.128, 42.428], ["li", 42.447, 42.747], ["cem", 42.766, 43.385], [", hiç", 43.723, 44.023], ["bi", 44.043, 44.183], ["' şey", 44.202, 44.502], [" ol", 44.681, 44.981], ["ma", 45.0, 45.14], ["mış", 45.16, 45.46], [" gi", 45.479, 45.619], ["bi", 45.638, 45.938]]}, {"s": 46.436, "e": 50.726, "t": "Utanmasam sevicem seni eskisi gibi", "p": [["U", 46.436, 46.577], ["tan", 46.596, 47.055], ["ma", 47.074, 47.215], ["sam", 47.234, 47.534], [" se", 47.553, 47.853], ["vi", 47.872, 48.172], ["cem", 48.191, 48.811], [" se", 48.989, 49.13], ["ni", 49.149, 49.449], [" es", 49.468, 49.609], ["ki", 49.628, 49.768], ["si", 49.787, 50.087], [" gi", 50.106, 50.406], ["bi", 50.426, 50.726]]}, {"s": 51.223, "e": 56.151, "t": "Gözlerine bakıcam, hiçbi' şey olmamış gibi", "p": [["Göz", 51.223, 51.364], ["le", 51.383, 51.523], ["ri", 51.543, 51.683], ["ne", 51.702, 52.162], [" ba", 52.34, 52.64], ["kı", 52.66, 52.96], ["cam", 52.979, 53.598], [", hiç", 53.936, 54.236], ["bi", 54.255, 54.396], ["' şey", 54.415, 54.715], [" ol", 54.894, 55.194], ["ma", 55.213, 55.353], ["mış", 55.372, 55.672], [" gi", 55.691, 55.832], ["bi", 55.851, 56.151]]}, {"s": 56.809, "e": 60.3, "t": "Ah…", "p": [["Ah…", 56.809, 60.3]]}, {"s": 61.915, "e": 63.651, "t": "Bi' utanmasam", "p": [["Bi", 61.915, 62.055], ["' u", 62.074, 62.215], ["tan", 62.234, 62.694], ["ma", 62.713, 62.853], ["sam", 62.872, 63.651]]}, {"s": 66.702, "e": 71.151, "t": "Sizin ordan geçemem, yolumu değiştirdim", "p": [["Si", 66.702, 66.843], ["zin", 66.862, 67.162], [" or", 67.181, 67.321], ["dan", 67.34, 67.481], [" ge", 67.5, 67.64], ["çe", 67.66, 67.96], ["mem", 67.979, 68.598], [", yo", 69.255, 69.396], ["lu", 69.415, 69.555], ["mu", 69.574, 69.874], [" de", 70.053, 70.194], ["ğiş", 70.213, 70.353], ["tir", 70.372, 70.513], ["dim", 70.532, 71.151]]}, {"s": 71.809, "e": 76.417, "t": "Annem seni sordu dün, \"bilmem\" dedim, bilmez miyim", "p": [["An", 71.809, 71.949], ["nem", 71.968, 72.268], [" se", 72.287, 72.428], ["ni", 72.447, 72.587], [" sor", 72.606, 72.747], ["du", 72.766, 73.066], [" dün", 73.085, 73.545], [", \"bil", 73.723, 74.023], ["mem", 74.043, 74.343], ["\" de", 74.362, 74.502], ["dim", 74.521, 74.821], [", bil", 75.0, 75.3], ["mez", 75.319, 75.619], [" mi", 75.638, 75.779], ["yim", 75.798, 76.417]]}, {"s": 77.234, "e": 81.364, "t": "Sen de bakıyor musun eski fotoğraflara?", "p": [["Sen", 77.234, 77.534], [" de", 77.553, 77.694], [" ba", 77.713, 77.853], ["kı", 77.872, 78.172], ["yor", 78.191, 78.332], [" mu", 78.351, 78.491], ["sun", 78.511, 79.13], [" es", 79.468, 79.609], ["ki", 79.628, 79.928], [" fo", 79.947, 80.087], ["toğ", 80.106, 80.406], ["raf", 80.426, 80.566], ["la", 80.585, 80.726], ["ra?", 80.745, 81.364]]}, {"s": 82.021, "e": 86.47, "t": "Ben silemedim, canım yanıyor hâlâ", "p": [["Ben", 82.021, 82.162], [" sil", 82.181, 82.321], ["e", 82.34, 82.64], ["me", 82.66, 82.8], ["dim", 82.819, 83.438], [", ca", 84.096, 84.236], ["nım", 84.255, 84.555], [" ya", 84.734, 84.874], ["nı", 84.894, 85.194], ["yor", 85.213, 85.513], [" hâ", 85.532, 85.991], ["lâ", 86.011, 86.47]]}, {"s": 86.809, "e": 89.343, "t": "Son görülmen az önce", "p": [["Son", 86.809, 87.109], [" gö", 87.287, 87.428], ["rül", 87.447, 87.587], ["men", 87.606, 88.066], [" az", 88.404, 88.545], [" ön", 88.564, 88.864], ["ce", 88.883, 89.343]]}, {"s": 89.681, "e": 92.055, "t": "yine kimleydin geçen sene", "p": [["yi", 89.681, 89.821], ["ne", 89.84, 89.981], [" kim", 90.0, 90.14], ["ley", 90.16, 90.3], ["din", 90.319, 90.779], [" ge", 90.957, 91.098], ["çen", 91.117, 91.417], [" se", 91.436, 91.577], ["ne", 91.596, 92.055]]}, {"s": 92.394, "e": 96.843, "t": "Utanmasam arıycam, \"gel\" dicem sana", "p": [["U", 92.394, 92.534], ["tan", 92.553, 93.013], ["ma", 93.032, 93.172], ["sam", 93.191, 93.491], [" a", 93.511, 93.811], ["rıy", 93.83, 94.13], ["cam", 94.149, 94.609], [", \"gel", 95.106, 95.406], ["\" di", 95.585, 95.726], ["cem", 95.745, 96.045], [" sa", 96.064, 96.364], ["na", 96.383, 96.843]]}, {"s": 97.34, "e": 102.109, "t": "Kapına gelicem, hiçbi' şey olmamış gibi", "p": [["Ka", 97.34, 97.481], ["pı", 97.5, 97.64], ["na", 97.66, 98.119], [" ge", 98.298, 98.598], ["li", 98.617, 98.917], ["cem", 98.936, 99.555], [", hiç", 99.894, 100.194], ["bi", 100.213, 100.353], ["' şey", 100.372, 100.672], [" ol", 100.851, 101.151], ["ma", 101.17, 101.311], ["mış", 101.33, 101.63], [" gi", 101.649, 101.789], ["bi", 101.809, 102.109]]}, {"s": 102.606, "e": 106.896, "t": "Utanmasam sevicem seni eskisi gibi", "p": [["U", 102.606, 102.747], ["tan", 102.766, 103.226], ["ma", 103.245, 103.385], ["sam", 103.404, 103.704], [" se", 103.723, 104.023], ["vi", 104.043, 104.343], ["cem", 104.362, 104.981], [" se", 105.16, 105.3], ["ni", 105.319, 105.619], [" es", 105.638, 105.779], ["ki", 105.798, 105.938], ["si", 105.957, 106.257], [" gi", 106.277, 106.577], ["bi", 106.596, 106.896]]}, {"s": 107.394, "e": 112.321, "t": "Gözlerine bakıcam, hiçbi' şey olmamış gibi", "p": [["Göz", 107.394, 107.534], ["le", 107.553, 107.694], ["ri", 107.713, 107.853], ["ne", 107.872, 108.332], [" ba", 108.511, 108.811], ["kı", 108.83, 109.13], ["cam", 109.149, 109.768], [", hiç", 110.106, 110.406], ["bi", 110.426, 110.566], ["' şey", 110.585, 110.885], [" ol", 111.064, 111.364], ["ma", 111.383, 111.523], ["mış", 111.543, 111.843], [" gi", 111.862, 112.002], ["bi", 112.021, 112.321]]}, {"s": 112.979, "e": 116.47, "t": "Ah…", "p": [["Ah…", 112.979, 116.47]]}, {"s": 118.085, "e": 119.821, "t": "Bi' utanmasam", "p": [["Bi", 118.085, 118.226], ["' u", 118.245, 118.385], ["tan", 118.404, 118.864], ["ma", 118.883, 119.023], ["sam", 119.043, 119.821]]}, {"s": 122.872, "e": 127.002, "t": "Büyük konuştum, haklıydın", "p": [["Bü", 122.872, 123.172], ["yük", 123.191, 123.651], [" ko", 123.67, 123.97], ["nuş", 123.989, 124.449], ["tum", 124.468, 125.087], [", hak", 125.426, 125.726], ["lıy", 125.745, 126.364], ["dın", 126.383, 127.002]]}, {"s": 127.979, "e": 132.428, "t": "Bi' \"naber\" yaz, yeter bana", "p": [["Bi", 127.979, 128.279], ["' \"na", 128.298, 128.757], ["ber", 128.777, 129.077], ["\" yaz", 129.255, 130.034], [", ye", 130.851, 130.991], ["ter", 131.011, 131.47], [" ba", 131.489, 131.789], ["na", 131.809, 132.428]]}, {"s": 133.245, "e": 137.694, "t": "Utanmasam arıycam, \"gel\" dicem sana", "p": [["U", 133.245, 133.385], ["tan", 133.404, 133.864], ["ma", 133.883, 134.023], ["sam", 134.043, 134.343], [" a", 134.362, 134.662], ["rıy", 134.681, 134.981], ["cam", 135.0, 135.46], [", \"gel", 135.957, 136.257], ["\" di", 136.436, 136.577], ["cem", 136.596, 136.896], [" sa", 136.915, 137.215], ["na", 137.234, 137.694]]}, {"s": 138.191, "e": 142.96, "t": "Kapına gelicem, hiçbi' şey olmamış gibi", "p": [["Ka", 138.191, 138.332], ["pı", 138.351, 138.491], ["na", 138.511, 138.97], [" ge", 139.149, 139.449], ["li", 139.468, 139.768], ["cem", 139.787, 140.406], [", hiç", 140.745, 141.045], ["bi", 141.064, 141.204], ["' şey", 141.223, 141.523], [" ol", 141.702, 142.002], ["ma", 142.021, 142.162], ["mış", 142.181, 142.481], [" gi", 142.5, 142.64], ["bi", 142.66, 142.96]]}, {"s": 143.457, "e": 147.747, "t": "Utanmasam sevicem seni eskisi gibi", "p": [["U", 143.457, 143.598], ["tan", 143.617, 144.077], ["ma", 144.096, 144.236], ["sam", 144.255, 144.555], [" se", 144.574, 144.874], ["vi", 144.894, 145.194], ["cem", 145.213, 145.832], [" se", 146.011, 146.151], ["ni", 146.17, 146.47], [" es", 146.489, 146.63], ["ki", 146.649, 146.789], ["si", 146.809, 147.109], [" gi", 147.128, 147.428], ["bi", 147.447, 147.747]]}, {"s": 148.404, "e": 153.172, "t": "Hiç gitmemiş gibi, hiçbi' şey olmamış gibi", "p": [["Hiç", 148.404, 148.704], [" git", 148.723, 149.183], ["me", 149.202, 149.343], ["miş", 149.362, 149.821], [" gi", 150.0, 150.3], ["bi", 150.319, 150.779], [", hiç", 150.957, 151.257], ["bi", 151.277, 151.417], ["' şey", 151.436, 151.736], [" ol", 151.915, 152.215], ["ma", 152.234, 152.374], ["mış", 152.394, 152.694], [" gi", 152.713, 152.853], ["bi", 152.872, 153.172]]}, {"s": 153.83, "e": 157.321, "t": "Ah…", "p": [["Ah…", 153.83, 157.321]]}, {"s": 158.936, "e": 161.311, "t": "Bi' utanmasam", "p": [["Bi", 158.936, 159.077], ["' u", 159.096, 159.236], ["tan", 159.255, 159.715], ["ma", 159.734, 159.874], ["sam", 159.894, 161.311]]}], BOL=[["Açılış", 0.0], ["Kıta 1", 10.213], ["Nakarat öncesi", 30.638], ["Nakarat", 35.745], ["Nakarat sonrası", 56.17], ["Kıta 2", 66.383], ["Nakarat öncesi", 86.809], ["Nakarat", 91.915], ["Nakarat sonrası", 112.34], ["Köprü", 122.553], ["Son nakarat", 132.766], ["Kapanış", 153.191]], SES="", OLCU=2.5532;
 const $=id=>document.getElementById(id);
 let poz=0, durum=0, zaman=performance.now(), tur=1, oncekiDurum=0, sonPoz=0, hata=0, ciz=-2;
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -49,7 +75,7 @@ async function sor(){
   }catch(e){ if(++hata>8){$('baglanti').textContent="REAPER'a bağlanılamadı: REAPER açık mı?"; $('baglanti').className='yok'} }
   setTimeout(sor,100);
 }
-function simdiki(){ return (durum===1||durum===5) ? poz+(performance.now()-zaman)/1000 : poz }
+function simdiki(){ if(window.zamanFn) return zamanFn(); return (durum===1||durum===5) ? poz+(performance.now()-zaman)/1000 : poz }   // REAPER'da 100 ms'de bir sorulan konumdan, yerelde ses öğesinin konumundan
 function bul(p){ let c=-1; for(let i=0;i<L.length;i++){ if(p>=L[i].s-0.3&&p<=L[i].e+0.45) c=i } return c }
 function sonrakiSatir(p){ for(let i=0;i<L.length;i++) if(L[i].s>p) return i; return -1 }
 function satirHTML(i){ return L[i].p.map((h,k)=>`<span data-k="${k}">${esc(h[0])}</span>`).join('') }
@@ -70,9 +96,162 @@ function kare(){
   } else { $('dol').style.width='0%'; $('geri').textContent='' }
   let b=BOL[0][0]; for(const x of BOL) if(p>=x[1]-0.05) b=x[0]; $('bolum').textContent=b;
   const dk=Math.floor(p/60), sn=(p%60).toFixed(1).padStart(4,'0');
-  $('durum').textContent = durum===5 ? `● KAYIT · ${tur}. tur · ${dk}:${sn}` : durum===1 ? `▶ ${dk}:${sn}` : `■ duruyor · ${dk}:${sn}`;
+  $('durum').textContent = durum===5 ? `● KAYIT · ${tur}. tur · ${dk}:${sn}` : durum===1 ? (window.durumYazi?`${durumYazi()} · ${dk}:${sn}`:`▶ ${dk}:${sn}`) : `■ duruyor · ${dk}:${sn}`;
   $('durum').className = durum===5 ? 'kayit' : '';
   requestAnimationFrame(kare);
 }
-sor(); requestAnimationFrame(kare);
+const YEREL = SES && location.protocol==='file:';
+// Yerel kip: sayfa dosya olarak açıldı. Altyapıyı sayfa çalar. Ses/….js (altyapının kendisi) varsa kaydı da sayfa alır:
+// altyapı ve mikrofon aynı AudioContext saatinden gider, kayıt altyapının ilk örneğiyle başlar (aygıt gecikmesi düşülür).
+const KAYIT = YEREL && typeof ALTYAPI==='string' && !!navigator.mediaDevices && !!window.AudioWorkletNode;
+const DONGU = location.hash==='#dongu';   // deneme: mikrofon yerine altyapının kendisi kaydedilir, hiza örneği örneğine sınanır
+let kayit=null, bekleyen=null;
+const kayitta=()=>kayit&&!kayit.bitti;
+// Bölümler: sözü olan her bölüm (adı tekrarlanana sıra no). Bölüm kaydı bölümden 2 ölçü önce başlar, bittikten 1 ölçü sonra durur.
+const BOLUMLER=[]; { const top={}, say={}; BOL.forEach(b=>top[b[0]]=(top[b[0]]||0)+1);
+  const ascii=t=>t.replace(/[çÇğĞıİöÖşŞüÜ]/g,c=>({ç:'c',Ç:'C',ğ:'g',Ğ:'G',ı:'i',İ:'I',ö:'o',Ö:'O',ş:'s',Ş:'S',ü:'u',Ü:'U'}[c])).replace(/\s+/g,'-');
+  for(let k=0;k<BOL.length;k++){ const [ad,t]=BOL[k], t2=k+1<BOL.length?BOL[k+1][1]:1e9;
+    const sat=L.map((x,i)=>i).filter(i=>L[i].s>=t-0.3&&L[i].s<t2-0.3); if(!sat.length) continue;
+    say[ad]=(say[ad]||0)+1; const tam=top[ad]>1?`${ad} ${say[ad]}`:ad;
+    BOLUMLER.push({ad:tam,dosya:ascii(tam),bas:t,son:t2,ilk:sat[0],sonSatir:sat[sat.length-1]}) } }
+const sure=sn=>Math.floor(sn/60)+':'+String(Math.floor(sn%60)).padStart(2,'0');
+if(YEREL){
+  const a=new Audio(SES); a.preload='auto'; tur=0;
+  $('yerel').hidden=false; document.querySelector('footer').innerHTML='<span id="baglanti">Altyapıyı bu sayfa çalıyor (REAPER gerekmez)</span>';
+  $('ipucu').textContent = KAYIT ? 'Önce "Mikrofonu aç", sonra "Kaydı başlat". Kayıt bitince dosya İndirilenler klasörüne iner.'
+                                  : 'Önce kaydı başlat, sonra buradan Başlat\'a bas (boşluk tuşu da olur). Şarkı bitince kaydı durdur.';
+  if(!KAYIT) $('bas').textContent='▶ Başlat';
+  $('bolBas').innerHTML='<option value="tam">Tam şarkı</option>'+BOLUMLER.map((b,i)=>`<option value="${i}">${esc(b.ad)} · ${sure(b.bas)} · ${esc(L[b.ilk].t.slice(0,26))}…</option>`).join('');
+  $('bolSon').innerHTML=BOLUMLER.map((b,i)=>`<option value="${i}">${esc(b.ad)}</option>`).join('');
+  let altyapi=null, dp=null;
+  function pencere(){ const dur=(altyapi&&altyapi.duration)||(isFinite(a.duration)&&a.duration>0?a.duration:1e9), v=$('bolBas').value;
+    if(v==='tam') return {pb:0,pe:dur,ad:'Tam',etiket:'Tam şarkı'};
+    const i=+v, j=Math.max(i,+$('bolSon').value), A=BOLUMLER[i], Z=BOLUMLER[j];
+    const pb=Math.max(0,Math.min(A.bas,L[A.ilk].s)-2*OLCU), pe=Math.min(dur,Math.max(Z.son,L[Z.sonSatir].e+0.5)+OLCU);
+    return {pb,pe,ad:i===j?A.dosya:A.dosya+'_'+Z.dosya,etiket:i===j?A.ad:A.ad+' → '+Z.ad} }
+  function secim(){ const v=$('bolBas').value; $('bolSonEt').hidden=v==='tam';
+    if(v!=='tam'&&+$('bolSon').value<+v) $('bolSon').value=v;
+    if(!a.paused) a.pause(); dp=null; if(!kayitta()){ poz=pencere().pb; zaman=performance.now(); durum=0; guncelle() } }
+  $('bolBas').onchange=()=>{ if(+$('bolBas').value>=0) $('bolSon').value=$('bolBas').value; secim() }; $('bolSon').onchange=secim;
+  $('bolSonEt').hidden=true;
+  function guncelle(){ if(kayitta()) return; if(dp||!a.paused){ poz=a.currentTime; zaman=performance.now() } durum=a.paused?0:1;
+    $('bas').textContent=a.paused?(dp?'▶ Devam':(KAYIT?'▶ Sadece dinle':'▶ Başlat')):'❚❚ Durdur'; $('bas').classList.toggle('calar',!a.paused) }
+  const dinle=()=>{ if(kayitta()) return; if(a.paused){ if(!dp||a.ended){ dp=pencere(); a.currentTime=dp.pb; tur++ } a.play() } else a.pause() };
+  a.addEventListener('timeupdate',()=>{ if(dp&&!a.paused&&a.currentTime>=dp.pe-0.05){ a.pause(); dp=null; guncelle() } });
+  $('bas').onclick=dinle;
+  a.addEventListener('ended',()=>{ dp=null; if(!KAYIT) $('ipucu').textContent=tur+'. tur bitti. Kaydı durdur; yeni tur için kaydı yeniden başlat ve Başlat\'a bas.' });
+  a.addEventListener('error',()=>{ $('baglanti').textContent='Altyapı açılamadı: '+SES+' bu sayfanın yanında olmalı'; $('baglanti').className='yok' });
+  ['play','pause','timeupdate','seeked','ended'].forEach(ev=>a.addEventListener(ev,guncelle));
+  window.durumYazi=()=>KAYIT?'▶ dinleme':`▶ ${tur}. tur`;
+  document.querySelectorAll('#yerel button').forEach(b=>b.addEventListener('click',()=>b.blur()));
+
+  let ctx=null, akis=null, kaynak=null, isci=null, tepeTut=0, tepeZaman=0; const sayac={};
+  const ISCI=`class K extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.z=new Float32Array(128);this.n=0;this.f=0;this.pk=0}
+process(g){const c=(g[0]&&g[0][0])||this.z;if(this.n===0)this.f=currentFrame;
+for(let i=0;i<c.length;i++){const v=c[i];this.b[this.n+i]=v;const m=v<0?-v:v;if(m>this.pk)this.pk=m}this.n+=c.length;
+if(this.n>=2048){this.port.postMessage({f:this.f,d:this.b,pk:this.pk},[this.b.buffer]);this.b=new Float32Array(2048);this.n=0;this.pk=0}return true}}
+registerProcessor('kaydedici',K)`;
+  const db=x=>x>1e-6?20*Math.log10(x):-120;
+  function parca(e){
+    const {f,d,pk}=e.data, t=performance.now();
+    if(pk>=tepeTut||t-tepeZaman>1500){ tepeTut=pk; tepeZaman=t }
+    const g=db(pk); $('seviye').style.width=Math.max(0,Math.min(100,(g+60)/60*100))+'%';
+    $('seviye').style.background = pk>0.89?'#ff5a52':pk>0.5?'#ffcf5a':'#5ad17a';
+    const gt=db(tepeTut); $('tepe').textContent = tepeTut<0.003 ? 'ses gelmiyor' : `en yüksek ${gt.toFixed(0)} dB` + (tepeTut>0.89?' · çok yüksek, kıs':tepeTut<0.06?' · düşük, aç':'');
+    $('tepe').className = tepeTut>0.89||tepeTut<0.003 ? 'cok' : '';
+    const k=kayit; if(!k||k.kapandi) return;
+    if(f+d.length>k.bas) k.parcalar.push([f,d]);
+    if(f>=k.bas&&pk>k.tepe) k.tepe=pk;
+    if(k.son&&f+d.length>=k.son){ k.kapandi=true; wavYap(k) }
+  }
+  async function mikAc(){
+    try{
+      $('mik').disabled=true; $('ipucu').textContent='Mikrofon açılıyor…';
+      if(!ctx){ ctx=new AudioContext({latencyHint:'interactive'});
+        try{ await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(ISCI)) }   // dosyadan açılan sayfada blob: yüklenmiyor, data: yükleniyor
+        catch(e){ await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([ISCI],{type:'text/javascript'}))) }
+        isci=new AudioWorkletNode(ctx,'kaydedici',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],channelCount:1,channelCountMode:'explicit'});
+        const sus=ctx.createGain(); sus.gain.value=0; isci.connect(sus).connect(ctx.destination); isci.port.onmessage=parca }
+      await ctx.resume();
+      if(akis) akis.getTracks().forEach(t=>t.stop()); if(kaynak) kaynak.disconnect();
+      const id=$('aygit').value;
+      akis=await navigator.mediaDevices.getUserMedia({audio:{deviceId:id?{exact:id}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,voiceIsolation:false}});
+      kaynak=ctx.createMediaStreamSource(akis); if(!DONGU) kaynak.connect(isci);
+      const sec=akis.getAudioTracks()[0].getSettings().deviceId;
+      const ay=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId!=='default'&&d.deviceId!=='communications');
+      $('aygit').innerHTML=ay.map(d=>`<option value="${esc(d.deviceId)}"${d.deviceId===sec?' selected':''}>${esc(d.label||'Mikrofon')}</option>`).join('');
+      $('aygit').hidden=ay.length<2;
+      if(!altyapi){ $('ipucu').textContent='Altyapı hazırlanıyor…';
+        const s=atob(ALTYAPI), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i);
+        altyapi=await ctx.decodeAudioData(u.buffer) }
+      $('mik').textContent='🎤 Mikrofon açık'; $('kayitBas').disabled=false;
+      secim(); $('ipucu').textContent='Söyle, göstergeye bak: en yüksek yerde sarıya çıksın, kırmızıya çıkmasın. Sonra "Kaydı başlat" (boşluk).';
+    }catch(err){
+      $('mik').disabled=false; $('mik').textContent='🎤 Mikrofonu aç';
+      $('ipucu').innerHTML='<span class="uyari">Mikrofon açılamadı ('+esc(err.name||String(err))+'). Adres çubuğundaki mikrofon simgesinden izin ver, mikrofon takılı mı bak, sonra yeniden dene.</span>';
+    }
+  }
+  function gecikmeler(){ const tr=akis.getAudioTracks()[0].getSettings();
+    const cikis=(ctx.baseLatency||0)+(ctx.outputLatency||0), giris=tr.latency||0; return DONGU?{cikis:0,giris:0}:{cikis,giris} }
+  function kayitBaslat(){
+    if(kayitta()||!altyapi) return;
+    if(bekleyen){ clearTimeout(bekleyen); bekleyen=null }
+    a.pause(); dp=null;
+    const sr=ctx.sampleRate, G=gecikmeler(), P=pencere();
+    const src=ctx.createBufferSource(); src.buffer=altyapi; src.connect(ctx.destination); if(DONGU) src.connect(isci);
+    const t0=ctx.currentTime+0.3; src.start(t0,P.pb); src.stop(t0+(P.pe-P.pb));
+    tur=sayac[P.ad]=(sayac[P.ad]||0)+1;
+    kayit={src,t0,sr,G,tur,P,bas:Math.round((t0+G.cikis+G.giris)*sr),son:0,parcalar:[],tepe:0,bitti:false,kapandi:false};
+    src.onended=()=>kayitBitir(true);
+    window.zamanFn=()=>Math.max(0,ctx.currentTime-t0-G.cikis)+P.pb; durum=5;
+    $('bolBas').disabled=true; $('bolSon').disabled=true;
+    $('kayitBas').textContent='■ Kaydı bitir'; $('kayitBas').classList.add('calar'); $('bas').disabled=true; $('mik').disabled=true; $('aygit').disabled=true;
+    $('ipucu').textContent='Kayıtta. Bitince kendiliğinden kaydeder. Yarıda kesmek için boşluk.';
+  }
+  function kayitBitir(tamam){
+    const k=kayit; if(!k||k.bitti) return; k.bitti=true; k.tamam=tamam;
+    k.src.onended=null; if(!tamam) try{ k.src.stop() }catch(e){}
+    k.son=Math.round((ctx.currentTime+k.G.cikis+k.G.giris+(tamam?0.5:0))*k.sr);
+    window.zamanFn=null; durum=0; poz=k.P.pb; zaman=performance.now();
+    $('kayitBas').textContent='● Kaydı başlat'; $('kayitBas').classList.remove('calar'); $('kayitBas').disabled=true;
+    $('ipucu').textContent='Kaydediliyor…';
+    setTimeout(()=>{ if(!k.kapandi){ k.kapandi=true; wavYap(k) } },4000);
+  }
+  function wav24(x,sr,yorum){
+    const n=x.length, veri=n*3, ic=new TextEncoder().encode(yorum+'\0'), icp=ic.length+(ic.length&1), list=4+8+icp;
+    const b=new ArrayBuffer(12+24+8+list+8+veri+(veri&1)), v=new DataView(b), u8=new Uint8Array(b); let o=0;
+    const s4=t=>{for(let i=0;i<4;i++)u8[o++]=t.charCodeAt(i)}, u32=y=>{v.setUint32(o,y,true);o+=4}, u16=y=>{v.setUint16(o,y,true);o+=2};
+    s4('RIFF');u32(b.byteLength-8);s4('WAVE');s4('fmt ');u32(16);u16(1);u16(1);u32(sr);u32(sr*3);u16(3);u16(24);
+    s4('LIST');u32(list);s4('INFO');s4('ICMT');u32(ic.length);u8.set(ic,o);o+=icp;
+    s4('data');u32(veri);
+    for(let i=0;i<n;i++){ let q=Math.round((x[i]>1?1:x[i]<-1?-1:x[i])*8388607); if(q<0)q+=16777216; u8[o++]=q&255;u8[o++]=(q>>8)&255;u8[o++]=(q>>16)&255 }
+    return new Blob([b],{type:'audio/wav'});
+  }
+  function wavYap(k){
+    const n=Math.max(0,k.son-k.bas), x=new Float32Array(n);
+    for(const [f,d] of k.parcalar){ const i0=f-k.bas; for(let j=Math.max(0,-i0);j<d.length&&i0+j<n;j++) x[i0+j]=d[j] }
+    k.parcalar=null;
+    const y=`Utanmasam kayit; bolum=${k.P.ad}; ornek 0 = altyapi_sol t=${k.P.pb.toFixed(4)} sn; cikis_gecikme=${k.G.cikis.toFixed(4)} giris_gecikme=${k.G.giris.toFixed(4)} sr=${k.sr}`;
+    const url=URL.createObjectURL(wav24(x,k.sr,y)), d=new Date(), hm=String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
+    const ad=`Utanmasam_${k.P.ad}_tur${k.tur}${k.tamam?'':'_yarim'}_${hm}.wav`;
+    const el=document.createElement('a'); el.href=url; el.download=ad; document.body.appendChild(el); el.click(); el.remove();
+
+    const uy = k.tepe>0.98 ? ' <span class="uyari">· kırpıldı, mikrofonu biraz kıs</span>' : k.tepe<0.06 ? ' <span class="uyari">· çok kısık, mikrofonu aç</span>' : '';
+    $('turlar').insertAdjacentHTML('beforeend',`<div>✓ ${esc(k.P.etiket)} · ${k.tur}. tur${k.tamam?'':' (yarım)'} · ${sure(n/k.sr)} · <a href="${url}" download="${ad}">${ad}</a>${uy}</div>`);
+    window.sonKayit={ad,n,sr:k.sr,tepe:k.tepe,G:k.G,pb:k.P.pb};
+    $('kayitBas').disabled=false; $('bas').disabled=false; $('mik').disabled=false; $('aygit').disabled=false; $('bolBas').disabled=false; $('bolSon').disabled=false;
+    $('ipucu').textContent=`${k.P.etiket}: ${k.tur}. tur kaydedildi (İndirilenler). Yeni tur için "Kaydı başlat".`;
+    if(k.tamam&&$('tekrar').checked){ $('ipucu').textContent+=' 2 sn sonra yeniden başlıyor; durdurmak için boşluk.';
+      bekleyen=setTimeout(()=>{ bekleyen=null; if(!kayitta()) kayitBaslat() },2000) }
+  }
+  if(KAYIT){
+    $('mikSira').hidden=false; $('kayitBas').hidden=false; $('tekrarEt').hidden=false;
+    $('mik').onclick=mikAc; $('aygit').onchange=mikAc;
+    $('kayitBas').onclick=()=>kayitta()?kayitBitir(false):kayitBaslat();
+    window.addEventListener('beforeunload',e=>{ if(kayitta()){ e.preventDefault(); e.returnValue='' } });
+  }
+  document.addEventListener('keydown',e=>{ if(e.code!=='Space'||e.target.tagName==='SELECT') return; e.preventDefault();
+    if(bekleyen){ clearTimeout(bekleyen); bekleyen=null; $('ipucu').textContent='Durdu. Yeni tur için "Kaydı başlat".' } else if(kayitta()) kayitBitir(false); else if(!a.paused) a.pause(); else if(KAYIT&&altyapi&&!$('kayitBas').disabled) kayitBaslat(); else dinle() });
+} else sor();
+requestAnimationFrame(kare);
 </script></body></html>

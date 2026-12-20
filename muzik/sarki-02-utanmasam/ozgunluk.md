@@ -232,3 +232,7 @@ Değişen satırların ezgisi yeniden yazıldı (kıta 1'in birinci ve üçünc�
 ## v9 notu (17 Aralık)
 
 Söz tarafı: dokuzuncu tur, yukarıda. Müzik tarafı: akorlar ve bölüm sırası aynı. Ezgide vurgu düzeltmeleri yapıldı ("kapına", "hiçbi' şey", "naber", "yanıyor"), kıtaların tepe notası bir yarım ses indi, köprü alçaldı; değişiklikler kelimelerin kendi vurgusuna göre yapıldı, başka bir şarkıdan nota alınmadı. Ezgi için makineyle çakışma taraması yapılamıyor (elimizde ezgi derlemi yok); yayından önce nakaratı Google'ın "mırıldanarak ara" özelliğine ve Shazam'a söyleyip çıkan şarkıları dinlemek gerekiyor (`denetim.md`, açık kalanlar).
+
+## v12 notu (20 Aralık)
+
+İkinci nakarat öncesinin ikinci satırı kullanıcının seçimiyle "yine kimleydin geçen sene" oldu. Söz kataloğunda (lrclib: "kimleydin geçen sene", "yine kimleydin", "kimleydin geçen") eşleşme yok. Başlık sorgusunda (iTunes TR, Deezer) "Kimleydin" adıyla bir şarkı var (Barkan & Arduc); bizim başlığımız değil, satırın içinde gündelik bir kelime. Kaldı.
