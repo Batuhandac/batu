@@ -10,6 +10,10 @@ Kullanım:
 --ses: sayfanın yanındaki altyapı dosyası (ör. Ses/altyapi_sol.mp3). Verilirse sayfa dosya olarak açıldığında (REAPER'sız)
 altyapıyı kendisi çalar: Başlat (boşluk) ile çalar, sözü aynı biçimde yakar, her başlatışı bir tur sayar. Kayıt o sırada
 başka bir programla alınır (Windows Ses Kaydedicisi, REAPER, Audacity); hizayı kayit_sec.py tara kendisi bulur.
+--gom: altyapının diskteki yolu. Verilirse altyapı sayfanın yanına (--ses ile aynı ad, .js) gömülür ve sayfa kaydı da alır:
+"Mikrofonu aç" → "Kaydı başlat". Altyapı ve mikrofon aynı ses saatinden gider; kayıt altyapının ilk örneğiyle başlar
+(tarayıcının bildirdiği çıkış ve giriş gecikmesi düşülür), sesi işlenmez (yankı/gürültü bastırma, otomatik seviye kapalı),
+24 bit WAV olarak İndirilenler'e iner. Adres #dongu ile açılırsa mikrofon yerine altyapı kaydedilir: hiza denemesi.
 REAPER ile: dosya REAPER'ın kaynak klasöründeki reaper_www_root/ içine konur ve Tercihler → Control/OSC/web'de
 "Web browser interface" eklenir (varsayılan sayfa: bu dosyanın adı). Tarayıcıda http://localhost:<port>/ açılır.
 """
@@ -75,10 +79,23 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 
 #cubuk i{display:block;height:100%;width:0;background:#ffcf5a}
 #geri{font-size:clamp(16px,2.2vw,30px);color:#ffcf5a;min-height:1.3em;font-variant-numeric:tabular-nums}
 footer{padding:10px 26px 14px;color:#6c6962;font-size:13px}
-#yerel{display:flex;align-items:center;gap:18px;padding:0 6vw 3vh;color:#9b988f;font-size:15px}
-#yerel[hidden]{display:none}
-#bas{font:inherit;font-size:22px;font-weight:650;padding:12px 26px;border-radius:12px;border:0;background:#ffcf5a;color:#1a1608;cursor:pointer}
-#bas.calar{background:#3a3a40;color:#ece9e3}
+#yerel{display:flex;flex-direction:column;gap:12px;padding:0 6vw 3vh;color:#9b988f;font-size:15px}
+#yerel[hidden],#yerel [hidden]{display:none}
+.sira{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#yerel button{font:inherit;font-size:20px;font-weight:650;padding:11px 22px;border-radius:12px;border:0;background:#ffcf5a;color:#1a1608;cursor:pointer}
+#yerel button.ikinci{background:#2c2c31;color:#ece9e3}
+#yerel button.calar{background:#3a3a40;color:#ece9e3}
+#yerel button:disabled{opacity:.35;cursor:default}
+#kayitBas{background:#ff5a52!important;color:#fff!important}
+#kayitBas.calar{background:#3a3a40!important}
+#aygit{font:inherit;font-size:15px;background:#1c1c20;color:#ece9e3;border:1px solid #333;border-radius:8px;padding:7px 9px;max-width:340px}
+#olcer{width:240px;height:12px;background:#242428;border-radius:6px;overflow:hidden}
+#olcer i{display:block;height:100%;width:0;background:#5ad17a}
+#tepe{font-variant-numeric:tabular-nums;min-width:12em}
+#tepe.cok{color:#ff8a80;font-weight:650}
+#turlar div{color:#cfcac0}
+#turlar a{color:#ffcf5a}
+.uyari{color:#ff8a80}
 #baglanti.yok{color:#ff8a80}
 </style></head><body>
 <header><span id="bolum">Utanmasam</span><span id="durum">■ duruyor</span></header>
@@ -89,9 +106,13 @@ footer{padding:10px 26px 14px;color:#6c6962;font-size:13px}
 <div class="k" id="sonraki"></div>
 <div id="geri"></div>
 </main>
-<div id="yerel" hidden><button id="bas">▶ Başlat</button><span id="ipucu">Önce kaydı başlat, sonra buradan Başlat'a bas (boşluk tuşu da olur). Şarkı bitince kaydı durdur.</span></div>
+<div id="yerel" hidden>
+<div class="sira" id="mikSira" hidden><button id="mik" class="ikinci">🎤 Mikrofonu aç</button><select id="aygit" hidden></select><div id="olcer"><i id="seviye"></i></div><span id="tepe"></span></div>
+<div class="sira"><button id="kayitBas" hidden disabled>● Kaydı başlat</button><button id="bas" class="ikinci">▶ Sadece dinle</button><span id="ipucu"></span></div>
+<div id="turlar"></div>
+</div>
 <footer><span id="baglanti">REAPER'a bağlanıyor…</span> · Kayıt Ctrl+R (Mac ⌘R) · Dur: boşluk · Kaydet Ctrl+S (⌘S)</footer>
-<script>
+__SESJS__<script>
 const L=__L__, BOL=__BOL__, SES=__SES__;
 const $=id=>document.getElementById(id);
 let poz=0, durum=0, zaman=performance.now(), tur=1, oncekiDurum=0, sonPoz=0, hata=0, ciz=-2;
@@ -108,7 +129,7 @@ async function sor(){
   }catch(e){ if(++hata>8){$('baglanti').textContent="REAPER'a bağlanılamadı: REAPER açık mı?"; $('baglanti').className='yok'} }
   setTimeout(sor,100);
 }
-function simdiki(){ return (durum===1||durum===5) ? poz+(performance.now()-zaman)/1000 : poz }   // REAPER'da 100 ms'de bir sorulan konumdan, yerelde ses öğesinin konumundan
+function simdiki(){ if(window.zamanFn) return zamanFn(); return (durum===1||durum===5) ? poz+(performance.now()-zaman)/1000 : poz }   // REAPER'da 100 ms'de bir sorulan konumdan, yerelde ses öğesinin konumundan
 function bul(p){ let c=-1; for(let i=0;i<L.length;i++){ if(p>=L[i].s-0.3&&p<=L[i].e+0.45) c=i } return c }
 function sonrakiSatir(p){ for(let i=0;i<L.length;i++) if(L[i].s>p) return i; return -1 }
 function satirHTML(i){ return L[i].p.map((h,k)=>`<span data-k="${k}">${esc(h[0])}</span>`).join('') }
@@ -134,18 +155,131 @@ function kare(){
   requestAnimationFrame(kare);
 }
 const YEREL = SES && location.protocol==='file:';
+// Yerel kip: sayfa dosya olarak açıldı. Altyapıyı sayfa çalar. Ses/….js (altyapının kendisi) varsa kaydı da sayfa alır:
+// altyapı ve mikrofon aynı AudioContext saatinden gider, kayıt altyapının ilk örneğiyle başlar (aygıt gecikmesi düşülür).
+const KAYIT = YEREL && typeof ALTYAPI==='string' && !!navigator.mediaDevices && !!window.AudioWorkletNode;
+const DONGU = location.hash==='#dongu';   // deneme: mikrofon yerine altyapının kendisi kaydedilir, hiza örneği örneğine sınanır
+let kayit=null, kayitNo=0;
+const kayitta=()=>kayit&&!kayit.bitti;
 if(YEREL){
   const a=new Audio(SES); a.preload='auto'; tur=0;
-  $('yerel').hidden=false; document.querySelector('footer').innerHTML='<span id="baglanti">Altyapıyı bu sayfa çalıyor (REAPER gerekmez) · Başlat/Durdur: boşluk</span>';
-  const guncelle=()=>{ poz=a.currentTime; zaman=performance.now(); durum=a.paused?0:1;
-    $('bas').textContent=a.paused?(a.currentTime>0.1&&!a.ended?'▶ Devam':'▶ Başlat'):'❚❚ Durdur'; $('bas').className=a.paused?'':'calar' };
-  const dugme=()=>{ if(a.paused){ if(a.ended||a.currentTime<0.1){ a.currentTime=0; tur++ } a.play() } else a.pause() };
-  $('bas').onclick=dugme;
-  document.addEventListener('keydown',e=>{ if(e.code==='Space'){ e.preventDefault(); dugme() } });
-  a.addEventListener('ended',()=>{ a.currentTime=0; $('ipucu').textContent=tur+'. tur bitti. Kaydı durdur; yeni tur için kaydı yeniden başlat ve Başlat\'a bas.' });
+  $('yerel').hidden=false; document.querySelector('footer').innerHTML='<span id="baglanti">Altyapıyı bu sayfa çalıyor (REAPER gerekmez)</span>';
+  $('ipucu').textContent = KAYIT ? 'Önce "Mikrofonu aç", sonra "Kaydı başlat". Kayıt bitince dosya İndirilenler klasörüne iner.'
+                                  : 'Önce kaydı başlat, sonra buradan Başlat\'a bas (boşluk tuşu da olur). Şarkı bitince kaydı durdur.';
+  if(!KAYIT) $('bas').textContent='▶ Başlat';
+  const guncelle=()=>{ if(kayitta()) return; poz=a.currentTime; zaman=performance.now(); durum=a.paused?0:1;
+    $('bas').textContent=a.paused?(a.currentTime>0.1&&!a.ended?'▶ Devam':(KAYIT?'▶ Sadece dinle':'▶ Başlat')):'❚❚ Durdur'; $('bas').classList.toggle('calar',!a.paused) };
+  const dinle=()=>{ if(kayitta()) return; if(a.paused){ if(a.ended||a.currentTime<0.1){ a.currentTime=0; tur++ } a.play() } else a.pause() };
+  $('bas').onclick=dinle;
+  a.addEventListener('ended',()=>{ a.currentTime=0; if(!KAYIT) $('ipucu').textContent=tur+'. tur bitti. Kaydı durdur; yeni tur için kaydı yeniden başlat ve Başlat\'a bas.' });
   a.addEventListener('error',()=>{ $('baglanti').textContent='Altyapı açılamadı: '+SES+' bu sayfanın yanında olmalı'; $('baglanti').className='yok' });
   ['play','pause','timeupdate','seeked','ended'].forEach(ev=>a.addEventListener(ev,guncelle));
-  window.durumYazi=()=>`▶ ${tur}. tur`;
+  window.durumYazi=()=>KAYIT?'▶ dinleme':`▶ ${tur}. tur`;
+  document.querySelectorAll('#yerel button').forEach(b=>b.addEventListener('click',()=>b.blur()));
+
+  let ctx=null, akis=null, kaynak=null, isci=null, altyapi=null, tepeTut=0, tepeZaman=0;
+  const ISCI=`class K extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.z=new Float32Array(128);this.n=0;this.f=0;this.pk=0}
+process(g){const c=(g[0]&&g[0][0])||this.z;if(this.n===0)this.f=currentFrame;
+for(let i=0;i<c.length;i++){const v=c[i];this.b[this.n+i]=v;const m=v<0?-v:v;if(m>this.pk)this.pk=m}this.n+=c.length;
+if(this.n>=2048){this.port.postMessage({f:this.f,d:this.b,pk:this.pk},[this.b.buffer]);this.b=new Float32Array(2048);this.n=0;this.pk=0}return true}}
+registerProcessor('kaydedici',K)`;
+  const db=x=>x>1e-6?20*Math.log10(x):-120;
+  function parca(e){
+    const {f,d,pk}=e.data, t=performance.now();
+    if(pk>=tepeTut||t-tepeZaman>1500){ tepeTut=pk; tepeZaman=t }
+    const g=db(pk); $('seviye').style.width=Math.max(0,Math.min(100,(g+60)/60*100))+'%';
+    $('seviye').style.background = pk>0.89?'#ff5a52':pk>0.5?'#ffcf5a':'#5ad17a';
+    const gt=db(tepeTut); $('tepe').textContent = tepeTut<0.003 ? 'ses gelmiyor' : `en yüksek ${gt.toFixed(0)} dB` + (tepeTut>0.89?' · çok yüksek, kıs':tepeTut<0.06?' · düşük, aç':'');
+    $('tepe').className = tepeTut>0.89||tepeTut<0.003 ? 'cok' : '';
+    const k=kayit; if(!k||k.kapandi) return;
+    if(f+d.length>k.bas) k.parcalar.push([f,d]);
+    if(f>=k.bas&&pk>k.tepe) k.tepe=pk;
+    if(k.son&&f+d.length>=k.son){ k.kapandi=true; wavYap(k) }
+  }
+  async function mikAc(){
+    try{
+      $('mik').disabled=true; $('ipucu').textContent='Mikrofon açılıyor…';
+      if(!ctx){ ctx=new AudioContext({latencyHint:'interactive'});
+        try{ await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(ISCI)) }   // dosyadan açılan sayfada blob: yüklenmiyor, data: yükleniyor
+        catch(e){ await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([ISCI],{type:'text/javascript'}))) }
+        isci=new AudioWorkletNode(ctx,'kaydedici',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],channelCount:1,channelCountMode:'explicit'});
+        const sus=ctx.createGain(); sus.gain.value=0; isci.connect(sus).connect(ctx.destination); isci.port.onmessage=parca }
+      await ctx.resume();
+      if(akis) akis.getTracks().forEach(t=>t.stop()); if(kaynak) kaynak.disconnect();
+      const id=$('aygit').value;
+      akis=await navigator.mediaDevices.getUserMedia({audio:{deviceId:id?{exact:id}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,voiceIsolation:false}});
+      kaynak=ctx.createMediaStreamSource(akis); if(!DONGU) kaynak.connect(isci);
+      const sec=akis.getAudioTracks()[0].getSettings().deviceId;
+      const ay=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId!=='default'&&d.deviceId!=='communications');
+      $('aygit').innerHTML=ay.map(d=>`<option value="${esc(d.deviceId)}"${d.deviceId===sec?' selected':''}>${esc(d.label||'Mikrofon')}</option>`).join('');
+      $('aygit').hidden=ay.length<2;
+      if(!altyapi){ $('ipucu').textContent='Altyapı hazırlanıyor…';
+        const s=atob(ALTYAPI), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i);
+        altyapi=await ctx.decodeAudioData(u.buffer) }
+      $('mik').textContent='🎤 Mikrofon açık'; $('kayitBas').disabled=false;
+      $('ipucu').textContent='Söyle, göstergeye bak: en yüksek yerde sarıya çıksın, kırmızıya çıkmasın. Sonra "Kaydı başlat" (boşluk).';
+    }catch(err){
+      $('mik').disabled=false; $('mik').textContent='🎤 Mikrofonu aç';
+      $('ipucu').innerHTML='<span class="uyari">Mikrofon açılamadı ('+esc(err.name||String(err))+'). Adres çubuğundaki mikrofon simgesinden izin ver, mikrofon takılı mı bak, sonra yeniden dene.</span>';
+    }
+  }
+  function gecikmeler(){ const tr=akis.getAudioTracks()[0].getSettings();
+    const cikis=(ctx.baseLatency||0)+(ctx.outputLatency||0), giris=tr.latency||0; return DONGU?{cikis:0,giris:0}:{cikis,giris} }
+  function kayitBaslat(){
+    if(kayitta()||!altyapi) return;
+    a.pause(); a.currentTime=0;
+    const sr=ctx.sampleRate, G=gecikmeler();
+    const src=ctx.createBufferSource(); src.buffer=altyapi; src.connect(ctx.destination); if(DONGU) src.connect(isci);
+    const t0=ctx.currentTime+0.3; src.start(t0);
+    tur=++kayitNo;
+    kayit={src,t0,sr,G,tur,bas:Math.round((t0+G.cikis+G.giris)*sr),son:0,parcalar:[],tepe:0,bitti:false,kapandi:false};
+    src.onended=()=>kayitBitir(true);
+    window.zamanFn=()=>Math.max(0,ctx.currentTime-t0-G.cikis); durum=5;
+    $('kayitBas').textContent='■ Kaydı bitir'; $('kayitBas').classList.add('calar'); $('bas').disabled=true; $('mik').disabled=true; $('aygit').disabled=true;
+    $('ipucu').textContent='Kayıtta. Bitince kendiliğinden kaydeder. Yarıda kesmek için boşluk.';
+  }
+  function kayitBitir(tamam){
+    const k=kayit; if(!k||k.bitti) return; k.bitti=true; k.tamam=tamam;
+    k.src.onended=null; if(!tamam) try{ k.src.stop() }catch(e){}
+    k.son=Math.round((ctx.currentTime+k.G.cikis+k.G.giris+(tamam?0.5:0))*k.sr);
+    window.zamanFn=null; durum=0; poz=0; zaman=performance.now();
+    $('kayitBas').textContent='● Kaydı başlat'; $('kayitBas').classList.remove('calar'); $('kayitBas').disabled=true;
+    $('ipucu').textContent='Kaydediliyor…';
+    setTimeout(()=>{ if(!k.kapandi){ k.kapandi=true; wavYap(k) } },4000);
+  }
+  function wav24(x,sr,yorum){
+    const n=x.length, veri=n*3, ic=new TextEncoder().encode(yorum+'\0'), icp=ic.length+(ic.length&1), list=4+8+icp;
+    const b=new ArrayBuffer(12+24+8+list+8+veri+(veri&1)), v=new DataView(b), u8=new Uint8Array(b); let o=0;
+    const s4=t=>{for(let i=0;i<4;i++)u8[o++]=t.charCodeAt(i)}, u32=y=>{v.setUint32(o,y,true);o+=4}, u16=y=>{v.setUint16(o,y,true);o+=2};
+    s4('RIFF');u32(b.byteLength-8);s4('WAVE');s4('fmt ');u32(16);u16(1);u16(1);u32(sr);u32(sr*3);u16(3);u16(24);
+    s4('LIST');u32(list);s4('INFO');s4('ICMT');u32(ic.length);u8.set(ic,o);o+=icp;
+    s4('data');u32(veri);
+    for(let i=0;i<n;i++){ let q=Math.round((x[i]>1?1:x[i]<-1?-1:x[i])*8388607); if(q<0)q+=16777216; u8[o++]=q&255;u8[o++]=(q>>8)&255;u8[o++]=(q>>16)&255 }
+    return new Blob([b],{type:'audio/wav'});
+  }
+  function wavYap(k){
+    const n=Math.max(0,k.son-k.bas), x=new Float32Array(n);
+    for(const [f,d] of k.parcalar){ const i0=f-k.bas; for(let j=Math.max(0,-i0);j<d.length&&i0+j<n;j++) x[i0+j]=d[j] }
+    k.parcalar=null;
+    const y=`Utanmasam kayit; ornek 0 = altyapi_sol ornek 0; cikis_gecikme=${k.G.cikis.toFixed(4)} giris_gecikme=${k.G.giris.toFixed(4)} sr=${k.sr}`;
+    const url=URL.createObjectURL(wav24(x,k.sr,y)), d=new Date(), hm=String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
+    const ad=`Utanmasam_tur${k.tur}${k.tamam?'':'_yarim'}_${hm}.wav`;
+    const el=document.createElement('a'); el.href=url; el.download=ad; document.body.appendChild(el); el.click(); el.remove();
+    const sn=n/k.sr, sure=Math.floor(sn/60)+':'+String(Math.floor(sn%60)).padStart(2,'0');
+    const uy = k.tepe>0.98 ? ' <span class="uyari">· kırpıldı, mikrofonu biraz kıs</span>' : k.tepe<0.06 ? ' <span class="uyari">· çok kısık, mikrofonu aç</span>' : '';
+    $('turlar').insertAdjacentHTML('beforeend',`<div>✓ ${k.tur}. tur${k.tamam?'':' (yarım)'} · ${sure} · <a href="${url}" download="${ad}">${ad}</a>${uy}</div>`);
+    window.sonKayit={ad,n,sr:k.sr,tepe:k.tepe,G:k.G};
+    $('kayitBas').disabled=false; $('bas').disabled=false; $('mik').disabled=false; $('aygit').disabled=false;
+    $('ipucu').textContent=`${k.tur}. tur kaydedildi (İndirilenler). Yeni tur için "Kaydı başlat".`;
+  }
+  if(KAYIT){
+    $('mikSira').hidden=false; $('kayitBas').hidden=false;
+    $('mik').onclick=mikAc; $('aygit').onchange=mikAc;
+    $('kayitBas').onclick=()=>kayitta()?kayitBitir(false):kayitBaslat();
+    window.addEventListener('beforeunload',e=>{ if(kayitta()){ e.preventDefault(); e.returnValue='' } });
+  }
+  document.addEventListener('keydown',e=>{ if(e.code!=='Space'||e.target.tagName==='SELECT') return; e.preventDefault();
+    if(kayitta()) kayitBitir(false); else if(!a.paused) a.pause(); else if(KAYIT&&altyapi&&!$('kayitBas').disabled) kayitBaslat(); else dinle() });
 } else sor();
 requestAnimationFrame(kare);
 </script></body></html>
@@ -163,10 +297,16 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument("sarki"); ap.add_argument("cikti")
     ap.add_argument("--kayma", type=float, default=0.0); ap.add_argument("--ses", default="")
+    ap.add_argument("--gom", default="", help="altyapı dosyası (diskteki yol): sayfanın yanına --ses ile aynı adda .js olarak gömülür; sayfa kaydı da alır")
     A = ap.parse_args(); sys.argv = [sys.argv[0], A.sarki, A.cikti]
     L, BOL = veri(sys.argv[1])
     if A.kayma: kaydir(L, BOL, A.kayma)
     bozuk = [i for i, x in enumerate(L) if len(x["p"]) == 1 and len(x["t"].split()) > 1]
-    html = SAYFA.replace("__L__", json.dumps(L, ensure_ascii=False)).replace("__BOL__", json.dumps(BOL, ensure_ascii=False)).replace("__SES__", json.dumps(A.ses))
+    html = SAYFA.replace("__L__", json.dumps(L, ensure_ascii=False)).replace("__BOL__", json.dumps(BOL, ensure_ascii=False)).replace("__SES__", json.dumps(A.ses)).replace("__SESJS__", f'<script src="{os.path.splitext(A.ses)[0]}.js"></script>\n' if A.gom else "")
     open(sys.argv[2], "w", encoding="utf-8").write(html)
+    if A.gom:
+        import base64
+        js = os.path.join(os.path.dirname(os.path.abspath(sys.argv[2])), os.path.splitext(A.ses)[0] + ".js")
+        open(js, "w", encoding="ascii").write('window.ALTYAPI="' + base64.b64encode(open(A.gom, "rb").read()).decode() + '";\n')
+        print(f"{js}: altyapı gömüldü ({os.path.getsize(js) // 1024} KB)")
     print(f"{sys.argv[2]}: {len(L)} satır, hecesi eşleşmeyen satır: {bozuk or 'yok'}")
