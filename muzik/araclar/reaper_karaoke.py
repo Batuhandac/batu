@@ -5,8 +5,12 @@ o anki satırı büyük, bir önceki ve sonrakini küçük yazar, heceyi zamanı
 kaçıncı turda olduğunu gösterir. Satır öncesinde geri sayar.
 
 Kullanım:
-  python3 reaper_karaoke.py <sarki_klasoru> <cikti.html>
-Sonra dosya REAPER'ın kaynak klasöründeki reaper_www_root/ içine konur ve Tercihler → Control/OSC/web'de
+  python3 reaper_karaoke.py <sarki_klasoru> <cikti.html> [--kayma SN] [--ses YOL]
+--kayma: altyapının başına eklenen sayım (sn); bütün zamanlar o kadar kayar.
+--ses: sayfanın yanındaki altyapı dosyası (ör. Ses/altyapi_sol.mp3). Verilirse sayfa dosya olarak açıldığında (REAPER'sız)
+altyapıyı kendisi çalar: Başlat (boşluk) ile çalar, sözü aynı biçimde yakar, her başlatışı bir tur sayar. Kayıt o sırada
+başka bir programla alınır (Windows Ses Kaydedicisi, REAPER, Audacity); hizayı kayit_sec.py tara kendisi bulur.
+REAPER ile: dosya REAPER'ın kaynak klasöründeki reaper_www_root/ içine konur ve Tercihler → Control/OSC/web'de
 "Web browser interface" eklenir (varsayılan sayfa: bu dosyanın adı). Tarayıcıda http://localhost:<port>/ açılır.
 """
 import json, os, sys
@@ -71,6 +75,10 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 
 #cubuk i{display:block;height:100%;width:0;background:#ffcf5a}
 #geri{font-size:clamp(16px,2.2vw,30px);color:#ffcf5a;min-height:1.3em;font-variant-numeric:tabular-nums}
 footer{padding:10px 26px 14px;color:#6c6962;font-size:13px}
+#yerel{display:flex;align-items:center;gap:18px;padding:0 6vw 3vh;color:#9b988f;font-size:15px}
+#yerel[hidden]{display:none}
+#bas{font:inherit;font-size:22px;font-weight:650;padding:12px 26px;border-radius:12px;border:0;background:#ffcf5a;color:#1a1608;cursor:pointer}
+#bas.calar{background:#3a3a40;color:#ece9e3}
 #baglanti.yok{color:#ff8a80}
 </style></head><body>
 <header><span id="bolum">Utanmasam</span><span id="durum">■ duruyor</span></header>
@@ -81,9 +89,10 @@ footer{padding:10px 26px 14px;color:#6c6962;font-size:13px}
 <div class="k" id="sonraki"></div>
 <div id="geri"></div>
 </main>
-<footer><span id="baglanti">REAPER'a bağlanıyor…</span> · Kayıt ⌘R · Dur: boşluk · Kaydet ⌘S</footer>
+<div id="yerel" hidden><button id="bas">▶ Başlat</button><span id="ipucu">Önce kaydı başlat, sonra buradan Başlat'a bas (boşluk tuşu da olur). Şarkı bitince kaydı durdur.</span></div>
+<footer><span id="baglanti">REAPER'a bağlanıyor…</span> · Kayıt Ctrl+R (Mac ⌘R) · Dur: boşluk · Kaydet Ctrl+S (⌘S)</footer>
 <script>
-const L=__L__, BOL=__BOL__;
+const L=__L__, BOL=__BOL__, SES=__SES__;
 const $=id=>document.getElementById(id);
 let poz=0, durum=0, zaman=performance.now(), tur=1, oncekiDurum=0, sonPoz=0, hata=0, ciz=-2;
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -99,7 +108,7 @@ async function sor(){
   }catch(e){ if(++hata>8){$('baglanti').textContent="REAPER'a bağlanılamadı: REAPER açık mı?"; $('baglanti').className='yok'} }
   setTimeout(sor,100);
 }
-function simdiki(){ return (durum===1||durum===5) ? poz+(performance.now()-zaman)/1000 : poz }
+function simdiki(){ return (durum===1||durum===5) ? poz+(performance.now()-zaman)/1000 : poz }   // REAPER'da 100 ms'de bir sorulan konumdan, yerelde ses öğesinin konumundan
 function bul(p){ let c=-1; for(let i=0;i<L.length;i++){ if(p>=L[i].s-0.3&&p<=L[i].e+0.45) c=i } return c }
 function sonrakiSatir(p){ for(let i=0;i<L.length;i++) if(L[i].s>p) return i; return -1 }
 function satirHTML(i){ return L[i].p.map((h,k)=>`<span data-k="${k}">${esc(h[0])}</span>`).join('') }
@@ -120,17 +129,44 @@ function kare(){
   } else { $('dol').style.width='0%'; $('geri').textContent='' }
   let b=BOL[0][0]; for(const x of BOL) if(p>=x[1]-0.05) b=x[0]; $('bolum').textContent=b;
   const dk=Math.floor(p/60), sn=(p%60).toFixed(1).padStart(4,'0');
-  $('durum').textContent = durum===5 ? `● KAYIT · ${tur}. tur · ${dk}:${sn}` : durum===1 ? `▶ ${dk}:${sn}` : `■ duruyor · ${dk}:${sn}`;
+  $('durum').textContent = durum===5 ? `● KAYIT · ${tur}. tur · ${dk}:${sn}` : durum===1 ? (window.durumYazi?`${durumYazi()} · ${dk}:${sn}`:`▶ ${dk}:${sn}`) : `■ duruyor · ${dk}:${sn}`;
   $('durum').className = durum===5 ? 'kayit' : '';
   requestAnimationFrame(kare);
 }
-sor(); requestAnimationFrame(kare);
+const YEREL = SES && location.protocol==='file:';
+if(YEREL){
+  const a=new Audio(SES); a.preload='auto'; tur=0;
+  $('yerel').hidden=false; document.querySelector('footer').innerHTML='<span id="baglanti">Altyapıyı bu sayfa çalıyor (REAPER gerekmez) · Başlat/Durdur: boşluk</span>';
+  const guncelle=()=>{ poz=a.currentTime; zaman=performance.now(); durum=a.paused?0:1;
+    $('bas').textContent=a.paused?(a.currentTime>0.1&&!a.ended?'▶ Devam':'▶ Başlat'):'❚❚ Durdur'; $('bas').className=a.paused?'':'calar' };
+  const dugme=()=>{ if(a.paused){ if(a.ended||a.currentTime<0.1){ a.currentTime=0; tur++ } a.play() } else a.pause() };
+  $('bas').onclick=dugme;
+  document.addEventListener('keydown',e=>{ if(e.code==='Space'){ e.preventDefault(); dugme() } });
+  a.addEventListener('ended',()=>{ a.currentTime=0; $('ipucu').textContent=tur+'. tur bitti. Kaydı durdur; yeni tur için kaydı yeniden başlat ve Başlat\'a bas.' });
+  a.addEventListener('error',()=>{ $('baglanti').textContent='Altyapı açılamadı: '+SES+' bu sayfanın yanında olmalı'; $('baglanti').className='yok' });
+  ['play','pause','timeupdate','seeked','ended'].forEach(ev=>a.addEventListener(ev,guncelle));
+  window.durumYazi=()=>`▶ ${tur}. tur`;
+} else sor();
+requestAnimationFrame(kare);
 </script></body></html>
 """
 
+def kaydir(L, BOL, d):
+    for x in L:
+        x["s"], x["e"] = round(x["s"] + d, 3), round(x["e"] + d, 3)
+        for h in x["p"]: h[1], h[2] = round(h[1] + d, 3), round(h[2] + d, 3)
+    for b in BOL: b[1] = round(b[1] + d, 3)
+    if d > 0: BOL.insert(0, ["Sayım", 0.0])
+
+
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("sarki"); ap.add_argument("cikti")
+    ap.add_argument("--kayma", type=float, default=0.0); ap.add_argument("--ses", default="")
+    A = ap.parse_args(); sys.argv = [sys.argv[0], A.sarki, A.cikti]
     L, BOL = veri(sys.argv[1])
+    if A.kayma: kaydir(L, BOL, A.kayma)
     bozuk = [i for i, x in enumerate(L) if len(x["p"]) == 1 and len(x["t"].split()) > 1]
-    html = SAYFA.replace("__L__", json.dumps(L, ensure_ascii=False)).replace("__BOL__", json.dumps(BOL, ensure_ascii=False))
+    html = SAYFA.replace("__L__", json.dumps(L, ensure_ascii=False)).replace("__BOL__", json.dumps(BOL, ensure_ascii=False)).replace("__SES__", json.dumps(A.ses))
     open(sys.argv[2], "w", encoding="utf-8").write(html)
     print(f"{sys.argv[2]}: {len(L)} satır, hecesi eşleşmeyen satır: {bozuk or 'yok'}")
