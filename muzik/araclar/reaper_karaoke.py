@@ -13,7 +13,9 @@ başka bir programla alınır (Windows Ses Kaydedicisi, REAPER, Audacity); hizay
 --gom: altyapının diskteki yolu. Verilirse altyapı sayfanın yanına (--ses ile aynı ad, .js) gömülür ve sayfa kaydı da alır:
 "Mikrofonu aç" → "Kaydı başlat". Altyapı ve mikrofon aynı ses saatinden gider; kayıt altyapının ilk örneğiyle başlar
 (tarayıcının bildirdiği çıkış ve giriş gecikmesi düşülür), sesi işlenmez (yankı/gürültü bastırma, otomatik seviye kapalı),
-24 bit WAV olarak İndirilenler'e iner. Adres #dongu ile açılırsa mikrofon yerine altyapı kaydedilir: hiza denemesi.
+24 bit WAV olarak İndirilenler'e iner. Bölüm seçilirse yalnız o bölüm (ya da bölüm aralığı) kaydedilir: 2 ölçü önceden
+çalmaya başlar, bölüm bitince 1 ölçü sonra durur; dosya adında bölüm, WAV yorumunda (ICMT) kaydın altyapıdaki başlangıcı yazar.
+"Bitince aynı bölümü yeniden al" ile bölüm art arda kaydedilir. Adres #dongu ile açılırsa mikrofon yerine altyapı kaydedilir: hiza denemesi.
 REAPER ile: dosya REAPER'ın kaynak klasöründeki reaper_www_root/ içine konur ve Tercihler → Control/OSC/web'de
 "Web browser interface" eklenir (varsayılan sayfa: bu dosyanın adı). Tarayıcıda http://localhost:<port>/ açılır.
 """
@@ -96,6 +98,9 @@ footer{padding:10px 26px 14px;color:#6c6962;font-size:13px}
 #turlar div{color:#cfcac0}
 #turlar a{color:#ffcf5a}
 .uyari{color:#ff8a80}
+#bolSira label{display:flex;align-items:center;gap:8px}
+#bolSira select{font:inherit;font-size:16px;background:#1c1c20;color:#ece9e3;border:1px solid #333;border-radius:8px;padding:8px 10px;max-width:420px}
+#bolSira input{width:18px;height:18px;accent-color:#ffcf5a}
 #baglanti.yok{color:#ff8a80}
 </style></head><body>
 <header><span id="bolum">Utanmasam</span><span id="durum">■ duruyor</span></header>
@@ -108,12 +113,13 @@ footer{padding:10px 26px 14px;color:#6c6962;font-size:13px}
 </main>
 <div id="yerel" hidden>
 <div class="sira" id="mikSira" hidden><button id="mik" class="ikinci">🎤 Mikrofonu aç</button><select id="aygit" hidden></select><div id="olcer"><i id="seviye"></i></div><span id="tepe"></span></div>
+<div class="sira" id="bolSira"><label>Bölüm <select id="bolBas"></select></label><label id="bolSonEt">→ <select id="bolSon"></select></label><label id="tekrarEt" hidden><input type="checkbox" id="tekrar"> bitince aynı bölümü yeniden al</label></div>
 <div class="sira"><button id="kayitBas" hidden disabled>● Kaydı başlat</button><button id="bas" class="ikinci">▶ Sadece dinle</button><span id="ipucu"></span></div>
 <div id="turlar"></div>
 </div>
 <footer><span id="baglanti">REAPER'a bağlanıyor…</span> · Kayıt Ctrl+R (Mac ⌘R) · Dur: boşluk · Kaydet Ctrl+S (⌘S)</footer>
 __SESJS__<script>
-const L=__L__, BOL=__BOL__, SES=__SES__;
+const L=__L__, BOL=__BOL__, SES=__SES__, OLCU=__OLCU__;
 const $=id=>document.getElementById(id);
 let poz=0, durum=0, zaman=performance.now(), tur=1, oncekiDurum=0, sonPoz=0, hata=0, ciz=-2;
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -159,25 +165,47 @@ const YEREL = SES && location.protocol==='file:';
 // altyapı ve mikrofon aynı AudioContext saatinden gider, kayıt altyapının ilk örneğiyle başlar (aygıt gecikmesi düşülür).
 const KAYIT = YEREL && typeof ALTYAPI==='string' && !!navigator.mediaDevices && !!window.AudioWorkletNode;
 const DONGU = location.hash==='#dongu';   // deneme: mikrofon yerine altyapının kendisi kaydedilir, hiza örneği örneğine sınanır
-let kayit=null, kayitNo=0;
+let kayit=null, bekleyen=null;
 const kayitta=()=>kayit&&!kayit.bitti;
+// Bölümler: sözü olan her bölüm (adı tekrarlanana sıra no). Bölüm kaydı bölümden 2 ölçü önce başlar, bittikten 1 ölçü sonra durur.
+const BOLUMLER=[]; { const top={}, say={}; BOL.forEach(b=>top[b[0]]=(top[b[0]]||0)+1);
+  const ascii=t=>t.replace(/[çÇğĞıİöÖşŞüÜ]/g,c=>({ç:'c',Ç:'C',ğ:'g',Ğ:'G',ı:'i',İ:'I',ö:'o',Ö:'O',ş:'s',Ş:'S',ü:'u',Ü:'U'}[c])).replace(/\s+/g,'-');
+  for(let k=0;k<BOL.length;k++){ const [ad,t]=BOL[k], t2=k+1<BOL.length?BOL[k+1][1]:1e9;
+    const sat=L.map((x,i)=>i).filter(i=>L[i].s>=t-0.3&&L[i].s<t2-0.3); if(!sat.length) continue;
+    say[ad]=(say[ad]||0)+1; const tam=top[ad]>1?`${ad} ${say[ad]}`:ad;
+    BOLUMLER.push({ad:tam,dosya:ascii(tam),bas:t,son:t2,ilk:sat[0],sonSatir:sat[sat.length-1]}) } }
+const sure=sn=>Math.floor(sn/60)+':'+String(Math.floor(sn%60)).padStart(2,'0');
 if(YEREL){
   const a=new Audio(SES); a.preload='auto'; tur=0;
   $('yerel').hidden=false; document.querySelector('footer').innerHTML='<span id="baglanti">Altyapıyı bu sayfa çalıyor (REAPER gerekmez)</span>';
   $('ipucu').textContent = KAYIT ? 'Önce "Mikrofonu aç", sonra "Kaydı başlat". Kayıt bitince dosya İndirilenler klasörüne iner.'
                                   : 'Önce kaydı başlat, sonra buradan Başlat\'a bas (boşluk tuşu da olur). Şarkı bitince kaydı durdur.';
   if(!KAYIT) $('bas').textContent='▶ Başlat';
-  const guncelle=()=>{ if(kayitta()) return; poz=a.currentTime; zaman=performance.now(); durum=a.paused?0:1;
-    $('bas').textContent=a.paused?(a.currentTime>0.1&&!a.ended?'▶ Devam':(KAYIT?'▶ Sadece dinle':'▶ Başlat')):'❚❚ Durdur'; $('bas').classList.toggle('calar',!a.paused) };
-  const dinle=()=>{ if(kayitta()) return; if(a.paused){ if(a.ended||a.currentTime<0.1){ a.currentTime=0; tur++ } a.play() } else a.pause() };
+  $('bolBas').innerHTML='<option value="tam">Tam şarkı</option>'+BOLUMLER.map((b,i)=>`<option value="${i}">${esc(b.ad)} · ${sure(b.bas)} · ${esc(L[b.ilk].t.slice(0,26))}…</option>`).join('');
+  $('bolSon').innerHTML=BOLUMLER.map((b,i)=>`<option value="${i}">${esc(b.ad)}</option>`).join('');
+  let altyapi=null, dp=null;
+  function pencere(){ const dur=(altyapi&&altyapi.duration)||(isFinite(a.duration)&&a.duration>0?a.duration:1e9), v=$('bolBas').value;
+    if(v==='tam') return {pb:0,pe:dur,ad:'Tam',etiket:'Tam şarkı'};
+    const i=+v, j=Math.max(i,+$('bolSon').value), A=BOLUMLER[i], Z=BOLUMLER[j];
+    const pb=Math.max(0,Math.min(A.bas,L[A.ilk].s)-2*OLCU), pe=Math.min(dur,Math.max(Z.son,L[Z.sonSatir].e+0.5)+OLCU);
+    return {pb,pe,ad:i===j?A.dosya:A.dosya+'_'+Z.dosya,etiket:i===j?A.ad:A.ad+' → '+Z.ad} }
+  function secim(){ const v=$('bolBas').value; $('bolSonEt').hidden=v==='tam';
+    if(v!=='tam'&&+$('bolSon').value<+v) $('bolSon').value=v;
+    if(!a.paused) a.pause(); dp=null; if(!kayitta()){ poz=pencere().pb; zaman=performance.now(); durum=0; guncelle() } }
+  $('bolBas').onchange=()=>{ if(+$('bolBas').value>=0) $('bolSon').value=$('bolBas').value; secim() }; $('bolSon').onchange=secim;
+  $('bolSonEt').hidden=true;
+  function guncelle(){ if(kayitta()) return; if(dp||!a.paused){ poz=a.currentTime; zaman=performance.now() } durum=a.paused?0:1;
+    $('bas').textContent=a.paused?(dp?'▶ Devam':(KAYIT?'▶ Sadece dinle':'▶ Başlat')):'❚❚ Durdur'; $('bas').classList.toggle('calar',!a.paused) }
+  const dinle=()=>{ if(kayitta()) return; if(a.paused){ if(!dp||a.ended){ dp=pencere(); a.currentTime=dp.pb; tur++ } a.play() } else a.pause() };
+  a.addEventListener('timeupdate',()=>{ if(dp&&!a.paused&&a.currentTime>=dp.pe-0.05){ a.pause(); dp=null; guncelle() } });
   $('bas').onclick=dinle;
-  a.addEventListener('ended',()=>{ a.currentTime=0; if(!KAYIT) $('ipucu').textContent=tur+'. tur bitti. Kaydı durdur; yeni tur için kaydı yeniden başlat ve Başlat\'a bas.' });
+  a.addEventListener('ended',()=>{ dp=null; if(!KAYIT) $('ipucu').textContent=tur+'. tur bitti. Kaydı durdur; yeni tur için kaydı yeniden başlat ve Başlat\'a bas.' });
   a.addEventListener('error',()=>{ $('baglanti').textContent='Altyapı açılamadı: '+SES+' bu sayfanın yanında olmalı'; $('baglanti').className='yok' });
   ['play','pause','timeupdate','seeked','ended'].forEach(ev=>a.addEventListener(ev,guncelle));
   window.durumYazi=()=>KAYIT?'▶ dinleme':`▶ ${tur}. tur`;
   document.querySelectorAll('#yerel button').forEach(b=>b.addEventListener('click',()=>b.blur()));
 
-  let ctx=null, akis=null, kaynak=null, isci=null, altyapi=null, tepeTut=0, tepeZaman=0;
+  let ctx=null, akis=null, kaynak=null, isci=null, tepeTut=0, tepeZaman=0; const sayac={};
   const ISCI=`class K extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.z=new Float32Array(128);this.n=0;this.f=0;this.pk=0}
 process(g){const c=(g[0]&&g[0][0])||this.z;if(this.n===0)this.f=currentFrame;
 for(let i=0;i<c.length;i++){const v=c[i];this.b[this.n+i]=v;const m=v<0?-v:v;if(m>this.pk)this.pk=m}this.n+=c.length;
@@ -217,7 +245,7 @@ registerProcessor('kaydedici',K)`;
         const s=atob(ALTYAPI), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i);
         altyapi=await ctx.decodeAudioData(u.buffer) }
       $('mik').textContent='🎤 Mikrofon açık'; $('kayitBas').disabled=false;
-      $('ipucu').textContent='Söyle, göstergeye bak: en yüksek yerde sarıya çıksın, kırmızıya çıkmasın. Sonra "Kaydı başlat" (boşluk).';
+      secim(); $('ipucu').textContent='Söyle, göstergeye bak: en yüksek yerde sarıya çıksın, kırmızıya çıkmasın. Sonra "Kaydı başlat" (boşluk).';
     }catch(err){
       $('mik').disabled=false; $('mik').textContent='🎤 Mikrofonu aç';
       $('ipucu').innerHTML='<span class="uyari">Mikrofon açılamadı ('+esc(err.name||String(err))+'). Adres çubuğundaki mikrofon simgesinden izin ver, mikrofon takılı mı bak, sonra yeniden dene.</span>';
@@ -227,14 +255,16 @@ registerProcessor('kaydedici',K)`;
     const cikis=(ctx.baseLatency||0)+(ctx.outputLatency||0), giris=tr.latency||0; return DONGU?{cikis:0,giris:0}:{cikis,giris} }
   function kayitBaslat(){
     if(kayitta()||!altyapi) return;
-    a.pause(); a.currentTime=0;
-    const sr=ctx.sampleRate, G=gecikmeler();
+    if(bekleyen){ clearTimeout(bekleyen); bekleyen=null }
+    a.pause(); dp=null;
+    const sr=ctx.sampleRate, G=gecikmeler(), P=pencere();
     const src=ctx.createBufferSource(); src.buffer=altyapi; src.connect(ctx.destination); if(DONGU) src.connect(isci);
-    const t0=ctx.currentTime+0.3; src.start(t0);
-    tur=++kayitNo;
-    kayit={src,t0,sr,G,tur,bas:Math.round((t0+G.cikis+G.giris)*sr),son:0,parcalar:[],tepe:0,bitti:false,kapandi:false};
+    const t0=ctx.currentTime+0.3; src.start(t0,P.pb); src.stop(t0+(P.pe-P.pb));
+    tur=sayac[P.ad]=(sayac[P.ad]||0)+1;
+    kayit={src,t0,sr,G,tur,P,bas:Math.round((t0+G.cikis+G.giris)*sr),son:0,parcalar:[],tepe:0,bitti:false,kapandi:false};
     src.onended=()=>kayitBitir(true);
-    window.zamanFn=()=>Math.max(0,ctx.currentTime-t0-G.cikis); durum=5;
+    window.zamanFn=()=>Math.max(0,ctx.currentTime-t0-G.cikis)+P.pb; durum=5;
+    $('bolBas').disabled=true; $('bolSon').disabled=true;
     $('kayitBas').textContent='■ Kaydı bitir'; $('kayitBas').classList.add('calar'); $('bas').disabled=true; $('mik').disabled=true; $('aygit').disabled=true;
     $('ipucu').textContent='Kayıtta. Bitince kendiliğinden kaydeder. Yarıda kesmek için boşluk.';
   }
@@ -242,7 +272,7 @@ registerProcessor('kaydedici',K)`;
     const k=kayit; if(!k||k.bitti) return; k.bitti=true; k.tamam=tamam;
     k.src.onended=null; if(!tamam) try{ k.src.stop() }catch(e){}
     k.son=Math.round((ctx.currentTime+k.G.cikis+k.G.giris+(tamam?0.5:0))*k.sr);
-    window.zamanFn=null; durum=0; poz=0; zaman=performance.now();
+    window.zamanFn=null; durum=0; poz=k.P.pb; zaman=performance.now();
     $('kayitBas').textContent='● Kaydı başlat'; $('kayitBas').classList.remove('calar'); $('kayitBas').disabled=true;
     $('ipucu').textContent='Kaydediliyor…';
     setTimeout(()=>{ if(!k.kapandi){ k.kapandi=true; wavYap(k) } },4000);
@@ -261,25 +291,27 @@ registerProcessor('kaydedici',K)`;
     const n=Math.max(0,k.son-k.bas), x=new Float32Array(n);
     for(const [f,d] of k.parcalar){ const i0=f-k.bas; for(let j=Math.max(0,-i0);j<d.length&&i0+j<n;j++) x[i0+j]=d[j] }
     k.parcalar=null;
-    const y=`Utanmasam kayit; ornek 0 = altyapi_sol ornek 0; cikis_gecikme=${k.G.cikis.toFixed(4)} giris_gecikme=${k.G.giris.toFixed(4)} sr=${k.sr}`;
+    const y=`Utanmasam kayit; bolum=${k.P.ad}; ornek 0 = altyapi_sol t=${k.P.pb.toFixed(4)} sn; cikis_gecikme=${k.G.cikis.toFixed(4)} giris_gecikme=${k.G.giris.toFixed(4)} sr=${k.sr}`;
     const url=URL.createObjectURL(wav24(x,k.sr,y)), d=new Date(), hm=String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
-    const ad=`Utanmasam_tur${k.tur}${k.tamam?'':'_yarim'}_${hm}.wav`;
+    const ad=`Utanmasam_${k.P.ad}_tur${k.tur}${k.tamam?'':'_yarim'}_${hm}.wav`;
     const el=document.createElement('a'); el.href=url; el.download=ad; document.body.appendChild(el); el.click(); el.remove();
-    const sn=n/k.sr, sure=Math.floor(sn/60)+':'+String(Math.floor(sn%60)).padStart(2,'0');
+
     const uy = k.tepe>0.98 ? ' <span class="uyari">· kırpıldı, mikrofonu biraz kıs</span>' : k.tepe<0.06 ? ' <span class="uyari">· çok kısık, mikrofonu aç</span>' : '';
-    $('turlar').insertAdjacentHTML('beforeend',`<div>✓ ${k.tur}. tur${k.tamam?'':' (yarım)'} · ${sure} · <a href="${url}" download="${ad}">${ad}</a>${uy}</div>`);
-    window.sonKayit={ad,n,sr:k.sr,tepe:k.tepe,G:k.G};
-    $('kayitBas').disabled=false; $('bas').disabled=false; $('mik').disabled=false; $('aygit').disabled=false;
-    $('ipucu').textContent=`${k.tur}. tur kaydedildi (İndirilenler). Yeni tur için "Kaydı başlat".`;
+    $('turlar').insertAdjacentHTML('beforeend',`<div>✓ ${esc(k.P.etiket)} · ${k.tur}. tur${k.tamam?'':' (yarım)'} · ${sure(n/k.sr)} · <a href="${url}" download="${ad}">${ad}</a>${uy}</div>`);
+    window.sonKayit={ad,n,sr:k.sr,tepe:k.tepe,G:k.G,pb:k.P.pb};
+    $('kayitBas').disabled=false; $('bas').disabled=false; $('mik').disabled=false; $('aygit').disabled=false; $('bolBas').disabled=false; $('bolSon').disabled=false;
+    $('ipucu').textContent=`${k.P.etiket}: ${k.tur}. tur kaydedildi (İndirilenler). Yeni tur için "Kaydı başlat".`;
+    if(k.tamam&&$('tekrar').checked){ $('ipucu').textContent+=' 2 sn sonra yeniden başlıyor; durdurmak için boşluk.';
+      bekleyen=setTimeout(()=>{ bekleyen=null; if(!kayitta()) kayitBaslat() },2000) }
   }
   if(KAYIT){
-    $('mikSira').hidden=false; $('kayitBas').hidden=false;
+    $('mikSira').hidden=false; $('kayitBas').hidden=false; $('tekrarEt').hidden=false;
     $('mik').onclick=mikAc; $('aygit').onchange=mikAc;
     $('kayitBas').onclick=()=>kayitta()?kayitBitir(false):kayitBaslat();
     window.addEventListener('beforeunload',e=>{ if(kayitta()){ e.preventDefault(); e.returnValue='' } });
   }
   document.addEventListener('keydown',e=>{ if(e.code!=='Space'||e.target.tagName==='SELECT') return; e.preventDefault();
-    if(kayitta()) kayitBitir(false); else if(!a.paused) a.pause(); else if(KAYIT&&altyapi&&!$('kayitBas').disabled) kayitBaslat(); else dinle() });
+    if(bekleyen){ clearTimeout(bekleyen); bekleyen=null; $('ipucu').textContent='Durdu. Yeni tur için "Kaydı başlat".' } else if(kayitta()) kayitBitir(false); else if(!a.paused) a.pause(); else if(KAYIT&&altyapi&&!$('kayitBas').disabled) kayitBaslat(); else dinle() });
 } else sor();
 requestAnimationFrame(kare);
 </script></body></html>
@@ -300,9 +332,10 @@ if __name__ == "__main__":
     ap.add_argument("--gom", default="", help="altyapı dosyası (diskteki yol): sayfanın yanına --ses ile aynı adda .js olarak gömülür; sayfa kaydı da alır")
     A = ap.parse_args(); sys.argv = [sys.argv[0], A.sarki, A.cikti]
     L, BOL = veri(sys.argv[1])
+    olcu = round(4 * 60 / float(json.load(open(os.path.join(sys.argv[1], "zamanlama_orijinal.json"), encoding="utf-8"))["bpm"]), 4)
     if A.kayma: kaydir(L, BOL, A.kayma)
     bozuk = [i for i, x in enumerate(L) if len(x["p"]) == 1 and len(x["t"].split()) > 1]
-    html = SAYFA.replace("__L__", json.dumps(L, ensure_ascii=False)).replace("__BOL__", json.dumps(BOL, ensure_ascii=False)).replace("__SES__", json.dumps(A.ses)).replace("__SESJS__", f'<script src="{os.path.splitext(A.ses)[0]}.js"></script>\n' if A.gom else "")
+    html = SAYFA.replace("__L__", json.dumps(L, ensure_ascii=False)).replace("__BOL__", json.dumps(BOL, ensure_ascii=False)).replace("__SES__", json.dumps(A.ses)).replace("__OLCU__", str(olcu)).replace("__SESJS__", f'<script src="{os.path.splitext(A.ses)[0]}.js"></script>\n' if A.gom else "")
     open(sys.argv[2], "w", encoding="utf-8").write(html)
     if A.gom:
         import base64
