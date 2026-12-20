@@ -648,6 +648,17 @@ Bütün satırlar tam karışımda konuşma tanıyıcıdan geçirildi. Sonuç ö
 
 Yeni master teslim kontrolündeki bütün ölçütleri geçti. `karisim_olc` sonucu önceki master'la aynı. Bir fark var: kırpma kalkınca tepe/ortalama bandın hemen üstüne çıktı, tiz pay biraz arttı.
 
+**0:56'daki cızırtı.** Kullanıcı nakarattan sonraki "Ah…"da aşırı cızırtı duydu. Kaynağı şu: üç "Ah…" yaması aynı kapanış "Ah"ından kopyalanıyor ve o kayıtta asıl ses yazılı zamandan yaklaşık 2 saniye geç başlıyor. Yamanın baş kısmı yalnızca oda gürültüsü, ince bir ıslık sesi ve ağız tıklarından oluşuyordu. Satır ve hece eşitleme bu gürültüyü şarkı sesi düzeyine çıkarıyordu.
+
+Yapılanlar:
+- Sesten önceki ve sonraki kısım susturuldu (60–80 ms geçişle).
+- Islık sesi dar çentikle alındı.
+- Nakarat sonrası "Ah…"lar çift seslerle aynı ana çekildi; önceden çift sesler yazılı zamanda, ana ses 2 saniye geç giriyordu.
+
+Sonuçta o bölgede 4 kHz üstü düzey 5–15 dB indi. Master'ın tepesi -1,5 dBTP'ye çekildi, çünkü 96k MP3'e kodlanınca 0'ı aşıyordu. Yükseklik -12,5 LUFS.
+
+İleride yapılacak iş (araçta yok): yama penceresinde sesin başladığı ve bittiği yer kendiliğinden bulunmalı, ses dışı kısım eşitlemeye girmemeli.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
