@@ -745,6 +745,45 @@ Pürüz (jitter, shimmer), ses/gürültü oranı ve kuyruk bizde zaten bu aralı
 
 Tempo aynı (94). Nakarat öncesi 2'nin ikinci satırı Windows turlarında da "geçen gece" söylenmiş; söz "sene".
 
+## 6t. 21 Aralık (2): doğal akort, kaydın kendi duruşları, nefes zarfı
+
+Kullanıcı şunları söyledi:
+- Ses yeterince "pure" değil.
+- Neredeyse her sözden önce nefes duyuluyor.
+- Bazı yerlerde ses "tık" diye kesiliyor; yayarak yedirmek lazım.
+- Autotune çok belli ve şarkının başından itibaren duyguyu öldürmüş.
+- Son mikrofonlu kayıtlarda duruşlar, uzatmalar ve söyleyiş güzeldi.
+- Açılışın son satırında "gibi"den sonra ses birden kesiliyor; "gibiii" diye uzasın.
+
+**Akort.** Eski akort kıtada gam kipinde ve hızlı pencerede çalışıyordu. Notayı basamaklı ve düz yapıyordu. WORLD yeniden sentezi de vızıltı ve tiz geçişler ekliyordu.
+- `vokal_isle.py --akort dogal`: her söylenen notanın merkezini bir kez taşıyor. Nota içindeki oynama ve geçişler kalıyor.
+- `--kaydirici psola`: perde kaydırma Praat ile yapılıyor; kaydın kendi periyotları ve titreşimi korunuyor.
+- Kullanıcı üç önizlemeden (eski akort; doğal akort; doğal akort ve daha yumuşak sıkıştırma) ikincisini seçti. Sıkıştırma zinciri bu yüzden değişmedi.
+
+**Zaman.** `--dogal_zaman`: satırlar yazılı yerlerine kaydırılmıyor, söylendikleri yerde kalıyor. Çift ses, atış, eşitleme ve nefes zarfı pencereleri her satırın kendi kaymasıyla oraya taşınıyor. Satırın sonu ölçülen ses sonuna uzuyor; uzun tutulan satır sonları kesilmiyor. Üç "Bi' utanmasam" satırı ezgiden geç ve uzatılarak söylenmiş. Kayma araması bunu sınıra yakın değerle buluyor; ezgiyle karşılaştırınca doğru çıktı.
+
+**Nefes ve "tık".** Zincir (sürücü, iki kompresör, sıkıştırıcı) nefesleri belirgin biçimde yükseltiyordu. Satır arası kısma yazılı zamanlarla ve 20 ms'lik rampayla çalışıyordu: kuyrukları kesiyor, nefesin kuyruğunu basamakla geri getiriyordu.
+- `--nefes_zarf 24 --nefes_zarf_uzun 40`: ölçülen satır zamanlarıyla, zincirden sonra, satır arası zarf. Kenarlar yükseltilmiş kosinüs.
+- `--yama_gecis 0.12`: her satır tek kayıttan geliyor; kayıt değişimi boşluğun ortasında 120 ms eş-güç geçişle.
+- `--kenar_yumusak`, `--pencere_olc`: kısıcı kenarları ve pencereler uzun ve yumuşak.
+- Sonuç: satır başlarından önceki boşluklar belirgin biçimde temizlendi. Kalan "yüksek" görünen üç yer satırın kendi ilk ünsüzü ("**K**apına", "**S**en de", "**H**iç"). Vokal kanalında sayılan tiz tıklar beşte birin altına indi. Sert seviye düşüşlerinin hepsi ünlüden ünsüze geçiş.
+
+**Kalın seste ölçüm hatası.** Sesli çerçeve ölçüsü (30 ms pencerede öz ilinti tepesi) kalın seste uzun ünlülerde eşiğin altında kalıyordu. Üç yerde bozuyordu:
+1. `nefes_kis` uzun tutulan "i"nin ortasında çukur açıyordu.
+2. Ölçülen satır sonu uzatılan "gibiii"nin ortasına düşüyordu; uzatma kuyruk diye kısılıyordu.
+3. Son "Bi' utanmasam"da kısık söylenen "Bi'" satır öncesi boşluk sayılıp kısılıyordu (konuşma tanıma satırı tanıyamıyordu).
+
+`--nefes_koru` üçünü de kapatıyor: perdeli yerler kısılmıyor; satır sonu kesintisiz süren ünlüye kadar uzuyor; satır başı geriye doğru, kısa ötümsüz ünsüz köprüsüyle, satıra yakın seviyedeki gevşek sesliye kadar uzuyor. Nefes tizde kaldığı için girmiyor ("Engeli"den önceki nefes dışarıda kaldı).
+
+**Uzatma.** Açılışın son hecesi ("bi") kaydın kendi sesiyle Praat PSOLA'da uzatıldı. Perde aynı notada kalıyor, hafif titreşim var, sonu yumuşakça sönüyor. Ara riffinin ilk ölçüsüne kadar sürüyor. Kullanıcı iki boydan kısasını seçti (`muzik4/kod/uzat.py`, depo dışında).
+
+**Seçim.** Ana kayıt Windows tam turu. Açılış ayrı turdan, kıta 2'nin iki satırı yarım turdan geliyor. Bunlardan ikincisi tam turda konuşma tanımada anlaşılmıyordu, yarım turda anlaşılıyor. Nakarat 2'nin ikinci satırı aynı turun son nakaratından. Gerçek çift sesler on dört kaynaktan, her satır kendi söylendiği yerden kesilerek.
+
+**Sonuç.** Teslim kontrolünün 14 maddesi geçti. Konuşma tanıma 34 satırın 31'ini söze uygun okuyor. Kalan üçü:
+- Nakarat öncesi 2'nin ikinci satırı "gece" (söz "sene"): yeniden kayıt gerekiyor.
+- "Bi' naber" bitişik okunuyor.
+- Son "Bi' utanmasam" kısık okunuyor; ham kayıtta da öyle.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
