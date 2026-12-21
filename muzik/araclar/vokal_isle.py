@@ -133,7 +133,7 @@ ap.add_argument("--kenar_yumusak", action="store_true", help="21 Aralık: nefes_
 ap.add_argument("--dogal_zaman", action="store_true", help="--zaman olmadan: satırlar kaydırılmaz, söylendiği yerde kalır (21 Aralık: kullanıcı 'duruşlarım, "
                 "uzatmalarım güzeldi' dedi). Satır pencereleri (çift ses, atış, eşitleme, nefes zarfı) her satırın kendi dosyasındaki "
                 "perde kaymasıyla söylendiği yere taşınır (--lead_kaydet yanına yazılan .json'dan); satır sonu ölçülen ses sonuna uzar")
-ap.add_argument("--nefes_koru", action="store_true", help="nefes_kis perdeli (sesli) yerlere dokunmaz (kalın seste uzun ünlü nefes sanılıyordu)")
+ap.add_argument("--nefes_koru", action="store_true", help="nefes_kis perdeli (sesli) yerlere dokunmaz; ölçülen satır sonu kesintisiz süren uzun ünlüye kadar uzar (kalın seste uzun ünlü nefes ya da kuyruk sanılıyordu)")
 ap.add_argument("--pencere_olc", action="store_true", help="21 Aralık: çift ses, gerçek çift ses ve atış pencereleri ölçülen ses sonunda kapanır, kenarlar uzun (eski: yazılı sonda, 20-50 ms)")
 ap.add_argument("--kapi", type=float, default=0.0, help="aşağı genişletici derinliği, dB (0 kapalı; 8 öneri; studyo.genislet): sıkıştırmanın duraklarda yükselttiği oda gürültüsünü indirir")
 ap.add_argument("--islik", type=float, default=7.0, help="ıslık kesici derinliği, dB (0 kapalı; studyo.sibilant). Kontrol: vokal kanalında 3-6 kHz payı hitlerde 0,02 (0,01-0,04)")
@@ -625,7 +625,7 @@ if A.yama and (A.yama_gecis or A.nefes_zarf or A.pencere_olc):
         i0, i1 = max(int((orta[i - 1] if i else 0.0) * FS) - f10, 0), min(int((orta[i] if i + 1 < len(lines) else N / FS) * FS) + f10, N)
         w = np.ones(i1 - i0); w[:f10] = np.linspace(0, 1, f10); w[-f10:] = np.linspace(1, 0, f10)
         ham[i0:i1] += y0[i0:i1] * g0 * w; ham_s[i0:i1] += y1[i0:i1] * w
-    TZ = studyo.zaman_bul(ham, ham_s, lines, FS)
+    TZ = studyo.zaman_bul(ham, ham_s, lines, FS, koru_ses=A.nefes_koru)
     EZ, PLATO = studyo.nefes_zarfi(TZ, N, FS, A.nefes_zarf or 24.0, A.nefes_zarf_uzun)
     print("satır zamanı: " + " ".join(f"#{i}:{q['on'] - lines[i][2]:+.2f}/{q['bit'] - lines[i][3]:+.2f}" for i, q in enumerate(TZ)))
     if A.dogal_zaman and not A.zaman:                                        # uzatılan satır sonu: pencereler ölçülen sese kadar
@@ -733,7 +733,7 @@ if A.cift_nakarat is not None:                                               # �
             y = np.pad(y, (0, max(0, len(lead) - len(y))))[:len(lead)]
             if A.nefes_zarf and y2.shape[1] > 1 and yfs == FS:              # 21 Aralık: çift sesin kendi nefesleri, kendi zamanlarıyla
                 ym = np.pad(y2.T[1], (0, max(0, len(lead) - len(y2))))[:len(lead)]
-                y = y * studyo.nefes_zarfi(studyo.zaman_bul(y, ym, lines, FS), len(y), FS, A.nefes_zarf, A.nefes_zarf_uzun)[0]
+                y = y * studyo.nefes_zarfi(studyo.zaman_bul(y, ym, lines, FS, koru_ses=A.nefes_koru), len(y), FS, A.nefes_zarf, A.nefes_zarf_uzun)[0]
             if A.cift_hizala:                                                # başka tekrar ana sesten kayık söylenmiş: zamanlamayı ana sese çek
                 y = studyo.hizala(lead, y, FS, [(ls - 0.05, son_(i)) for i, (sec, _, ls, le) in enumerate(lines)
                                                if sec in ("Nakarat", "Son nakarat", "Nakarat sonrası")], pay=A.cift_hizala)

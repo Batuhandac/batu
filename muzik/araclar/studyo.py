@@ -462,10 +462,13 @@ def _satir_seviye(e, t, ls, le):
 
 KORU = {**{h: (0.15, 0.06) for h in "sşçzfj"}, 'h': (0.10, 0.06), **{h: (0.06, 0.03) for h in "ktp"}}
 
-def zaman_bul(x, ses, satirlar, fs):
+def zaman_bul(x, ses, satirlar, fs, koru_ses=False):
     """Her satır için dict(on, bas, gir, bit, sonum, ref). satirlar: [(bölüm, söz, ls, le)]. x: zincirden önceki lead
     (şarkı zamanında), ses: perde maskesi (0-1). Sesli çerçeve: maske >0,5, h>0,5, ağırlık merkezi <3 kHz, satırın 20 dB
-    altından yüksek. Ötümsüz ünsüzle başlayan satırda (s, ş, ç, h, k, t, p ...) baş geriye doğru korunur."""
+    altından yüksek. Ötümsüz ünsüzle başlayan satırda (s, ş, ç, h, k, t, p ...) baş geriye doğru korunur.
+    koru_ses: satır sonu, sesli sonun hemen ardından kesintisiz süren (en çok 30 ms ara) gevşek sesliye (h>0,35, ağırlık
+    merkezi <2,6 kHz) kadar uzar. 21 Aralık: kalın seste uzun tutulan "i"de h 0,5'in altında kalıyordu (nefes_kis'teki
+    sorunun aynısı); satır sonu ünlünün ortasında sayılıyor, uzatılan "gibiii" kuyruk diye kısılıyordu."""
     F = ozellik(x, fs); t, e, h, c = F['t'], F['e'], F['h'], F['c']
     sm = np.asarray(ses)[np.clip((t * fs).astype(int), 0, len(ses) - 1)]
     T = []
@@ -494,6 +497,13 @@ def zaman_bul(x, ses, satirlar, fs):
         son_sinir = T[i + 1]['bas'] - 0.05 if i + 1 < len(satirlar) else le + 1.5
         kk = np.where(v & (t >= T[i]['on']) & (t <= son_sinir))[0]
         bit = t[kk[-1]] + 0.015 if len(kk) else le
+        if koru_ses and len(kk):                                              # sesli sonun ardından gevşek koşulla devam
+            vg = (sm > 0.5) & (h > 0.35) & (c < 2600) & (e > ref - 25)
+            k, bos = kk[-1] + 1, 0
+            while k < len(t) and t[k] <= son_sinir and bos <= 3:
+                if vg[k]: bos, bit = 0, t[k] + 0.015
+                else: bos += 1
+                k += 1
         bit = max(bit, min(le - 0.2, son_sinir))
         k = np.searchsorted(t, bit); kmax = np.searchsorted(t, min(bit + 0.3, son_sinir))
         while k < kmax and e[k] > ref - 28: k += 1
