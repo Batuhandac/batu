@@ -484,7 +484,7 @@ if IMZA:
     for b, ch in chords_of("bridge"):                    # arp: köprüde sekizlik arpej
         c = [S.p(x) for x in S.CH[ch]]; seq = [c[0], c[1] + 12, c[2] + 12, c[3] + 12, c[2] + 24, c[3] + 12, c[2] + 12, c[1] + 12]
         for k in range(8): ARP.append((b + 0.5 * k, 1.0, seq[k], 62 if k % 2 == 0 else 50))
-    for nm in ("ara", "post2"):                          # glockenspiel: imzanın ilk üç notası bir oktav üstte
+    for nm in (("ara", "post2") if not KANCA else ("post2",)):   # glockenspiel: imzanın ilk üç notası bir oktav üstte (KANCA: arada kanca çalar)
         for b, ch in chords_of(nm):
             for j, (x, d, m, vv, kay) in enumerate(IM.hucre(ch, S.p)):
                 if j < 3: GLOCK.append((b + x, d, m + 12, 66))
@@ -676,7 +676,15 @@ if IMZA:
     stems["imza"] = np.stack([_a + 0.3 * _b, 0.3 * _a + _b])
     def _orn(ad): return IM.Ornekleyici(os.path.join(VSCO, ad), FS, os.path.join(TMP, f"kok_{ad}.json"))
     stems["keman"] = IM.legato(KEMAN, _orn("SViolinVib"), FS, N, smp, SPB)
-    if KANCA: stems["kanca"] = IM.legato(KANCA_EV, _orn("SViolinVib"), FS, N, smp, SPB, giris=0.05, birak=0.5, gecis=0.07)
+    if KANCA:                   # 21 Aralık (7b): "tek başına kemanın çok önde olması ucuz bi hava katmış": kanca katmanlı ve geride.
+        # Keman grubu iki ayrı çalış (sağ/sol, kendi zaman sapması), piyano aynı notalarda tını ve atak verir, arp uzun notalarda parıltı.
+        rng_k2 = np.random.default_rng(75)
+        _ke = IM.legato(KANCA_EV, _orn("ViolinEnsSusVib"), FS, N, smp, SPB, giris=0.09, birak=0.6, gecis=0.1)
+        _ke2 = IM.legato([(b + rng_k2.normal(0, 0.012), d, m, v - 4) for b, d, m, v in KANCA_EV], _orn("ViolinEnsSusVib"), FS, N, smp, SPB,
+                         giris=0.09, birak=0.6, gecis=0.1, rr=False)
+        stems["kanca"] = np.stack([_ke + 0.35 * _ke2, 0.35 * _ke + _ke2])
+        stems["kanca_p"] = render_events([(b, min(d, 1.5), m, int(v * 0.72)) for b, d, m, v in KANCA_EV], P_PIANO, "kanca_p")
+        stems["kanca_h"] = IM.tek([(b, d, m, int(v * 0.8)) for b, d, m, v in KANCA_EV if d >= 0.75], _orn("Harp"), FS, N, smp, SPB, dogal=True)
     _yay = {t_: IM.tek([(b, d, m, v) for tt, b, d, ms, v in YAY if tt == t_ for m in ms], _orn(o_), FS, N, smp, SPB, birak=0.45)
             for t_, o_ in (("vl", "ViolinEnsSusVib"), ("va", "ViolaEnsSusVib"), ("vc", "CelloEnsSusVib"))}
     stems["yaylilar"] = np.stack([_yay["vl"] + 0.55 * _yay["va"] + 0.8 * _yay["vc"], 0.55 * _yay["vl"] + _yay["va"] + 0.8 * _yay["vc"]])   # kemanlar solda, viyolalar sağda
@@ -747,7 +755,9 @@ CH = {   # zincir, pan, yankı gönderimi
     # 21 Aralık (5), IMZA: imza gitarı (çift kayıt, kendi gecikmesi), keman, yaylı grubu, arp, glockenspiel, plak dokusu
     "imza": (Pedalboard([HighpassFilter(140), PeakFilter(260, -2.5, 0.8), PeakFilter(2800, 2.0, 0.9), HighShelfFilter(8000, 1.5), Compressor(-18, 3, 5, 120), Delay(delay_seconds=SPB * 0.75, feedback=0.22, mix=0.12)]), None, 0.22),
     "keman": (Pedalboard([HighpassFilter(250), PeakFilter(1100, -1.5, 1.0), HighShelfFilter(7000, -1.0), Compressor(-20, 2, 20, 200)]), 0.25, 0.4),
-    "kanca": (Pedalboard([HighpassFilter(220), PeakFilter(1100, -1.5, 1.0), HighShelfFilter(7000, -1.5), Compressor(-20, 2, 20, 200), Delay(delay_seconds=SPB * 0.75, feedback=0.2, mix=0.1)]), 0.0, 0.45),
+    "kanca": (Pedalboard([HighpassFilter(220), PeakFilter(400, -2.0, 0.8), HighShelfFilter(6500, -2.0), Compressor(-22, 2, 30, 250)]), None, 0.5),
+    "kanca_p": (Pedalboard([HighpassFilter(200), PeakFilter(2500, 1.0, 1.0), Compressor(-18, 2, 10, 150), Delay(delay_seconds=SPB * 0.75, feedback=0.2, mix=0.12)]), 0.1, 0.4),
+    "kanca_h": (Pedalboard([HighpassFilter(300)]), -0.3, 0.45),
     "yaylilar": (Pedalboard([HighpassFilter(110), PeakFilter(400, -2.0, 0.8), Compressor(-22, 2, 30, 250)]), None, 0.35),
     "arp": (Pedalboard([HighpassFilter(150)]), -0.35, 0.3),
     "glock": (Pedalboard([HighpassFilter(500), Delay(delay_seconds=SPB * 0.75, feedback=0.25, mix=0.2)]), 0.4, 0.3),
@@ -768,7 +778,7 @@ LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0,
          "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
          "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0,
          "imza": -21.0, "keman": -27.0, "yaylilar": -25.5, "arp": -27.0, "glock": -29.0, "plak": -40.0,
-         "kontrbas": -27.0, "cello": -29.0, "piyano2": -30.0, "shaker": -34.0, "tef": -34.0, "zilg": -28.0, "kanca": -23.0}
+         "kontrbas": -27.0, "cello": -29.0, "piyano2": -30.0, "shaker": -34.0, "tef": -34.0, "zilg": -28.0, "kanca": -24.5, "kanca_p": -29.0, "kanca_h": -32.0}
 if KANCA: LEVEL["imza"] = -24.0                     # 21 Aralık (7): "gitar baskın, irite edici"
 for _k in list(TEPE):
     if os.environ.get("TEPE_" + _k): TEPE[_k] = float(os.environ["TEPE_" + _k])
@@ -789,7 +799,7 @@ DYN = {
     "keman": {"bridge": -2.0, "chorus2": 0.0, "post2": 0.5, "chorus3": 1.0},
 }
 if IMZA: DYN["rhodes"] = {"intro": -4.0}                 # girişte imza gitarı öne
-if KANCA: DYN["rhodes"] = {"intro": -6.0}; DYN["nylon"]["intro"] = -3.0     # 21 Aralık (7): girişte keman kancası öne
+if KANCA: DYN["rhodes"] = {"intro": -6.0, "ara": -3.0}; DYN["nylon"]["intro"] = -3.0; DYN["nylon"]["ara"] = -3.0     # 21 Aralık (7): girişte keman kancası öne
 def dyn_env(table, ramp=0.06):
     e = np.ones(N)
     for name, db in table.items():
@@ -851,6 +861,9 @@ lp = sosfilt(butter(1, float(os.environ.get("INTRO_HP", "250")), "hp", fs=FS, ou
 _ac = i1 - smp(SEC["ara"][0]) if "ara" in SEC else int(0.25 * FS)     # ara varsa süzgeç ara boyunca açılır
 x = np.clip((np.arange(i1 - i0) - (i1 - i0 - _ac)) / _ac, 0, 1) ** (2 if "ara" in SEC else 1)       # yoksa son 0,25 sn'de
 if not IMZA: bus[:, i0:i1] = lp * (1 - x) + bus[:, i0:i1] * x      # IMZA: "girişte sönük" geri bildirimi; telefon süzgeci yok
+if KANCA:                   # 21 Aralık (7b): katmanlı kanca geride kalınca giriş açılıştan 9 dB alçaktı: giriş +2,5 dB, açılışa 0,4 sn'de iner
+    _ia, _r = smp(SEC["acilis"][0]), int(0.4 * FS); _g = np.full(_ia, 10 ** (2.5 / 20)); _g[-_r:] = np.linspace(10 ** (2.5 / 20), 1.0, _r)
+    bus[:, :_ia] *= _g[None, :]
 t0, t1 = smp(SEC["tag"][0]), smp(SEC["tag"][0] + 8); blk = 1024; zi = np.zeros((1, 2, 2))
 for k in range(t0, N, blk):                    # süzgeç durumu bloktan bloğa taşınır (tık olmasın)
     fc = 12000 * (500 / 12000) ** (min(k - t0, t1 - t0) / (t1 - t0))
