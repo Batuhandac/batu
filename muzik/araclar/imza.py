@@ -52,6 +52,22 @@ def hucre(ch, p, v=92, oktav=0):
 KARSI = [(0, 2, "D6"), (2, 2, "Bb5"), (4, 2, "C6"), (6, 2, "A5"), (8, 2, "Bb5"), (10, 1.5, "G5"), (11.5, .5, "A5"),
          (12, 2, "F#5"), (14, 1, "A5"), (15, 1, "C6"), (16, 3, "Bb5"), (19, .5, "A5"), (19.5, .5, "G5"), (20, 2, "A5"),
          (22, 2, "F5"), (24, 2, "G5"), (26, 2, "Bb5"), (28, 2, "A5"), (30, 2, "F#5")]
+# 21 Aralık (7): "girişte gitar baskın, irite edici; giriş uzasın, akılda kalıcı bir imza müziği". Giriş 4 ölçü, kancayı keman
+# çalar (gitar girişten çıkar). İki aday, kullanıcının kulağına sorulur. (vuruş, süre, nota), girişin başından; 16 vuruş.
+# A (Mi♭ Re7 Mi♭ Re7): yeni ezgi. Kısa ön vuruş + uzun tepe nota; Re7'de Fa♯-Sol-Fa♯-Mi♭-Re Hicaz dönüşü (artık ikili Mi♭-Fa♯).
+#   İkinci yarı daha yükseğe çıkar ve nakaratın "olmamış gibi" kuyruğuyla (Re Do Si♭ La Fa♯) biter: vokal hemen ardından girer.
+# B (Sol Fa Mi♭ Re7): nakaratın ezgisi ("Utanmasam arıycam..." / "...olmamış gibi") kemanla önden; tekrarlanan heceler tek nota.
+KANCA = {
+    "A": [(0.5, .25, "Bb4"), (0.75, .75, "Eb5"), (1.5, 1.5, "G5"), (3.0, .5, "F5"), (3.5, .5, "Eb5"),
+          (4.0, 1.0, "F#5"), (5.0, .5, "G5"), (5.5, .5, "F#5"), (6.0, .5, "Eb5"), (6.5, 1.5, "D5"),
+          (8.5, .25, "Bb4"), (8.75, .75, "Eb5"), (9.5, .5, "G5"), (10.0, 1.0, "Bb5"), (11.0, .5, "G5"), (11.5, .5, "F5"),
+          (12.0, .75, "Eb5"), (12.75, .75, "D5"), (13.5, .5, "C5"), (14.0, .5, "Bb4"), (14.5, .5, "A4"), (15.0, 1.0, "F#4")],
+    "B": [(0.75, .25, "Bb4"), (1.0, 1.0, "D5"), (2.0, .5, "C5"), (2.5, .5, "Bb4"), (3.0, .5, "C5"), (3.5, 1.25, "D5"),
+          (5.0, .75, "D5"), (5.75, .75, "C5"), (6.5, .5, "Bb4"), (7.0, 1.0, "A4"),
+          (8.5, .5, "Bb4"), (9.0, 1.0, "Eb5"), (10.0, 1.0, "D5"), (11.0, 1.25, "Eb5"),
+          (12.5, .5, "Eb5"), (13.0, 1.0, "D5"), (14.0, .5, "D5"), (14.5, .25, "C5"), (14.75, .5, "Bb4"), (15.25, .25, "A4"), (15.5, .5, "F#4")]}
+# Ara (Mi♭ Re7, 2 ölçü): A'nın ilk yarısı; B'nin ikinci yarısı ("kapına gelicem, hiçbi' şey olmamış gibi" de Mi♭ Re7 üstünde)
+KANCA_ARA = {"A": KANCA["A"][:10], "B": [(x - 8, d, n) for x, d, n in KANCA["B"] if x >= 8]}
 # Köprü (Cm Gm Abmaj7 D7): seyrek, alçak keman
 KOPRU = [(0, 3, "Eb5"), (3, 1, "D5"), (4, 4, "Bb4"), (8, 2, "C5"), (10, 2, "Eb5"), (12, 2, "D5"), (14, 2, "F#5")]
 # Yaylı grubu yerleşimi: (çello, viyola, [kemanlar]); kemanlar yakın sesle yürür (G-B♭ → F-A → G-B♭ → F♯-A)
@@ -86,15 +102,32 @@ def _kok(y, fs, ad_midi):
         return sum(tepe(k * f0) for k in range(1, 7)) - sum(tepe((k - 0.5) * f0) for k in range(1, 7))
     return max((ad_midi + 12 * k for k in (-2, -1, 0, 1, 2)), key=puan)
 
+def _ince(y, fs, kok):
+    """21 Aralık (7): örneğin akort sapması (cent): kökün ±1 yarım sesi içinde YIN, 0,15-1,15 sn'nin ortancası. VSCO solo
+    keman örnekleri -8…+25 cent sapıyordu (tiz kanca hafif yamuk duyuluyordu); yaylı grubu ve kontrbas ±5 cent civarı."""
+    import librosa
+    f0 = 440 * 2 ** ((kok - 69) / 12)
+    a = int(0.15 * fs); s = y[a:a + int(1.0 * fs)]
+    if len(s) < int(0.3 * fs): s = y
+    fr = int(2 ** np.ceil(np.log2(4 * fs / (f0 * 2 ** (-1 / 12)))))
+    if len(s) < fr: return 0.0
+    f = librosa.yin(s.astype(np.float64), fmin=f0 * 2 ** (-1 / 12), fmax=f0 * 2 ** (1 / 12), sr=fs, frame_length=fr)
+    return float(np.clip(1200 * np.log2(np.median(f) / f0), -60, 60))
+
 class Ornekleyici:
-    def __init__(self, klasor, fs, onbellek):
-        self.fs = fs; self.ornek = []; self._sig = {}; self._kes = {}
+    def __init__(self, klasor, fs, onbellek, ince=None):
+        if ince is None: ince = os.environ.get("INCE_AKORT") == "1"
+        self.fs = fs; self.ornek = []; self._sig = {}; self._kes = {}; self._c = {}
         kayit = json.load(open(onbellek)) if os.path.exists(onbellek) else {}
         for f in sorted(glob.glob(os.path.join(klasor, "**", "*.flac"), recursive=True) + glob.glob(os.path.join(klasor, "**", "*.wav"), recursive=True)):
             ad = re.sub(r"^.*\(|\).*$", "", os.path.basename(f)); m, din = _ad_bilgi(ad)
             if m is None: continue
             if f not in kayit:
                 y, fs_ = sf.read(f, always_2d=True); kayit[f] = _kok(y.mean(axis=1), fs_, m)
+            if ince:
+                if "c|" + f not in kayit:
+                    y, fs_ = sf.read(f, always_2d=True); kayit["c|" + f] = _ince(y.mean(axis=1), fs_, kayit[f])
+                self._c[f] = kayit["c|" + f]
             self.ornek.append((kayit[f], din, f))
         json.dump(kayit, open(onbellek, "w"))
         self.dinler = sorted({d for _, d, _ in self.ornek})
@@ -115,9 +148,9 @@ class Ornekleyici:
         kok, _, f = yakin[rr % len(yakin)]
         anahtar = (f, m)
         if anahtar not in self._kes:
-            y = self._oku(f)
-            if m != kok:
-                r = Fraction(2 ** ((kok - m) / 12)).limit_denominator(240)   # yukarı kaydırma = daha az örnek
+            y = self._oku(f); kf = kok + self._c.get(f, 0.0) / 100              # ince akort (varsa): gerçek perdesi
+            if abs(m - kf) > 0.02:
+                r = Fraction(2 ** ((kf - m) / 12)).limit_denominator(240 if abs(kf - kok) < 1e-6 else 2000)   # yukarı kaydırma = daha az örnek
                 y = resample_poly(y, r.numerator, r.denominator)
             self._kes[anahtar] = y
         return self._kes[anahtar]

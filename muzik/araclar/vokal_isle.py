@@ -63,6 +63,7 @@ ap.add_argument("--ton", type=int, default=None)
 ap.add_argument("--ad", default="senin_sesin_ornek")
 ap.add_argument("--cikti", default=None, help="çıktı klasörü; verilmezse --tmp (depo dışı)")
 ap.add_argument("--klip", action="store_true", help="yalnız söylenen bölgeyi ver (iki ölçü önce, bir ölçü sonra)")
+ap.add_argument("--on_ek", type=float, default=0.0, help="21 Aralık (7): altyapının girişi uzatıldı: vokal bu kadar saniye geç başlar (kayıt, satır zamanları ve --sus eski zamanda kalır; yalnız karışımda kaydırılır). Altyapı yeni zamanda verilir")
 ap.add_argument("--kayma", type=float, default=None,
                 help="kaydın 0. saniyesi şarkının kaçıncı saniyesi (elle hizalama; olduğu gibi kullanılır). "
                      "Melodiyi serbest söylediysen otomatik hizalama yanlış nakarata oturabilir")
@@ -792,6 +793,8 @@ if os.environ.get("KATMAN"):                                                  # 
     for ad_, k_ in (("kuru", np.stack([lead, lead])), ("cift", dry - np.stack([lead, lead])), ("yanki", YK), ("atis", AT)):
         sf.write(os.path.join(A.tmp, f"{A.ad}_k_{ad_}.wav"), np.asarray(k_, dtype=np.float32).T, FS)
 
+if A.on_ek > 0:                                                                # 21 Aralık (7): uzun giriş
+    D_ = int(round(A.on_ek * FS)); vox = np.pad(vox, ((0, 0), (D_, 0))); lead = np.pad(lead, (D_, 0)); N += D_
 # ---------- 6. Altyapı: uretim.py'nin gerçek enstrümanlı altyapısı, senin tonunda ----------
 bw = A.altyapi or os.path.join(A.tmp, "orijinal_altyapi.wav" if TON == 0 else f"altyapi_ton{TON:+d}.wav")
 if not os.path.exists(bw):
@@ -815,7 +818,7 @@ mix = (studyo.sinirla(mix * 10 ** (A.master_db / 20), FS, -1.0) if A.sinirlayici
                                                                                # tepe/ortalamayı hit bandının (11,1-13,5) altına itiyordu
 l2 = meter.integrated_loudness(mix.T)                                          # ilk kademesi sesi 1-4 dB yükseltebiliyor
 if l2 > -12: mix = mix * 10 ** ((-12 - l2) / 20)
-end = int(min(N, (Z["sure"] + 4) * FS)); mix = mix[:, :end]
+end = int(min(N, (Z["sure"] + 4 + A.on_ek) * FS)); mix = mix[:, :end]
 if A.klip:                                                                     # yalnız söylenen bölge
     act = np.where(np.abs(lead) > 10 ** (-45 / 20))[0]
     if len(act):
