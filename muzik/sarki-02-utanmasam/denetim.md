@@ -784,6 +784,20 @@ Kullanıcı şunları söyledi:
 - "Bi' naber" bitişik okunuyor.
 - Son "Bi' utanmasam" kısık okunuyor; ham kayıtta da öyle.
 
+## 6u. 21 Aralık (3): uzatma kaydın kendi ünlüleriyle, kelime zamanları, satır başı
+
+**Uzatma.** Kullanıcı "gibiii"deki uzatmanın titreyip cızırdadığını duydu. Sebep: çok kısa ve nefesli bir ünlü birkaç katına çekilmişti; uzatılan ses vızıltılı çıkıyordu, üstüne yapay titreşim eklenmişti. Yeni uzatma aynı kaydın üç ayrı yerdeki gerçek "i" ünlülerinden kuruluyor. Ünlüler eş-güçle ard arda ekleniyor, yalnız hafifçe uzatılıyor ve tutulan notaya kaydın kendi perdesinden yumuşakça geçiyor. Doğallık ölçüleri (perdeli/gürültü oranı, tiz payı, kare kare perde oynaklığı) kaydın kendi tuttuğu ünlülere yakın. Kullanıcı yenisini daha iyi buldu, sonunda "kalınlaşma" duydu. Kaynağı: satır sonu yankı atışı tutulan kalın notayı tekrar ediyordu, oda kuyruğu da ses bittikten sonra sürüyordu. Bu satırda atış kapatıldı (`--satir '#1:atis=0'`, yeni anahtar). Uzatmanın sonundaki perde düşüşü kaldırıldı, sönüm uzatıldı. Ölçü: ses bittikten sonraki kalın uğultu artık düzgünce sönüyor (`muzik4/kod/uzat2.py`, depo dışında).
+
+**Kelime zamanı.** İki yerde kelime, ham kayıtta tutulan ünlünün ortasından perde dalgasına hizalı kısa bir parça çıkarılarak öne alındı. Aynı süre sonraki duraklamaya oranın kendi oda sesiyle eklendi; satırın geri kalanı yerinde kaldı (`muzik4/kod/duzen_kes.py`, depo dışında).
+- "Engeli": kullanıcı "Engelii" diye uzamış duyuyordu. Konuşma tanıma önce "Engeliyi" okuyordu, şimdi "Engel'i" okuyor.
+- "özledim": kullanıcı daha önce gelmesini istedi. Önündeki "ce" kısaltıldı, kelime yaklaşık on altılık nota öne geldi.
+
+**Satır başı.** "Sen de bakıyor musun"da "Se" zayıf geliyordu. Bu satırın kaydında perde kayması ters yönde bulunmuştu, satırın penceresi geç başlıyordu. Satır başı ölçüsü geriye yürürken pencerenin başına takıldı, "S" ve ünlünün girişi satır öncesi boşluk sayılıp kısıldı. Satırın kayması elle verildi. Ölçü: "S" aynı satırdaki "musun"un "s"si ile aynı düzeye geldi. Arama sınırını bütün satırlarda genişletmek denendi ve bırakıldı: bir satırda baş, önceki satırın sonuna kayıyordu.
+
+**Yan etki.** Ham kayıttaki iki küçük değişiklik bazı satırların perde kayması aramasını değiştirdi. Değişen satırlar tek tek yazılı ezgiyle karşılaştırıldı. Birinde ("Kapına gelicem" son nakarat) akort artık yazılı notaya daha yakın, öbürlerinde fark duyulmayacak kadar küçük.
+
+**Sonuç.** Teslim kontrolünün 14 maddesi geçti. Ani düşüş/yükselme listesi bir öncekiyle aynı; yeni çıkanlar ünlüden ünsüze doğal geçişler. Tiz geçişler (dakikada) bir öncekinden az.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
