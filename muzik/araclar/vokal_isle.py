@@ -73,7 +73,7 @@ ap.add_argument("--oyuk", type=float, default=3.0, help="ses varken altyapının
 ap.add_argument("--vokal_db", type=float, default=0.0, help="vokali bu kadar dB aç (eksi: kıs). Temel: altyapının 2,5 LU üstü, rehberle aynı. Kontrol: vokal − geri kalan hitlerde -4,8 … -0,9 dB (araclar/dinle/vokal_olc.py)")
 ap.add_argument("--satir", default="", help="satıra özel ayar: 'V2c:sert=0.75,ust=800,db=1.5;V2d:...'. Anahtar satırın kodu "
                 "(V2c) ya da 'Bölüm/kod' (Açılış/C1). sert: o satırda autotune sertliği, ust: dokunulmayan sapma sınırı (cent), "
-                "db: o satırın sesi; govde / tiz / son_db: zincirden sonra o satırda 200 Hz gövde, 4,5 kHz üstü ve son ses (dB; ör. ince "
+                "db: o satırın sesi; atis=0: o satırın sonunda yankı atışı yok; govde / tiz / son_db: zincirden sonra o satırda 200 Hz gövde, 4,5 kHz üstü ve son ses (dB; ör. ince "
                 "kalan açılışı dolgunlaştırıp müziğin içine almak için). Ör. kıtada melodiyi düz söylediğin satırlar yazılı melodiye çekilir")
 ap.add_argument("--satir_esitle", type=float, default=0.0, help="satırların seviyesini birbirine bu oranda yaklaştır (0 kapalı, 0,7 öneri; en çok ±4 dB)")
 ap.add_argument("--yama_disi_sus", action="store_true", help="yamaların kapladığı yerin dışında ana kaydı sustur (bütün satırlar yamadan gelince: "
@@ -774,6 +774,8 @@ vox = dry + studyo.yanki(vst, FS, BEAT, IR_PL, A.yanki_lu, A.gecikme_lu)
 SH = studyo.son_heceler(Z)
 if A.pencere_olc and TZ is not None:                                         # 21 Aralık: atış penceresi ses bitmeden kapanmasın (en çok +0,6 sn)
     SH = [(a, min(max(b, TZ[i]['bit'] + 0.05), b + 0.6)) for i, (a, b) in enumerate(SH)]
+SH = [ab for i, ab in enumerate(SH) if satir_ayar(i, "atis", 1.0) > 0]       # --satir '#N:atis=0': o satırda atış yok (uzatılmış alçak
+                                                                             # ünlünün yankısı arada kalın bir uğultu bırakıyordu)
 vox = vox + studyo.wet_at(studyo.atislar(vst, FS, BEAT, SH, rampa=0.06 if A.pencere_olc else 0.02), np.stack([lead, lead]), A.atis_lu, FS)   # satır sonu yankı atışları
 
 # ---------- 6. Altyapı: uretim.py'nin gerçek enstrümanlı altyapısı, senin tonunda ----------
