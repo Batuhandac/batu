@@ -43,14 +43,33 @@ def pencere(araliklar, n, fs, rampa=0.03):
     for a, b in araliklar: e[max(0, int(a * fs)):max(0, int(b * fs))] = 1.0
     k = max(1, int(rampa * fs)); return np.convolve(e, np.ones(k) / k, "same")[:n]
 
-def surucu(x, fs, guc=0.7, sinir=6.0):
+def surucu(x, fs, guc=0.7, sinir=6.0, ses=None, bosluk=0.15):
     """Vokal sürme: 25 ms adımlarla 300 ms'lik seviye; sesin olduğu yerde (en yüksek %1'in 30 dB altına kadar)
-    ortancaya doğru 'guc' oranında çekilir, en çok ±sinir dB."""
+    ortancaya doğru 'guc' oranında çekilir, en çok ±sinir dB.
+    ses: örnek başına 0-1 perde (sesli) maskesi verilirse kazanç yalnız perdeli çerçevelerden hesaplanır; kısa perdesiz
+    yerler (ünsüz) komşu kazancı alır, 'bosluk' sn'den uzun perdesiz yerlerde (nefes, durak) kazanç en çok 0 dB.
+    21 Aralık (saflık ölçüsü): maskesiz sürücü satır önündeki nefesi/odayı alçak diye sinir dB'ye kadar açıyordu;
+    maskeyle bu açılma belirgin biçimde azaldı."""
     hop = int(0.025 * fs); n = len(x) // hop
     e = (x[:n * hop].astype(np.float64) ** 2).reshape(n, hop).mean(1)
     lv = 10 * np.log10(np.convolve(e, np.ones(12) / 12, "same") + 1e-12)
     akt = lv > np.percentile(lv, 99) - 30
-    g = np.where(akt, np.clip((np.median(lv[akt]) - lv) * guc, -sinir, sinir), 0.0)
+    if ses is None:
+        g = np.where(akt, np.clip((np.median(lv[akt]) - lv) * guc, -sinir, sinir), 0.0)
+    else:
+        v = np.asarray(ses[:n * hop], dtype=np.float64).reshape(n, hop).mean(1) > 0.5
+        akt = akt & v
+        g = np.where(akt, np.clip((np.median(lv[akt]) - lv) * guc, -sinir, sinir), np.nan) if akt.any() else np.zeros(n)
+        ok = ~np.isnan(g); idx = np.arange(n)
+        g = np.interp(idx, idx[ok], g[ok]) if ok.any() else np.zeros(n)
+        k = int(round(bosluk / 0.025)); uz = np.zeros(n, bool); i = 0
+        while i < n:                                          # uzun perdesiz yer: yükseltme yok (nefes açılmasın)
+            if ok[i]: i += 1; continue
+            j = i
+            while j < n and not ok[j]: j += 1
+            if j - i >= k: uz[i:j] = True
+            i = j
+        g = np.where(uz, np.minimum(g, 0.0), g)
     g = np.convolve(g, np.ones(4) / 4, "same")
     return (x * 10 ** (np.interp(np.arange(len(x)), np.arange(n) * hop + hop / 2, g) / 20)).astype(np.float32)
 
@@ -127,9 +146,9 @@ def hizala(ref, y, fs, araliklar, pay=0.2, pencere_ms=40, adim_ms=10, ara_ms=8):
         out[i0:i1] = o * w + out[i0:i1] * (1 - w)
     return out
 
-def atislar(vst, fs, spb, araliklar):
+def atislar(vst, fs, spb, araliklar, rampa=0.02):
     """Satır sonu yankı atışları: solda noktalı sekizlik, sağda dörtlük; ölçeklenmemiş (2, n)."""
-    at = (vst * pencere(araliklar, vst.shape[1], fs, 0.02)[None, :]).astype(np.float32)
+    at = (vst * pencere(araliklar, vst.shape[1], fs, rampa)[None, :]).astype(np.float32)
     zincir = lambda d: Pedalboard([HighpassFilter(400), LowpassFilter(5000), Delay(delay_seconds=d, feedback=0.30, mix=1.0)])
     return np.stack([zincir(spb * 0.75)(at[0:1], fs)[0], zincir(spb * 1.0)(at[1:2], fs)[0]])
 
@@ -223,7 +242,7 @@ def sesli_not(v, fs, histirti_db=-36.0, tohum=7):
     r = r / (np.sqrt(np.mean(r ** 2)) + 1e-12) * rms * 10 ** (histirti_db / 20)
     return (y + r).astype(np.float32)
 
-def kuyruk_kes(x, fs, ses, satirlar, derinlik=10.0, alt=12.0, bekle=0.04, en_uzun=0.5, nefes=0.25):
+def kuyruk_kes(x, fs, ses, satirlar, derinlik=10.0, alt=12.0, bekle=0.04, en_uzun=0.5, nefes=0.25, yumusat=0.0):
     """Oda kuyruğu kesici (telefon kaydının kendi yankısı için): perdesiz aralıklar en az 120 ms sürüyorsa, aralığın
     başından 'bekle' sn sonra en çok 'en_uzun' sn boyunca, satır ortancasının 'alt' dB altındaki çerçeveler 'derinlik' dB
     kısılır. Bir sonraki sesten önceki 'nefes' sn'ye dokunulmaz (nefes kalır); kısa ünsüzler (s, ş, t) 120 ms'den kısa
@@ -245,7 +264,10 @@ def kuyruk_kes(x, fs, ses, satirlar, derinlik=10.0, alt=12.0, bekle=0.04, en_uzu
             for k in range(a0, a1):
                 if np.isfinite(ref[k]) and lv[k] < ref[k] - alt: g[k] = -derinlik
         i = j
-    g = np.convolve(g, np.ones(3) / 3, "same")
+    if yumusat > 0:                                           # 21 Aralık: 3 çerçeve kutu ~14 dB / 30 ms basamak yapıyordu
+        L = max(3, int(round(yumusat / fr)) | 1); w = np.hanning(L + 2)[1:-1]; g = np.convolve(g, w / w.sum(), "same")
+    else:
+        g = np.convolve(g, np.ones(3) / 3, "same")
     return (x * 10 ** (np.interp(np.arange(len(x)), np.arange(n) * hop + hop / 2, g) / 20)).astype(np.float32)
 
 def nefes_bul(x, fs, en_kisa=0.16, harm=0.45, c_alt=500.0, c_ust=4200.0, taban_db=45.0, koru=0.03):
@@ -279,22 +301,40 @@ def nefes_bul(x, fs, en_kisa=0.16, harm=0.45, c_alt=500.0, c_ust=4200.0, taban_d
         i = j
     return out
 
-def nefes_kis(x, fs, ses=None, derinlik=9.0, araliklar=None, **kw):
+def nefes_kis(x, fs, ses=None, derinlik=9.0, araliklar=None, rampa=0.02, kosinus=False, koru_ses=False, **kw):
     """Nefes kısıcı (20 Aralık: kullanıcı "bazı yerlerde nefes alışlarım var" dedi): nefes_bul'un bulduğu öbekler
-    'derinlik' dB kısılır, kenarlar 20 ms'de yumuşar. Nefes silinmez, geri çekilir (tamamen silinen nefes yapay duyulur).
+    'derinlik' dB kısılır, kenarlar 'rampa' sn'de yumuşar. Nefes silinmez, geri çekilir (tamamen silinen nefes yapay duyulur).
     araliklar: [(bas, son)] verilirse yalnız bu aralıklara düşen kısım kısılır (satır araları; satır içindeki
-    nefesli heceye dokunulmasın diye). ses: eski imzayla uyum için; kullanılmıyor."""
-    x = np.asarray(x, dtype=np.float32); g = np.ones(len(x))
-    r = int(0.02 * fs)
+    nefesli heceye dokunulmasın diye).
+    koru_ses: ses (perde maskesi, 0-1) 0,5'i geçen yerler (±30 ms) kısılmaz. 21 Aralık: kalın seste (periyot
+    30 ms pencereye göre uzun) öz ilinti tepesi pencere yüzünden 0,45'in altında kalabiliyor; uzun tutulan "i"
+    ünlüsü nefes sanılıp ortasından 9 dB çukur açılıyordu. Satır arası nefesler için nefes_zarfi var.
+    kosinus: kenar dB alanında yükseltilmiş kosinüs (21 Aralık: 20 ms doğrusal kenar 9 dB'de "tık" sayılıyordu; 0,06 öneri)."""
+    x = np.asarray(x, dtype=np.float32); g = np.ones(len(x)); gdb = np.zeros(len(x))
+    r = int(rampa * fs)
     obek = nefes_bul(x, fs, **kw)
     if araliklar is not None:
         obek = [(max(a, p), min(b, q)) for a, b in obek for p, q in araliklar if min(b, q) > max(a, p)]
+    if koru_ses and ses is not None and len(obek):
+        sm = np.asarray(ses, dtype=np.float64); hop = int(0.01 * fs)
+        v = np.array([sm[i:i + hop].max() > 0.5 for i in range(0, len(sm), hop)])
+        v = np.convolve(v.astype(float), np.ones(7), "same") > 0                # ±30 ms pay
+        yeni = []
+        for a, b in obek:
+            k0, k1 = int(a * 100), min(int(np.ceil(b * 100)), len(v))
+            serbest = np.flatnonzero(~v[k0:k1])
+            for p in np.split(serbest, np.where(np.diff(serbest) > 1)[0] + 1):
+                if len(p): yeni.append((max(a, (k0 + p[0]) / 100), min(b, (k0 + p[-1] + 1) / 100)))
+        obek = yeni
     for a, b in obek:
         i0, i1 = max(int(a * fs), 0), min(int(b * fs), len(x))
         if i1 - i0 < 2 * r: continue
+        if kosinus:
+            w = np.ones(i1 - i0); u = np.arange(r) / r; w[:r] = 0.5 - 0.5 * np.cos(np.pi * u); w[-r:] = w[:r][::-1]
+            gdb[i0:i1] = np.minimum(gdb[i0:i1], -derinlik * w); continue
         w = np.ones(i1 - i0); w[:r] = np.linspace(0, 1, r); w[-r:] = np.linspace(1, 0, r)     # kısma ağırlığı: ortada tam
         g[i0:i1] = np.minimum(g[i0:i1], 1 - (1 - 10 ** (-derinlik / 20)) * w)
-    return (x * g).astype(np.float32)
+    return (x * (10 ** (gdb / 20) if kosinus else g)).astype(np.float32)
 
 def sibilant(x, fs, derinlik=7.0, bant=(3000, 9000), esik=0.3):
     """Islık kesici (de-esser): 3-9 kHz bandının o andaki payı (genlik oranı) 'esik'i geçince yalnız o bandı kısar;
@@ -363,12 +403,15 @@ def sinirla(x, fs, tavan_db=-1.0, ileri_ms=5.0, birak_ms=80.0):
     sm = np.minimum(np.convolve(np.pad(out, (L, L), mode="edge"), np.ones(L) / L, "same")[L:-L], out)
     return kirp(x * np.interp(np.arange(N), np.arange(nb) * Bk + Bk / 2, sm)[None, :], tavan_db, 0.9)
 
-def sikistir(x, fs, kirpma_db=2.5):
-    """Vokal veriyolu sıkıştırması (kuru sese, yankıdan önce): 4:1 kompresör, ardından tepeden 'kirpma_db' yumuşak kırpma.
-    18 Aralık (4) ölçümü, BLOK3/Çakal/Poizi vokal kanalı: 0,4 sn'lik seviyenin oynaklığı 2,4 dB (1,6-2,8), tepe/ortalama
-    14,9 dB (13,8-15,4). Telefon kaydı öbür işlemlerden sonra ikisinde de bandın üstünde kalıyordu."""
+def sikistir(x, fs, kirpma_db=2.5, esik_db=-28.0, oran=4.0, atak_ms=5.0, birak_ms=120.0):
+    """Vokal veriyolu sıkıştırması (kuru sese, yankıdan önce): kompresör (eşik tepeye göre), ardından tepeden 'kirpma_db'
+    yumuşak kırpma. 18 Aralık (4) ölçümü, BLOK3/Çakal/Poizi vokal kanalı: 0,4 sn'lik seviyenin oynaklığı 2,4 dB (1,6-2,8),
+    tepe/ortalama 14,9 dB (13,8-15,4). Telefon kaydı öbür işlemlerden sonra ikisinde de bandın üstünde kalıyordu.
+    21 Aralık (saflık ölçüsü): Windows kaydında -28/4:1 her şeyi sıkıştırıyordu (seviye oynaklığı hit bandının altına
+    indi); perdesiz yerler (nefes, oda, ünsüz) sesliye göre belirgin biçimde açıldı.
+    Windows kaydı için öneri: esik_db -20, oran 3, atak 10, bırak 150 (oynaklık hit bandına döndü)."""
     tp = float(np.max(np.abs(x))) + 1e-9
-    y = Compressor(threshold_db=-28, ratio=4, attack_ms=5, release_ms=120)((x / tp)[None, :].astype(np.float32), fs)[0].astype(np.float64)
+    y = Compressor(threshold_db=esik_db, ratio=oran, attack_ms=atak_ms, release_ms=birak_ms)((x / tp)[None, :].astype(np.float32), fs)[0].astype(np.float64)
     if kirpma_db > 0:                      # 20 Aralık: 4 kat örneklemede (örneklemesiz kırpma katlanma yapıyordu: "cızırtı")
         from scipy.signal import resample_poly
         u = resample_poly(y, 4, 1)
@@ -396,3 +439,91 @@ def genislet(x, fs, derinlik_db=8.0, esik_db=-32.0, oran=2.0):
         s = k * s + (1 - k) * g[i]; out[i] = s
     gs = np.interp(np.arange(len(x)), np.arange(n) * w + w / 2, 10 ** (out / 20))
     return (x * gs).astype(np.float32)
+
+
+# ---- 21 Aralık: satır zamanı (ölçülen) ve satır arası nefes zarfı ----
+def ozellik(x, fs, hop=0.01, win=0.03):
+    """10 ms adım, 30 ms Hann: e (dB), c (ağırlık merkezi Hz), h (öz ilinti tepesi 2-14 ms, 0-1), t (çerçeve ortası sn)."""
+    x = np.asarray(x, dtype=np.float64); H = int(hop * fs); W = int(win * fs); n = (len(x) - W) // H
+    e, c, h = np.empty(n), np.empty(n), np.empty(n)
+    w = np.hanning(W); fr = np.fft.rfftfreq(W, 1 / fs); lo, hi = int(0.002 * fs), int(0.014 * fs)
+    for s0 in range(0, n, 4000):
+        k = np.arange(s0, min(n, s0 + 4000))
+        F = x[np.arange(W)[None, :] + H * k[:, None]] * w[None, :]
+        e[k] = 10 * np.log10((F ** 2).mean(1) + 1e-14)
+        S = np.abs(np.fft.rfft(F, axis=1)); c[k] = (S * fr[None, :]).sum(1) / (S.sum(1) + 1e-12)
+        P = np.fft.irfft(np.abs(np.fft.rfft(F, 2 * W, axis=1)) ** 2, axis=1)[:, :W]
+        h[k] = (P[:, lo:hi] / (P[:, :1] + 1e-12)).max(1)
+    return dict(e=e, c=c, h=h, t=np.arange(n) * hop + win / 2)
+
+def _satir_seviye(e, t, ls, le):
+    k = (t >= ls) & (t <= le); seg = e[k]
+    return float(np.median(seg[seg > seg.max() - 25])) if seg.size else np.nan
+
+KORU = {**{h: (0.15, 0.06) for h in "sşçzfj"}, 'h': (0.10, 0.06), **{h: (0.06, 0.03) for h in "ktp"}}
+
+def zaman_bul(x, ses, satirlar, fs):
+    """Her satır için dict(on, bas, gir, bit, sonum, ref). satirlar: [(bölüm, söz, ls, le)]. x: zincirden önceki lead
+    (şarkı zamanında), ses: perde maskesi (0-1). Sesli çerçeve: maske >0,5, h>0,5, ağırlık merkezi <3 kHz, satırın 20 dB
+    altından yüksek. Ötümsüz ünsüzle başlayan satırda (s, ş, ç, h, k, t, p ...) baş geriye doğru korunur."""
+    F = ozellik(x, fs); t, e, h, c = F['t'], F['e'], F['h'], F['c']
+    sm = np.asarray(ses)[np.clip((t * fs).astype(int), 0, len(ses) - 1)]
+    T = []
+    for i, (sec, txt, ls, le) in enumerate(satirlar):
+        ref = _satir_seviye(e, t, ls, le)
+        v = (sm > 0.5) & (h > 0.5) & (c < 3000) & (e > ref - 20)
+        k0, k1 = np.searchsorted(t, ls - 0.35), np.searchsorted(t, ls + 0.6)
+        ko = None
+        for k in range(k0, k1 - 4):
+            erken = t[k] < ls - 0.15
+            if (v[k:k + 4].sum() >= (4 if erken else 3)) and v[k] and (not erken or (h[k:k + 4] > 0.6).sum() >= 3):
+                ko = k; break
+        if ko is None: ko = int(np.searchsorted(t, ls))
+        on = t[ko] - 0.015
+        bas_harf = txt.lstrip('"\'').lower()[:1]
+        if bas_harf in KORU:
+            lim, taban = KORU[bas_harf]; j = ko - 1
+            while j >= 0 and t[ko] - t[j] <= lim and e[j] > ref - 24: j -= 1
+            bas, gir = min(on - taban, t[j + 1] - 0.015) - 0.02, 0.05
+        else:
+            bas, gir = on - 0.01, 0.03
+        T.append(dict(on=float(on), bas=float(bas), gir=gir, ref=float(ref), ko=int(ko)))
+    for i, (sec, txt, ls, le) in enumerate(satirlar):
+        ref = T[i]['ref']
+        v = (sm > 0.5) & (h > 0.5) & (c < 3000) & (e > ref - 25)
+        son_sinir = T[i + 1]['bas'] - 0.05 if i + 1 < len(satirlar) else le + 1.5
+        kk = np.where(v & (t >= T[i]['on']) & (t <= son_sinir))[0]
+        bit = t[kk[-1]] + 0.015 if len(kk) else le
+        bit = max(bit, min(le - 0.2, son_sinir))
+        k = np.searchsorted(t, bit); kmax = np.searchsorted(t, min(bit + 0.3, son_sinir))
+        while k < kmax and e[k] > ref - 28: k += 1
+        T[i].update(bit=float(bit), sonum=float(min(t[k] if k < len(t) else bit, son_sinir)))
+    return T
+
+def _rc(u): return 0.5 - 0.5 * np.cos(np.pi * np.clip(u, 0, 1))
+
+def nefes_zarfi(T, n, fs, G=24.0, G_uzun=40.0, uzun=1.2, tf_cik=0.12, tf_gir=0.05, tf_cik_uzun=0.25):
+    """Satır arası kazanç (doğrusal, (n,)) ve her boşluğun tam kısılmış düzlüğü [(a, b) ya da None]. Boşluk: önceki satırın
+    doğal sönümünün bittiği yerden (sonum) bu satırın korunan başına (bas); orada -G dB, önceki sesten 'uzun' sn'den çok sonra
+    gelen satırın önünde -G_uzun dB. Kenarlar dB alanında yükseltilmiş kosinüs; giriş bas'ta tam 0 dB. Kısa boşlukta kenarlar
+    kısalır, sığmazsa derinlik orantılı azalır."""
+    gdb = np.zeros(n); tt = np.arange(n) / fs
+    bosluk = [(0.0, T[0]['bas'], True, T[0].get('gir', tf_gir))] + [(T[i - 1]['sonum'], T[i]['bas'], T[i]['bas'] - T[i - 1]['bit'] > uzun,
+              T[i].get('gir', tf_gir)) for i in range(1, len(T))] + [(T[-1]['sonum'], n / fs, True, tf_gir)]
+    plato = []
+    for a, b, u, gir in bosluk:
+        if b - a < 0.06: plato.append(None); continue
+        g = G_uzun if u else G
+        t1, t2 = (tf_cik_uzun if u else tf_cik), gir
+        if a <= 0.0: t1 = 0.0
+        if b >= n / fs: t2 = 0.0
+        if not u: t1 = min(t1, 0.4 * (b - a)); t2 = min(t2, max(0.3 * (b - a), 0.02))
+        if t1 + t2 > b - a:
+            k = (b - a) / (t1 + t2); g *= k; t1 *= k; t2 *= k
+        i0, i1 = int(a * fs), min(int(b * fs), n)
+        u_ = tt[i0:i1]; d = np.ones(i1 - i0)
+        if t1 > 0: d = np.minimum(d, _rc((u_ - a) / t1))
+        if t2 > 0: d = np.minimum(d, _rc((b - u_) / t2))
+        gdb[i0:i1] = np.minimum(gdb[i0:i1], -g * d)
+        plato.append((a + t1, b - t2))
+    return 10 ** (gdb / 20), plato
