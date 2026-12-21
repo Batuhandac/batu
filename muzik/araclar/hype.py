@@ -102,6 +102,9 @@ if IMZA: import imza as IM
 # 21 Aralık (7): KANCA=A|B (IMZA ile) → girişte imza gitarı yerine kemanla kanca ezgisi (imza.KANCA); tanim.json girişi 4 ölçü
 # verilir (A: Mi♭ Re7 Mi♭ Re7, B: Sol Fa Mi♭ Re7). Arada da kanca çalar. Verilmezse IMZA düzeni aynı kalır.
 KANCA = os.environ.get("KANCA", "") if IMZA else ""
+# 21 Aralık (7c): "Game of Thrones / dizi girişi gibi, TR ilk 50 hit değil": KANCA_STIL=pop (varsayılan) kancayı naylon gitar
+# riff'i olarak çalar, girişte davul ve 808 vardır, yaylı yoktur. KANCA_STIL=orkestra eski katmanlı yaylı kancası.
+KANCA_STIL = os.environ.get("KANCA_STIL", "pop") if KANCA else ""
 def note(tr, b, d, m, v, jit=0.01):
     b = b + rng.normal(0, jit) if jit else b
     EV[tr].append((max(b, 0), d, int(m), int(np.clip(v + rng.integers(-6, 7), 1, 127))))
@@ -506,7 +509,7 @@ if IMZA:
         return r
     for nm in ("intro", "acilis", "ara", "bridge"):
         for i, (b, ch) in enumerate(chords_of(nm)):
-            if KANCA and nm == "intro" and i < 2: continue          # KANCA: ilk iki ölçü yalnız keman ve naylon, alt sonra girer
+            if KANCA and nm == "intro" and (i < 2 or KANCA_STIL == "pop"): continue   # KANCA: alt sonra girer (pop: 808 var, kontrbas yok)
             KBAS.append((b, 3.95, kb_kok(ch), 72))
     for b, ch in chords_of("tag")[:2]: KBAS.append((b, 3.95, kb_kok(ch), 66))
     for nm, nts in (("intro", ["G3", "F#3"] if not KANCA else []), ("acilis", ["Bb3", "A3", "G3", "F#3"]), ("ara", ["G3", "F#3"]),
@@ -517,12 +520,30 @@ if IMZA:
     if KANCA:
         rng_k = np.random.default_rng(74)
         _ib = SEC["intro"][0] + 4 * (SEC["intro"][1] - 4)                  # girişin son 4 ölçüsü
-        for b, ch in chords_of("intro")[-2:]: CELLO.append((b, 4.0, S.p({"Eb": "G3", "D7": "F#3"}.get(ch, "G3")), 60))
+        if KANCA_STIL == "orkestra":
+            for b, ch in chords_of("intro")[-2:]: CELLO.append((b, 4.0, S.p({"Eb": "G3", "D7": "F#3"}.get(ch, "G3")), 60))
         for x, d, nt in IM.KANCA[KANCA]:
             KANCA_EV.append((_ib + x + (rng_k.normal(0, 0.008) if x else 0.0), d, S.p(nt), (76 if x < 8 else 86) + int(rng_k.integers(-4, 5))))
         for x, d, nt in IM.KANCA_ARA[KANCA]:
             KANCA_EV.append((SEC["ara"][0] + x + rng_k.normal(0, 0.008), d, S.p(nt), 80 + int(rng_k.integers(-4, 5))))
-        naylon("intro", "parmak", 50)                                       # altta yumuşak naylon
+        if KANCA_STIL == "orkestra": naylon("intro", "parmak", 50)        # altta yumuşak naylon
+    KANCA_G = []
+    if KANCA_STIL == "pop":
+        # Riff: kanca notaları naylon gitarda kısa çekilir, her ölçünün başında akorun kökü (gitarın alt telleri, 40-52)
+        for b, d, m, v in KANCA_EV: KANCA_G.append((b, max(0.2, d * 0.92), m, v, False))
+        for nm in ("intro", "ara"):
+            for b, ch in chords_of(nm):
+                r = S.p(S.ROOT[ch])
+                while r > 52: r -= 12
+                while r < 40: r += 12
+                KANCA_G.append((b + rng_k.normal(0, 0.006), 1.8, r, 70 + int(rng_k.integers(-4, 5)), False))
+        # Davul: ilk iki ölçü sekizlik hi-hat ve 2-4'te hafif el şıklatma; son iki ölçü kıtanın yarım zamanı ve 808
+        _b0, _n = SEC["intro"][0], SEC["intro"][1]
+        for i in range(_n - 2):
+            b = _b0 + 4 * i
+            for k in range(8): hh(b + 0.5 * k, 0.55 if k % 2 == 0 else 0.42)
+            put("clap", CLP, b + 1, 0.38); put("clap", CLP, b + 3, 0.42)
+        davul("intro", "yarim", bars=[_n - 2, _n - 1]); bas("intro", "yarim", bars=[_n - 2, _n - 1])
     EV["piyano2"], EV["shaker"], EV["tef"] = [], [], []
     for nm, bars in (("chorus2", range(4, 8)), ("chorus3", None)):       # piyano: nakaratın üst sesinde seyrek akor
         for i, (b, ch) in enumerate(chords_of(nm)):
@@ -530,7 +551,7 @@ if IMZA:
             vc, va, vl = IM.SES[ch]
             for m in [S.p(x) + 12 for x in vl] + [S.p(va) + 12]: note("piyano2", b, 1.4, m, 58, jit=0.006)
             note("piyano2", b + 2.5, 1.2, S.p(vl[1]) + 12, 50, jit=0.006)
-    if KANCA:                                                           # girişin son iki ölçüsü: hafif sekizlik shaker
+    if KANCA_STIL == "orkestra":                                        # girişin son iki ölçüsü: hafif sekizlik shaker
         for k in range(16):
             EV["shaker"].append((SEC["intro"][0] + 4 * (SEC["intro"][1] - 2) + 0.5 * k + rng_i.normal(0, 0.004), 0.2, 55 if k % 2 == 0 else 56, (40, 26)[k % 2] + int(rng_i.integers(-4, 5))))
     for nm in ("chorus2", "post2", "chorus3"):                          # gerçek yumurta shaker: on altılık, salınımlı
@@ -676,7 +697,11 @@ if IMZA:
     stems["imza"] = np.stack([_a + 0.3 * _b, 0.3 * _a + _b])
     def _orn(ad): return IM.Ornekleyici(os.path.join(VSCO, ad), FS, os.path.join(TMP, f"kok_{ad}.json"))
     stems["keman"] = IM.legato(KEMAN, _orn("SViolinVib"), FS, N, smp, SPB)
-    if KANCA:                   # 21 Aralık (7b): "tek başına kemanın çok önde olması ucuz bi hava katmış": kanca katmanlı ve geride.
+    if KANCA_STIL == "pop":     # 21 Aralık (7c): kanca riff'i naylon gitarda, iki ayrı çalış (sağ/sol)
+        _g1 = IM.gitar(KANCA_G, P_NYLON, TMP, "kanca_g1", FS, S.BPM, N)
+        _g2 = IM.gitar([(b + rng_k.normal(0, 0.009), d, m, int(np.clip(v + rng_k.integers(-6, 7), 1, 127)), k) for b, d, m, v, k in KANCA_G], P_NYLON, TMP, "kanca_g2", FS, S.BPM, N)
+        stems["kanca_g"] = np.stack([_g1 + 0.3 * _g2, 0.3 * _g1 + _g2])
+    if KANCA_STIL == "orkestra":   # 21 Aralık (7b): "tek başına kemanın çok önde olması ucuz bi hava katmış": kanca katmanlı ve geride.
         # Keman grubu iki ayrı çalış (sağ/sol, kendi zaman sapması), piyano aynı notalarda tını ve atak verir, arp uzun notalarda parıltı.
         rng_k2 = np.random.default_rng(75)
         _ke = IM.legato(KANCA_EV, _orn("ViolinEnsSusVib"), FS, N, smp, SPB, giris=0.09, birak=0.6, gecis=0.1)
@@ -758,6 +783,7 @@ CH = {   # zincir, pan, yankı gönderimi
     "kanca": (Pedalboard([HighpassFilter(220), PeakFilter(400, -2.0, 0.8), HighShelfFilter(6500, -2.0), Compressor(-22, 2, 30, 250)]), None, 0.5),
     "kanca_p": (Pedalboard([HighpassFilter(200), PeakFilter(2500, 1.0, 1.0), Compressor(-18, 2, 10, 150), Delay(delay_seconds=SPB * 0.75, feedback=0.2, mix=0.12)]), 0.1, 0.4),
     "kanca_h": (Pedalboard([HighpassFilter(300)]), -0.3, 0.45),
+    "kanca_g": (Pedalboard([HighpassFilter(110), PeakFilter(250, -2.0, 0.8), PeakFilter(3000, 1.5, 1.0), LowpassFilter(9000), Compressor(-20, 3, 5, 120), Delay(delay_seconds=SPB * 0.75, feedback=0.18, mix=0.1)]), None, 0.25),
     "yaylilar": (Pedalboard([HighpassFilter(110), PeakFilter(400, -2.0, 0.8), Compressor(-22, 2, 30, 250)]), None, 0.35),
     "arp": (Pedalboard([HighpassFilter(150)]), -0.35, 0.3),
     "glock": (Pedalboard([HighpassFilter(500), Delay(delay_seconds=SPB * 0.75, feedback=0.25, mix=0.2)]), 0.4, 0.3),
@@ -778,7 +804,7 @@ LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0,
          "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
          "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0,
          "imza": -21.0, "keman": -27.0, "yaylilar": -25.5, "arp": -27.0, "glock": -29.0, "plak": -40.0,
-         "kontrbas": -27.0, "cello": -29.0, "piyano2": -30.0, "shaker": -34.0, "tef": -34.0, "zilg": -28.0, "kanca": -24.5, "kanca_p": -29.0, "kanca_h": -32.0}
+         "kontrbas": -27.0, "cello": -29.0, "piyano2": -30.0, "shaker": -34.0, "tef": -34.0, "zilg": -28.0, "kanca": -24.5, "kanca_p": -29.0, "kanca_h": -32.0, "kanca_g": -21.0}
 if KANCA: LEVEL["imza"] = -24.0                     # 21 Aralık (7): "gitar baskın, irite edici"
 for _k in list(TEPE):
     if os.environ.get("TEPE_" + _k): TEPE[_k] = float(os.environ["TEPE_" + _k])
@@ -799,7 +825,9 @@ DYN = {
     "keman": {"bridge": -2.0, "chorus2": 0.0, "post2": 0.5, "chorus3": 1.0},
 }
 if IMZA: DYN["rhodes"] = {"intro": -4.0}                 # girişte imza gitarı öne
-if KANCA: DYN["rhodes"] = {"intro": -6.0, "ara": -3.0}; DYN["nylon"]["intro"] = -3.0; DYN["nylon"]["ara"] = -3.0     # 21 Aralık (7): girişte keman kancası öne
+if KANCA: DYN["rhodes"] = {"intro": -6.0, "ara": -3.0}; DYN["nylon"]["intro"] = -3.0; DYN["nylon"]["ara"] = -3.0
+if KANCA_STIL == "pop":                                   # girişte davul kıtadakinden hafif
+    for _k, _v in (("kick", -3.0), ("snare", -3.0), ("clap", -3.0), ("hat", -2.0), ("bas808", -3.0)): DYN.setdefault(_k, {})["intro"] = _v     # 21 Aralık (7): girişte keman kancası öne
 def dyn_env(table, ramp=0.06):
     e = np.ones(N)
     for name, db in table.items():
@@ -861,7 +889,7 @@ lp = sosfilt(butter(1, float(os.environ.get("INTRO_HP", "250")), "hp", fs=FS, ou
 _ac = i1 - smp(SEC["ara"][0]) if "ara" in SEC else int(0.25 * FS)     # ara varsa süzgeç ara boyunca açılır
 x = np.clip((np.arange(i1 - i0) - (i1 - i0 - _ac)) / _ac, 0, 1) ** (2 if "ara" in SEC else 1)       # yoksa son 0,25 sn'de
 if not IMZA: bus[:, i0:i1] = lp * (1 - x) + bus[:, i0:i1] * x      # IMZA: "girişte sönük" geri bildirimi; telefon süzgeci yok
-if KANCA:                   # 21 Aralık (7b): katmanlı kanca geride kalınca giriş açılıştan 9 dB alçaktı: giriş +2,5 dB, açılışa 0,4 sn'de iner
+if KANCA_STIL == "orkestra":   # 21 Aralık (7b): katmanlı kanca geride kalınca giriş açılıştan 9 dB alçaktı: giriş +2,5 dB, açılışa 0,4 sn'de iner
     _ia, _r = smp(SEC["acilis"][0]), int(0.4 * FS); _g = np.full(_ia, 10 ** (2.5 / 20)); _g[-_r:] = np.linspace(10 ** (2.5 / 20), 1.0, _r)
     bus[:, :_ia] *= _g[None, :]
 t0, t1 = smp(SEC["tag"][0]), smp(SEC["tag"][0] + 8); blk = 1024; zi = np.zeros((1, 2, 2))
