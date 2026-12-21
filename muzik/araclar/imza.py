@@ -86,7 +86,11 @@ def _ad_bilgi(ad):
     if not m: return None, 3
     midi = 12 * (int(m.group(2)) + 1) + _NOTA[m.group(1)]
     d = re.search(r"_(pp|p|mp|mf|f|ff)(?=_|$)", a[m.end():] + "_")
-    return midi, _DIN[d.group(1)] if d else 3
+    if d: return midi, _DIN[d.group(1)]
+    # 21 Aralık (7d): VSCO'nun yaylı grubu, çello, kontrbas ve flüt adlarında şiddet "_v1/_v2/_v3" diye yazılı. Eskiden okunmuyordu:
+    # yumuşak ve sert katman aynı sayılıyor, notalar sırayla birinden ötekine geçiyordu (kontrbasta ardışık notalar arasında 14 dB).
+    v = re.search(r"_v(\d)(?=_|$)", a[m.end():] + "_") if os.environ.get("VKATMAN") == "1" else None
+    return midi, (10 + int(v.group(1))) if v else 3
 
 def _kok(y, fs, ad_midi):
     """Örneğin gerçek kök perdesi: addaki notanın oktavları arasından harmonik toplamı en yüksek olan
@@ -117,7 +121,7 @@ def _ince(y, fs, kok):
 class Ornekleyici:
     def __init__(self, klasor, fs, onbellek, ince=None):
         if ince is None: ince = os.environ.get("INCE_AKORT") == "1"
-        self.fs = fs; self.ornek = []; self._sig = {}; self._kes = {}; self._c = {}
+        self.fs = fs; self.ornek = []; self._sig = {}; self._kes = {}; self._c = {}; self._din_f = {}
         kayit = json.load(open(onbellek)) if os.path.exists(onbellek) else {}
         for f in sorted(glob.glob(os.path.join(klasor, "**", "*.flac"), recursive=True) + glob.glob(os.path.join(klasor, "**", "*.wav"), recursive=True)):
             ad = re.sub(r"^.*\(|\).*$", "", os.path.basename(f)); m, din = _ad_bilgi(ad)
@@ -128,14 +132,22 @@ class Ornekleyici:
                 if "c|" + f not in kayit:
                     y, fs_ = sf.read(f, always_2d=True); kayit["c|" + f] = _ince(y.mean(axis=1), fs_, kayit[f])
                 self._c[f] = kayit["c|" + f]
-            self.ornek.append((kayit[f], din, f))
+            self.ornek.append((kayit[f], din, f)); self._din_f[f] = din
         json.dump(kayit, open(onbellek, "w"))
+        if os.environ.get("VKATMAN") == "1":      # seyrek katmanı (en kalabalığın %40'ından az örnek) at: notalar arasında katman sıçramasın
+            say = {d: sum(1 for o in self.ornek if o[1] == d) for d in {o[1] for o in self.ornek}}
+            self.ornek = [o for o in self.ornek if say[o[1]] >= 0.4 * max(say.values())]
         self.dinler = sorted({d for _, d, _ in self.ornek})
 
     def _oku(self, f):
         if f not in self._sig:
             y, fs_ = sf.read(f, always_2d=True); y = y.mean(axis=1)
             if fs_ != self.fs: y = resample_poly(y, self.fs, fs_)
+            if os.environ.get("VKATMAN") == "1":     # 21 Aralık (7d): örnekler notadan notaya 10 dB'ye kadar farklı kaydedilmiş: hepsi aynı
+                seg = y[int(0.05 * self.fs):int(1.0 * self.fs)]  # gürlüğe (0,05-1 sn RMS), yumuşak katman her basamakta 6 dB altta
+                r = float(np.sqrt(np.mean(seg ** 2))) if len(seg) else 0.0
+                k = len(self.dinler) - 1 - self.dinler.index(self._din_f[f])
+                if r > 1e-6: y = y / r * 0.1 * 10 ** (-6 * k / 20)
             self._sig[f] = y.astype(np.float64)
         return self._sig[f]
 
@@ -143,6 +155,9 @@ class Ornekleyici:
         """m perdesinde, v hızına uygun dinamik katmandan, en yakın kökten perde kaydırılmış ham örnek."""
         hedef = self.dinler[min(len(self.dinler) - 1, int(v / 128 * len(self.dinler)))]
         aday = [o for o in self.ornek if o[1] == hedef] or self.ornek
+        if os.environ.get("VKATMAN") == "1" and min(abs(o[0] - m) for o in aday) > 3:   # seyrek katman: uzak kökten kaydırma yerine
+            aday = sorted(self.ornek, key=lambda o: (abs(o[0] - m), abs(o[1] - hedef)))   # en yakın kök, sonra en yakın şiddet
+            aday = [o for o in aday if abs(o[0] - m) == abs(aday[0][0] - m) and o[1] == aday[0][1]]
         en = min(abs(o[0] - m) for o in aday)
         yakin = [o for o in aday if abs(o[0] - m) == en]
         kok, _, f = yakin[rr % len(yakin)]

@@ -25,6 +25,8 @@ Altyapıdaki her ses ya tarafımızdan sentezlendi ya da ticari şarkıda kullan
 | Hype, 21 Aralık (`IMZA=1`): plak cızırtısı (giriş ve kapanış dokusu) | `araclar/imza.py` içinde gürültüden sentezlendi | bizim |
 | Hype, 21 Aralık (6) (`IMZA=1`): kontrbas, ve girişteki çello çizgisi | Versilian Studios "VSCO-2" Community Edition (yukarıdaki dosya: `ContrabassSusVB`, `CelloEnsSusVib`); çizgiler bizim | CC0 1.0 |
 | Hype, 21 Aralık (6) (`IMZA=1`): gerçek ziller (vuruş ve kabaran asma zil; eski sentez crash/riser/ters crash yerine) | Versilian Studios "VSCO-2" CE, `GM-StylePerc` içindeki `cymbal-crash1` ve `suscymb1` örnekleri | CC0 1.0 |
+| Hype, 21 Aralık (7) (`KANCA`, `KANCA_STIL=flut`): giriş kancası flüt (titreşimli ve düz iki flüt) | Versilian Studios "VSCO-2" CE (`FluteSusVib`, `FluteSusNV`) | CC0 1.0 |
+| Hype, 21 Aralık (7): giriş kancası ezgileri (A: yeni Hicaz renkli ezgi; B: nakarat ezgisinden) ve denenen ama bırakılan pop gitar riffi | `imza.py` içindeki `KANCA` tabloları; bizim yazdığımız. Gitar riffi naylon gitar satırındaki FreePats örnekleriyle çalınır | bizim |
 | Hype, 21 Aralık (6) (`IMZA=1`): shaker ve tef (son nakaratlar) | FreePats "World Percussion" (el çırpma satırıyla aynı dosya, nota 55–57) | CC0 1.0 |
 | Hype, 21 Aralık (6) (`IMZA=1`): davulun insanlaşması (zaman ve vuruş sapması, hafif swing, trampet sırası, hayalet vuruşlar) | Mevcut Drum_Hits örnekleri, yeni örnek yok; desen bizim | Davul satırıyla aynı |
 | Hype: telefon sesleri (titreşim, ekrana dokunma, klavye, çalma sesi) | `araclar/sesler.py` içinde sinüs ve gürültüden sentezlendi; hiçbir uygulamanın ya da telefon markasının sesi kopyalanmadı. Çalma sesi telekom standardı tonu (425 Hz, 1 sn açık / 4 sn kapalı) | bizim |

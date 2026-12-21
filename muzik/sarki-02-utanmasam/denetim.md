@@ -839,6 +839,18 @@ Kullanıcının yorumu: 1:42'deki es çok iyi (B), 1:44'teki keman çok iyi. Gir
 
 **Sonuç.** Anahtar verilmeden kurulan altyapı yine eskisiyle birebir aynı. Yeni kanalların bölüm bölüm düzeyi ölçüldü; piyano, shaker ve tef öne çıkmasın diye bir tur daha kısıldı. Teslim kontrolünün 14 maddesi geçti. Girişin düzeyi eskisinden 2 dB kadar yüksek; gürültüye kayan tizi azaldı, gövdesi arttı. Öteki bölümler eskisine 0,4 dB yakın. Kullanıcının kulağı bekleniyor.
 
+## 6y. 21 Aralık (7): 4 ölçülük giriş ve akılda kalan kanca
+
+Kullanıcının yorumları sırayla: girişteki gitar baskın ve kulağı rahatsız ediyor; giriş biraz uzasın, akılda kalan bir imza ezgisi olsun. Tek başına önde keman ucuz duruyor. Yaylı, piyano ve arp katmanı "Türkiye ilk 50" değil, dizi jeneriği gibi. Pop naylon gitar riffi de hâlâ rahatsız ediyor; yan flüt gibi bir şey denensin, yaylılar şarkının içinde de gerektiği kadar duyulsun.
+
+**Ne yapıldı:**
+- Giriş 2 ölçüden 4 ölçüye çıktı (ayrı şarkı tanımı). Vokal işleme aracına, kaydı bu kadar ileri kaydıran bir seçenek eklendi (`--on_ek`). Önizlemeler hazır vokalin yeni altyapıyla karıştırılmasıyla yapıldı. Bu yöntem, gerçek karışımla ayrıca karşılaştırılıp doğrulandı.
+- İki kanca ezgisi yazıldı: A yeni ve Hicaz renkli, B nakarat ezgisinden. Dört sesle denendi: solo keman, katmanlı orkestra, pop gitar ve şimdi flüt. Flüt sürümünde girişte gitar yok. Kancayı iki flüt çalıyor (biri titreşimli, biri düz); altında yumuşak, uzun yaylı akorları var. Girişin ilk iki ölçüsü hafif hi-hat ve el çırpmayla, son iki ölçüsü yarım davul ve basla geliyor. Flüt kancanın kısa hâli iki nakarat sonrasında gitarın yerini alıyor.
+- Yaylılar açılışta, nakarat öncesinde, 1. nakaratta ve sonrasında öne alındı. Açılışta naylon gitar biraz kısıldı.
+- Örnekleyici düzeltmeleri (`imza.py`): her örneğin kendi akort sapması ölçülüp düzeltiliyor (`INCE_AKORT=1`). Dinamik katmanlar doğru okunuyor; her örneğin düzeyi eşitleniyor; az örnekli katmanlar atılıyor (`VKATMAN=1`). Bu düzeltmeden önce kontrbas ve yaylılarda notadan notaya düzey zıplıyordu; köprüdeki kontrbas olması gerekenden çok yüksekti. Şimdi aynı çalgının notaları aynı düzeyde.
+
+**Sonuç.** Anahtar verilmeden kurulan altyapı eskisiyle birebir aynı. Durakların zamanı uzun girişle birlikte doğru kayıyor. 1. ve 2. nakarattan önceki eslerin düzey eğrisi eskisiyle aynı. Önizleme masterlarında gerçek tepe sınırın altında. Kullanıcının A/B seçimi ve flüt ile yaylılar hakkındaki kulağı bekleniyor.
+
 ## 7. Yeniden çalıştırmak için
 
 ```

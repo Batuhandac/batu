@@ -34,7 +34,8 @@ python3 - <<'EOP'
 import zipfile, io, os
 z = zipfile.ZipFile("vsco.zip")
 for ad in ("SViolinVib", "ViolinEnsSusVib", "ViolaEnsSusVib", "CelloEnsSusVib", "Harp", "Glockenspiel", "SViolinPizz",
-           "ContrabassSusVB", "ContrabassPizz", "ContrabassSusNV"):   # kontrbas: 21 Aralık (6)
+           "ContrabassSusVB", "ContrabassPizz", "ContrabassSusNV",    # kontrbas: 21 Aralık (6)
+           "FluteSusVib", "FluteSusNV", "FluteStac"):                # giriş kancası flüt: 21 Aralık (7)
     x = zipfile.ZipFile(io.BytesIO(z.read(ad + ".xrni")))
     for n in x.namelist():
         h = os.path.normpath(os.path.join("x/vsco", ad, n))
