@@ -595,7 +595,8 @@ if IMZA:
     stems["glock"] = IM.tek(GLOCK, _orn("Glockenspiel"), FS, N, smp, SPB, dogal=True)
     _pk = IM.plak(FS, N, np.random.default_rng(72)); _pz = np.zeros(N)            # plak dokusu: giriş ve kapanış
     _i1, _i2 = smp(SEC["acilis"][0]), smp(SEC["ara"][0] + 8); _pz[:_i1] = 1.0; _pz[_i1:_i2] = np.linspace(1, 0, _i2 - _i1)
-    _pz[smp(SEC["tag"][0]):] = 1.0; stems["plak"] = _pk * _pz
+    _t0, _t1, _t2 = smp(SEC["tag"][0]), smp(SEC["tag"][0] + 8), smp(SEC["tag"][0] + 16)     # kapanışta iki ölçü sonra söner
+    _pz[_t0:_t1] = 1.0; _pz[_t1:_t2] = np.linspace(1, 0, _t2 - _t1); stems["plak"] = _pk * _pz
     FILTRESIZ = {"imza", "glock", "plak"}                 # girişin telefon süzgecinden ve kapanış süzgecinden geçmez: imza net kalır
 
 # ---------- Susmalar, sidechain ----------
