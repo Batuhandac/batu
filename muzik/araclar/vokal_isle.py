@@ -133,6 +133,8 @@ ap.add_argument("--kenar_yumusak", action="store_true", help="21 Aralık: nefes_
 ap.add_argument("--dogal_zaman", action="store_true", help="--zaman olmadan: satırlar kaydırılmaz, söylendiği yerde kalır (21 Aralık: kullanıcı 'duruşlarım, "
                 "uzatmalarım güzeldi' dedi). Satır pencereleri (çift ses, atış, eşitleme, nefes zarfı) her satırın kendi dosyasındaki "
                 "perde kaymasıyla söylendiği yere taşınır (--lead_kaydet yanına yazılan .json'dan); satır sonu ölçülen ses sonuna uzar")
+ap.add_argument("--sus", default=None, help="'a-b[:rampa[:dB]];...' (sn): zincirden sonra bu aralıklar kısılır (öntanımlı rampa 0,03 sn, 30 dB); "
+                "kuru ses, gerçek çift sesler, yankı ve atışlar hepsi (elle işaretlenen nefes/yutkunma; uzun rampayla satır sonu sönümü)")
 ap.add_argument("--nefes_koru", action="store_true", help="nefes_kis perdeli (sesli) yerlere dokunmaz; ölçülen satır sonu kesintisiz süren uzun ünlüye kadar uzar (kalın seste uzun ünlü nefes ya da kuyruk sanılıyordu)")
 ap.add_argument("--pencere_olc", action="store_true", help="21 Aralık: çift ses, gerçek çift ses ve atış pencereleri ölçülen ses sonunda kapanır, kenarlar uzun (eski: yazılı sonda, 20-50 ms)")
 ap.add_argument("--kapi", type=float, default=0.0, help="aşağı genişletici derinliği, dB (0 kapalı; 8 öneri; studyo.genislet): sıkıştırmanın duraklarda yükselttiği oda gürültüsünü indirir")
@@ -711,6 +713,13 @@ if A.nefes_arasi:                                                            # s
     ara = [(-1.0, lines[0][2] - 0.04)] + [(lines[i][3] + 0.05, lines[i + 1][2] - 0.04) for i in range(len(lines) - 1)] + [(lines[-1][3] + 0.05, N / FS)]
     lead = studyo.nefes_kis(lead, FS, ses_s, A.nefes_arasi, araliklar=[(a, b) for a, b in ara if b > a],
                             harm=0.55, c_ust=4800.0, en_kisa=0.12)
+SUS = None
+if A.sus:                                                                    # 21 Aralık (4): elle işaretlenen aralıklar (studyo.sus_kazanc)
+    def _sus(t_):
+        ab, *r_ = t_.strip().split(":"); a_, b_ = map(float, ab.split("-"))
+        return (a_, b_, float(r_[0]) if r_ else 0.03, float(r_[1]) if len(r_) > 1 else 30.0)
+    SUS = studyo.sus_kazanc(len(lead), FS, [_sus(t_) for t_ in A.sus.split(";") if t_.strip()])
+    lead = (lead * SUS).astype(np.float32)
 if A.hava_son: lead = Pedalboard([HighShelfFilter(10000, A.hava_son)])(lead[None, :].astype(np.float32), FS)[0]   # hava: nefes kısıcılardan sonra
 for li in range(len(lines)):                                                 # --satir ... govde=, tiz=, son_db= (zincirden sonra:
     gv, tz, sd = satir_ayar(li, "govde", 0.0), satir_ayar(li, "tiz", 0.0), satir_ayar(li, "son_db", 0.0)   # sürücü ve sıkıştırma geri almasın)
@@ -758,6 +767,7 @@ if A.cift_nakarat is not None:                                               # �
                 hw = np.hanning(13)[1:-1]; gdb = np.convolve(np.pad(gdb, 5, mode="edge"), hw / hw.sum(), "valid")
                 yan[k] = (y * 10 ** (np.interp(np.arange(len(y)) / FS, tg, gdb) / 20)).astype(np.float32)
         gc = studyo.pencere(var, len(lead), FS, rp_) if var else gc
+        if SUS is not None: yan = [(y * SUS[:len(y)]).astype(np.float32) for y in yan]
         G = studyo.pan2(yan[0], -0.75) + studyo.pan2(yan[-1] if len(yan) > 1 else np.roll(yan[0], int(0.021 * FS)), 0.75)
         ly_s, lg_s = (mt.integrated_loudness((d * gc[None, :]).T) for d in (D, G))
         if var and np.isfinite(ly_s) and np.isfinite(lg_s):                  # yapay çift sesle aynı gürlükte, onun yerine
@@ -770,13 +780,17 @@ vst = np.stack([lead * (1 - mn), lead * (1 - mn)])
 # Yankı: kısa plaka, kuru sesin --yanki_lu altında. Eski Freeverb 8 LU altındaydı; telefon kaydının odası da eklenince
 # cümle sonu kuyruğu hitlerinkinin çok üstündeydi (BLOK3/Çakal/Poizi ortancası -18,7): kullanıcı "reverb çok fazla" dedi (studyo.yanki)
 IR_PL = oda.ir_uret(os.path.join(A.tmp, "ir_plaka_kisa.wav"), rt60=1.4, on_gecikme_ms=28, parlaklik=0.85, erken=False)
-vox = dry + studyo.yanki(vst, FS, BEAT, IR_PL, A.yanki_lu, A.gecikme_lu)
+YK = studyo.yanki(vst, FS, BEAT, IR_PL, A.yanki_lu, A.gecikme_lu); vox = dry + YK
 SH = studyo.son_heceler(Z)
 if A.pencere_olc and TZ is not None:                                         # 21 Aralık: atış penceresi ses bitmeden kapanmasın (en çok +0,6 sn)
     SH = [(a, min(max(b, TZ[i]['bit'] + 0.05), b + 0.6)) for i, (a, b) in enumerate(SH)]
 SH = [ab for i, ab in enumerate(SH) if satir_ayar(i, "atis", 1.0) > 0]       # --satir '#N:atis=0': o satırda atış yok (uzatılmış alçak
                                                                              # ünlünün yankısı arada kalın bir uğultu bırakıyordu)
-vox = vox + studyo.wet_at(studyo.atislar(vst, FS, BEAT, SH, rampa=0.06 if A.pencere_olc else 0.02), np.stack([lead, lead]), A.atis_lu, FS)   # satır sonu yankı atışları
+AT = studyo.wet_at(studyo.atislar(vst, FS, BEAT, SH, rampa=0.06 if A.pencere_olc else 0.02), np.stack([lead, lead]), A.atis_lu, FS)   # satır sonu yankı atışları
+vox = vox + AT
+if os.environ.get("KATMAN"):                                                  # tanı: katmanlar ayrı (vox ile aynı ölçek için _katman_olcek.txt)
+    for ad_, k_ in (("kuru", np.stack([lead, lead])), ("cift", dry - np.stack([lead, lead])), ("yanki", YK), ("atis", AT)):
+        sf.write(os.path.join(A.tmp, f"{A.ad}_k_{ad_}.wav"), np.asarray(k_, dtype=np.float32).T, FS)
 
 # ---------- 6. Altyapı: uretim.py'nin gerçek enstrümanlı altyapısı, senin tonunda ----------
 bw = A.altyapi or os.path.join(A.tmp, "orijinal_altyapi.wav" if TON == 0 else f"altyapi_ton{TON:+d}.wav")
@@ -792,6 +806,7 @@ back = studyo.oyuk(back, lead, FS, A.oyuk)   # ses varken altyapının ortasınd
 meter = pyln.Meter(FS)
 lb = meter.integrated_loudness(back.T); lv = meter.integrated_loudness(vox.T)
 vox = vox * 10 ** ((lb + 2.5 + A.vokal_db - lv) / 20)   # +2,5 LU: uretim.py'deki rehber vokal dengesiyle aynı (VOKAL_DB)
+if os.environ.get("KATMAN"): open(os.path.join(A.tmp, f"{A.ad}_katman_olcek.txt"), "w").write(f"{(lb + 2.5 + A.vokal_db - lv):.3f}\n")
 mix = back + vox
 lm = meter.integrated_loudness(mix.T)
 mix = (mix * 10 ** ((-14 - lm) / 20)).astype(np.float32)                       # önce -14 LUFS, limitleyici yalnız -1 dBFS üstünü tutar

@@ -472,7 +472,9 @@ def zaman_bul(x, ses, satirlar, fs, koru_ses=False):
     uzar; nefes tizde kaldığı için girmez.
     21 Aralık: kalın seste uzun tutulan "i"de h 0,5'in altında kalıyordu (nefes_kis'teki sorunun aynısı); satır sonu
     ünlünün ortasında sayılıyor, uzatılan "gibiii" kuyruk diye kısılıyordu. Son "Bi' utanmasam"da kısık söylenen "Bi'"
-    de satır öncesi boşluk sanılıp zarfla kısılıyordu."""
+    de satır öncesi boşluk sanılıp zarfla kısılıyordu.
+    21 Aralık (4): koru_ses ile sönüm (satır sonundan sonra seviyenin sürdüğü yer) perdesiz ve tiz iki çerçevede durur.
+    Satırın hemen ardından alınan nefes sönüm sayılıyor, boşluk daralıyor, zarf nefese ulaşamıyordu."""
     F = ozellik(x, fs); t, e, h, c = F['t'], F['e'], F['h'], F['c']
     sm = np.asarray(ses)[np.clip((t * fs).astype(int), 0, len(ses) - 1)]
     T = []
@@ -518,11 +520,28 @@ def zaman_bul(x, ses, satirlar, fs, koru_ses=False):
                 k += 1
         bit = max(bit, min(le - 0.2, son_sinir))
         k = np.searchsorted(t, bit); kmax = np.searchsorted(t, min(bit + 0.3, son_sinir))
-        while k < kmax and e[k] > ref - 28: k += 1
+        while k < kmax and e[k] > ref - 28:
+            if koru_ses and k + 1 < len(t) and h[k] < 0.35 and h[k + 1] < 0.35 and c[k] > 2000 and c[k + 1] > 2000:
+                break                                                         # 21 Aralık (4): nefes sönüm sayılmaz
+            k += 1
         T[i].update(bit=float(bit), sonum=float(min(t[k] if k < len(t) else bit, son_sinir)))
     return T
 
 def _rc(u): return 0.5 - 0.5 * np.cos(np.pi * np.clip(u, 0, 1))
+
+def sus_kazanc(n, fs, araliklar):
+    """Elle verilen aralıkların kazancı (doğrusal, (n,)). araliklar: [(a, b, rampa, dB)]; aralık içinde dB kadar kısılır,
+    kenarlar dB alanında yükseltilmiş kosinüs ('rampa' sn, aralığın içinde). 21 Aralık (4): kullanıcının işaretlediği
+    nefes ve yutkunmalar satır penceresinin içinde kalıyordu; kompresör onları sesin birkaç dB altına çekmişti. Zincirden
+    sonra uygulanır: kompresör geri açamaz. Uzun rampa, uzatılan satır sonunu sönümlemek için (kompresör sönümü düzlüyordu)."""
+    gdb = np.zeros(n); tt = np.arange(n) / fs
+    for a, b, r, d in araliklar:
+        i0, i1 = max(int(a * fs), 0), min(int(b * fs), n)
+        if i1 <= i0: continue
+        u = tt[i0:i1]; w = np.ones(i1 - i0)
+        if r > 0: w = np.minimum(np.minimum(w, _rc((u - a) / r)), _rc((b - u) / r))
+        gdb[i0:i1] = np.minimum(gdb[i0:i1], -d * w)
+    return 10 ** (gdb / 20)
 
 def nefes_zarfi(T, n, fs, G=24.0, G_uzun=40.0, uzun=1.2, tf_cik=0.12, tf_gir=0.05, tf_cik_uzun=0.25):
     """Satır arası kazanç (doğrusal, (n,)) ve her boşluğun tam kısılmış düzlüğü [(a, b) ya da None]. Boşluk: önceki satırın
