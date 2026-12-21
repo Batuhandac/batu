@@ -798,6 +798,21 @@ Kullanıcı şunları söyledi:
 
 **Sonuç.** Teslim kontrolünün 14 maddesi geçti. Ani düşüş/yükselme listesi bir öncekiyle aynı; yeni çıkanlar ünlüden ünsüze doğal geçişler. Tiz geçişler (dakikada) bir öncekinden az.
 
+## 6v. 21 Aralık (4): nefesler, yutkunma, uzatma yeniden, "silemedim" boşluğu, 2. nakarat öncesi es
+
+Kullanıcı dakika dakika liste verdi: satır öncesi nefesler (yedi yer), bir yutkunma, "u-utanmasam" diye çift giren iki satır başı, uzatmada hâlâ titreme, "Ben silemedim / canım yanıyor" arasında yanlış es.
+
+**Neden duyuluyordu.** Katman katman döküm (`KATMAN=1`: kuru vokal, çift ses, yankı, atış ayrı dosyalara) nefesin kuru vokalde olduğunu gösterdi; yankı ve çift ses kaynağı değil. Sıkıştırma ham kayıtta nefesle ses arasındaki büyük farkı birkaç desibele indiriyordu. Nefesler ayrıca satırın korunan bölgesinin içinde kalıyordu: satır sonu sönüm döngüsü, sesin hemen ardından gelen nefesi sönüm sayıyordu; kısa boşluklarda da nefes zarfı devreye giremiyordu. "u-u" girişleri, "U"nun hemen önündeki sesli nefesti.
+
+**Ne yapıldı.**
+- Satır sonu sönüm döngüsü artık iki ardışık nefes karesinde duruyor (perdesiz, tizi yüksek) (`studyo.zaman_bul`).
+- Yeni `--sus 'a-b[:rampa[:dB]];...'` anahtarı (`studyo.sus_kazanc`): elle verilen aralıklar zincirden sonra, kenarları yumuşak olarak kısılıyor. Kayıttaki gerçek çift seslere de aynı kazanç uygulanıyor. Aralıklar ham kayıtta tek tek ölçüldü; her birinin sonu, sonraki satırın ilk ünsüzünden önce bitiyor.
+- "Ben silemedim, canım yanıyor hâlâ": kayıttaki sessiz boşluk kısaltıldı, satırın sonraki kısmı öne alındı, çıkan süre satırın sonuna eklendi; satırın dışında hiçbir şey değişmedi (`muzik4/kod/kaydir.py`, depo dışında).
+- Uzatma: önceki sürümde ünlünün içindeki küçük bir çukur ve parça eklerindeki perde sıçramaları titreme olarak duyuluyordu. Sıkıştırıcı da sondaki sönümü geri yükseltiyordu. Yeni uzatma aynı kaydın ünlülerinden alınan zarfla yeniden sentezleniyor (WORLD): perde tek bir yumuşak eğriyle notaya iniyor, düzey düz, gürültü oranı kaydın kendi ünlülerine eşit. Sönüm zincirden sonra `--sus` ile veriliyor (`muzik4/kod/uzat_world.py`, depo dışında). Bu kısım yapay sentez; dağıtıcı sorarsa doğru beyan edilecek.
+- 2. nakarat öncesi: kullanıcının sorusuna B seçeneği hazırlandı. 1. nakarattan önceki müzik duruşu altyapının kendisinden alınıp 2. nakarattan önceye kondu.
+
+**Sonuç.** Teslim kontrolünün 14 maddesi geçti. Vokal kanalında her nefes noktası, ardından gelen sesin 23–33 dB altına indi (önce aynı düzeydeydi). Yutkunma da 5 dB kadar daha kısıldı ve çevresinin altında kaldı. Satır başlarının ilk ünsüzleri değişmedi. Konuşma tanıma "silemedim canım yanıyor hala"yı tek parça, iki "Utanmasam"ı tek "U" ile okuyor. Uzatmada perde düzgün iniyor, düzey çukursuz, sönüm geri yükselmiyor.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
