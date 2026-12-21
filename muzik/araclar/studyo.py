@@ -467,8 +467,12 @@ def zaman_bul(x, ses, satirlar, fs, koru_ses=False):
     (şarkı zamanında), ses: perde maskesi (0-1). Sesli çerçeve: maske >0,5, h>0,5, ağırlık merkezi <3 kHz, satırın 20 dB
     altından yüksek. Ötümsüz ünsüzle başlayan satırda (s, ş, ç, h, k, t, p ...) baş geriye doğru korunur.
     koru_ses: satır sonu, sesli sonun hemen ardından kesintisiz süren (en çok 30 ms ara) gevşek sesliye (h>0,35, ağırlık
-    merkezi <2,6 kHz) kadar uzar. 21 Aralık: kalın seste uzun tutulan "i"de h 0,5'in altında kalıyordu (nefes_kis'teki
-    sorunun aynısı); satır sonu ünlünün ortasında sayılıyor, uzatılan "gibiii" kuyruk diye kısılıyordu."""
+    merkezi <2,6 kHz) kadar uzar; satır başı da geriye doğru, en çok 0,2 sn'lik ötümsüz ünsüz köprüsüyle, satır
+    seviyesine yakın (en çok 12 dB altı) gevşek sesliye (h>0,3, ağırlık merkezi <2 kHz, en az iki ardışık çerçeve) kadar
+    uzar; nefes tizde kaldığı için girmez.
+    21 Aralık: kalın seste uzun tutulan "i"de h 0,5'in altında kalıyordu (nefes_kis'teki sorunun aynısı); satır sonu
+    ünlünün ortasında sayılıyor, uzatılan "gibiii" kuyruk diye kısılıyordu. Son "Bi' utanmasam"da kısık söylenen "Bi'"
+    de satır öncesi boşluk sanılıp zarfla kısılıyordu."""
     F = ozellik(x, fs); t, e, h, c = F['t'], F['e'], F['h'], F['c']
     sm = np.asarray(ses)[np.clip((t * fs).astype(int), 0, len(ses) - 1)]
     T = []
@@ -482,6 +486,14 @@ def zaman_bul(x, ses, satirlar, fs, koru_ses=False):
             if (v[k:k + 4].sum() >= (4 if erken else 3)) and v[k] and (not erken or (h[k:k + 4] > 0.6).sum() >= 3):
                 ko = k; break
         if ko is None: ko = int(np.searchsorted(t, ls))
+        if koru_ses:                                                          # kısık/kalın satır başı ("Bi' u-tan..."): geriye doğru
+            vb = (sm > 0.5) & (h > 0.3) & (c < 2000) & (e > ref - 12)         # gevşek sesli, ötümsüz ünsüz köprüsü en çok 0,2 sn
+            kmin = int(np.searchsorted(t, max(ls - 0.15, t[ko] - 0.6)))
+            k, ilk = ko - 1, ko
+            while k >= max(kmin, 1) and t[ilk] - t[k] <= 0.2:
+                if vb[k] and vb[k - 1]: ilk = k - 1; k -= 2
+                else: k -= 1
+            ko = ilk
         on = t[ko] - 0.015
         bas_harf = txt.lstrip('"\'').lower()[:1]
         if bas_harf in KORU:
