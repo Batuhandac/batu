@@ -813,6 +813,19 @@ Kullanıcı dakika dakika liste verdi: satır öncesi nefesler (yedi yer), bir y
 
 **Sonuç.** Teslim kontrolünün 14 maddesi geçti. Vokal kanalında her nefes noktası, ardından gelen sesin 23–33 dB altına indi (önce aynı düzeydeydi). Yutkunma da 5 dB kadar daha kısıldı ve çevresinin altında kaldı. Satır başlarının ilk ünsüzleri değişmedi. Konuşma tanıma "silemedim canım yanıyor hala"yı tek parça, iki "Utanmasam"ı tek "U" ile okuyor. Uzatmada perde düzgün iniyor, düzey çukursuz, sönüm geri yükselmiyor.
 
+## 6w. 21 Aralık (5): imza ezgisi ve zengin eşlik
+
+Kullanıcı BLOK3 ve Poizi şarkılarında girişte bir enstrümanın kendi ezgisini çaldığını, bizimkinin "basic bi beat" kaldığını söyledi. İstek: "aha bu o şarkı" dedirten, prodüksiyonlu bir eşlik.
+
+**Ölçü.** Referansların eşlik kanalında (htdemucs, AudioSet etiketleri) BLOK3 ve Poizi'de telli çalgı (gitar), "Çok Güzel Gülüyorsun"da keman, Çakal'da org ve piyano öne çıkıyor. Vokal varken eşlikte öne çıkan bir ezgi neredeyse hiç yok. Buna göre imza ezgi vokalin olmadığı yerlerde çalıyor; nakarattaki zenginlik yaylılardan ve uzun karşı ezgiden geliyor.
+
+**Ne yapıldı** (`hype.py`, `IMZA=1`; ayrıntı `araclar/imza.py`):
+- İmza ezgisi: çelik telli gitar, çift kayıt (sağ ve sol). Her ölçüde akorun seslerinden 3-3-2 ritminde yükselip basamakla iniyor, tepe notaya alttan kayarak giriyor. Re7'de Hicaz dönüşüyle Sol'e çözülüyor. Girişte tek başına çalıyor ve telefon süzgecinden geçmiyor. Arada, iki nakarat sonrasında ve kapanışta dönüyor.
+- Yaylı grubu (keman, viyola, çello; VSCO-2, CC0): ön nakarat, nakaratlar, köprü. Solo keman: 2. ve son nakaratta uzun notalı karşı ezgi, 2. nakarat sonrasında imzanın tepe notaları, köprüde seyrek bir çizgi. Arp: köprüde arpej. Glockenspiel: arada ve 2. nakarat sonrasında imzanın ilk notaları, 2. kıtada imzanın ilk hücresi, nakarat başlarında tek vuruş. Giriş ve kapanışta hafif plak dokusu.
+- Eski riff, zil riff'i ve GM yaylıları bu düzende çıktı.
+
+**Sonuç.** Anahtar verilmeden kurulan altyapı eskisiyle birebir aynı (örnek örnek karşılaştırıldı). Yeni düzende bölüm yükseklikleri eskisine 1 dB yakın kaldı. Teslim kontrolünün 14 maddesi geçti. Kullanıcının kulağı bekleniyor.
+
 ## 7. Yeniden çalıştırmak için
 
 ```
