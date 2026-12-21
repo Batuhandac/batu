@@ -105,6 +105,10 @@ KANCA = os.environ.get("KANCA", "") if IMZA else ""
 # 21 Aralık (7c): "Game of Thrones / dizi girişi gibi, TR ilk 50 hit değil": KANCA_STIL=pop (varsayılan) kancayı naylon gitar
 # riff'i olarak çalar, girişte davul ve 808 vardır, yaylı yoktur. KANCA_STIL=orkestra eski katmanlı yaylı kancası.
 KANCA_STIL = os.environ.get("KANCA_STIL", "flut") if KANCA else ""
+# 21 Aralık (7e): "tüm çalgılar aynı anda başlayınca ayırt etmesi zorlaşıyor; girişte 'a evet o şarkı' denmeli". KADEME=1 (flut'ta
+# varsayılan): giriş kademeli kurulur. 1.-2. ölçü yalnız flüt kancası ve alçak pad; 3. ölçüde yaylılar, Rhodes, hi-hat ve el
+# çırpma; 4. ölçüde yarım zaman davul ve 808. KADEME=0 eski flüt girişi (hepsi birlikte).
+KADEME = KANCA_STIL == "flut" and os.environ.get("KADEME", "1") == "1"
 # 21 Aralık (7d): "yan flüt gibi bi şey; gitar hâlâ irite ediyo; yaylıları da şarkının içinde gerektiği kadar duyalım".
 # KANCA_STIL=flut (varsayılan): kancayı iki flüt çalar (vibratolu + düz, VSCO-2), girişte gitar yok, altta yaylı akorları,
 # pop girişinin davulu ve 808'i; nakarat sonralarında çelik gitar imzası yerine flüt kancası; yaylılar 1. nakaratta da duyulur.
@@ -548,11 +552,16 @@ if IMZA:
                 KANCA_G.append((b + rng_k.normal(0, 0.006), 1.8, r, 70 + int(rng_k.integers(-4, 5)), False))
         # Davul: ilk iki ölçü sekizlik hi-hat ve 2-4'te hafif el şıklatma; son iki ölçü kıtanın yarım zamanı ve 808
         _b0, _n = SEC["intro"][0], SEC["intro"][1]
-        for i in range(_n - 2):
+        for i in (range(_n - 2) if not KADEME else [_n - 2]):
             b = _b0 + 4 * i
             for k in range(8): hh(b + 0.5 * k, 0.55 if k % 2 == 0 else 0.42)
             put("clap", CLP, b + 1, 0.38); put("clap", CLP, b + 3, 0.42)
-        davul("intro", "yarim", bars=[_n - 2, _n - 1]); bas("intro", "yarim", bars=[_n - 2, _n - 1])
+        _yb = [_n - 2, _n - 1] if not KADEME else [_n - 1]
+        davul("intro", "yarim", bars=_yb); bas("intro", "yarim", bars=_yb)
+    if KADEME:     # 21 Aralık (7e): ilk iki ölçüde flüt yalnız (altında yalnız pad): yaylı ve Rhodes 3. ölçüde girer
+        _k0, _k1 = SEC["intro"][0], SEC["intro"][0] + 4 * (SEC["intro"][1] - 2)
+        YAY[:] = [e for e in YAY if not (_k0 <= e[1] < _k1 - 0.1)]
+        EV["rhodes"][:] = [e for e in EV["rhodes"] if not (_k0 - 0.1 <= e[0] < _k1 - 0.1)]
     EV["piyano2"], EV["shaker"], EV["tef"] = [], [], []
     for nm, bars in (("chorus2", range(4, 8)), ("chorus3", None)):       # piyano: nakaratın üst sesinde seyrek akor
         for i, (b, ch) in enumerate(chords_of(nm)):
