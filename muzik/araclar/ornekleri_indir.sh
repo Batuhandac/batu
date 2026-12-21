@@ -28,10 +28,23 @@ for z in trap.zip 808w.zip; do python3 -c "import zipfile,sys; zipfile.ZipFile(s
 get "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SF2-20190719.7z" pad_bowed.7z
 python3 -c "import py7zr,sys; py7zr.SevenZipFile(sys.argv[1]).extractall('x')" pad_bowed.7z
 [ -d x/jRhodes3d ] || git clone -q --depth 1 https://github.com/sfzinstruments/jlearman.jRhodes3d x/jRhodes3d
+# 21 Aralık (5): IMZA=1 düzeni için VSCO-2 Community Edition (Versilian Studios, CC0): yalnız kullanılan yedi çalgı çıkarılır
+get "https://s3.amazonaws.com/VersilianStudios/VSCO-2.1-XRNI-20170216.zip" vsco.zip
+python3 - <<'EOP'
+import zipfile, io, os
+z = zipfile.ZipFile("vsco.zip")
+for ad in ("SViolinVib", "ViolinEnsSusVib", "ViolaEnsSusVib", "CelloEnsSusVib", "Harp", "Glockenspiel", "SViolinPizz"):
+    x = zipfile.ZipFile(io.BytesIO(z.read(ad + ".xrni")))
+    for n in x.namelist():
+        h = os.path.normpath(os.path.join("x/vsco", ad, n))
+        if n.endswith("/") or not h.startswith("x/vsco/"): continue
+        os.makedirs(os.path.dirname(h), exist_ok=True); open(h, "wb").write(x.read(n))
+EOP
 cat <<EOT
 hype.py için:
   DAVUL_ORNEK="$PWD/x/musicradar-trap-samples/Drum_Hits"
   ORNEK_808="$PWD/x/musicradar-808-weight-samples/Type D/808W_OneShot_D-01.wav" SURUS_808=1.8
   PAD_SF2="$(find "$PWD/x" -name 'SynthPadBowed*.sf2' | head -1)"
   RHODES="$PWD/x/jRhodes3d/jRhodes3d-mono"   INTRO_LP=2400 INTRO_HP=120
+  IMZA=1 VSCO="$PWD/x/vsco"     (21 Aralık: imza ezgisi ve zengin eşlik)
 EOT

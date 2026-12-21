@@ -96,6 +96,8 @@ def put(stem, sig, beat, g=1.0): ekle(stem, sig, smp(beat), g)
 def put_sn(stem, sig, sn, g=1.0): ekle(stem, sig, int(sn * FS), g)
 EV = {k: [] for k in ("nylon", "pizz", "yayli", "piyano", "klarnet", "koro", "elcirp", "elcirp2", "rhodes")}
 RHODES = os.environ.get("RHODES")      # 19 Aralık: jRhodes3d-mono klasörü (Jeff Learman; müzikte kullanımı CC0, örneklerin kendisi CC BY 4.0; depoda yok)
+# 21 Aralık (5): IMZA=1 → girişte imza ezgisi ve zengin eşlik (imza.py; VSCO=<VSCO-2 klasörü>). Verilmezse eski düzen birebir aynı.
+IMZA = os.environ.get("IMZA") == "1"
 def note(tr, b, d, m, v, jit=0.01):
     b = b + rng.normal(0, jit) if jit else b
     EV[tr].append((max(b, 0), d, int(m), int(np.clip(v + rng.integers(-6, 7), 1, 127))))
@@ -352,7 +354,8 @@ if RHODES: rhodes_akor("acilis", 56); rhodes_akor("verse1", 48); rhodes_akor("ve
 # tanim.json'da "intro" (açılıştan önce) ve "ara" (açılışla kıta 1 arasında) bölümleri varsa: giriş gitar, pad ve Rhodes;
 # ara aynı eşlik ve imza riff'inin son iki ölçüsü (Mi♭ ve Re7 üstünde iner, kıtanın Sol minörüne çözülür). Süzgeç arada açılır.
 if "intro" in SEC:
-    naylon("intro", "parmak", 60); pad_bolum("intro", 1200, 0.8)
+    if not IMZA: naylon("intro", "parmak", 60)          # IMZA: girişte imza gitarı tek başına
+    pad_bolum("intro", 1200, 0.8)
     if RHODES: rhodes_akor("intro", 52)
 if "ara" in SEC:
     naylon("ara", "parmak", 62); pad_bolum("ara", 1400, 0.85); riff(SEC["ara"][0] - 8, olculer=(2, 3), v=74, saz_g=0.35)
@@ -414,6 +417,43 @@ if os.environ.get("SON", "cal") == "arama":        # öneri: şarkı başladığ
 else:                                             # tuşa basar, telefon çalar
     put_sn("tel", SS.dokunma(FS, rng), _t_son + 0.55, 1.0)
     put_sn("tel", SS.calma(FS, 1), _t_son + 1.0, 0.55)
+
+# 21 Aralık (5): imza ezgisi ve zengin eşlik (ayrıntı ve gerekçe imza.py'nin başında). Eski riff, zil ve GM yaylıları çıkar;
+# imza gitarı girişte, arada, nakarat sonralarında ve kapanışta; yaylı grubu (VSCO) ön nakarat, nakarat, köprü; keman
+# 2. ve son nakaratta uzun karşı ezgi, 2. nakarat sonrasında imzanın tepe notaları; arp köprüde; glockenspiel süs.
+if IMZA:
+    import imza as IM
+    rng_i = np.random.default_rng(71)
+    EV["riff"].clear(); RIFF_SAZ.clear(); ZIL.clear(); EV["yayli"].clear()
+    IMZ, KEMAN, YAY, ARP, GLOCK = [], [], [], [], []
+    def imza_cal(name, bars=None, v=92):
+        for i, (b, ch) in enumerate(chords_of(name)):
+            if bars is not None and i not in bars: continue
+            for x, d, m, vv, kay in IM.hucre(ch, S.p, v):
+                IMZ.append((b + x + (rng_i.normal(0, 0.006) if x else 0.0), d * 0.97, m, int(np.clip(vv + rng_i.integers(-5, 6), 1, 127)), kay))
+    imza_cal("intro", v=98); imza_cal("ara", v=94); imza_cal("post1", v=88); imza_cal("post2", v=96); imza_cal("tag", bars=[0, 1], v=90)
+    def karsi(name, v, liste, oktav=0):
+        for x, d, nt in liste: KEMAN.append((SEC[name][0] + x, d, S.p(nt) + 12 * oktav, v))
+    karsi("chorus2", 66, IM.KARSI); karsi("chorus3", 76, IM.KARSI); karsi("bridge", 58, IM.KOPRU)
+    for b, ch in chords_of("post2"):                     # 2. nakarat sonrası: keman imzanın tepe notasını bir oktav üstte tutar
+        _t = IM.hucre(ch, S.p)[2]; KEMAN.append((b + _t[0], 2.0, _t[2] + 12, 74))
+    def yay_akor(name, v=64, cello=True):
+        for b, ch in chords_of(name):
+            vc, va, vl = IM.SES[ch]
+            YAY.append(("vl", b, 3.95, [S.p(x) for x in vl], v)); YAY.append(("va", b, 3.95, [S.p(va)], v - 4))
+            if cello: YAY.append(("vc", b, 3.95, [S.p(vc)], v - 6))
+    for _nm, _v, _c in (("pre1", 56, False), ("pre2", 58, False), ("chorus1", 54, False), ("post1", 56, False),
+                        ("chorus2", 64, True), ("post2", 64, True), ("bridge", 58, True), ("chorus3", 72, True)): yay_akor(_nm, _v, _c)
+    for b, ch in chords_of("bridge"):                    # arp: köprüde sekizlik arpej
+        c = [S.p(x) for x in S.CH[ch]]; seq = [c[0], c[1] + 12, c[2] + 12, c[3] + 12, c[2] + 24, c[3] + 12, c[2] + 12, c[1] + 12]
+        for k in range(8): ARP.append((b + 0.5 * k, 1.0, seq[k], 62 if k % 2 == 0 else 50))
+    for nm in ("ara", "post2"):                          # glockenspiel: imzanın ilk üç notası bir oktav üstte
+        for b, ch in chords_of(nm):
+            for j, (x, d, m, vv, kay) in enumerate(IM.hucre(ch, S.p)):
+                if j < 3: GLOCK.append((b + x, d, m + 12, 66))
+    for i in (0, 4):                                     # kıta 2: imzanın Sol minör hücresi (eski zil riff'inin yeri)
+        for x, d, m, vv, kay in IM.hucre("Gm", S.p): GLOCK.append((SEC["verse2"][0] + 4 * i + x, d, m + 12, 46))
+    for nm in ("chorus1", "chorus2", "chorus3"): GLOCK.append((SEC[nm][0], 2.0, S.p("D6"), 78))
 
 # ---------- Çal ----------
 def render_events(events, sf2path, tag, program=0, gain="0.5"):
@@ -539,6 +579,24 @@ def parlat(x, oran=0.8, surus=6.0):
 stems["nylon"] = parlat(stems["nylon"])
 _rg = render_events(EV["riff"], P_NYLON, "riff", gain="0.6"); _rs = render_riff_saz()
 stems["riff"] = _rg / (np.max(np.abs(_rg)) + 1e-9) + 0.45 * _rs / (np.max(np.abs(_rs)) + 1e-9)      # naylon tel + saz tınısı tek ses gibi
+FILTRESIZ = set()
+if IMZA:
+    del stems["riff"], stems["zil"], stems["yayli"]
+    P_STEEL = sf2("FSS-SteelString*.sf2"); VSCO = os.environ["VSCO"]
+    _a = IM.gitar(IMZ, P_STEEL, TMP, "imza", FS, S.BPM, N)          # iki ayrı çalış (sağ ve sol): çift kayıt gitar genişliği
+    _b = IM.gitar([(b + rng_i.normal(0, 0.009), d, m, int(np.clip(v + rng_i.integers(-7, 8), 1, 127)), k) for b, d, m, v, k in IMZ], P_STEEL, TMP, "imza2", FS, S.BPM, N)
+    stems["imza"] = np.stack([_a + 0.3 * _b, 0.3 * _a + _b])
+    def _orn(ad): return IM.Ornekleyici(os.path.join(VSCO, ad), FS, os.path.join(TMP, f"kok_{ad}.json"))
+    stems["keman"] = IM.legato(KEMAN, _orn("SViolinVib"), FS, N, smp, SPB)
+    _yay = {t_: IM.tek([(b, d, m, v) for tt, b, d, ms, v in YAY if tt == t_ for m in ms], _orn(o_), FS, N, smp, SPB, birak=0.45)
+            for t_, o_ in (("vl", "ViolinEnsSusVib"), ("va", "ViolaEnsSusVib"), ("vc", "CelloEnsSusVib"))}
+    stems["yaylilar"] = np.stack([_yay["vl"] + 0.55 * _yay["va"] + 0.8 * _yay["vc"], 0.55 * _yay["vl"] + _yay["va"] + 0.8 * _yay["vc"]])   # kemanlar solda, viyolalar sağda
+    stems["arp"] = IM.tek(ARP, _orn("Harp"), FS, N, smp, SPB, dogal=True)
+    stems["glock"] = IM.tek(GLOCK, _orn("Glockenspiel"), FS, N, smp, SPB, dogal=True)
+    _pk = IM.plak(FS, N, np.random.default_rng(72)); _pz = np.zeros(N)            # plak dokusu: giriş ve kapanış
+    _i1, _i2 = smp(SEC["acilis"][0]), smp(SEC["ara"][0] + 8); _pz[:_i1] = 1.0; _pz[_i1:_i2] = np.linspace(1, 0, _i2 - _i1)
+    _pz[smp(SEC["tag"][0]):] = 1.0; stems["plak"] = _pk * _pz
+    FILTRESIZ = {"imza", "glock", "plak"}                 # girişin telefon süzgecinden ve kapanış süzgecinden geçmez: imza net kalır
 
 # ---------- Susmalar, sidechain ----------
 def mute_env(windows, fade=0.012):
@@ -549,7 +607,7 @@ def mute_env(windows, fade=0.012):
     return e
 E_FULL, E_DRUM = mute_env(STOPS_FULL), mute_env(STOPS_FULL + STOPS_DRUM)
 DAVUL = ("kick", "snare", "clap", "elcirp", "hat", "bas808")
-SERBEST = ("fx", "tel")
+SERBEST = ("fx", "tel", "plak")
 for k in stems:
     if k in SERBEST: continue
     stems[k] = stems[k] * (E_DRUM if k in DAVUL else E_FULL)
@@ -558,11 +616,14 @@ duck = np.ones(N); idx = np.flatnonzero(np.diff(kenv.astype(int)) == 1)
 dl = int(0.24 * FS); dshape = 1 - 0.9 * np.exp(-np.arange(dl) / (0.05 * FS))
 for i in idx: duck[i:i + dl] = np.minimum(duck[i:i + dl], dshape[:len(duck[i:i + dl])])
 stems["bas808"] *= duck                       # kick anında alt bölge kick'in (hitlerde kick, bastan 19 dB önde; bizde 4-7 dB idi)
-for k in ("pad", "pizz", "yayli", "koro", "rhodes"): stems[k] = stems[k] * (0.8 + 0.2 * duck)
+for k in ("pad", "pizz", "yayli", "koro", "rhodes", "yaylilar", "keman"):
+    if k in stems: stems[k] = stems[k] * (0.8 + 0.2 * duck)
 # 18 Aralık (4): gitar vuruşları kick'le aynı ana düşüyor; eşlik kick'ten hemen sonra 1,5–3 dB yüksek ölçüldü (hitlerde 0). Gitar da biraz kısılır.
 _dg = np.ones(N); _dlg = int(0.4 * FS); _dsg = 1 - 0.9 * np.exp(-np.arange(_dlg) / (0.09 * FS))      # gitarın kısması daha uzun: tel 0,3 sn'de zaten 4 dB sönüyor
 for i in idx: _dg[i:i + _dlg] = np.minimum(_dg[i:i + _dlg], _dsg[:len(_dg[i:i + _dlg])])
-for k in ("nylon", "riff"): stems[k] = stems[k] * (0.4 + 0.6 * _dg)
+for k in ("nylon", "riff"):
+    if k in stems: stems[k] = stems[k] * (0.4 + 0.6 * _dg)
+if "imza" in stems: stems["imza"] = stems["imza"] * (0.7 + 0.3 * _dg)
 
 # ---------- Kanal işlemleri ----------
 def proc(y, board):
@@ -588,6 +649,13 @@ CH = {   # zincir, pan, yankı gönderimi
     "rhodes": (Pedalboard([HighpassFilter(90), PeakFilter(300, -2.0, 0.9), Compressor(-20, 2, 10, 150), Chorus(rate_hz=0.5, depth=0.12, mix=0.35)]), 0.2, 0.22),
     "klarnet": (Pedalboard([HighpassFilter(200), PeakFilter(1500, 1.5, 1), Compressor(-18, 2.5, 10, 120)]), 0.25, 0.3),
     "zil": (Pedalboard([HighpassFilter(400), Delay(delay_seconds=SPB * 0.75, feedback=0.25, mix=0.25)]), -0.4, 0.25),
+    # 21 Aralık (5), IMZA: imza gitarı (çift kayıt, kendi gecikmesi), keman, yaylı grubu, arp, glockenspiel, plak dokusu
+    "imza": (Pedalboard([HighpassFilter(140), PeakFilter(260, -2.5, 0.8), PeakFilter(2800, 2.0, 0.9), HighShelfFilter(8000, 1.5), Compressor(-18, 3, 5, 120), Delay(delay_seconds=SPB * 0.75, feedback=0.22, mix=0.12)]), None, 0.22),
+    "keman": (Pedalboard([HighpassFilter(250), PeakFilter(1100, -1.5, 1.0), HighShelfFilter(7000, -1.0), Compressor(-20, 2, 20, 200)]), 0.25, 0.4),
+    "yaylilar": (Pedalboard([HighpassFilter(110), PeakFilter(400, -2.0, 0.8), Compressor(-22, 2, 30, 250)]), None, 0.35),
+    "arp": (Pedalboard([HighpassFilter(150)]), -0.35, 0.3),
+    "glock": (Pedalboard([HighpassFilter(500), Delay(delay_seconds=SPB * 0.75, feedback=0.25, mix=0.2)]), 0.4, 0.3),
+    "plak": (Pedalboard([HighpassFilter(800)]), 0.0, 0.0),
 }
 # 18 Aralık (3): hitlerde davul altyapının baskın kanalı (toplamın 1,8 LU altı; bas 6,0, eşlik 7,8 altı). Bizde davul 4-8 LU altta, bas en üstteydi.
 # Davul artık tepe değerine göre ayarlanır (TEPE, dB): kısa bir vuruşun LUFS'u düşük çıkar; LUFS'a göre açınca kick'in tepesi +13 dB'ye
@@ -596,7 +664,8 @@ CH = {   # zincir, pan, yankı gönderimi
 TEPE = {"kick": 4.2, "snare": 3.2, "clap": -3.0, "elcirp": 0.5, "hat": -9.9}
 LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0,
          "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
-         "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0}
+         "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0,
+         "imza": -21.0, "keman": -27.0, "yaylilar": -25.5, "arp": -27.0, "glock": -29.0, "plak": -40.0}
 for _k in list(TEPE):
     if os.environ.get("TEPE_" + _k): TEPE[_k] = float(os.environ["TEPE_" + _k])
 for _k in list(LEVEL):                       # deneme sırasında tek tek oynatmak için: SEV_kick=-9 gibi
@@ -611,7 +680,11 @@ DYN = {
     "nylon": {"verse1": -2.5, "verse2": -2.0, "chorus1": 1.0, "chorus2": 0.5, "chorus3": -2.5},
     "pizz": {"chorus2": 0.0, "chorus3": -3.5},
     "yayli": {"chorus3": -5.5}, "saz": {"chorus3": -3.5},
+    "imza": {"intro": 2.5, "ara": 0.0, "post1": -1.0, "post2": 0.0, "tag": 1.0},
+    "yaylilar": {"pre1": -3.0, "pre2": -3.0, "chorus1": -3.0, "post1": -2.0, "chorus2": 0.0, "post2": 0.0, "bridge": 0.0, "chorus3": 1.0},
+    "keman": {"bridge": -2.0, "chorus2": 0.0, "post2": 0.5, "chorus3": 1.0},
 }
+if IMZA: DYN["rhodes"] = {"intro": -4.0}                 # girişte imza gitarı öne
 def dyn_env(table, ramp=0.06):
     e = np.ones(N)
     for name, db in table.items():
@@ -629,7 +702,7 @@ def wet_at(wet, dry, lu):
     lw, ld = meter.integrated_loudness(wet.T), meter.integrated_loudness(dry.T)
     return wet * 10 ** ((ld - lu - lw) / 20) if np.isfinite(lw) and np.isfinite(ld) else wet
 
-bus = np.zeros((2, N)); send = np.zeros((2, N)); grup = {"drums": np.zeros((2, N)), "bass": np.zeros((2, N)), "other": np.zeros((2, N))}
+bus = np.zeros((2, N)); send = np.zeros((2, N)); bus_f = np.zeros((2, N)); send_f = np.zeros((2, N)); grup = {"drums": np.zeros((2, N)), "bass": np.zeros((2, N)), "other": np.zeros((2, N))}
 SUS_Z = np.ones(N)                                   # davul ve 808 duruşları: 6 ms'de kapanır, 2 ms'de açılır
 for _a, _b in SUS:
     i0_, i1_ = smp(_a), smp(_b); k0_, k1_ = int(0.006 * FS), int(0.002 * FS)
@@ -654,8 +727,10 @@ for k, y in stems.items():
         m_, s_ = (st[0] + st[1]) / 2, (st[0] - st[1]) / 2 * GENIS[k]; st = np.stack([m_ + s_, m_ - s_])
     g_ = "drums" if k in ("kick", "snare", "clap", "elcirp", "hat") else "bass" if k == "bas808" else "other"
     if g_ != "other": st = st * SUS_Z[None, :]
-    if g_ != "drums": bus += st
-    send += st * rs; grup[g_] += st
+    if k in FILTRESIZ: bus_f += st; send_f += st * rs; grup[g_] += st
+    else:
+        if g_ != "drums": bus += st
+        send += st * rs; grup[g_] += st
     if os.environ.get("KANAL"): grup["k_" + k] = st
 if DAVUL_KIRP > 0:                                   # tepeyi keser, ortalamaya dokunmaz: denge aynı kalır, davul daha sıkı duyulur
     d_ = grup["drums"]; c_ = np.abs(d_).max() * 10 ** (-DAVUL_KIRP / 20); z_ = 0.6 * c_; a_ = np.abs(d_)
@@ -677,6 +752,7 @@ for k in range(t0, N, blk):                    # süzgeç durumu bloktan bloğa 
     bus[:, k:k + blk], zi = sosfilt(butter(2, fc, "lp", fs=FS, output="sos"), bus[:, k:k + blk], axis=-1, zi=zi)
 j1 = smp(BRIDGE_DUR); j0 = j1 - int(0.7 * FS)
 for c in range(2): bus[c, j0:j1] = SS.bant_durdur(bus[c, j0:j1], FS, 0.7)
+if FILTRESIZ: bus += bus_f + wet_at(rev(send_f.astype(np.float32), FS), bus_f, 14)     # imza katmanları süzgeçlerden sonra
 
 def limit(x, lufs=None, tavan_db=-1.0):
     """Yumuşak kırpma (4 kat örneklemede): tepeyi anında keser, sınırlayıcı gibi arkasından miksi kısmaz (pompalamaz)."""

@@ -1,0 +1,193 @@
+"""İmza ezgisi ve zengin eşlik katmanları (21 Aralık (5)).
+
+Kullanıcının geri bildirimi: BLOK3 "Sebebi Yar", "Çok Güzel Gülüyorsun", Poizi "Perde" gibi şarkılarda girişte bir enstrüman
+kendi ezgisini çalıyor, şarkı onunla tanınıyor; bizimki "basic bi beat" kalıyor. İstenen: girişte "aha bu o şarkı" dedirten
+bir imza ezgi ve zengin, prodüksiyonlu bir eşlik.
+
+Ölçü (htdemucs eşlik kanalı, AudioSet etiketleri): BLOK3 ve Poizi'de eşliği çoğunlukla telli çalgı (gitar, "plucked string")
+taşıyor, "Çok Güzel Gülüyorsun"da keman, Çakal'da org ve piyano. Aynı referanslarda vokal varken eşlikte öne çıkan bir ezgi
+yok denecek kadar az (üst ezgi payı ortanca 0,005): imza ezgi vokalin olmadığı yerlerde çalar (giriş, ara, nakarat sonrası,
+kapanış); nakaratta zenginlik yaylılardan, kemanın uzun karşı ezgisinden ve küçük süslerden gelir.
+
+İmza ezgi bizim: her ölçüde akorun seslerinden 3-3-2 ritminde yükselip basamakla iner (Sol minör, akor başına bir hücre);
+Re7'de Hicaz dönüşü (Do-Re-Mi♭-Re-Do-La-Fa♯) Sol'e çözülür. Hiçbir şarkının ezgisi ya da döngüsü kopyalanmadı.
+
+Sesler: çelik telli gitar FreePats "FSS Steel-String" (GPL 3 + müzik istisnası); keman, keman/viyola/çello grupları, arp,
+glockenspiel Versilian Studios "VSCO-2" (CC0). Örnekler depoya konmaz.
+"""
+import os, re, glob, json, subprocess
+from fractions import Fraction
+import numpy as np, soundfile as sf, mido
+from scipy.signal import resample_poly
+
+# ---------- İmza ezgisi: akor başına bir ölçülük hücre (vuruş, süre, nota) ----------
+MOTIF = {
+    "Gm":  [(0, .75, "G4"), (.75, .75, "Bb4"), (1.5, 1.0, "D5"), (2.5, .5, "C5"), (3.0, .5, "Bb4"), (3.5, .5, "A4")],
+    "F":   [(0, .75, "A4"), (.75, .75, "C5"), (1.5, 1.0, "F5"), (2.5, .5, "Eb5"), (3.0, .5, "D5"), (3.5, .5, "C5")],
+    "Eb":  [(0, .75, "Bb4"), (.75, .75, "Eb5"), (1.5, 1.0, "G5"), (2.5, .5, "F5"), (3.0, .5, "Eb5"), (3.5, .5, "D5")],
+    "D7":  [(0, .5, "C5"), (.5, .25, "D5"), (.75, .75, "Eb5"), (1.5, .5, "D5"), (2.0, .5, "C5"), (2.5, .5, "A4"), (3.0, 1.0, "F#4")],
+    "Dm7": [(0, .75, "A4"), (.75, .75, "D5"), (1.5, 1.0, "F5"), (2.5, .5, "D5"), (3.0, .5, "C5"), (3.5, .5, "A4")],
+    "Cm":  [(0, .75, "G4"), (.75, .75, "C5"), (1.5, 1.0, "Eb5"), (2.5, .5, "D5"), (3.0, .5, "C5"), (3.5, .5, "Bb4")],
+}
+MOTIF["Ebmaj7"] = MOTIF["Eb"]
+VURGU = (1.0, 0.86, 1.04, 0.8, 0.76, 0.72, 0.8)      # 3-3-2: hücrenin 1. ve 3. notası vurgulu, tepe nota en güçlü
+DIZI = (7, 9, 10, 0, 2, 3, 5)                       # Sol minör perde sınıfları (kaymanın başladığı alt basamak için)
+
+def alt_basamak(m):
+    """Notanın dizideki bir alt basamağına uzaklık (yarım ses): tepe notaya alttan kayarak girilir."""
+    for k in (1, 2):
+        if (m - k) % 12 in DIZI: return k
+    return 2
+
+def hucre(ch, p, v=92, oktav=0):
+    """Akorun imza hücresi: [(x, süre, midi, hız, kayma_yarımses)]. p: nota adı → midi (sarki01.p)."""
+    out = []
+    for j, (x, d, nt) in enumerate(MOTIF[ch]):
+        m = p(nt) + 12 * oktav
+        kay = alt_basamak(m) if j == 2 and ch != "D7" else 0      # tepe notaya kayarak; Re7'de Hicaz dönüşü temiz kalır
+        out.append((x, d, m, int(np.clip(v * VURGU[j], 1, 127)), kay))
+    return out
+
+# Nakaratın keman karşı ezgisi (8 ölçü, Gm F Eb D7 ×2): uzun notalar, vokalin üstünde; (vuruş, süre, nota)
+KARSI = [(0, 2, "D6"), (2, 2, "Bb5"), (4, 2, "C6"), (6, 2, "A5"), (8, 2, "Bb5"), (10, 1.5, "G5"), (11.5, .5, "A5"),
+         (12, 2, "F#5"), (14, 1, "A5"), (15, 1, "C6"), (16, 3, "Bb5"), (19, .5, "A5"), (19.5, .5, "G5"), (20, 2, "A5"),
+         (22, 2, "F5"), (24, 2, "G5"), (26, 2, "Bb5"), (28, 2, "A5"), (30, 2, "F#5")]
+# Köprü (Cm Gm Abmaj7 D7): seyrek, alçak keman
+KOPRU = [(0, 3, "Eb5"), (3, 1, "D5"), (4, 4, "Bb4"), (8, 2, "C5"), (10, 2, "Eb5"), (12, 2, "D5"), (14, 2, "F#5")]
+# Yaylı grubu yerleşimi: (çello, viyola, [kemanlar]); kemanlar yakın sesle yürür (G-B♭ → F-A → G-B♭ → F♯-A)
+SES = {
+    "Gm": ("G2", "D4", ["G4", "Bb4"]), "F": ("F2", "C4", ["F4", "A4"]), "Eb": ("Eb2", "Eb4", ["G4", "Bb4"]),
+    "Ebmaj7": ("Eb2", "D4", ["G4", "Bb4"]), "D7": ("D2", "C4", ["F#4", "A4"]), "Dm7": ("D2", "C4", ["F4", "A4"]),
+    "Cm": ("C2", "Eb4", ["G4", "C5"]), "Abmaj7": ("Ab2", "Eb4", ["G4", "C5"]),
+}
+
+# ---------- Örnekleyici ----------
+_NOTA = {"c": 0, "c#": 1, "d": 2, "d#": 3, "e": 4, "f": 5, "f#": 6, "g": 7, "g#": 8, "a": 9, "a#": 10, "b": 11}
+_DIN = {"pp": 1, "p": 1, "mp": 2, "mf": 3, "f": 4, "ff": 4}
+
+def _ad_bilgi(ad):
+    a = ad.lower(); m = re.search(r"_([a-g]#?)(\d)(?=_|$)", a)
+    if not m: return None, 3
+    midi = 12 * (int(m.group(2)) + 1) + _NOTA[m.group(1)]
+    d = re.search(r"_(pp|p|mp|mf|f|ff)(?=_|$)", a[m.end():] + "_")
+    return midi, _DIN[d.group(1)] if d else 3
+
+def _kok(y, fs, ad_midi):
+    """Örneğin gerçek kök perdesi: addaki notanın oktavları arasından harmonik toplamı en yüksek olan
+    (addaki oktav örnek setleri arasında tutarsız: keman grubu 'a2' A4 çalıyor)."""
+    s = y[int(0.25 * fs):int(1.75 * fs)]
+    if len(s) < fs // 2: s = y[:fs]
+    n = 1 << 18; S = np.abs(np.fft.rfft(s * np.hanning(len(s)), n=n)); df = fs / n
+    def tepe(hz):
+        i, w = int(hz / df), max(2, int(0.02 * hz / df))
+        return float(S[max(i - w, 0):i + w + 1].max()) if i + w < len(S) else 0.0
+    def puan(m):
+        f0 = 440 * 2 ** ((m - 69) / 12)
+        return sum(tepe(k * f0) for k in range(1, 7)) - sum(tepe((k - 0.5) * f0) for k in range(1, 7))
+    return max((ad_midi + 12 * k for k in (-2, -1, 0, 1, 2)), key=puan)
+
+class Ornekleyici:
+    def __init__(self, klasor, fs, onbellek):
+        self.fs = fs; self.ornek = []; self._sig = {}; self._kes = {}
+        kayit = json.load(open(onbellek)) if os.path.exists(onbellek) else {}
+        for f in sorted(glob.glob(os.path.join(klasor, "**", "*.flac"), recursive=True) + glob.glob(os.path.join(klasor, "**", "*.wav"), recursive=True)):
+            ad = re.sub(r"^.*\(|\).*$", "", os.path.basename(f)); m, din = _ad_bilgi(ad)
+            if m is None: continue
+            if f not in kayit:
+                y, fs_ = sf.read(f, always_2d=True); kayit[f] = _kok(y.mean(axis=1), fs_, m)
+            self.ornek.append((kayit[f], din, f))
+        json.dump(kayit, open(onbellek, "w"))
+        self.dinler = sorted({d for _, d, _ in self.ornek})
+
+    def _oku(self, f):
+        if f not in self._sig:
+            y, fs_ = sf.read(f, always_2d=True); y = y.mean(axis=1)
+            if fs_ != self.fs: y = resample_poly(y, self.fs, fs_)
+            self._sig[f] = y.astype(np.float64)
+        return self._sig[f]
+
+    def nota(self, m, v, rr=0):
+        """m perdesinde, v hızına uygun dinamik katmandan, en yakın kökten perde kaydırılmış ham örnek."""
+        hedef = self.dinler[min(len(self.dinler) - 1, int(v / 128 * len(self.dinler)))]
+        aday = [o for o in self.ornek if o[1] == hedef] or self.ornek
+        en = min(abs(o[0] - m) for o in aday)
+        yakin = [o for o in aday if abs(o[0] - m) == en]
+        kok, _, f = yakin[rr % len(yakin)]
+        anahtar = (f, m)
+        if anahtar not in self._kes:
+            y = self._oku(f)
+            if m != kok:
+                r = Fraction(2 ** ((kok - m) / 12)).limit_denominator(240)   # yukarı kaydırma = daha az örnek
+                y = resample_poly(y, r.numerator, r.denominator)
+            self._kes[anahtar] = y
+        return self._kes[anahtar]
+
+def legato(olaylar, orn, fs, n, smp, spb, giris=0.06, birak=0.35, gecis=0.08, rr=True):
+    """Tek sesli bağlı çizgi (keman): ardışık notalar 'gecis' sn'de birbirine geçer; boşluktan sonra 'giris' ile girer,
+    son nota 'birak' ile söner. olaylar: [(vuruş, süre, midi, hız)]."""
+    y = np.zeros(n); ev = sorted(olaylar)
+    for k, (b, d, m, v) in enumerate(ev):
+        sonraki = ev[k + 1][0] if k + 1 < len(ev) else None
+        bagli_once = k > 0 and abs(ev[k - 1][0] + ev[k - 1][1] - b) < 0.05
+        bagli_sonra = sonraki is not None and abs(b + d - sonraki) < 0.05
+        x = orn.nota(m, v, rr=k if rr else 0)
+        a = gecis if bagli_once else giris; r = gecis if bagli_sonra else birak
+        L = min(len(x), int((d * spb + r) * fs)); sig = x[:L].copy()
+        ia = int(a * fs); sig[:ia] *= np.sin(np.linspace(0, np.pi / 2, ia)) ** 2
+        t0 = int(d * spb * fs)
+        if t0 < L:
+            kuy = sig[t0:]; sig[t0:] = kuy * (np.cos(np.linspace(0, np.pi / 2, len(kuy))) ** 2 if bagli_sonra else np.exp(-np.arange(len(kuy)) / (r / 4 * fs)))
+        i = smp(b) - (ia // 2 if bagli_once else 0)
+        if 0 <= i < n: j = min(n, i + len(sig)); y[i:j] += sig[:j - i] * (0.35 + 0.65 * v / 127)
+    return y
+
+def tek(olaylar, orn, fs, n, smp, spb, birak=0.25, dogal=False):
+    """Çok sesli tek vuruşlar (arp, glockenspiel, yaylı akorları). dogal=True: örnek kendi sönümüyle çalar."""
+    y = np.zeros(n)
+    for k, (b, d, m, v) in enumerate(olaylar):
+        x = orn.nota(m, v, rr=k)
+        L = len(x) if dogal else min(len(x), int((d * spb + birak) * fs)); sig = x[:L].copy()
+        ia = int(0.004 * fs); sig[:ia] *= np.linspace(0, 1, ia)
+        if not dogal:
+            t0 = int(d * spb * fs)
+            if t0 < L: sig[t0:] *= np.exp(-np.arange(L - t0) / (birak / 4 * fs))
+            g = int(0.12 * fs); sig[:g] *= np.linspace(0.0, 1.0, g) ** 0.7          # yaylı akorunda yumuşak yay girişi
+        i = smp(b)
+        if 0 <= i < n: j = min(n, i + len(sig)); y[i:j] += sig[:j - i] * (0.35 + 0.65 * v / 127)
+    return y
+
+# ---------- Çelik telli gitar (fluidsynth), alttan kayan tepe notalarıyla ----------
+def gitar(olaylar, sf2path, tmp, etiket, fs, bpm, n, gain="0.6"):
+    """olaylar: [(vuruş, süre, midi, hız, kayma)]. Kayma: nota çalınırken perde 'kayma' yarım ses alttan 70 ms'de yerine oturur."""
+    mf = mido.MidiFile(type=1, ticks_per_beat=480); t = mido.MidiTrack(); mf.tracks.append(t)
+    t.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(bpm), time=0))
+    t.append(mido.Message("program_change", channel=0, program=0, time=0))
+    msg = []
+    spb = 60 / bpm
+    for b, d, m, v, kay in olaylar:
+        tk = int(round(max(b, 0) * 480))
+        if kay:
+            msg.append((tk - 1, 0, mido.Message("pitchwheel", channel=0, pitch=int(-8191 * kay / 2))))
+            adim = int(round(0.07 / spb * 480))
+            for q in range(1, 8): msg.append((tk + adim * q // 7, 2, mido.Message("pitchwheel", channel=0, pitch=int(-8191 * kay / 2 * (1 - q / 7) ** 2))))
+        msg.append((tk, 1, mido.Message("note_on", channel=0, note=int(m), velocity=int(v))))
+        msg.append((int(round((b + d) * 480)), 0, mido.Message("note_off", channel=0, note=int(m), velocity=0)))
+    son = 0
+    for tk, _, mm in sorted(msg, key=lambda e: (e[0], e[1])):
+        tk = max(tk, 0); t.append(mm.copy(time=max(0, tk - son))); son = max(son, tk)
+    mp, wp = os.path.join(tmp, f"h_{etiket}.mid"), os.path.join(tmp, f"h_{etiket}.wav")
+    mf.save(mp)
+    subprocess.run(["fluidsynth", "-ni", "-q", "-g", gain, "-R", "0", "-C", "0", "-r", str(fs), "-F", wp, sf2path, mp], check=True, capture_output=True)
+    y, _ = sf.read(wp, always_2d=True); y = y.mean(axis=1)
+    return np.pad(y, (0, max(0, n - len(y))))[:n]
+
+def plak(fs, n, rng, yogunluk=7.0):
+    """Plak cızırtısı: seyrek, rastgele güçte tıkırtılar ve çok hafif hışırtı (giriş ve kapanış dokusu)."""
+    y = np.zeros(n); k = rng.poisson(yogunluk * n / fs)
+    for i in rng.integers(0, n - 400, k):
+        L = int(rng.integers(30, 160)); c = rng.standard_normal(L) * np.exp(-np.arange(L) / (L / 4)) * rng.exponential(0.3)
+        y[i:i + L] += c
+    h = rng.standard_normal(n) * 0.004
+    from scipy.signal import butter, sosfilt
+    y = sosfilt(butter(2, 1200, "hp", fs=fs, output="sos"), y) + sosfilt(butter(2, [2500, 7000], "bp", fs=fs, output="sos"), h)
+    return y
