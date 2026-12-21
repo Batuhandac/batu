@@ -826,6 +826,19 @@ Kullanıcı BLOK3 ve Poizi şarkılarında girişte bir enstrümanın kendi ezgi
 
 **Sonuç.** Anahtar verilmeden kurulan altyapı eskisiyle birebir aynı (örnek örnek karşılaştırıldı). Yeni düzende bölüm yükseklikleri eskisine 1 dB yakın kaldı. Teslim kontrolünün 14 maddesi geçti. Kullanıcının kulağı bekleniyor.
 
+## 6x. 21 Aralık (6): 2. nakarat öncesi es, canlı giriş, doğal davul, çello, kontrbas, piyano
+
+Kullanıcının yorumu: 1:42'deki es çok iyi (B), 1:44'teki keman çok iyi. Girişte yalnız gitar kalınca sönük duruyor. Davullar yapay ve sıradan. Gitar, çello, kontrbas, piyano eklensin ama abartılmasın.
+
+**Ne yapıldı** (`hype.py`, `IMZA=1`):
+- Es: 2. nakarattan önceki ters crash çıktı. Müzik artık 1. nakarattan önceki gibi duruyor (iki duruşun düzey eğrisi aynı).
+- Giriş: telefon süzgeci kalktı. Keman imza ezgisine eşlik ediyor (giriş, ara, kapanış). Altta kontrbas kökleri ve uzun notalı bir çello çizgisi var (giriş, açılış, ara, iki nakarat sonrası). Açılışa kabaran gerçek bir asma zille giriliyor. Giriş eskisinden 2 dB kadar daha dolu.
+- Davul: vuruşlara küçük zaman ve şiddet sapmaları, on altılık hi-hat'e hafif swing ve vurgu sırası eklendi. Trampet her vuruşta aynı örneği çalmıyor (üç örnek sırayla). Kıtada hafif hayalet trampetler var. Doldurmalar her ölçü yerine dört ölçüde bir geliyor.
+- Ziller: sentez crash, riser ve ters crash yerine gerçek ziller (VSCO-2, CC0) kullanılıyor: vuruş ve kabaran asma zil.
+- Eşlik: piyano 2. nakaratın ikinci yarısında ve son nakaratta yüksek, seyrek akorlar çalıyor. Shaker 2. nakarattan, tef 2. nakarat sonrasından itibaren giriyor. Hepsi ana çalgıların birkaç dB altında tutuldu.
+
+**Sonuç.** Anahtar verilmeden kurulan altyapı yine eskisiyle birebir aynı. Yeni kanalların bölüm bölüm düzeyi ölçüldü; piyano, shaker ve tef öne çıkmasın diye bir tur daha kısıldı. Teslim kontrolünün 14 maddesi geçti. Girişin düzeyi eskisinden 2 dB kadar yüksek; gürültüye kayan tizi azaldı, gövdesi arttı. Öteki bölümler eskisine 0,4 dB yakın. Kullanıcının kulağı bekleniyor.
+
 ## 7. Yeniden çalıştırmak için
 
 ```

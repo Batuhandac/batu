@@ -98,6 +98,7 @@ EV = {k: [] for k in ("nylon", "pizz", "yayli", "piyano", "klarnet", "koro", "el
 RHODES = os.environ.get("RHODES")      # 19 Aralık: jRhodes3d-mono klasörü (Jeff Learman; müzikte kullanımı CC0, örneklerin kendisi CC BY 4.0; depoda yok)
 # 21 Aralık (5): IMZA=1 → girişte imza ezgisi ve zengin eşlik (imza.py; VSCO=<VSCO-2 klasörü>). Verilmezse eski düzen birebir aynı.
 IMZA = os.environ.get("IMZA") == "1"
+if IMZA: import imza as IM
 def note(tr, b, d, m, v, jit=0.01):
     b = b + rng.normal(0, jit) if jit else b
     EV[tr].append((max(b, 0), d, int(m), int(np.clip(v + rng.integers(-6, 7), 1, 127))))
@@ -149,6 +150,30 @@ def tr(b, v=0.85, el=True):
         if os.environ.get("ELCIRP", "1") == "1":
             for _e, _o in (("elcirp", -0.006), ("elcirp2", 0.010)):
                 EV[_e].append((max(b + (_o + rng.normal(0, 0.004)) / SPB, 0), 0.4, 59, int(np.clip(127 * v * rng.uniform(0.82, 1.0), 1, 127))))
+# 21 Aralık (6), IMZA: "davullar yapay ve sıradan" geri bildirimi. El hissi: kick ve trampet zamanı birkaç ms, gücü biraz oynar;
+# trampet her vuruşta aynı örneğin üç perde çeşidinden biri (makineli tüfek etkisi kalkar); hi-hat'te vuruş başı güçlü, arası
+# hafif, on altılık arkaları ~%55 salınır. Rulolar dört ölçüde bire iner (davul() içinde), yerine hayalet trampet.
+if IMZA:
+    rng_d = np.random.default_rng(73)
+    _SNR_RR = [SNR]
+    if DAVUL_ORNEK:
+        for _p in (0.988, 1.013):
+            _a, _b = _ornek("Snare_Clap_Layer_02.wav", kuyruk_ms=70, sure=0.3, perde=_p), _ornek("Snare_02.wav", kuyruk_ms=60, sure=0.25, perde=_p)
+            _x = np.pad(_a, (0, max(0, len(_b) - len(_a)))); _x[:len(_b)] += 0.55 * _b; _SNR_RR.append(_x / np.max(np.abs(_x)))
+    _sr = [0]
+    def _sal(b): return b + 0.028 if abs(b % 0.5 - 0.25) < 0.01 else b
+    def kk(b, v=0.9): put("kick", KICK, b + rng_d.normal(0, 0.006), v * rng_d.uniform(0.93, 1.0))
+    def tr(b, v=0.85, el=True):
+        _sr[0] += 1; b_ = b + rng_d.normal(0, 0.006); v_ = v * rng_d.uniform(0.9, 1.0)
+        put("snare", _SNR_RR[_sr[0] % len(_SNR_RR)], b_, v_)
+        if el:
+            put("clap", CLP, b_ + 0.008, v_ * 0.6)
+            for _e, _o in (("elcirp", -0.006), ("elcirp2", 0.010)):
+                EV[_e].append((max(b_ + (_o + rng_d.normal(0, 0.004)) / SPB, 0), 0.4, 59, int(np.clip(127 * v_ * rng_d.uniform(0.82, 1.0), 1, 127))))
+    def hh(b, v, ton=1.0):
+        sig = HATS[_hk[0] % 6] if ton == 1.0 else hat_sesi(ton); _hk[0] += 1
+        vurgu = 1.0 if abs(b % 1.0) < 0.01 else 0.88 if abs(b % 0.5) < 0.01 else 0.78
+        put("hat", sig, _sal(b) + rng_d.normal(0, 0.006), v * vurgu * rng_d.uniform(0.86, 1.04))
 def rulo(b, uz, hiz, v0=0.3, v1=0.75, yuksel=0.0):
     k = int(round(uz * hiz))
     for i in range(k): hh(b + i / hiz, v0 + (v1 - v0) * i / max(1, k - 1), 1.0 + yuksel * i / max(1, k - 1))
@@ -175,7 +200,8 @@ def davul(name, mod, bars=None):
                 if i % 4 == 2 and k == 7: continue                       # yerine açık hi-hat
                 hh(b + x, 0.72 if k % 2 == 0 else 0.62)
             if i % 2 == 0: hh(b + 2.75, 0.55)                         # tek on altılık (referans: sekizlik payı 0,54, on altılık 0,18)
-            if i % 2 == 1:
+            if IMZA and i % 4 == 1: put("snare", SNR, b + 1.75, 0.12); put("snare", SNR, b + 3.75, 0.16)   # hayalet trampet
+            if i % 2 == 1 and (not IMZA or i % 4 == 3):
                 if i % 4 == 1: rulo(b + 3, 1, 6, 0.52, 0.7)                # triole
                 else: rulo(b + 3, 1, 8, 0.5, 0.75, yuksel=0.25)            # otuz ikilik, perdesi yükselen
             if i % 4 == 2: put("hat", OHAT, b + 3.5, 0.35)
@@ -330,6 +356,14 @@ def crash(b, g=0.35): FX.append((b, SS.crash(FS, rng), g))
 def ters_crash(b_end, g=0.4):
     sig = SS.ters_crash(FS, rng, 1.6); FX.append((b_end - 1.6 / SPB, sig, g))
 def dusus(b, g=0.35): FX.append((b, SS.dusus(FS, rng, 1.6), g))
+if IMZA:                    # 21 Aralık (6): sentez crash / ters crash / riser yerine gerçek ziller (VSCO-2, CC0), kendi kanalında
+    _ZD = os.path.join(os.environ["VSCO"], "Zil"); _zr = [0]
+    def crash(b, g=0.35): _zr[0] += 1; put("zilg", IM.zil_vurus(_ZD, FS, "cymbal-crash1_mf", _zr[0]), b, g * 1.4)
+    def ters_crash(b_end, g=0.4):
+        if abs(b_end - SEC["chorus2"][0]) < 1e-6: return          # 1:42: kullanıcı B'yi seçti, 2. nakarattan önce de es (1. nakarattaki gibi)
+        sig = IM.zil_kabar(_ZD, FS, 1.6); put("zilg", sig, b_end - len(sig) / FS / SPB, g * 1.2)
+    def riser_to(b_end, uz_vurus, g=0.5):
+        sig = IM.zil_kabar(_ZD, FS, uz_vurus * SPB); put("zilg", sig, b_end - len(sig) / FS / SPB, g)
 
 # ---------- Durak pencereleri (uretim.py ile aynı) ----------
 STOPS_FULL = [
@@ -422,7 +456,6 @@ else:                                             # tuşa basar, telefon çalar
 # imza gitarı girişte, arada, nakarat sonralarında ve kapanışta; yaylı grubu (VSCO) ön nakarat, nakarat, köprü; keman
 # 2. ve son nakaratta uzun karşı ezgi, 2. nakarat sonrasında imzanın tepe notaları; arp köprüde; glockenspiel süs.
 if IMZA:
-    import imza as IM
     rng_i = np.random.default_rng(71)
     EV["riff"].clear(); RIFF_SAZ.clear(); ZIL.clear(); EV["yayli"].clear()
     IMZ, KEMAN, YAY, ARP, GLOCK = [], [], [], [], []
@@ -454,6 +487,42 @@ if IMZA:
     for i in (0, 4):                                     # kıta 2: imzanın Sol minör hücresi (eski zil riff'inin yeri)
         for x, d, m, vv, kay in IM.hucre("Gm", S.p): GLOCK.append((SEC["verse2"][0] + 4 * i + x, d, m + 12, 46))
     for nm in ("chorus1", "chorus2", "chorus3"): GLOCK.append((SEC[nm][0], 2.0, S.p("D6"), 78))
+    # 21 Aralık (6): "girişte sönük, sadece gitar". Keman imzayı gitarla birlikte çalar (giriş, ara, kapanış); altta kontrbas
+    # (yay) ve çello (akorların üçlüleri, inen çizgi); telefon süzgeci kalkar (aşağıda); girişten açılışa gerçek zil kabarması.
+    # Kullanıcı: "gitar, viyolonsel, kontrbas, piyano... abartılı da olmasın": her biri yalnız birkaç bölümde, arkada.
+    for nm, bars in (("intro", None), ("ara", None), ("tag", [0, 1])):
+        for i, (b, ch) in enumerate(chords_of(nm)):
+            if bars is not None and i not in bars: continue
+            for x, d, m, vv, kay in IM.hucre(ch, S.p, 80): KEMAN.append((b + x, d, m, vv))
+    KBAS, CELLO = [], []
+    def kb_kok(ch):
+        r = S.p(S.ROOT[ch])
+        while r > 44: r -= 12
+        while r < 33: r += 12
+        return r
+    for nm in ("intro", "acilis", "ara", "bridge"):
+        for b, ch in chords_of(nm): KBAS.append((b, 3.95, kb_kok(ch), 72))
+    for b, ch in chords_of("tag")[:2]: KBAS.append((b, 3.95, kb_kok(ch), 66))
+    for nm, nts in (("intro", ["G3", "F#3"]), ("acilis", ["Bb3", "A3", "G3", "F#3"]), ("ara", ["G3", "F#3"]),
+                    ("post1", ["G3", "F3", "G3", "F#3"]), ("post2", ["G3", "F3", "G3", "F#3"])):
+        for (b, ch), nt in zip(chords_of(nm), nts): CELLO.append((b, 4.0, S.p(nt), 64))
+    ters_crash(SEC["acilis"][0], 0.22)
+    EV["piyano2"], EV["shaker"], EV["tef"] = [], [], []
+    for nm, bars in (("chorus2", range(4, 8)), ("chorus3", None)):       # piyano: nakaratın üst sesinde seyrek akor
+        for i, (b, ch) in enumerate(chords_of(nm)):
+            if bars is not None and i not in bars: continue
+            vc, va, vl = IM.SES[ch]
+            for m in [S.p(x) + 12 for x in vl] + [S.p(va) + 12]: note("piyano2", b, 1.4, m, 58, jit=0.006)
+            note("piyano2", b + 2.5, 1.2, S.p(vl[1]) + 12, 50, jit=0.006)
+    for nm in ("chorus2", "post2", "chorus3"):                          # gerçek yumurta shaker: on altılık, salınımlı
+        b0, n = SEC[nm][0], SEC[nm][1]
+        for k in range(16 * n):
+            v = (62, 30, 46, 32)[k % 4] + int(rng_i.integers(-6, 7))
+            EV["shaker"].append((b0 + 0.25 * k + (0.028 if k % 2 else 0.0) + rng_i.normal(0, 0.004), 0.2, 55 if k % 4 == 0 else 56, v))
+    for nm in ("post2", "chorus3"):                                     # tef: 2 ve 4'te
+        b0, n = SEC[nm][0], SEC[nm][1]
+        for k in range(n):
+            for x in (1, 3): EV["tef"].append((b0 + 4 * k + x + rng_i.normal(0, 0.005), 0.5, 57, 70 + int(rng_i.integers(-8, 8))))
 
 # ---------- Çal ----------
 def render_events(events, sf2path, tag, program=0, gain="0.5"):
@@ -593,6 +662,11 @@ if IMZA:
     stems["yaylilar"] = np.stack([_yay["vl"] + 0.55 * _yay["va"] + 0.8 * _yay["vc"], 0.55 * _yay["vl"] + _yay["va"] + 0.8 * _yay["vc"]])   # kemanlar solda, viyolalar sağda
     stems["arp"] = IM.tek(ARP, _orn("Harp"), FS, N, smp, SPB, dogal=True)
     stems["glock"] = IM.tek(GLOCK, _orn("Glockenspiel"), FS, N, smp, SPB, dogal=True)
+    stems["kontrbas"] = IM.tek(KBAS, _orn("ContrabassSusVB"), FS, N, smp, SPB, birak=0.5)
+    stems["cello"] = IM.legato(CELLO, _orn("CelloEnsSusVib"), FS, N, smp, SPB, giris=0.25, birak=0.6, gecis=0.15)
+    stems["piyano2"] = render_events(EV["piyano2"], P_PIANO, "piyano2")
+    stems["shaker"] = render_events(EV["shaker"], P_PERC, "shaker"); stems["tef"] = render_events(EV["tef"], P_PERC, "tef")
+    if "zilg" in ST: stems["zilg"] = ST["zilg"]
     _pk = IM.plak(FS, N, np.random.default_rng(72)); _pz = np.zeros(N)            # plak dokusu: giriş ve kapanış
     _i1, _i2 = smp(SEC["acilis"][0]), smp(SEC["ara"][0] + 8); _pz[:_i1] = 1.0; _pz[_i1:_i2] = np.linspace(1, 0, _i2 - _i1)
     _t0, _t1, _t2 = smp(SEC["tag"][0]), smp(SEC["tag"][0] + 8), smp(SEC["tag"][0] + 16)     # kapanışta iki ölçü sonra söner
@@ -608,7 +682,7 @@ def mute_env(windows, fade=0.012):
     return e
 E_FULL, E_DRUM = mute_env(STOPS_FULL), mute_env(STOPS_FULL + STOPS_DRUM)
 DAVUL = ("kick", "snare", "clap", "elcirp", "hat", "bas808")
-SERBEST = ("fx", "tel", "plak")
+SERBEST = ("fx", "tel", "plak", "zilg")
 for k in stems:
     if k in SERBEST: continue
     stems[k] = stems[k] * (E_DRUM if k in DAVUL else E_FULL)
@@ -657,6 +731,12 @@ CH = {   # zincir, pan, yankı gönderimi
     "arp": (Pedalboard([HighpassFilter(150)]), -0.35, 0.3),
     "glock": (Pedalboard([HighpassFilter(500), Delay(delay_seconds=SPB * 0.75, feedback=0.25, mix=0.2)]), 0.4, 0.3),
     "plak": (Pedalboard([HighpassFilter(800)]), 0.0, 0.0),
+    "kontrbas": (Pedalboard([HighpassFilter(35), LowpassFilter(4000), Compressor(-20, 2, 20, 200)]), 0.0, 0.15),
+    "cello": (Pedalboard([HighpassFilter(80), PeakFilter(300, -2.0, 0.8), Compressor(-20, 2, 20, 200)]), 0.2, 0.35),
+    "piyano2": (Pedalboard([HighpassFilter(180), PeakFilter(3000, 1.5, 1.0), Compressor(-18, 2, 10, 150)]), 0.15, 0.3),
+    "shaker": (Pedalboard([HighpassFilter(2000)]), 0.5, 0.1),
+    "tef": (Pedalboard([HighpassFilter(1500)]), -0.45, 0.12),
+    "zilg": (Pedalboard([HighpassFilter(300)]), -0.15, 0.15),
 }
 # 18 Aralık (3): hitlerde davul altyapının baskın kanalı (toplamın 1,8 LU altı; bas 6,0, eşlik 7,8 altı). Bizde davul 4-8 LU altta, bas en üstteydi.
 # Davul artık tepe değerine göre ayarlanır (TEPE, dB): kısa bir vuruşun LUFS'u düşük çıkar; LUFS'a göre açınca kick'in tepesi +13 dB'ye
@@ -666,7 +746,8 @@ TEPE = {"kick": 4.2, "snare": 3.2, "clap": -3.0, "elcirp": 0.5, "hat": -9.9}
 LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0,
          "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
          "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0,
-         "imza": -21.0, "keman": -27.0, "yaylilar": -25.5, "arp": -27.0, "glock": -29.0, "plak": -40.0}
+         "imza": -21.0, "keman": -27.0, "yaylilar": -25.5, "arp": -27.0, "glock": -29.0, "plak": -40.0,
+         "kontrbas": -27.0, "cello": -29.0, "piyano2": -30.0, "shaker": -34.0, "tef": -34.0, "zilg": -28.0}
 for _k in list(TEPE):
     if os.environ.get("TEPE_" + _k): TEPE[_k] = float(os.environ["TEPE_" + _k])
 for _k in list(LEVEL):                       # deneme sırasında tek tek oynatmak için: SEV_kick=-9 gibi
@@ -746,7 +827,7 @@ lp = sosfilt(butter(2, float(os.environ.get("INTRO_LP", "1000")), "lp", fs=FS, o
 lp = sosfilt(butter(1, float(os.environ.get("INTRO_HP", "250")), "hp", fs=FS, output="sos"), lp, axis=-1)
 _ac = i1 - smp(SEC["ara"][0]) if "ara" in SEC else int(0.25 * FS)     # ara varsa süzgeç ara boyunca açılır
 x = np.clip((np.arange(i1 - i0) - (i1 - i0 - _ac)) / _ac, 0, 1) ** (2 if "ara" in SEC else 1)       # yoksa son 0,25 sn'de
-bus[:, i0:i1] = lp * (1 - x) + bus[:, i0:i1] * x
+if not IMZA: bus[:, i0:i1] = lp * (1 - x) + bus[:, i0:i1] * x      # IMZA: "girişte sönük" geri bildirimi; telefon süzgeci yok
 t0, t1 = smp(SEC["tag"][0]), smp(SEC["tag"][0] + 8); blk = 1024; zi = np.zeros((1, 2, 2))
 for k in range(t0, N, blk):                    # süzgeç durumu bloktan bloğa taşınır (tık olmasın)
     fc = 12000 * (500 / 12000) ** (min(k - t0, t1 - t0) / (t1 - t0))

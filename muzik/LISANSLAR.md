@@ -23,6 +23,10 @@ Altyapıdaki her ses ya tarafımızdan sentezlendi ya da ticari şarkıda kullan
 | **Hype, 21 Aralık (`IMZA=1`, `araclar/imza.py`):** imza ezgisinin gitarı | FreePats "FSS Steel-String Acoustic Guitar" (tablonun ilk satırıyla aynı dosya); ezgi bizim | GPL 3 + FreePats istisnası: şarkıda kullanım serbest |
 | Hype, 21 Aralık (`IMZA=1`, `VSCO`): solo keman, keman / viyola / çello grupları, arp, glockenspiel | Versilian Studios "VSCO-2" Community Edition ([sayfa](https://versilian-studios.com/vsco-community/), [XRNI dosyası](https://s3.amazonaws.com/VersilianStudios/VSCO-2.1-XRNI-20170216.zip)); `imza.py` içindeki küçük örnekleyiciyle çalınır | CC0 1.0. Örnekler depoya konmaz, `ornekleri_indir.sh` indirir |
 | Hype, 21 Aralık (`IMZA=1`): plak cızırtısı (giriş ve kapanış dokusu) | `araclar/imza.py` içinde gürültüden sentezlendi | bizim |
+| Hype, 21 Aralık (6) (`IMZA=1`): kontrbas, ve girişteki çello çizgisi | Versilian Studios "VSCO-2" Community Edition (yukarıdaki dosya: `ContrabassSusVB`, `CelloEnsSusVib`); çizgiler bizim | CC0 1.0 |
+| Hype, 21 Aralık (6) (`IMZA=1`): gerçek ziller (vuruş ve kabaran asma zil; eski sentez crash/riser/ters crash yerine) | Versilian Studios "VSCO-2" CE, `GM-StylePerc` içindeki `cymbal-crash1` ve `suscymb1` örnekleri | CC0 1.0 |
+| Hype, 21 Aralık (6) (`IMZA=1`): shaker ve tef (son nakaratlar) | FreePats "World Percussion" (el çırpma satırıyla aynı dosya, nota 55–57) | CC0 1.0 |
+| Hype, 21 Aralık (6) (`IMZA=1`): davulun insanlaşması (zaman ve vuruş sapması, hafif swing, trampet sırası, hayalet vuruşlar) | Mevcut Drum_Hits örnekleri, yeni örnek yok; desen bizim | Davul satırıyla aynı |
 | Hype: telefon sesleri (titreşim, ekrana dokunma, klavye, çalma sesi) | `araclar/sesler.py` içinde sinüs ve gürültüden sentezlendi; hiçbir uygulamanın ya da telefon markasının sesi kopyalanmadı. Çalma sesi telekom standardı tonu (425 Hz, 1 sn açık / 4 sn kapalı) | bizim |
 | Yankı (oda ve plaka) | `araclar/oda.py` içinde üretilen dürtü tepkisi | bizim |
 | Rehber vokal (eski) | MBROLA tr1 sesiyle sentez (sadece prova için, yayında kullanılmayacak) | MBROLA veritabanı lisansı: ticari olmayan kullanım |

@@ -33,12 +33,19 @@ get "https://s3.amazonaws.com/VersilianStudios/VSCO-2.1-XRNI-20170216.zip" vsco.
 python3 - <<'EOP'
 import zipfile, io, os
 z = zipfile.ZipFile("vsco.zip")
-for ad in ("SViolinVib", "ViolinEnsSusVib", "ViolaEnsSusVib", "CelloEnsSusVib", "Harp", "Glockenspiel", "SViolinPizz"):
+for ad in ("SViolinVib", "ViolinEnsSusVib", "ViolaEnsSusVib", "CelloEnsSusVib", "Harp", "Glockenspiel", "SViolinPizz",
+           "ContrabassSusVB", "ContrabassPizz", "ContrabassSusNV"):   # kontrbas: 21 Aralık (6)
     x = zipfile.ZipFile(io.BytesIO(z.read(ad + ".xrni")))
     for n in x.namelist():
         h = os.path.normpath(os.path.join("x/vsco", ad, n))
         if n.endswith("/") or not h.startswith("x/vsco/"): continue
         os.makedirs(os.path.dirname(h), exist_ok=True); open(h, "wb").write(x.read(n))
+# 21 Aralık (6): gerçek ziller ve tef (GM-StylePerc içinden yalnız bunlar, tek klasöre: x/vsco/Zil)
+x = zipfile.ZipFile(io.BytesIO(z.read("GM-StylePerc.xrni"))); os.makedirs("x/vsco/Zil", exist_ok=True)
+for n in x.namelist():
+    b = os.path.basename(n)
+    if b.endswith(".flac") and any(k in b for k in ("cymbal-crash1", "suscymb1", "tamb1", "triangle6-hit")):
+        open(os.path.join("x/vsco/Zil", b), "wb").write(x.read(n))
 EOP
 cat <<EOT
 hype.py için:

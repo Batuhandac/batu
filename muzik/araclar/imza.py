@@ -191,3 +191,28 @@ def plak(fs, n, rng, yogunluk=7.0):
     from scipy.signal import butter, sosfilt
     y = sosfilt(butter(2, 1200, "hp", fs=fs, output="sos"), y) + sosfilt(butter(2, [2500, 7000], "bp", fs=fs, output="sos"), h)
     return y
+
+# ---------- Gerçek ziller (VSCO-2 orkestra perküsyonu, CC0): sentez crash ve ters crash yerine ----------
+def _oku_fs(f, fs):
+    y, fs_ = sf.read(f, always_2d=True); y = y.mean(axis=1)
+    if fs_ != fs: y = resample_poly(y, fs, fs_)
+    k = np.flatnonzero(np.abs(y) > np.max(np.abs(y)) * 10 ** (-45 / 20)); y = y[k[0]:] if len(k) else y
+    return y / (np.max(np.abs(y)) + 1e-12)
+
+def zil_vurus(klasor, fs, desen="cymbal-crash1_mf", rr=0, sure=4.0):
+    """Gerçek crash vuruşu (ilk 'sure' saniye, sonu yumuşak kapanır)."""
+    fl = sorted(f for f in glob.glob(os.path.join(klasor, "*.flac")) if desen in f)
+    y = _oku_fs(fl[rr % len(fl)], fs)[:int(sure * fs)]
+    r = int(0.8 * fs); y[-r:] *= np.linspace(1, 0, r) ** 2
+    return y
+
+def zil_kabar(klasor, fs, uz_sn):
+    """Gerçek asma zil kabarması (tokmakla crescendo): tepe noktasında 50 ms'de kesilir; son 'uz_sn' saniyesi alınır.
+    Döner: sinyal (sonu tepe noktası). Yerleştirme: hedef vuruştan len/fs saniye önce."""
+    ad = "cresc-short" if uz_sn <= 2.5 else "cresc-median" if uz_sn <= 4.5 else "cresc-long"
+    f = sorted(f for f in glob.glob(os.path.join(klasor, "*.flac")) if ad in f)[0]
+    y = _oku_fs(f, fs); e = np.convolve(np.abs(y), np.ones(int(0.05 * fs)) / int(0.05 * fs), "same")
+    tp = int(np.argmax(e)); y = y[max(0, tp - int(uz_sn * fs)):tp + int(0.05 * fs)].copy()
+    a = int(min(0.4, uz_sn / 3) * fs); y[:a] *= np.linspace(0, 1, a) ** 2
+    r = int(0.05 * fs); y[-r:] *= np.linspace(1, 0, r)
+    return y / (np.max(np.abs(y)) + 1e-12)
