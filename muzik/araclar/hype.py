@@ -200,6 +200,30 @@ if IMZA:
         sig = HATS[_hk[0] % 6] if ton == 1.0 else hat_sesi(ton); _hk[0] += 1
         vurgu = 1.0 if abs(b % 1.0) < 0.01 else 0.88 if abs(b % 0.5) < 0.01 else 0.78
         put("hat", sig, _sal(b) + rng_d.normal(0, 0.006), v * vurgu * rng_d.uniform(0.86, 1.04))
+# 22 Aralık: "davul çok yapay duruyo". Etiketleyici davul kanalımıza 0,25–0,34 "davul makinesi" diyordu (20 Türk hiti: ortanca
+# 0,06, en yüksek 0,21); davul tek başına çalınınca 0,67. DAVUL_CANLI=<MuldjordKit klasörü> (FreePats, CC-BY 4.0): kick, trampet
+# ve hi-hat gerçek setten, vuruş gücüne göre katman ve dönüşümlü kayıt (canli_davul.py); trap kick'in yalnız 90 Hz altı alt
+# katman olarak kalır. Tek başına denemede "davul makinesi" 0,67 -> 0,02. CANLI_PARCA ile parça seçilir (varsayılan üçü).
+DAVUL_CANLI = os.environ.get("DAVUL_CANLI")
+if DAVUL_CANLI:
+    import canli_davul as CD
+    KS = CD.Set(DAVUL_CANLI, FS, seed=77)
+    _CP = set(os.environ.get("CANLI_PARCA", "kick,snare,hat").split(","))
+    _ts = np.arange(int(0.38 * FS)) / FS                 # alt katman: 85 Hz'den 46 Hz'e inen sinüs (trap kick'in altı zayıftı: payı -6,6 dB, hitlerde -3,9)
+    _SUB = np.sin(2 * np.pi * np.cumsum(46 + 39 * np.exp(-_ts / 0.035)) / FS) * np.exp(-_ts / 0.12) * np.minimum(1, _ts / 0.002)
+    _SUB = _SUB / (np.abs(_SUB).max() + 1e-9)
+    _SNRS = [id(x) for x in [SNR] + list(globals().get("_SNR_RR", []))]
+    _put0 = put
+    def put(stem, sig, beat, g=1.0):
+        if stem == "kick" and "kick" in _CP and sig is KICK:
+            _put0("kick", KS.vurus("KdrumL", float(np.clip(0.45 + 0.5 * g, 0, 1)), sure=0.6).mean(0), beat, 1.0)
+            return _put0("kick", _SUB, beat, 0.5 * g)   # hitlerde davulun 60 Hz altı payı -3,9 dB (ortanca); trap altıyla -6,9, sinüs 1,0'la -1,8
+        if stem == "snare" and "snare" in _CP and id(sig) in _SNRS:
+            return _put0("snare", KS.vurus("Snare1", float(np.clip(0.1 + 0.85 * g, 0, 1)), sure=0.9).mean(0), beat, (g / 0.85) ** 0.3)
+        if stem == "hat" and "hat" in _CP:
+            if sig is OHAT: return _put0("hat", KS.vurus("HihatOpen", float(np.clip(0.2 + 0.7 * g, 0, 1)), sure=0.9).mean(0), beat, 1.0)
+            return _put0("hat", KS.vurus("HihatClosed", float(np.clip(0.1 + 0.8 * g, 0, 1)), sure=0.5).mean(0), beat, (g / 0.7) ** 0.3)
+        return _put0(stem, sig, beat, g)
 def rulo(b, uz, hiz, v0=0.3, v1=0.75, yuksel=0.0):
     k = int(round(uz * hiz))
     for i in range(k): hh(b + i / hiz, v0 + (v1 - v0) * i / max(1, k - 1), 1.0 + yuksel * i / max(1, k - 1))
@@ -309,6 +333,9 @@ GIRIS_KEYIF = os.environ.get("GIRIS_KEYIF") == "1"
 # temiz elektro gitar (FreePats FSBS Clean, CC0; ELEKTRO_SF2), parmakla arpej değil 3-3-2 kısa akor vuruşları, iki çalış
 # sağ-sol, noktalı sekizlik ping-pong gecikme ve hafif chorus. Yalnız girişte.
 GIRIS_ELEKTRO = os.environ.get("GIRIS_ELEKTRO") == "1"
+# 22 Aralık (2): "her yeri aynı güzellik ve uyumda". Elektro yalnız girişteyken "Utanmasam"la birlikte doku naylona dönüyordu:
+# ELEKTRO_YER ile elektro açılışta ve arada sürer (oralarda naylon çalmaz), "Ah" bölümlerinde (post) ve kapanışta geri gelir.
+ELEKTRO_YER = [x for x in os.environ.get("ELEKTRO_YER", "intro").split(",") if x] if GIRIS_ELEKTRO else []
 GZ1 = G.Gitar(seed=41, kapo=KAPO, spb=SPB, zaman_ms=10); GZ2 = G.Gitar(seed=43, kapo=KAPO, spb=SPB, zaman_ms=14)
 def naylon(name, kalip="parmak", v=70, bars=None):
     for i, (b, ch) in enumerate(chords_of(name)):
@@ -419,7 +446,8 @@ BRIDGE_DUR = STOPS_FULL[2][0]
 # ---------- Düzen ----------
 # Açılış: telefon titrer, kanca; naylon gitar + pad (süzgeçli)
 put_sn("tel", SS.titresim(FS, rng, 1), 0.0, 1.0)
-naylon("acilis", "parmak", 66); pad_bolum("acilis", 1200, 0.8)
+if "acilis" not in ELEKTRO_YER: naylon("acilis", "parmak", 66)
+pad_bolum("acilis", 1200, 0.8)
 if RHODES: rhodes_akor("acilis", 56); rhodes_akor("verse1", 48); rhodes_akor("verse2", 46)     # 19 Aralık: "girişte müziksiz gibi" geri bildirimi
 # 20 Aralık: "önce bi çıtır müzik sonra utanmasam girsin; sonra çıtır bi boşluk, şarkı 'engeli kaldırdım'la başlasın".
 # tanim.json'da "intro" (açılıştan önce) ve "ara" (açılışla kıta 1 arasında) bölümleri varsa: giriş gitar, pad ve Rhodes;
@@ -429,7 +457,8 @@ if "intro" in SEC:
     pad_bolum("intro", 1200, 0.8)
     if RHODES: rhodes_akor("intro", 52)
 if "ara" in SEC:
-    naylon("ara", "parmak", 62); pad_bolum("ara", 1400, 0.85); riff(SEC["ara"][0] - 8, olculer=(2, 3), v=74, saz_g=0.35)
+    if "ara" not in ELEKTRO_YER: naylon("ara", "parmak", 62)
+    pad_bolum("ara", 1400, 0.85); riff(SEC["ara"][0] - 8, olculer=(2, 3), v=74, saz_g=0.35)
     if RHODES: rhodes_akor("ara", 50)
 ters_crash(SEC["verse1"][0], 0.3)
 # Kıta 1: yarım zaman; 808 baştan, davul 3. ölçüden, hi-hat 3. ölçüden
@@ -457,7 +486,8 @@ def chorus(name, n=1):
     impact(b0, 0.5 + 0.1 * n); crash(b0, 0.3)
     if n > 1: ters_crash(b0, 0.35)
 def post(name):
-    davul(name, "duz"); bas(name, "duz", kaymali=(3,)); pad_bolum(name, 1800, 0.9); naylon(name, "parmak", 62)
+    davul(name, "duz"); bas(name, "duz", kaymali=(3,)); pad_bolum(name, 1800, 0.9)
+    if name not in ELEKTRO_YER: naylon(name, "parmak", 62)
     riff(SEC[name][0])                                                         # nakarat sonrası = riff'in yeri ("Ah…" uzun nota, riff altında yürür)
     dusus(SEC[name][0] + 4 * SEC[name][1] - 4, 0.3)
 # 18 Aralık (4): hitlerde davul 30 saniyede ortanca 2 kez (1,6–3,1) en az bir vuruş susuyor; bizim nakaratta hiç susmuyordu.
@@ -489,7 +519,8 @@ if os.environ.get("SUS", "1") == "1":
     # kıta 2'ye duruş eklenmedi: 5.–6. ölçü zaten davulsuz (STOPS_DRUM, soru satırı); 4. ölçünün rulosu o sessizliğe götürür
     sus("chorus3", 3, 2.94, 4.0)                                                         # son nakaratın son ölçüsü zaten çıplak
 # Kapanış: yarım zaman, süzgeç kapanır (bus üzerinde); son satır çıplak; dokunma ve çalan telefon
-davul("tag", "yarim", bars=[0, 1]); bas("tag", "yarim", bars=[0, 1]); naylon("tag", "parmak", 60, bars=[0, 1]); pad_bolum("tag", 1400, 0.8, bars=[0, 1])
+davul("tag", "yarim", bars=[0, 1]); bas("tag", "yarim", bars=[0, 1]); pad_bolum("tag", 1400, 0.8, bars=[0, 1])
+if "tag" not in ELEKTRO_YER: naylon("tag", "parmak", 60, bars=[0, 1])
 riff(SEC["tag"][0], olculer=(0, 1), v=80, saz_g=0.4)
 _son = satir("tag", "PCz")
 _t_son = (_son[-1][0] + _son[-1][1]) * SPB if _son else (SEC["tag"][0] + 16) * SPB
@@ -761,7 +792,7 @@ if GIRIS_ELEKTRO:
     _eg = []
     for _sd, _vv in ((51, 64), (53, 60)):
         _g = G.Gitar(seed=_sd, kapo=KAPO, spb=SPB, zaman_ms=8)
-        for i, (b, ch) in enumerate(chords_of("intro")):       # akor vuruşu elektro piyano gibi duyuldu (etiket: e-piyano 0,18, gitar 0,13);
+        for i, (b, ch) in enumerate([x for _y in ELEKTRO_YER if _y in SEC for x in (chords_of(_y)[:2] if _y == "tag" else chords_of(_y)[4:] if _y == "chorus3" and CIPLAK else chords_of(_y))]):   # akor vuruşu elektro piyano gibi duyuldu (etiket: e-piyano 0,18, gitar 0,13);
             _ns = G.notalar(S.SEKIL[ch], KAPO)[-3:]            # ince tellerde seyrek tek nota + gecikme: gitar 0,26, e-piyano 0,06
             for x, j, d in ((0, 2, 0.7), (0.75, 1, 0.6), (1.5, 0, 0.9), (2.5, 1, 0.6), (3.0, 2, 0.9)):
                 _g._nota(_ns[j][0], b + x + _g.rng.normal(0, _g.zj), d, _ns[j][1], _vv + _g.rng.normal(0, 5))
@@ -889,6 +920,11 @@ CH = {   # zincir, pan, yankı gönderimi
     "clap": (Pedalboard([HighpassFilter(400), PeakFilter(3500, -2.0, 1.0)]), None, 0.07),
     "elcirp": (Pedalboard([HighpassFilter(250), Compressor(-16, 3, 3, 80)]), None, 0.10),
     "hat": (Pedalboard([HighpassFilter(6000), HighShelfFilter(10000, 1.0)]), 0.35, 0.04),
+    **({"hat": (Pedalboard([HighpassFilter(2500), PeakFilter(5000, 2.0, 0.8), HighShelfFilter(8000, 3.5)]), 0.35, 0.04)}
+       if DAVUL_CANLI and "hat" in _CP else {}),                 # gerçek hi-hat'in gövdesi 3-6 kHz'de: 6 kHz altı kesilmez
+    **({"snare": (Pedalboard([HighpassFilter(150), PeakFilter(250, -2.0, 1.0), PeakFilter(3500, 4.0, 0.8), HighShelfFilter(9000, 2.0)]), 0.0, 0.05),
+        "kick": (Pedalboard([HighpassFilter(30), PeakFilter(110, -2.5, 0.9), Compressor(-10, 3, 5, 80)]), 0.0, 0.0)}
+       if DAVUL_CANLI else {}),   # gerçek setle davul kanalı 2-12 kHz'de hitlerden 5-6 dB koyu, 60-150 Hz'de 3 dB fazlaydı
     "bas808": (Pedalboard([HighpassFilter(28), Compressor(-12, 2, 10, 120)]), 0.0, 0.0),
     "fx": (Pedalboard([HighpassFilter(30)]), 0.0, 0.25),
     "tel": (Pedalboard([HighpassFilter(100), Compressor(-18, 2, 5, 100)]), 0.0, 0.10),
@@ -931,6 +967,8 @@ CH = {   # zincir, pan, yankı gönderimi
 # çıkıyor, son kattaki sınırlayıcı her vuruşta bütün miksi eziyordu (davul yükselmiyor, eşlik pompalıyordu).
 # 18 Aralık (4): ana çıkıştaki sınırlayıcı kalkınca davulun gerçek yeri göründü: toplamın 0…+1 LU üstü (hitlerde 1,8 altı). Hepsi 2 dB indi.
 TEPE = {"kick": 4.2, "snare": 3.2, "clap": -3.0, "elcirp": 0.5, "hat": -9.9}
+if DAVUL_CANLI and "hat" in _CP: TEPE["hat"] = -6.5          # gerçek hi-hat ve trampetin tepe/ortalaması yüksek: aynı tepede daha sessiz;
+if DAVUL_CANLI and "snare" in _CP: TEPE["snare"] = 4.5        # davul kanalında 2-6 kHz payı -22,5 dB'di (hitlerde ortanca -16,5); 6,2 davul kırpıcısına takıldı
 LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0, "calarton": -27.0, "zemin": float(os.environ.get("ZEMIN_DB", "-25.0")), "elektro": float(os.environ.get("ELEKTRO_DB", "-24.0")),
          "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
          "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0,
@@ -960,6 +998,7 @@ if IMZA: DYN["rhodes"] = {"intro": -4.0}                 # girişte imza gitarı
 if KANCA: DYN["rhodes"] = {"intro": -6.0, "ara": -3.0}; DYN["nylon"]["intro"] = -3.0; DYN["nylon"]["ara"] = -3.0
 if KANCA_STIL in ("flut", "katman"):                     # yaylılar şarkının içinde duyulur; açılışta naylon geri
     DYN["yaylilar"].update({"intro": -2.0, "acilis": 0.0, "ara": 0.0, "pre1": 0.0, "pre2": 0.0, "chorus1": 0.0, "post1": 0.0}); DYN["nylon"]["acilis"] = -3.0
+if ELEKTRO_YER: DYN["elektro"] = {"acilis": -2.0, "chorus1": -4.0, "chorus2": -4.0, "chorus3": -4.0}   # "Utanmasam" girerken bir tık geri; nakaratta sesin arkasında
 if GIRIS_ZEMIN or GIRIS_ELEKTRO: DYN.setdefault("kanca", {})["intro"] = -1.5           # kemanlar zeminin üstünde biraz geride
 if KANCA_STIL in ("pop", "flut", "katman"):               # girişte davul kıtadakinden hafif
     for _k, _v in (("kick", -3.0), ("snare", -3.0), ("clap", -3.0), ("hat", -2.0), ("bas808", -3.0)): DYN.setdefault(_k, {})["intro"] = _v     # 21 Aralık (7): girişte keman kancası öne
