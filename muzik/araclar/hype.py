@@ -715,7 +715,13 @@ if IMZA:
     stems["imza"] = np.stack([_a + 0.3 * _b, 0.3 * _a + _b])
     def _orn(ad): return IM.Ornekleyici(os.path.join(VSCO, ad), FS, os.path.join(TMP, f"kok_{ad}.json"))
     stems["keman"] = IM.legato(KEMAN, _orn("SViolinVib"), FS, N, smp, SPB)
-    if KANCA_STIL == "flut":    # 21 Aralık (7d): kanca iki flütte: vibratolu ve düz (ayrı örnekler, kendi zaman sapması), sağ/sol
+    _KW = os.environ.get("KANCA_WAV", "")
+    if KANCA_STIL == "flut" and _KW:   # 22 Aralık: "yavanlık var, o ses flütte değil": kanca dışarıda çalınır (araclar/kanca_tini.py:
+        if _KW == "sessiz": stems["kanca_dis"] = np.zeros((2, N))   # vokal chop, pluck, lo-fi piyano); "sessiz": kancasız altyapı
+        else:
+            _y, _ = sf.read(_KW, always_2d=True); _y = _y.T
+            stems["kanca_dis"] = np.pad(_y, ((0, 0), (0, max(0, N - _y.shape[1]))))[:, :N]
+    elif KANCA_STIL == "flut":    # 21 Aralık (7d): kanca iki flütte: vibratolu ve düz (ayrı örnekler, kendi zaman sapması), sağ/sol
         rng_f = np.random.default_rng(76)
         _f1 = IM.legato(KANCA_EV, _orn("FluteSusVib"), FS, N, smp, SPB, giris=0.03, birak=0.35, gecis=0.05)
         _f2 = IM.legato([(b + rng_f.normal(0, 0.01), d, m, v - 6) for b, d, m, v in KANCA_EV], _orn("FluteSusNV"), FS, N, smp, SPB,
@@ -807,6 +813,7 @@ CH = {   # zincir, pan, yankı gönderimi
     "kanca": (Pedalboard([HighpassFilter(220), PeakFilter(400, -2.0, 0.8), HighShelfFilter(6500, -2.0), Compressor(-22, 2, 30, 250)]), None, 0.5),
     "kanca_p": (Pedalboard([HighpassFilter(200), PeakFilter(2500, 1.0, 1.0), Compressor(-18, 2, 10, 150), Delay(delay_seconds=SPB * 0.75, feedback=0.2, mix=0.12)]), 0.1, 0.4),
     "kanca_h": (Pedalboard([HighpassFilter(300)]), -0.3, 0.45),
+    "kanca_dis": (Pedalboard([HighpassFilter(100)]), None, float(os.environ.get("KANCA_YANKI", "0.2"))),
     "flut": (Pedalboard([HighpassFilter(250), PeakFilter(900, -1.5, 1.0), PeakFilter(4500, 1.0, 1.0), Compressor(-22, 2.5, 10, 150), Delay(delay_seconds=SPB * 0.75, feedback=0.22, mix=0.14)]), None, 0.35),
     "kanca_g": (Pedalboard([HighpassFilter(110), PeakFilter(250, -2.0, 0.8), PeakFilter(3000, 1.5, 1.0), LowpassFilter(9000), Compressor(-20, 3, 5, 120), Delay(delay_seconds=SPB * 0.75, feedback=0.18, mix=0.1)]), None, 0.25),
     "yaylilar": (Pedalboard([HighpassFilter(110), PeakFilter(400, -2.0, 0.8), Compressor(-22, 2, 30, 250)]), None, 0.35),
@@ -829,7 +836,7 @@ LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0,
          "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
          "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0,
          "imza": -21.0, "keman": -27.0, "yaylilar": -25.5, "arp": -27.0, "glock": -29.0, "plak": -40.0,
-         "kontrbas": -27.0, "cello": -29.0, "piyano2": -30.0, "shaker": -34.0, "tef": -34.0, "zilg": -28.0, "kanca": -24.5, "kanca_p": -29.0, "kanca_h": -32.0, "kanca_g": -21.0, "flut": -22.0}
+         "kontrbas": -27.0, "cello": -29.0, "piyano2": -30.0, "shaker": -34.0, "tef": -34.0, "zilg": -28.0, "kanca": -24.5, "kanca_p": -29.0, "kanca_h": -32.0, "kanca_g": -21.0, "flut": -22.0, "kanca_dis": float(os.environ.get("KANCA_DB", "-22"))}
 if KANCA: LEVEL["imza"] = -24.0                     # 21 Aralık (7): "gitar baskın, irite edici"
 for _k in list(TEPE):
     if os.environ.get("TEPE_" + _k): TEPE[_k] = float(os.environ["TEPE_" + _k])
