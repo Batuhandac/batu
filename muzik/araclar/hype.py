@@ -305,6 +305,10 @@ GN2 = G.Gitar(seed=33, kapo=KAPO, spb=SPB, zaman_ms=12)
 # ölçüsünden kemanın altında koyu, geniş, iki çalış naylon arpej (kendi kanalı "zemin"; parlatan naylon zincirinden geçmez).
 GIRIS_ZEMIN = os.environ.get("GIRIS_ZEMIN") == "1"
 GIRIS_KEYIF = os.environ.get("GIRIS_KEYIF") == "1"
+# 22 Aralık: "elektro gibi bi şey; Kayıp Kalp çalıntısı olmamalıyız; girişe bi çıtır". GIRIS_ELEKTRO=1: naylon zemin yerine
+# temiz elektro gitar (FreePats FSBS Clean, CC0; ELEKTRO_SF2), parmakla arpej değil 3-3-2 kısa akor vuruşları, iki çalış
+# sağ-sol, noktalı sekizlik ping-pong gecikme ve hafif chorus. Yalnız girişte.
+GIRIS_ELEKTRO = os.environ.get("GIRIS_ELEKTRO") == "1"
 GZ1 = G.Gitar(seed=41, kapo=KAPO, spb=SPB, zaman_ms=10); GZ2 = G.Gitar(seed=43, kapo=KAPO, spb=SPB, zaman_ms=14)
 def naylon(name, kalip="parmak", v=70, bars=None):
     for i, (b, ch) in enumerate(chords_of(name)):
@@ -753,6 +757,21 @@ if GIRIS_ZEMIN:
         GZ1.olcu(b, S.SEKIL[ch], "parmak", v=60, tur=i); GZ2.olcu(b, S.SEKIL[ch], "parmak", v=56, tur=i + 1)
     _z1 = render_events(GZ1.olaylar(), P_NYLON, "zemin1", gain="0.6"); _z2 = render_events(GZ2.olaylar(), P_NYLON, "zemin2", gain="0.6")
     stems["zemin"] = np.stack([_z1 + 0.25 * _z2, 0.25 * _z1 + _z2])
+if GIRIS_ELEKTRO:
+    _eg = []
+    for _sd, _vv in ((51, 64), (53, 60)):
+        _g = G.Gitar(seed=_sd, kapo=KAPO, spb=SPB, zaman_ms=8)
+        for i, (b, ch) in enumerate(chords_of("intro")):       # akor vuruşu elektro piyano gibi duyuldu (etiket: e-piyano 0,18, gitar 0,13);
+            _ns = G.notalar(S.SEKIL[ch], KAPO)[-3:]            # ince tellerde seyrek tek nota + gecikme: gitar 0,26, e-piyano 0,06
+            for x, j, d in ((0, 2, 0.7), (0.75, 1, 0.6), (1.5, 0, 0.9), (2.5, 1, 0.6), (3.0, 2, 0.9)):
+                _g._nota(_ns[j][0], b + x + _g.rng.normal(0, _g.zj), d, _ns[j][1], _vv + _g.rng.normal(0, 5))
+        _y = render_events([e for e in _g.olaylar() if e[2] >= 52], os.environ["ELEKTRO_SF2"], f"elektro{_sd}", gain="0.6")
+        _k = Pedalboard([Distortion(6), LowpassFilter(6500)])((2.0 * _y)[None, :].astype(np.float32), FS)[0]   # hafif amfi (paralel %40): gitar 0,34
+        _eg.append(0.6 * _y / (np.abs(_y).max() + 1e-9) + 0.4 * _k / (np.abs(_k).max() + 1e-9))
+    _gd = int(0.75 * SPB * FS); _gt = sosfilt(butter(2, 3200, "lp", fs=FS, output="sos"), 0.5 * (_eg[0] + _eg[1]))
+    _gk = lambda x, k: np.concatenate([np.zeros(k), x[:-k]])
+    stems["elektro"] = np.stack([_eg[0] + 0.35 * _eg[1] + 0.30 * _gk(_gt, _gd) + 0.10 * _gk(_gt, 3 * _gd),
+                                 0.35 * _eg[0] + _eg[1] + 0.24 * _gk(_gt, 2 * _gd) + 0.08 * _gk(_gt, 4 * _gd)])
 stems.update({
     "bas808": b808,
     "nylon": (lambda a, b: np.stack([a + 0.12 * b, 0.12 * a + b]))(render_events(GN.olaylar(), P_NYLON, "nylon", gain="0.6"),
@@ -874,6 +893,7 @@ CH = {   # zincir, pan, yankı gönderimi
     "fx": (Pedalboard([HighpassFilter(30)]), 0.0, 0.25),
     "tel": (Pedalboard([HighpassFilter(100), Compressor(-18, 2, 5, 100)]), 0.0, 0.10),
     "calarton": (Pedalboard([HighpassFilter(300)]), 0.0, 0.04),
+    "elektro": (Pedalboard([HighpassFilter(170), Chorus(0.7, 0.2, 7.0, 0.0, 0.3), PeakFilter(420, -2.5, 0.9), HighShelfFilter(4500, 1.0), LowpassFilter(9000), Compressor(-20, 2.5, 8, 120)]), None, 0.25),
     "zemin": (Pedalboard([HighpassFilter(90), LowShelfFilter(250, 2.5), PeakFilter(3000, -3.0, 0.8), LowpassFilter(2300), Compressor(-20, 2.5, 10, 150)]), None, 0.22),
     "nylon": (Pedalboard([HighpassFilter(80), LowShelfFilter(220, 2.0), PeakFilter(550, -4.5, 0.8), HighShelfFilter(1300, 6.0), LowpassFilter(9000), Compressor(-18, 3, 10, 120)]), -0.45, 0.16),
     "riff": (Pedalboard([HighpassFilter(200), PeakFilter(2200, 2.0, 1), Compressor(-16, 3, 5, 100), Delay(delay_seconds=SPB * 0.75, feedback=0.2, mix=0.14)]), 0.12, 0.2),
@@ -911,7 +931,7 @@ CH = {   # zincir, pan, yankı gönderimi
 # çıkıyor, son kattaki sınırlayıcı her vuruşta bütün miksi eziyordu (davul yükselmiyor, eşlik pompalıyordu).
 # 18 Aralık (4): ana çıkıştaki sınırlayıcı kalkınca davulun gerçek yeri göründü: toplamın 0…+1 LU üstü (hitlerde 1,8 altı). Hepsi 2 dB indi.
 TEPE = {"kick": 4.2, "snare": 3.2, "clap": -3.0, "elcirp": 0.5, "hat": -9.9}
-LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0, "calarton": -27.0, "zemin": float(os.environ.get("ZEMIN_DB", "-25.0")),
+LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0, "calarton": -27.0, "zemin": float(os.environ.get("ZEMIN_DB", "-25.0")), "elektro": float(os.environ.get("ELEKTRO_DB", "-24.0")),
          "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
          "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0,
          "imza": -21.0, "keman": -27.0, "yaylilar": -25.5, "arp": -27.0, "glock": -29.0, "plak": -40.0,
@@ -940,7 +960,7 @@ if IMZA: DYN["rhodes"] = {"intro": -4.0}                 # girişte imza gitarı
 if KANCA: DYN["rhodes"] = {"intro": -6.0, "ara": -3.0}; DYN["nylon"]["intro"] = -3.0; DYN["nylon"]["ara"] = -3.0
 if KANCA_STIL in ("flut", "katman"):                     # yaylılar şarkının içinde duyulur; açılışta naylon geri
     DYN["yaylilar"].update({"intro": -2.0, "acilis": 0.0, "ara": 0.0, "pre1": 0.0, "pre2": 0.0, "chorus1": 0.0, "post1": 0.0}); DYN["nylon"]["acilis"] = -3.0
-if GIRIS_ZEMIN: DYN.setdefault("kanca", {})["intro"] = -1.5           # kemanlar zeminin üstünde biraz geride
+if GIRIS_ZEMIN or GIRIS_ELEKTRO: DYN.setdefault("kanca", {})["intro"] = -1.5           # kemanlar zeminin üstünde biraz geride
 if KANCA_STIL in ("pop", "flut", "katman"):               # girişte davul kıtadakinden hafif
     for _k, _v in (("kick", -3.0), ("snare", -3.0), ("clap", -3.0), ("hat", -2.0), ("bas808", -3.0)): DYN.setdefault(_k, {})["intro"] = _v     # 21 Aralık (7): girişte keman kancası öne
 def dyn_env(table, ramp=0.06):
