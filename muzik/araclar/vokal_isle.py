@@ -630,6 +630,11 @@ if A.yama and (A.yama_gecis or A.nefes_zarf or A.pencere_olc):
         w = np.ones(i1 - i0); w[:f10] = np.linspace(0, 1, f10); w[-f10:] = np.linspace(1, 0, f10)
         ham[i0:i1] += y0[i0:i1] * g0 * w; ham_s[i0:i1] += y1[i0:i1] * w
     TZ = studyo.zaman_bul(ham, ham_s, lines, FS, koru_ses=A.nefes_koru)
+    for i_ in range(len(TZ)):                                                # 22 Aralık: --satir '#5:uzat=0.3' ölçülen satır sonunu uzatır
+        u_ = float(satir_ayar(i_, "uzat", 0.0))                              # (kısık son ünsüz, "telefonum"un m'si, nefes zarfıyla kısılıyordu)
+        if u_:
+            sn = TZ[i_ + 1]['bas'] - 0.05 if i_ + 1 < len(TZ) else TZ[i_]['sonum'] + u_
+            TZ[i_]['bit'] = float(min(TZ[i_]['bit'] + u_, sn)); TZ[i_]['sonum'] = float(min(max(TZ[i_]['sonum'], TZ[i_]['bit']) + 0.1, sn))
     EZ, PLATO = studyo.nefes_zarfi(TZ, N, FS, A.nefes_zarf or 24.0, A.nefes_zarf_uzun)
     print("satır zamanı: " + " ".join(f"#{i}:{q['on'] - lines[i][2]:+.2f}/{q['bit'] - lines[i][3]:+.2f}" for i, q in enumerate(TZ)))
     if A.dogal_zaman and not A.zaman:                                        # uzatılan satır sonu: pencereler ölçülen sese kadar
