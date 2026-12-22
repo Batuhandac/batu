@@ -101,6 +101,7 @@ ap.add_argument("--master_db", type=float, default=1.5, help="son kat: karışı
                 "14,4 dB (hitler 11,1-13,5); 3,5 ile 13,5. Kırpma artığı nakaratta -35 dB'den -26 dB'ye çıkar: kulakla onaylanmalı")
 ap.add_argument("--nefes", type=float, default=0.0, help="yama ve --sadece pencereleri satırdan bu kadar sn önce başlar (0: eski "
                 "davranış, 0,15 sn). Satır öncesi nefes yamayla birlikte gelir; önceki satırın kuyruğuna en az 0,2 sn kalır. Öneri 0,45")
+ap.add_argument("--son_uzat", type=float, default=0.0, help="22 Aralık: şarkının sonu bu kadar sn uzar (kapanışta son sözden sonra çalan çalar ton kesilmesin)")
 ap.add_argument("--kuyruk", type=float, default=0.35, help="yama ve --sadece pencereleri yazılı satır sonundan bu kadar sn sonra kapanır (0,35: eski "
                 "davranış). Uzatılan son hece yazılı notadan uzun sürer; 0,35'te 'telefonumm'un sonu kesiliyordu. Seçme akışında 0,9; "
                 "sonraki satırın nefesine girmez")
@@ -473,7 +474,7 @@ if KONUSMA: print(f"konuşma: {konusulan} nota akortsuz bırakıldı")
 print(f"akort: {touched} nota düzeltildi, {skipped} nota atlandı" + (f", {gamli} nota gama çekildi" if A.gam_cek else "") + f", {serbest} satır sonu serbest | ızgarada (±15 c): {grid_before:.0f}% -> {grid_after:.0f}%")
 
 # ---------- 5. Şarkı zamanına yerleştir ----------
-N = int((Z["sure"] + 6) * FS)
+N = int((Z["sure"] + 6 + A.son_uzat) * FS)
 def _sinirlar():
     """21 Aralık: satır bölgelerinin sınırları. Kaymaları aynı komşu satırlarda boşluk ortası (içerik bitişik, ek yok);
     farklıysa yazılı sondan +0,05 ile sonraki başlangıçtan -0,05 arasında, iki kaydırılmış kaydın toplam enerjisinin en az
@@ -818,7 +819,7 @@ mix = (studyo.sinirla(mix * 10 ** (A.master_db / 20), FS, -1.0) if A.sinirlayici
                                                                                # tepe/ortalamayı hit bandının (11,1-13,5) altına itiyordu
 l2 = meter.integrated_loudness(mix.T)                                          # ilk kademesi sesi 1-4 dB yükseltebiliyor
 if l2 > -12: mix = mix * 10 ** ((-12 - l2) / 20)
-end = int(min(N, (Z["sure"] + 4 + A.on_ek) * FS)); mix = mix[:, :end]
+end = int(min(N, (Z["sure"] + 4 + A.on_ek + A.son_uzat) * FS)); mix = mix[:, :end]
 if A.klip:                                                                     # yalnız söylenen bölge
     act = np.where(np.abs(lead) > 10 ** (-45 / 20))[0]
     if len(act):
