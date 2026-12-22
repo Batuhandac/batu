@@ -51,6 +51,10 @@ rng = np.random.default_rng(7)
 NB = S.NBARS
 N = int((NB * 4 * SPB + 6) * FS)
 END = int((NB * 4 * SPB + 5) * FS)
+# 22 Aralık: SON_T=<sn> → kapanıştaki telefon, son sözün gerçekten bittiği ana göre (kayıtta son satır yazılı ezgiden geç söylenmiş);
+# çalar ton sığsın diye gerekirse şarkı uzar.
+_SON_T = float(os.environ.get("SON_T", "0") or 0)
+if _SON_T: N = max(N, int((_SON_T + 8.0) * FS)); END = max(END, int((_SON_T + 7.0) * FS))
 def smp(b): return int(round(b * SPB * FS))
 def sf2(pat): return glob.glob(os.path.join(SMP, "**", pat), recursive=True)[0]
 P_NYLON, P_PIANO, P_CLAR = sf2("SpanishClassicalGuitar*.sf2"), sf2("UprightPianoKW*.sf2"), sf2("Clarinet*.sf2")
@@ -99,6 +103,11 @@ RHODES = os.environ.get("RHODES")      # 19 Aralık: jRhodes3d-mono klasörü (J
 # 21 Aralık (5): IMZA=1 → girişte imza ezgisi ve zengin eşlik (imza.py; VSCO=<VSCO-2 klasörü>). Verilmezse eski düzen birebir aynı.
 IMZA = os.environ.get("IMZA") == "1"
 if IMZA: import imza as IM
+# 22 Aralık: "kemanı gerçek biri çalsın, elektronik ortamda ne kadar gerçeğe yakınsa". IOWA=<iowa_bol.py çıkışı> → kemanlar
+# keman.py ile çalınır (Iowa MIS kayıtları; vibrato, bağlı geçiş, yay değiştirme, tel seçimi; kanca dört üst üste çalış).
+IOWA = os.environ.get("IOWA")
+if IOWA: import keman as KM
+KM_I = KM.Keman(IOWA, FS) if IOWA else None
 # 21 Aralık (7): KANCA=A|B (IMZA ile) → girişte imza gitarı yerine kemanla kanca ezgisi (imza.KANCA); tanim.json girişi 4 ölçü
 # verilir (A: Mi♭ Re7 Mi♭ Re7, B: Sol Fa Mi♭ Re7). Arada da kanca çalar. Verilmezse IMZA düzeni aynı kalır.
 KANCA = os.environ.get("KANCA", "") if IMZA else ""
@@ -453,7 +462,17 @@ pre("pre2"); chorus("chorus2", 2); post("post2")
 # Köprü: davulsuz; piyano, pad, yaylı; sonda teyp durması (aşağıda bus üzerinde)
 piyano("bridge", 64); pad_bolum("bridge", 1400, 1.0); yayli("bridge", 56)
 bas("bridge", "uzun", bars=[2, 3]); dusus(SEC["bridge"][0], 0.3)
-chorus("chorus3", 3)
+# 22 Aralık: CIPLAK=1 → son nakaratın ilk yarısı çıplak (ses, yaylılar, kontrbas, karşı ezgide keman); 5. ölçüde her şey birden
+# girer (vuruş, zil, ters zil). Hem duygusal an hem TikTok'ta kullanılacak ayrı bir parça.
+CIPLAK = IMZA and os.environ.get("CIPLAK", "0") == "1"
+if CIPLAK:
+    _cy = list(range(4, SEC["chorus3"][1])); _cb0 = SEC["chorus3"][0]
+    davul("chorus3", "duz", bars=_cy); bas("chorus3", "duz", bars=_cy, kaymali=(7,))
+    pad_bolum("chorus3", 1600, 0.6, bars=[0, 1, 2, 3]); pad_bolum("chorus3", 3200, 1.0, bars=_cy)
+    pizz("chorus3", 70, bars=_cy); naylon("chorus3", "parmak", 64, bars=_cy); yayli("chorus3", 70, 12, bars=_cy)
+    for key in SEC["chorus3"][3]: saz_cal([n for n in satir("chorus3", key) if n[0] >= _cb0 + 16 - 0.01], g=0.45, trem=False)
+    impact(_cb0 + 16, 0.9); crash(_cb0 + 16, 0.35); ters_crash(_cb0 + 16, 0.4)
+else: chorus("chorus3", 3)
 if os.environ.get("SUS", "1") == "1":
     for _nm in ("chorus1", "chorus2"): sus(_nm, 3, 2.94, 4.0); sus(_nm, 7, 2.94, 4.0)   # 2. ve 4. satırın sonu, birer vuruş
     # kıta 2'ye duruş eklenmedi: 5.–6. ölçü zaten davulsuz (STOPS_DRUM, soru satırı); 4. ölçünün rulosu o sessizliğe götürür
@@ -463,8 +482,25 @@ davul("tag", "yarim", bars=[0, 1]); bas("tag", "yarim", bars=[0, 1]); naylon("ta
 riff(SEC["tag"][0], olculer=(0, 1), v=80, saz_g=0.4)
 _son = satir("tag", "PCz")
 _t_son = (_son[-1][0] + _son[-1][1]) * SPB if _son else (SEC["tag"][0] + 16) * SPB
+if _SON_T: _t_son = _SON_T
 if os.environ.get("SON", "cal") == "arama":        # öneri: şarkı başladığı gibi biter, telefon titrer (o arıyor); son söz "'Arama' arıyor"
     put_sn("tel", SS.titresim(FS, rng, 2), _t_son + 0.7, 1.0)
+elif os.environ.get("SON") == "calarton" and KM_I is not None and KANCA:
+    # 22 Aralık: tuşa basar; çalma sesi yerine onun "çalar ton"u gelir: girişin kanca ezgisi, telefon hoparlöründen. Şarkı açıldığı
+    # ezgiyle kapanır; ezgi beşlide (La) yarıda kalır: açtı mı, açmadı mı belli değil.
+    put_sn("tel", SS.dokunma(FS, rng), _t_son + 0.55, 1.0)
+    _ct0 = _t_son + 1.1; _cb = _ct0 / SPB
+    _cev = [(_cb + x, d, S.p(nt), 80) for x, d, nt in IM.KANCA[KANCA] if x < 8]
+    _cy = KM_I.grup(_cev, N, smp, SPB, kisi=3, seed=40, yayilim=0.0).mean(axis=0)
+    _c8 = resample_poly(_cy, 8000, FS); _c8 = sosfilt(butter(4, [300, 3400], "bp", fs=8000, output="sos"), _c8)   # telefon hattı
+    _c8 = _c8 / (np.max(np.abs(_c8)) + 1e-9); _mu = 255.0
+    _c8 = np.sign(_c8) * np.log1p(_mu * np.abs(_c8)) / np.log1p(_mu); _c8 = np.round(_c8 * 127) / 127     # 8 bit μ-law
+    _c8 = np.sign(_c8) * ((1 + _mu) ** np.abs(_c8) - 1) / _mu
+    _cy = resample_poly(_c8, FS, 8000)[:N]; _cy = np.tanh(2.2 * _cy) / np.tanh(2.2)                    # küçük hoparlör
+    _cy = sosfilt(butter(2, [480, 3200], "bp", fs=FS, output="sos"), _cy)
+    _ce = int((END / FS - 0.25) * FS); _cf = int(0.35 * FS)
+    _cy[_ce:] = 0; _cy[_ce - _cf:_ce] *= np.linspace(1, 0, _cf)
+    ekle("calarton", _cy, 0, 1.0)
 else:                                             # tuşa basar, telefon çalar
     put_sn("tel", SS.dokunma(FS, rng), _t_son + 0.55, 1.0)
     put_sn("tel", SS.calma(FS, 1), _t_son + 1.0, 0.55)
@@ -524,6 +560,8 @@ if IMZA:
             if KANCA and nm == "intro" and (i < (3 if KANCA_STIL == "katman" else 2) or KANCA_STIL in ("pop", "flut")): continue   # KANCA: alt sonra girer (pop: 808 var, kontrbas yok)
             KBAS.append((b, 3.95, kb_kok(ch), 72))
     for b, ch in chords_of("tag")[:2]: KBAS.append((b, 3.95, kb_kok(ch), 66))
+    if CIPLAK:                                           # çıplak yarıda alt: kontrbas yayla kökleri tutar
+        for b, ch in chords_of("chorus3")[:4]: KBAS.append((b, 3.95, kb_kok(ch), 62))
     for nm, nts in (("intro", ["G3", "F#3"] if not KANCA else []), ("acilis", ["Bb3", "A3", "G3", "F#3"]), ("ara", ["G3", "F#3"]),
                     ("post1", ["G3", "F3", "G3", "F#3"]), ("post2", ["G3", "F3", "G3", "F#3"])):
         for (b, ch), nt in zip(chords_of(nm), nts): CELLO.append((b, 4.0, S.p(nt), 64))
@@ -693,6 +731,7 @@ b808 = SS.b808(FS, [(b * SPB, d * SPB, m, k or round(b, 3) in KAYAN) for b, d, m
                surus=float(os.environ.get("SURUS_808", "2.8")))   # KAYAN: oktavdan geri inen ölçü başları
 
 stems = {k: ST[k] for k in ("kick", "snare", "hat", "fx", "tel")}
+if "calarton" in ST: stems["calarton"] = ST["calarton"]
 _c = ST["clap"]; _d = int(0.009 * FS)
 stems["clap"] = np.stack([_c, np.concatenate([np.zeros(_d), _c[:-_d]])])
 stems.update({
@@ -725,7 +764,7 @@ if IMZA:
     _b = IM.gitar([(b + rng_i.normal(0, 0.009), d, m, int(np.clip(v + rng_i.integers(-7, 8), 1, 127)), k) for b, d, m, v, k in IMZ], P_STEEL, TMP, "imza2", FS, S.BPM, N)
     stems["imza"] = np.stack([_a + 0.3 * _b, 0.3 * _a + _b])
     def _orn(ad): return IM.Ornekleyici(os.path.join(VSCO, ad), FS, os.path.join(TMP, f"kok_{ad}.json"))
-    stems["keman"] = IM.legato(KEMAN, _orn("SViolinVib"), FS, N, smp, SPB)
+    stems["keman"] = KM_I.cal(KEMAN, N, smp, SPB, seed=21) if KM_I is not None else IM.legato(KEMAN, _orn("SViolinVib"), FS, N, smp, SPB)
     _KW = os.environ.get("KANCA_WAV", "")
     if KANCA_STIL == "flut" and _KW:   # 22 Aralık: "yavanlık var, o ses flütte değil": kanca dışarıda çalınır (araclar/kanca_tini.py:
         if _KW == "sessiz": stems["kanca_dis"] = np.zeros((2, N))   # vokal chop, pluck, lo-fi piyano); "sessiz": kancasız altyapı
@@ -742,7 +781,9 @@ if IMZA:
         _g1 = IM.gitar(KANCA_G, P_NYLON, TMP, "kanca_g1", FS, S.BPM, N)
         _g2 = IM.gitar([(b + rng_k.normal(0, 0.009), d, m, int(np.clip(v + rng_k.integers(-6, 7), 1, 127)), k) for b, d, m, v, k in KANCA_G], P_NYLON, TMP, "kanca_g2", FS, S.BPM, N)
         stems["kanca_g"] = np.stack([_g1 + 0.3 * _g2, 0.3 * _g1 + _g2])
-    if KANCA_STIL == "katman":     # 22 Aralık: kanca keman grubunda, iki çalış (sağ/sol, kendi zaman sapması); piyano ve arp yok
+    if KANCA_STIL == "katman" and KM_I is not None:   # 22 Aralık: tek kemancının dört üst üste çalışı (keman.py)
+        stems["kanca"] = KM_I.grup(KANCA_EV, N, smp, SPB, kisi=4, seed=30, yayilim=0.7)
+    elif KANCA_STIL == "katman":     # 22 Aralık: kanca keman grubunda, iki çalış (sağ/sol, kendi zaman sapması); piyano ve arp yok
         rng_k2 = np.random.default_rng(75)
         _ke = IM.legato(KANCA_EV, _orn("ViolinEnsSusVib"), FS, N, smp, SPB, giris=0.07, birak=0.5, gecis=0.09)
         _ke2 = IM.legato([(b + rng_k2.normal(0, 0.012), d, m, v - 4) for b, d, m, v in KANCA_EV], _orn("ViolinEnsSusVib"), FS, N, smp, SPB,
@@ -782,7 +823,7 @@ def mute_env(windows, fade=0.012):
     return e
 E_FULL, E_DRUM = mute_env(STOPS_FULL), mute_env(STOPS_FULL + STOPS_DRUM)
 DAVUL = ("kick", "snare", "clap", "elcirp", "hat", "bas808")
-SERBEST = ("fx", "tel", "plak", "zilg")
+SERBEST = ("fx", "tel", "plak", "zilg", "calarton")
 for k in stems:
     if k in SERBEST: continue
     stems[k] = stems[k] * (E_DRUM if k in DAVUL else E_FULL)
@@ -813,6 +854,7 @@ CH = {   # zincir, pan, yankı gönderimi
     "bas808": (Pedalboard([HighpassFilter(28), Compressor(-12, 2, 10, 120)]), 0.0, 0.0),
     "fx": (Pedalboard([HighpassFilter(30)]), 0.0, 0.25),
     "tel": (Pedalboard([HighpassFilter(100), Compressor(-18, 2, 5, 100)]), 0.0, 0.10),
+    "calarton": (Pedalboard([HighpassFilter(300)]), 0.0, 0.04),
     "nylon": (Pedalboard([HighpassFilter(80), LowShelfFilter(220, 2.0), PeakFilter(550, -4.5, 0.8), HighShelfFilter(1300, 6.0), LowpassFilter(9000), Compressor(-18, 3, 10, 120)]), -0.45, 0.16),
     "riff": (Pedalboard([HighpassFilter(200), PeakFilter(2200, 2.0, 1), Compressor(-16, 3, 5, 100), Delay(delay_seconds=SPB * 0.75, feedback=0.2, mix=0.14)]), 0.12, 0.2),
     "saz": (Pedalboard([HighpassFilter(250), PeakFilter(1800, 2.0, 1), Compressor(-16, 3, 5, 100)]), 0.65, 0.22),
@@ -849,7 +891,7 @@ CH = {   # zincir, pan, yankı gönderimi
 # çıkıyor, son kattaki sınırlayıcı her vuruşta bütün miksi eziyordu (davul yükselmiyor, eşlik pompalıyordu).
 # 18 Aralık (4): ana çıkıştaki sınırlayıcı kalkınca davulun gerçek yeri göründü: toplamın 0…+1 LU üstü (hitlerde 1,8 altı). Hepsi 2 dB indi.
 TEPE = {"kick": 4.2, "snare": 3.2, "clap": -3.0, "elcirp": 0.5, "hat": -9.9}
-LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0,
+LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0, "calarton": -27.0,
          "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
          "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0,
          "imza": -21.0, "keman": -27.0, "yaylilar": -25.5, "arp": -27.0, "glock": -29.0, "plak": -40.0,
