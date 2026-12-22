@@ -304,6 +304,7 @@ GN2 = G.Gitar(seed=33, kapo=KAPO, spb=SPB, zaman_ms=12)
 # 4 ölçüde bir tekrar 0,90); bizim girişte keman çıplaktı (merkez 2,9 kHz, yan/orta -12 dB). GIRIS_ZEMIN=1: girişin ilk
 # ölçüsünden kemanın altında koyu, geniş, iki çalış naylon arpej (kendi kanalı "zemin"; parlatan naylon zincirinden geçmez).
 GIRIS_ZEMIN = os.environ.get("GIRIS_ZEMIN") == "1"
+GIRIS_KEYIF = os.environ.get("GIRIS_KEYIF") == "1"
 GZ1 = G.Gitar(seed=41, kapo=KAPO, spb=SPB, zaman_ms=10); GZ2 = G.Gitar(seed=43, kapo=KAPO, spb=SPB, zaman_ms=14)
 def naylon(name, kalip="parmak", v=70, bars=None):
     for i, (b, ch) in enumerate(chords_of(name)):
@@ -606,12 +607,15 @@ if IMZA:
                 KANCA_G.append((b + rng_k.normal(0, 0.006), 1.8, r, 70 + int(rng_k.integers(-4, 5)), False))
         # Davul: ilk iki ölçü sekizlik hi-hat ve 2-4'te hafif el şıklatma; son iki ölçü kıtanın yarım zamanı ve 808
         _b0, _n = SEC["intro"][0], SEC["intro"][1]
-        for i in (range(_n - 2) if not KADEME else [_n - 2]):
-            b = _b0 + 4 * i
-            for k in range(8): hh(b + 0.5 * k, 0.55 if k % 2 == 0 else 0.42)
-            put("clap", CLP, b + 1, 0.38); put("clap", CLP, b + 3, 0.42)
-        _yb = [_n - 2, _n - 1] if not KADEME else [_n - 1]
-        davul("intro", "yarim", bars=_yb); bas("intro", "yarim", bars=_yb)
+        if GIRIS_KEYIF:   # 22 Aralık: "hadi olsun bitsin bi giriş gibi; keyifli olması lazım": ilk ölçüden oturan, rahat bir vuruş
+            davul("intro", "yarim", bars=list(range(_n))); bas("intro", "yarim", bars=list(range(1, _n)))   # 808 ikinci ölçüde
+        else:
+            for i in (range(_n - 2) if not KADEME else [_n - 2]):
+                b = _b0 + 4 * i
+                for k in range(8): hh(b + 0.5 * k, 0.55 if k % 2 == 0 else 0.42)
+                put("clap", CLP, b + 1, 0.38); put("clap", CLP, b + 3, 0.42)
+            _yb = [_n - 2, _n - 1] if not KADEME else [_n - 1]
+            davul("intro", "yarim", bars=_yb); bas("intro", "yarim", bars=_yb)
     if KADEME:     # 21 Aralık (7e): ilk iki ölçüde flüt yalnız (altında yalnız pad): yaylı ve Rhodes 3. ölçüde girer
         _k0, _k1 = SEC["intro"][0], SEC["intro"][0] + 4 * (SEC["intro"][1] - 2)
         if KANCA_STIL == "flut": YAY[:] = [e for e in YAY if not (_k0 <= e[1] < _k1 - 0.1)]
@@ -627,6 +631,10 @@ if IMZA:
     if KANCA_STIL == "orkestra":                                        # girişin son iki ölçüsü: hafif sekizlik shaker
         for k in range(16):
             EV["shaker"].append((SEC["intro"][0] + 4 * (SEC["intro"][1] - 2) + 0.5 * k + rng_i.normal(0, 0.004), 0.2, 55 if k % 2 == 0 else 56, (40, 26)[k % 2] + int(rng_i.integers(-4, 5))))
+    if GIRIS_KEYIF:                                                     # girişte yumuşak, salınımlı on altılık shaker
+        for k in range(16 * SEC["intro"][1]):
+            v = (50, 24, 38, 26)[k % 4] + int(rng_i.integers(-5, 6))
+            EV["shaker"].append((SEC["intro"][0] + 0.25 * k + (0.03 if k % 2 else 0.0) + rng_i.normal(0, 0.004), 0.2, 55 if k % 4 == 0 else 56, v))
     for nm in ("chorus2", "post2", "chorus3"):                          # gerçek yumurta shaker: on altılık, salınımlı
         b0, n = SEC[nm][0], SEC[nm][1]
         for k in range(16 * n):
@@ -962,6 +970,11 @@ for k, y in stems.items():
     board, pan, rs = CH[k]
     y = proc(y, board)
     if k in DYN: y = y * dyn_env(DYN[k])
+    if GIRIS_KEYIF and k in ("kick", "snare", "clap", "hat", "elcirp", "bas808"):   # girişte vuruş baştan var ama yükselerek gelir
+        _ge = np.ones(N); _gd = [float(x) for x in os.environ.get("KEYIF_DB", "-8,-7,-5,-2").split(",")]
+        for _i, _d in enumerate(_gd): _ge[smp(SEC["intro"][0] + 4 * _i):smp(SEC["intro"][0] + 4 * _i + 4)] = 10 ** (_d / 20)
+        _ge = np.convolve(_ge, np.ones(int(0.03 * FS)) / int(0.03 * FS), "same"); _ge[:int(0.03 * FS)] = _ge[int(0.03 * FS)]
+        y = y * _ge
     if k == "nylon":                                 # 18 Aralık (4): nakaratta parmak kalıbının bas telleri 808'le aynı yere yığılıyordu
         _lo = sosfiltfilt(butter(2, 250, "lp", fs=FS, output="sos"), y, axis=-1)   # (eşliğin 250 Hz altı payı 0,50; hitlerde 0,24, çeyrekler 0,16–0,39)
         y = (y - _lo) + _lo * dyn_env({q: -6.0 for q in ("chorus1", "chorus2", "post1", "post2")})   # son nakaratta kalır: orada eşliğin altı zaten ince (0,06–0,13)
