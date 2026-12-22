@@ -967,8 +967,9 @@ CH = {   # zincir, pan, yankı gönderimi
 # çıkıyor, son kattaki sınırlayıcı her vuruşta bütün miksi eziyordu (davul yükselmiyor, eşlik pompalıyordu).
 # 18 Aralık (4): ana çıkıştaki sınırlayıcı kalkınca davulun gerçek yeri göründü: toplamın 0…+1 LU üstü (hitlerde 1,8 altı). Hepsi 2 dB indi.
 TEPE = {"kick": 4.2, "snare": 3.2, "clap": -3.0, "elcirp": 0.5, "hat": -9.9}
-if DAVUL_CANLI and "hat" in _CP: TEPE["hat"] = -6.5          # gerçek hi-hat ve trampetin tepe/ortalaması yüksek: aynı tepede daha sessiz;
+if DAVUL_CANLI and "hat" in _CP: TEPE["hat"] = -4.5          # gerçek hi-hat ve trampetin tepe/ortalaması yüksek: aynı tepede daha sessiz;
 if DAVUL_CANLI and "snare" in _CP: TEPE["snare"] = 4.5        # davul kanalında 2-6 kHz payı -22,5 dB'di (hitlerde ortanca -16,5); 6,2 davul kırpıcısına takıldı
+# (kanal kanal çözüm, nakarat 1: kick altı -5 dB, hi-hat +6 dB ile bantlar hitlerin ortancasına ±1 dB oturuyor; 2-6 kHz -19 → trampet EQ'su)
 LEVEL = {"bas808": -21.0, "fx": -26.0, "tel": -25.0, "calarton": -27.0, "zemin": float(os.environ.get("ZEMIN_DB", "-25.0")), "elektro": float(os.environ.get("ELEKTRO_DB", "-24.0")),
          "nylon": -21.0, "saz": -23.5, "pad": -24.5, "pizz": -24.5, "yayli": -27.0, "koro": -27.0,
          "piyano": -21.0, "klarnet": -21.5, "zil": -27.5, "riff": -22.0, "rhodes": -23.0,
