@@ -142,12 +142,15 @@ def tara(A):
         pc = 0.5 + 0.5 * np.cos(2 * np.pi * (su[r + j][ik] - se[j][ik]) / 12)
         return float(pc.sum() - ceza * np.sum(v & ~nota[j]))
 
-    rs = np.arange(-nt // 3, nu - nt // 3, 2)
-    sc = np.array([puan(int(r)) for r in rs])
-    tp, _ = find_peaks(sc, distance=max(1, int(0.6 * nt / 2)), height=(A.esik if W is not None else 0.75) * sc.max())
+    if A.kayma is not None:                                                       # kayıt sayfası yeri bildirdi: tekrar arama, tek tekrar
+        rs = np.array([int(round((t0 - A.kayma) / HOP))]); tp = [0]
+    else:
+        rs = np.arange(-nt // 3, nu - nt // 3, 2)
+        sc = np.array([puan(int(r)) for r in rs])
+        tp, _ = find_peaks(sc, distance=max(1, int(0.6 * nt / 2)), height=(A.esik if W is not None else 0.75) * sc.max())
     tekrarlar = []
     for p in tp:
-        r = max(range(int(rs[p]) - 30, int(rs[p]) + 31), key=puan)
+        r = int(rs[p]) if A.kayma is not None else max(range(int(rs[p]) - 30, int(rs[p]) + 31), key=puan)
         T = {"sira": len(tekrarlar) + 1, "kayit_bas": round(r * HOP, 2), "kayma": round(t0 - r * HOP, 3), "uyum": round(puan(r), 1),
              "satir": {}}
         for l in L:
@@ -371,6 +374,9 @@ t = sub.add_parser("tara"); t.add_argument("kayit"); t.add_argument("sarki")
 t.add_argument("--satirlar", required=True); t.add_argument("--ad", required=True); t.add_argument("--cikti", required=True)
 t.add_argument("--ton", type=int, default=2); t.add_argument("--zamanlama", default=None)
 t.add_argument("--asr", default="deepdml/faster-whisper-large-v3-turbo-ct2", help="söz denetimi modeli; '' kapatır")
+t.add_argument("--kayma", type=float, default=None, help="kaydın 0. saniyesi şarkının kaçıncı saniyesi (kayıt sayfasının WAV yorumundaki t, şarkı "
+               "klasörünün zamanında). Verilirse tekrar aranmaz: kayıt tek tekrar sayılır. 22 Aralık: bölüm kayıtlarında (iki ölçü önce başlayan, "
+               "tek tur) arama 'Ah…' gibi tek notalı satırları kaydın her yerinde buluyor, kıtayı hiç bulamıyordu")
 t.add_argument("--esik", type=float, default=0.5, help="en iyi tekrarın uyumunun bu katından düşük tepeler tekrar sayılmaz")
 s = sub.add_parser("sec"); s.add_argument("sarki"); s.add_argument("tara", nargs="+")
 s.add_argument("--kes", required=True, help="kesilen tekrarların ve lead dosyalarının yazılacağı depo dışı klasör")
