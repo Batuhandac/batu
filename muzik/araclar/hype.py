@@ -60,7 +60,9 @@ def sf2(pat): return glob.glob(os.path.join(SMP, "**", pat), recursive=True)[0]
 P_NYLON, P_PIANO, P_CLAR = sf2("SpanishClassicalGuitar*.sf2"), sf2("UprightPianoKW*.sf2"), sf2("Clarinet*.sf2")
 P_GM = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 P_PERC = sf2("WorldPercussion*.sf2")            # gerçek kaydedilmiş el çırpma (FreePats, CC0); nota 59
-Z = json.load(open(os.path.join(SONG_DIR, "zamanlama_orijinal.json"), encoding="utf-8"))
+# 23 Aralık: ZAMANLAMA=<json> → sözün zamanlaması bu dosyadan (SARKI ile verilen düzen depodakinden farklıysa, ör. başa giriş ve ara
+# eklenmişse, satırların gerçek zamanı da o düzene göre olmalı; yoksa saz ve klavye sesi sözden kayık çalar).
+Z = json.load(open(os.environ.get("ZAMANLAMA") or os.path.join(SONG_DIR, "zamanlama_orijinal.json"), encoding="utf-8"))
 
 SEC = {}
 for name, label, s, n, chords, lines, dmode, lb in S.SONG:
@@ -680,6 +682,22 @@ if IMZA:
         b0, n = SEC[nm][0], SEC[nm][1]
         for k in range(n):
             for x in (1, 3): EV["tef"].append((b0 + 4 * k + x + rng_i.normal(0, 0.005), 0.5, 57, 70 + int(rng_i.integers(-8, 8))))
+
+# 23 Aralık: "ortada bi boşluk varsa, gerçekten bizim şarkımızın klarnet solosu gibi, alttan yanık girsin". tanim.json'da "solo"
+# bölümü varsa altını çalar: ilk ölçü yalnız pad, naylon ve uzun bas (klarnet alttan girer), 2-4. ölçüler yarım zaman davul ve
+# Rhodes, 5-8. ölçüler düz vuruş ve yaylılar (klarnet kancayı çalar). Klarnetin kendisi klarnet_cal.py ile ayrıca çalınır.
+# En son üretilir ve kendi rastgele sayılarını kullanır: öteki bölümlerin çalışı değişmez.
+if "solo" in SEC:
+    _rs = (rng, GN.rng, GN2.rng, rng_d if DAVUL_ORNEK else None)
+    rng, GN.rng, GN2.rng = np.random.default_rng(91), np.random.default_rng(92), np.random.default_rng(93)
+    if DAVUL_ORNEK: rng_d = np.random.default_rng(94)
+    pad_bolum("solo", 1400, 0.85, bars=[0, 1, 2, 3]); pad_bolum("solo", 2400, 1.0, bars=[4, 5, 6, 7])
+    naylon("solo", "parmak", 58)
+    bas("solo", "uzun", bars=[0]); bas("solo", "yarim", bars=[1, 2, 3]); bas("solo", "duz", bars=[4, 5, 6, 7])
+    davul("solo", "yarim", bars=[1, 2, 3]); davul("solo", "duz", bars=[4, 5, 6, 7])
+    rhodes_akor("solo", 46, bars=[1, 2, 3]); yayli("solo", 56, bars=[4, 5, 6, 7])
+    rng, GN.rng, GN2.rng = _rs[0], _rs[1], _rs[2]
+    if DAVUL_ORNEK: rng_d = _rs[3]
 
 # ---------- Çal ----------
 def render_events(events, sf2path, tag, program=0, gain="0.5"):
