@@ -1026,6 +1026,9 @@ SUS_Z = np.ones(N)                                   # davul ve 808 duruşları:
 for _a, _b in SUS:
     i0_, i1_ = smp(_a), smp(_b); k0_, k1_ = int(0.006 * FS), int(0.002 * FS)
     SUS_Z[i0_:i1_] = 0.0; SUS_Z[i0_ - k0_:i0_] = np.minimum(SUS_Z[i0_ - k0_:i0_], np.linspace(1, 0, k0_)); SUS_Z[i1_ - k1_:i1_] = np.linspace(0, 1, k1_)
+# 23 Aralık: "müziği birazcık sadeleştirsek, akustikleştirsek". SADE="elektro:-99,fx:-99,bas808:-6": kanal başına ek kazanç (dB);
+# kanal yine üretilir (rastgele sayı sırası değişmez), yalnız veriyoluna kısık girer. SADE_NYLON_ALT=1: nakaratta naylonun bas telleri kısılmaz
+SADE = {q.split(":")[0].strip(): float(q.split(":")[1]) for q in os.environ.get("SADE", "").split(",") if ":" in q}
 DAVUL_KIRP = float(os.environ.get("DAVUL_KIRP", "3.0"))   # davul veriyolunda yumuşak kırpma (dB): tepe/ortalama hitlerde 17,3 (15,3–17,8), bizde 19–21
 for k, y in stems.items():
     board, pan, rs = CH[k]
@@ -1036,7 +1039,7 @@ for k, y in stems.items():
         for _i, _d in enumerate(_gd): _ge[smp(SEC["intro"][0] + 4 * _i):smp(SEC["intro"][0] + 4 * _i + 4)] = 10 ** (_d / 20)
         _ge = np.convolve(_ge, np.ones(int(0.03 * FS)) / int(0.03 * FS), "same"); _ge[:int(0.03 * FS)] = _ge[int(0.03 * FS)]
         y = y * _ge
-    if k == "nylon":                                 # 18 Aralık (4): nakaratta parmak kalıbının bas telleri 808'le aynı yere yığılıyordu
+    if k == "nylon" and os.environ.get("SADE_NYLON_ALT") != "1":   # 18 Aralık (4): nakaratta parmak kalıbının bas telleri 808'le aynı yere yığılıyordu
         _lo = sosfiltfilt(butter(2, 250, "lp", fs=FS, output="sos"), y, axis=-1)   # (eşliğin 250 Hz altı payı 0,50; hitlerde 0,24, çeyrekler 0,16–0,39)
         y = (y - _lo) + _lo * dyn_env({q: -6.0 for q in ("chorus1", "chorus2", "post1", "post2")})   # son nakaratta kalır: orada eşliğin altı zaten ince (0,06–0,13)
     if k in TEPE:                                    # davul: tepeye göre; kick'te önce yumuşak kırpma
@@ -1047,6 +1050,11 @@ for k, y in stems.items():
         l = meter.integrated_loudness(y.T if y.ndim == 2 else y)
         gain = 10 ** ((LEVEL[k] - l) / 20) if np.isfinite(l) else 1.0
     st = y * gain if y.ndim == 2 else pan2(y * gain, pan)
+    if k in SADE:                                    # SADE_BAS=<bölüm>: sadeleştirme o bölümden başlar (öncesi aynı kalır), 0,5 sn geçiş
+        _sg = 0.0 if SADE[k] <= -90 else 10 ** (SADE[k] / 20); _sb = os.environ.get("SADE_BAS")
+        if _sb in SEC:
+            _se = np.ones(N); _si = smp(SEC[_sb][0]); _sr = int(0.5 * FS); _se[_si:] = _sg; _se[_si - _sr:_si] = np.linspace(1, _sg, _sr); st = st * _se[None, :]
+        else: st = st * _sg
     if k in GENIS:                                   # eşlikte yan sinyali aç (hitlerde yan/orta -10,3 dB; mono kaybı payımız vardı)
         m_, s_ = (st[0] + st[1]) / 2, (st[0] - st[1]) / 2 * GENIS[k]; st = np.stack([m_ + s_, m_ - s_])
     g_ = "drums" if k in ("kick", "snare", "clap", "elcirp", "hat") else "bass" if k == "bas808" else "other"
