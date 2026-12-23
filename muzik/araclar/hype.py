@@ -1058,7 +1058,7 @@ for k, y in stems.items():
 if DAVUL_KIRP > 0:                                   # tepeyi keser, ortalamaya dokunmaz: denge aynı kalır, davul daha sıkı duyulur
     d_ = grup["drums"]; c_ = np.abs(d_).max() * 10 ** (-DAVUL_KIRP / 20); z_ = 0.6 * c_; a_ = np.abs(d_)
     grup["drums"] = np.sign(d_) * np.where(a_ <= z_, a_, z_ + (c_ - z_) * np.tanh((a_ - z_) / (c_ - z_)))
-bus += grup["drums"]
+bus += grup["drums"] * 10 ** (float(os.environ.get("DAVUL_DB", "0")) / 20)   # DAVUL_DB: davul grubuna ek kazanç (dB); hit kanal ölçüsünde davul payı -4,6 (çeyrekler -6,5…-4,1)
 bus += wet_at(rev(send.astype(np.float32), FS), bus, 14)        # 10 LU'da "reverb çok fazla" geldi
 
 # Açılış süzgeci (telefon hoparlöründen çalıyor gibi) ve kapanışta kapanan süzgeç; köprü sonunda teyp durması
