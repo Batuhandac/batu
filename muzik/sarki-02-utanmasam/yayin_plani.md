@@ -22,7 +22,7 @@ Yayından 4–6 hafta önce başlar.
 | 2 | Ezgiyi kulakla tarat | Söz on iki tur tarandı; ezgi için makine taraması yok. Mırıldanarak arama, Shazam, bir müzisyenin kulağı (ölçüt 14, açık) |
 | 3 | Ad ve hesaplar | Sanatçı adı, kapak, aynı adla TikTok, Instagram, YouTube. Dağıtıcı; şarkı yayından üç dört hafta önce yüklenir ki 7 gün kuralı tutsun |
 | 4 | Tohum klipler | Haftada üç beş, dört altı hafta. Üç satır, üç biçim (aşağıda). Hangisi sonuna kadar izlenip kaydediliyorsa yayında o öne alınır. Amaç takipçi |
-| 5 | TikTok'taki dakika | TikTok şarkıdan bir dakika alıyor; varsayılan başlangıç 0:29, bizde kelimenin ortası. Öneri 1:06 (aşağıda) |
+| 5 | TikTok'taki dakika | TikTok şarkıdan bir dakika alıyor; varsayılan başlangıç 0:29, bizde kelimenin ortası. Öneri 0:41 (aşağıda) |
 | 6 | Spotify'a sun | En az 7 gün önce; Türkçe tür ve duygu bilgisiyle |
 | 7 | Yayın haftası | Her gün klip; resmî ses açık; enstrümantal da yayında |
 | 8 | Reklam | Yalnız tutan klibe; TikTok ve Instagram. 2026 ajans tahmini: bin gösterim 15–60 TL, aylık deneme 6.000 TL dolayı (`virality_mechanics.md` §4) |
@@ -34,23 +34,24 @@ Yapılmayacaklar: satın alınmış dinlenme ya da "garantili liste"; resmî hı
 
 | Satır | Yer | Biçim |
 |---|---|---|
-| Annem seni sordu dün, "bilmem" dedim, bilmez miyim | 1:11 | Kameraya, gülüşle (dudak eşlemesi) |
-| Son görülmen az önce / yine kimleydin geçen sene | 1:27 | Ekranda yazıyla |
-| Utanmasam arıycam, "gel" dicem sana… | 0:36, 1:32 | Gitarla kameraya (cover'a uygun) |
+| Annem seni sordu dün, "bilmem" dedim, bilmez miyim | 1:26 | Kameraya, gülüşle (dudak eşlemesi) |
+| Son görülmen az önce / yine kimleydin geçen sene | 1:42 | Ekranda yazıyla |
+| Utanmasam arıycam, "gel" dicem sana… | 0:11, 0:51, 1:48 | Gitarla kameraya (cover'a uygun) |
+| Son: telefon çalar, açar, "Alo?" | 3:00 | Kapanış anı: ekrana gelen arama, açma |
 
-Üçü de 1:06'dan başlayan bir dakikanın içinde: ikinci kıta, yeni nakarat öncesi, nakaratın tamamı. 0:31'den başlayan dakika "Son görülmen"in ortasında bitiyor. Bu bir çıkarım; tohum klipler başka satırı gösterirse başlangıç ona göre değişir.
+23 Aralık düzeniyle (başta 10 saniyelik giriş): 0:41'den başlayan dakika bir satırın başında ("Kafam güzel yine") başlıyor, bir satırın sonunda ("Ben silemedim, canım yanıyor hâlâ") bitiyor; içinde nakarat öncesi, ilk nakaratın tamamı, "Bi' utanmasam" ve "Annem seni sordu" var. "Son görülmen" dışarıda kalıyor. Bu bir çıkarım; tohum klipler başka satırı gösterirse başlangıç ona göre değişir.
 
-## 4. Şarkının bugünkü durumu
+## 4. Şarkının bugünkü durumu (23 Aralık)
 
 Hazır:
-- İlk söz yarım saniyede; nakarat 0:36'da; nakaratın ilk iki satırı açılışta da var.
+- Asıl vokal kullanıcının kendi kaydı; master ve teslim dosyası teslim ölçülerinden geçiyor (`yayin_oncesi.md`, ölçüt 9–11).
+- On saniyelik giriş; ilk söz 0:11, ilk nakarat 0:51; nakaratın ilk iki satırı açılışta da var.
 - Karışım ölçülerinin çoğu hit bandında (`denetim.md` §6h, §6i).
 - Söz taraması on iki tur (`ozgunluk.md`).
 
 Eksik:
-- Asıl vokal (kayıt listesi kullanıcının özel sayfasında).
+- Sondaki "Alo?" kaydı (telefon sesi ve açma hazır, söz kullanıcıdan).
 - Ezginin kulakla taranması.
-- Master ve teslim dosyası.
 - Sanatçı adı, kapak, hesaplar, dağıtıcı.
 - Takipçi: sıfırdan başlanıyor; tohum kliplerin işi bu.
 

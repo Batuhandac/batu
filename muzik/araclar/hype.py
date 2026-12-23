@@ -445,7 +445,8 @@ BRIDGE_DUR = STOPS_FULL[2][0]
 
 # ---------- Düzen ----------
 # Açılış: telefon titrer, kanca; naylon gitar + pad (süzgeçli)
-put_sn("tel", SS.titresim(FS, rng, 1), 0.0, 1.0)
+_tit0 = SS.titresim(FS, rng, 1)        # rng sırası değişmesin diye her durumda üretilir
+if os.environ.get("ACILIS_TEL", "1") == "1": put_sn("tel", _tit0, 0.0, 1.0)   # 23 Aralık: ACILIS_TEL=0 → giriş müziği varken baştaki titreşim yok ("0-1 sn dızz")
 if "acilis" not in ELEKTRO_YER: naylon("acilis", "parmak", 66)
 pad_bolum("acilis", 1200, 0.8)
 if RHODES: rhodes_akor("acilis", 56); rhodes_akor("verse1", 48); rhodes_akor("verse2", 46)     # 19 Aralık: "girişte müziksiz gibi" geri bildirimi
