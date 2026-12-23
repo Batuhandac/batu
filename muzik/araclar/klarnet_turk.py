@@ -5,6 +5,7 @@
 # olay: [başla_sn, süre_sn, midi, şiddet 0-1, {seçenekler}]
 #   kay: ms, önceki notadan kayış süresi | alt: yarım ses, alttan kayış (süresi kay, yoksa 100 ms) | vib: sent | vhz: Hz
 #   tr: [aralık yarım ses, Hz] titreme | dus: sent, sonda düşüş | c: sent, koma inceliği | din: "ff"|"mf" | dil: 1 dille ayrı | aks: vurgu
+#   hck: 0-1, notanın o yerinde hıçkırık (perde ve ses bir an kırılır)
 import sys, os, json, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
 from pedalboard import Pedalboard, PeakFilter, HighShelfFilter, HighpassFilter
@@ -64,6 +65,8 @@ for ph in cum:
         if d > 0.5: A[a:b] *= 10**((1.5*np.sin(np.pi*np.clip(tt/d, 0, 1)))/20)       # uzun notada kabarma
         if o.get("aks"): A[a:b] *= 1 + 0.4*np.exp(-tt/0.12)
         if o.get("dil") and k > 0: A[a:b] *= 1 - 0.5*np.exp(-tt/0.02)
+        if o.get("hck"):                                                                  # hıçkırık: notanın ortasında perde ve ses bir an kırılır
+            z = np.exp(-((tt - o["hck"]*d)/0.03)**2); P[a:b] -= 0.7*z; A[a:b] *= 1 - 0.65*z
     P += np.convolve(rng.normal(0, 1, n), np.ones(2205)/2205, "same") * 0.9                  # insan elinin küçük perde kayması (~±5 sent)
     sm = int(0.02*fs); A = np.convolve(A, np.ones(sm)/sm, "same")                            # notalar arası yumuşak geçiş
     at = int(0.018*fs); A[:at] *= np.linspace(0, 1, at)**1.5
