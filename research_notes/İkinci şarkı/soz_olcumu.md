@@ -53,8 +53,26 @@ Yöntem: toplam dinlenmenin logaritması; sanatçı, çıkış yılı ve sanatç
 - Satır sayısının etkisi zayıf ve şarkının süresinden gelebilir; süre bu veride yok.
 - Sınırlar: dinlenme sayısı tanıtımı, listeye girmeyi ve iş birliğini de taşıyor. Sözü lrclib'de bulunmayan şarkılar eksik. Ölçüler anlamı ve ezgiyi görmüyor.
 
+## 4. Aynı kelime nakaratta kaç kez dönüyor?
+
+Aynı 206 şarkı; "bir, ben, sen, ne" gibi işlev kelimeleri sayılmadı.
+
+| Ölçü | Hepsi (206) | 2025–26 çıkışlı (64) |
+|---|---|---|
+| Nakaratta en çok dönen kelime, ortanca | 2 kez | 2 kez |
+| Aynısı, %90 | 3 kez | 3 kez |
+| 5 ya da daha çok kez dönen nakarat | %1 (3 şarkı) | %0 |
+| O kelimenin nakarattaki payı, ortanca | %8 | %7 |
+| Aynı kelimeyle biten satır payı en az %75 | %5 | %2 |
+| Bütün şarkıda en çok dönen kelime, ortanca | 8 kez | 6 kez |
+
+- Güncel nakarat bir kelimeyi değil, satırı ya da bütün nakaratı tekrar ediyor (nakarat ortanca 4 kez dönüyor).
+- Çıkış tarihi 107 şarkıda biliniyor; "2025–26" sütunu yalnız onlardan.
+- Kural: kanca kelimesi nakaratta en çok 2–3 kez geçsin, en güçlü yerde dursun.
+
 ## Kural
 
 1. Nakaratta kimseye olay anlatma; karşındakine konuş. "-dı" ile biten satır üçte biri geçmesin.
 2. Satır en az 4 kelime olsun, komşusuyla uyaklansın.
 3. Bu ölçülerden geçmek iyi söz demek değil, bilinen hatayı tekrarlamamak demek.
+4. Kanca kelimesini her satırın sonuna koyma; nakaratta 2–3 kez yeter.
