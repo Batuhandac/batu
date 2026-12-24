@@ -84,7 +84,7 @@ Sözü zamanlı olan 186 Türkçe şarkı (lrclib; satır bitişi yazmayan kayı
 
 - **Boş drop riski:** üç uzun sözsüz yer 186 şarkının %1'inde var. Drop'a kısa soru-cevap ya da herkesin bağırdığı bir laf konur.
 - **Ritim:** 108–134 BPM'deki 30 hit önizlemesinde (demucs vokali) hece başlangıçlarının ortanca %31'i vuruşta, %28'i yarımda, %36'sı on altılıklarda. Cetvel nefes ve ünsüzleri de sayıyor; on altılık payı bu yüzden biraz yüksek olabilir. Düz sekizliklerle yazılmış ezgi aynı cetvelde %43 vuruşta, %17 on altılıkta çıktı ve mekanik duyuldu.
-- **Ağız:** nakaratlarda hece başına ıslıklı ses (s, ş, z, ç, c, j) ortalama 0,21. Bunun iki katına çıkan satır tekerleme gibi oluyor; rehber ses de o satırı yuttu.
+- **Ağız:** ıslıklı sesin (s, ş, z, ç, c, j) toplamı değil yan yana yığılması ağzı zorluyor. Art arda dört hecede 3 ya da daha çok ıslıklı ses, 915 nakarat satırının %14'ünde var (4 ve üstü %2). Rehber sesin yuttuğu satır bu gruptaydı.
 - **Kalıp laf tuzağı:** "sormam bi' daha" İbrahim Tatlıses'in "Aramam"ında geçiyor. Gündelik görünen satır da aranmalı.
 
 ## Kural
