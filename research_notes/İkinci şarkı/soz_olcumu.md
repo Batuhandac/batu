@@ -70,9 +70,29 @@ Aynı 206 şarkı; "bir, ben, sen, ne" gibi işlev kelimeleri sayılmadı.
 - Çıkış tarihi 107 şarkıda biliniyor; "2025–26" sütunu yalnız onlardan.
 - Kural: kanca kelimesi nakaratta en çok 2–3 kez geçsin, en güçlü yerde dursun.
 
+## 5. İnce detaylar: biçim, ritim, ağız
+
+Sözü zamanlı olan 186 Türkçe şarkı (lrclib; satır bitişi yazmayan kayıtlarda süre heceden tahmin edildi):
+
+| Ölçü | %10 | Ortanca | %90 |
+|---|---|---|---|
+| İlk söz, sn | 0,5 | 11,4 | 34,4 |
+| Sözün kapladığı süre, % | 52 | 73 | 90 |
+| Ortadaki en uzun sözsüz yer, sn | 0,3 | 12,2 | 30,8 |
+| 6 saniyeden uzun sözsüz yer | 0 | 1 | 2 |
+| Bütün şarkıda hece/sn | 1,2 | 2,0 | 3,9 |
+
+- **Boş drop riski:** üç uzun sözsüz yer 186 şarkının %1'inde var. Drop'a kısa soru-cevap ya da herkesin bağırdığı bir laf konur.
+- **Ritim:** 108–134 BPM'deki 30 hit önizlemesinde (demucs vokali) hece başlangıçlarının ortanca %31'i vuruşta, %28'i yarımda, %36'sı on altılıklarda. Cetvel nefes ve ünsüzleri de sayıyor; on altılık payı bu yüzden biraz yüksek olabilir. Düz sekizliklerle yazılmış ezgi aynı cetvelde %43 vuruşta, %17 on altılıkta çıktı ve mekanik duyuldu.
+- **Ağız:** nakaratlarda hece başına ıslıklı ses (s, ş, z, ç, c, j) ortalama 0,21. Bunun iki katına çıkan satır tekerleme gibi oluyor; rehber ses de o satırı yuttu.
+- **Kalıp laf tuzağı:** "sormam bi' daha" İbrahim Tatlıses'in "Aramam"ında geçiyor. Gündelik görünen satır da aranmalı.
+
 ## Kural
 
 1. Nakaratta kimseye olay anlatma; karşındakine konuş. "-dı" ile biten satır üçte biri geçmesin.
 2. Satır en az 4 kelime olsun, komşusuyla uyaklansın.
 3. Bu ölçülerden geçmek iyi söz demek değil, bilinen hatayı tekrarlamamak demek.
 4. Kanca kelimesini her satırın sonuna koyma; nakaratta 2–3 kez yeter.
+5. Altı saniyeden uzun sözsüz yer en çok iki olsun; drop'ta da insan sesi duyulsun.
+6. Vurgulu heceyi arada vuruşun önüne al; bütün satırı düz sekizliklere dizme.
+7. Islıklı sesleri yan yana yığma; satırı üç kez hızlı söyleyip takılan yeri değiştir.
