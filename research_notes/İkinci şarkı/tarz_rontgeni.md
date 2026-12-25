@@ -41,13 +41,32 @@ Vokal kanalının bant dağılımı, ortalama (dB, vokalin kendi yüksekliğine 
 - 1,3–5 kHz arası sanıldığından çok daha az. O bölge yüksek kalınca ses sert ve ince duyulur.
 - Bütün karışım, dört şarkının ortalaması (30, 60, 120, 250, 500, 1000, 2000, 4000, 8000 Hz'den başlayan bantlar): −10,5 · −7,8 · −7,9 · −9,7 · −8,2 · −13,1 · −16,2 · −19,6 · −20,1.
 
-## 4. Çıkardığımız kural
+## 4. Söz hızı ve kelime vurgusu (Emir Can İğrek, 6 şarkı)
+
+Hız, şarkıların tamamındaki satır zamanlarından; vurgu, 30 saniyelik önizlemelerden.
+
+| Şarkı | Hız (BPM) | Satır başına hece | Saniyede hece (ortanca) | Kelimenin en uzun hecesi vurgulu olan |
+|---|---|---|---|---|
+| Nalan | 91 | 8 | 2,7 | %66 (29 kelime) |
+| Ali Cabbar | 64,5 | 11 | 2,6 | %65 (23) |
+| Kor | 93 | 6 | 2,4 | %50 (8) |
+| Geçmiş Geçmişte | 126 | 7 | 2,3 | %78 (9) |
+| Beyaz Skandalım | 90 | 10 | 2,1 | %27 (15) |
+| Can Dostum | 94 | 5 | 1,3 | %53 (15) |
+
+- Tuttuğu heceler çoğunlukla kelimenin vurgulu hecesi: altı şarkının beşinde kelimelerin yarısı ya da fazlası böyle.
+- Vurgulu heceyi vuruşa koyma şart değil: ağır üç şarkıda sık (%56-78), hızlı söylediklerinde seyrek (%16-31).
+- Vurgulu hece çoğu kez kelimenin en tiz hecesi de değil (%19-56). Yani vurguyu taşıyan şey perde değil, süre.
+- Örnek az, hece sınırları otomatik bulundu; yön göstersin, kesin sayı sayılmasın.
+
+## 5. Çıkardığımız kural
 1. Satır aralarını boş bırakma; satır sonu kıvrılarak bir sonrakine bağlansın. Sessizlik yalnız tek bir yerde, bilerek.
 2. Uzun hecelere süs yaz: saniyede bir kadar, kısa komşu nota.
 3. Tek gitar, bas, bir cevap çalgısı. Davul varsa kısık.
-4. Vokalde 1,3–5 kHz'i indir, 160–300 Hz'i kaldır; sonra referansla yan yana ölç.
+4. Vurgulu heceyi uzat (öl-**se**, gide-**ne**), vurgusuzu kısa geç. Satır hızı saniyede 2–2,7 hece; daha hızlısı bu tarzda sıkışık duruyor.
+5. Vokalde 1,3–5 kHz'i indir, 160–300 Hz'i kaldır; sonra referansla yan yana ölç.
 
-## 5. Sınırlar
+## 6. Sınırlar
 - 30 saniyelik parçalar; şarkının bütünü farklı olabilir.
 - Kanal ayırma kusurlu; vokal rengi ölçüsüne müzikten sızıntı karışır.
 - Yalnız tutan şarkılara bakıldı.

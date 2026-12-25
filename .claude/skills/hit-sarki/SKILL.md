@@ -32,6 +32,7 @@ Ayrıntı ve kaynaklar `research_notes/` altında. Bu sayfa özettir; bir ölç�
 - Tek nakarat ezgisiyle yetinme: aynı söze en az üç ayrı ezgi yaz, dinletip seçtir.
 - Üç isim, üç yol (30 saniyelik önizlemelerden): Poizi dar ve çok tekrarlı (4-7 yarım ses), Emir Can İğrek geniş ve uzun notalı (11-14), "Gonca Mualla" iki komşu nota arasında iç çeken, yer değiştiren küçük motif.
 - Tarz ezgiyle bitmez. O dünyada satırlar birbirine bağlanır, uzun hecede saniyede bir kadar nağme olur, gitar seyrektir, renk koyudur; vokalde 1,3-5 kHz azdır (`tarz_rontgeni.md`).
+- Kelimenin vurgulu hecesini **uzat**, vurgusuzu kısa geç (öl-se değil öl-**se**). Bu tarzda söz hızı saniyede 2-2,7 hece; satır sıkışıyorsa tempoyu değil, satıra verilen ölçüyü artır.
 - Bir ölçülük parça nakaratta geri gelsin. Yükseltilmiş yedinci (Re minörde Do diyez) seste neredeyse hiç yok; çalgıda kalsın.
 - Soru, sus, cevap. Cevapta müzik dursun.
 - Drop'ta da insan sesi olsun; altı saniyeden uzun sözsüz yer en çok iki.
