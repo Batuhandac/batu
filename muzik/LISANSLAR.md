@@ -50,4 +50,5 @@ Altyapıdaki her ses ya tarafımızdan sentezlendi ya da ticari şarkıda kullan
 - **CC0 ne demek:** Ses kamu malı. Ticari şarkıda kullanılabilir, isim vermek bile gerekmez. Örnekleri `araclar/ornekleri_indir.sh` indirir; depoya konmuyor (yaklaşık 110 MB).
 - **Rehber vokal yayına girmez.** Yayındaki vokal senin sesin olacak. MBROLA'nın ve Piper dfki sesinin lisansı ticari kullanıma izin vermiyor; iki rehber vokal de sadece prova için.
 - **Araç olarak kullanılan modeller:** kaydı hoparlör sızıntısından temizlerken Demucs (htdemucs, Meta, MIT lisansı) kullanılıyor. Şarkıya ondan ses girmiyor; yalnız senin kaydını ayırıyor. Model depoya konmuyor. Yankı azaltma için denenen `nara_wpe` (MIT) kullanılmadı.
+- **Ölçü ve not araçları (25 Aralık):** audiobox-aesthetics (Meta, CC BY 4.0) yalnız puan veriyor; basic-pitch (Spotify, Apache-2.0) yalnız mırıltıyı notaya çeviriyor. İkisinden de şarkıya ses girmiyor. SongEval kullanılmadı: lisansı ticari kullanıma kapalı (CC BY-NC-SA 4.0).
 - **Gerçek prodüksiyonda** (FL Studio, elektrocu arkadaş) eklenecek her sample'ın lisansı bu tabloya yazılsın.
