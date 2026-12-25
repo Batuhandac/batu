@@ -22,12 +22,16 @@ Ayrıntı ve kaynaklar `research_notes/` altında. Bu sayfa özettir; bir ölç�
 - Şarkıya telefon konuşması, karşılıklı diyalog, anne-baba sahnesi koyma; kullanıcı sevmiyor. Söz doğrudan sevgiliye söylensin.
 - Kanca kelimesi nakaratta 2-3 kez. Her satırın sonuna koyma.
 - Teknik kelime yok. Kelimeyi annen de arkadaşın da kullanıyor olsun.
+- İki kelime birleşince başka kelime oluyor mu, yüksek sesle dene ("gitse ne" kulakta "gitsene" oluyor).
 - Heceyi söylendiği gibi say. Satırı üç kez hızlı söyle, takılan yeri değiştir.
 - Islıklı sesleri (s, ş, z, ç, c, j) art arda yığma.
 - Fazla akıllı, fazla düzgün, her satırda dert anlatan söz yapay durur.
 
 ## Ezgi ve düzen
 - Nakaratta heceleri düz sekizliğe dizme; vurgulu heceyi vuruşun önüne al.
+- Tek nakarat ezgisiyle yetinme: aynı söze en az üç ayrı ezgi yaz, dinletip seçtir.
+- Üç isim, üç yol (30 saniyelik önizlemelerden): Poizi dar ve çok tekrarlı (4-7 yarım ses), Emir Can İğrek geniş ve uzun notalı (11-14), "Gonca Mualla" iki komşu nota arasında iç çeken, yer değiştiren küçük motif.
+- Bir ölçülük parça nakaratta geri gelsin. Yükseltilmiş yedinci (Re minörde Do diyez) seste neredeyse hiç yok; çalgıda kalsın.
 - Soru, sus, cevap. Cevapta müzik dursun.
 - Drop'ta da insan sesi olsun; altı saniyeden uzun sözsüz yer en çok iki.
 - İtiraf ettiği yerde müzik gerçekten sadeleşsin, sonra tam güç dönsün.
@@ -36,7 +40,7 @@ Ayrıntı ve kaynaklar `research_notes/` altında. Bu sayfa özettir; bir ölç�
 
 ## Teslimden önce (kullanıcı sormadan)
 1. Söz ölçüsü: satır sonu, uyak, en çok dönen kelime, hece.
-2. Özgünlük: her kanca satırını söz arşivinde ve başlıklarda ara; benzeri varsa söyle.
+2. Özgünlük: her kanca satırını söz arşivinde ve başlıklarda ara; benzeri varsa söyle. Ezginin iniş çıkışını da listedeki şarkılarla karşılaştır; bütün satır aynı yürüyorsa değiştir.
 3. Biçim: ilk söz, en uzun sözsüz yer, sözün kapladığı süre.
 4. Karışım: ses yüksekliği, tepe, bölüm dengesi, durakların gerçekten sessiz olması.
 5. Dinleyici modeli puanı yalnız kendi sürümlerimizi kıyaslamak içindir; hit tahmini değildir.
