@@ -17,6 +17,8 @@ Ayrıntı ve kaynaklar `research_notes/` altında. Bu sayfa özettir; bir ölç�
 ## Söz kuralları
 - Nakaratta "sen"e konuş, olay anlatma. "-dı" ile biten satır üçte biri geçmesin.
 - Satır en az 4 kelime, 9-11 hece; komşusuyla uyaklı.
+- 7 heceli, her satırı kafiyeli dörtlük kurma; sakız manisi gibi duruyor. Satır, birine söylenen düz cümle olsun; kafiye kendiliğinden gelirse kalsın.
+- Önce konuyu bul (tutan şarkıların baştan sona sözü, roman, öykü, gerçek konuşma), satırı sonra yaz. Söz onaylanmadan demo yapma.
 - Kanca kelimesi nakaratta 2-3 kez. Her satırın sonuna koyma.
 - Teknik kelime yok. Kelimeyi annen de arkadaşın da kullanıyor olsun.
 - Heceyi söylendiği gibi say. Satırı üç kez hızlı söyle, takılan yeri değiştir.
