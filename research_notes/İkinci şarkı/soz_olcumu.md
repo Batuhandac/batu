@@ -87,6 +87,15 @@ Sözü zamanlı olan 186 Türkçe şarkı (lrclib; satır bitişi yazmayan kayı
 - **Ağız:** ıslıklı sesin (s, ş, z, ç, c, j) toplamı değil yan yana yığılması ağzı zorluyor. Art arda dört hecede 3 ya da daha çok ıslıklı ses, 915 nakarat satırının %14'ünde var (4 ve üstü %2). Rehber sesin yuttuğu satır bu gruptaydı.
 - **Kalıp laf tuzağı:** "sormam bi' daha" İbrahim Tatlıses'in "Aramam"ında geçiyor. Gündelik görünen satır da aranmalı.
 
+## 6. Karşı örnek: "Gonca Mualla" (Başar Keklik)
+
+23 Ekim 2026'da çıktı. kworb haftalık Türkiye listesinde 5 Kasım'da 155., 17 Aralık'ta 28.; günlük listede 22 Aralık'ta 21. Yani ilk günden patlamadı, yedi haftada büyüdü.
+
+- **Kalıp + değişen kelime:** her dört satırda bir soru aynı biçimde kapanıyor ("… adam öldürür mü?"), başındaki kelime altı kez değişiyor. Sonu aynı, başı farklı en az üç satır taşıyan şarkı 206 şarkının %11'i; en az beş satır taşıyan %1'i.
+- **Soru:** satırların yaklaşık üçte biri soru; listenin ortancası %5.
+- **Cetvele uymayan yanları:** ilk söz 34. saniyede, ortada 32 saniye sözsüz yer, 3:49 süre, neredeyse hiç konuşma kelimesi yok. §5'teki aralıklar sık görüleni anlatır, tutmanın şartı değildir.
+- Neden yayıldığına dair doğrulanmış kaynak bulunamadı; yukarıdakiler sözün ve listenin ölçümüdür, sebep kanıtı değildir.
+
 ## Kural
 
 1. Nakaratta kimseye olay anlatma; karşındakine konuş. "-dı" ile biten satır üçte biri geçmesin.
@@ -96,3 +105,4 @@ Sözü zamanlı olan 186 Türkçe şarkı (lrclib; satır bitişi yazmayan kayı
 5. Altı saniyeden uzun sözsüz yer en çok iki olsun; drop'ta da insan sesi duyulsun.
 6. Vurgulu heceyi arada vuruşun önüne al; bütün satırı düz sekizliklere dizme.
 7. Islıklı sesleri yan yana yığma; satırı üç kez hızlı söyleyip takılan yeri değiştir.
+8. Kanca satırı aynı kalsın ama önüne gelen söz her nakaratta değişsin; dinleyen kendi cümlesini koyabilsin.
