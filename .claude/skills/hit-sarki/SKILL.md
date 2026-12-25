@@ -19,6 +19,7 @@ Ayrıntı ve kaynaklar `research_notes/` altında. Bu sayfa özettir; bir ölç�
 - Satır en az 4 kelime, 9-11 hece; komşusuyla uyaklı.
 - 7 heceli, her satırı kafiyeli dörtlük kurma; sakız manisi gibi duruyor. Satır, birine söylenen düz cümle olsun; kafiye kendiliğinden gelirse kalsın.
 - Önce konuyu bul (tutan şarkıların baştan sona sözü, roman, öykü, gerçek konuşma), satırı sonra yaz. Söz onaylanmadan demo yapma.
+- Şarkıya telefon konuşması, karşılıklı diyalog, anne-baba sahnesi koyma; kullanıcı sevmiyor. Söz doğrudan sevgiliye söylensin.
 - Kanca kelimesi nakaratta 2-3 kez. Her satırın sonuna koyma.
 - Teknik kelime yok. Kelimeyi annen de arkadaşın da kullanıyor olsun.
 - Heceyi söylendiği gibi say. Satırı üç kez hızlı söyle, takılan yeri değiştir.
